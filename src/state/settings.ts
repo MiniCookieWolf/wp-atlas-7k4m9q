@@ -14,6 +14,8 @@ export interface SettingsValues {
   defaultCamera: CameraMode;
   subtitles: boolean;
   textScale: number; // 1 = 100%
+  uiScale: number; // 0.65..1.25 HUD control scaling
+  showCrosshair: boolean;
   hideBusInCleanView: boolean;
 }
 
@@ -30,6 +32,8 @@ export const defaultSettings: SettingsValues = {
   defaultCamera: 'third',
   subtitles: true,
   textScale: 1,
+  uiScale: 1,
+  showCrosshair: true,
   hideBusInCleanView: false,
 };
 

@@ -12,6 +12,7 @@ import { evaluatePerfBudget, getQualityPreset } from '../systems/quality';
 import { anchorsFromSkeleton, mapPosition, type RegionAnchor } from '../systems/regions';
 import { useKeyboardAndMouseInput } from '../systems/keyboardInput';
 import { ZoneLibrary } from '../systems/zoneLibrary';
+import { EntranceBeacons } from './EntranceBeacons';
 import { FALLBACK_SCENARIOS } from './fallbackContent';
 import { Linda } from './Linda';
 import { Scanner } from './Scanner';
@@ -245,6 +246,7 @@ function World({
         )}
       </group>
       <Omnibus rootRef={root} exteriorRef={exterior} cockpitRef={cockpit} />
+      <EntranceBeacons config={config} scenarioId={scenario.id} zoneId={zoneId} />
       <Scanner
         targets={colliders}
         anatomy={anatomy}

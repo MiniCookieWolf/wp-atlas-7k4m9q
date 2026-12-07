@@ -201,6 +201,12 @@ describe('zone graph', () => {
     const rear = arrival(linda, 'cafeteria', 'large_intestine', 'exterior', () => ({ position: [0, 1, 1] }));
     expect(rear).toEqual(rearExteriorArrival('cafeteria'));
   });
+
+  it('captures exterior entrances just outside the surface when busRadius is supplied', () => {
+    const list = config.zones[0]!.entrances!; // enter_mouth at (0, 1, 0.3), radius 0.1, maxBusScale 0.35
+    // At z = 0.46 (0.16 away from center, outside 0.1 radius), busRadius=0.05 adds nose clearance -> captures cleanly!
+    expect(findEntrance(v(0, 1, 0.46), 0.3, list, null, { busRadius: 0.05 }).hit?.to).toBe('mouth');
+  });
 });
 
 describe('transition state machine', () => {

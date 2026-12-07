@@ -8,7 +8,7 @@ import { assetUrl } from '../../data/loader';
 import type { ClassmateConfig, ScenarioId, Vec3 } from '../../data/types';
 import { useSession } from '../../state';
 import type { AutopilotDrive } from '../systems/autopilot';
-import { busLength } from '../systems/busScale';
+import { busLength, busRadius } from '../systems/busScale';
 import type { FlightBounds, FlightEnv } from '../systems/flight';
 import type { ZoneLibrary } from '../systems/zoneLibrary';
 import {
@@ -126,6 +126,7 @@ export function useZoneTransitions(opts: {
         prevPos,
         isInterior,
         zoneSpawn,
+        busRadius: !isInterior ? busRadius(session.busScale) : 0,
       });
       disarmed.current = found.disarmed;
       let candidate = found.hit;
@@ -134,9 +135,16 @@ export function useZoneTransitions(opts: {
         session.setBusScale(Math.max(0.02, (found.tooBig.maxBusScale ?? 0.25) * 0.92));
         candidate = found.tooBig;
       } else if (!candidate && !isInterior && found.tooBig) {
-        const destTitle = config.zones.find((z) => z.id === found.tooBig!.to)?.title ?? found.tooBig.to;
-        const limitText = formatLimitLength(found.tooBig.maxBusScale ?? 0.35);
-        nextPortalHint = `Too large for ${destTitle} — shrink to ≤ ${limitText} to enter.`;
+        const maxScale = found.tooBig.maxBusScale ?? 0.5;
+        // Assist manual entry cleanly when already shrank near threshold so the bus warps smoothly instead of hitting Linda.
+        if (session.busScale <= maxScale + 0.16) {
+          session.setBusScale(Math.max(0.02, maxScale * 0.92));
+          candidate = found.tooBig;
+        } else {
+          const destTitle = config.zones.find((z) => z.id === found.tooBig!.to)?.title ?? found.tooBig.to;
+          const limitText = formatLimitLength(maxScale);
+          nextPortalHint = `Too large for ${destTitle} — shrink to ≤ ${limitText} to enter.`;
+        }
       }
       if (candidate) {
         hit = candidate;
@@ -187,7 +195,7 @@ export function useZoneTransitions(opts: {
     audioEngine.setWhoosh(step.whoosh);
     e.fovKick = step.whoosh;
     e.hold = step.state.phase === 'hold';
-    e.transitionDamp = step.state.phase === 'out' ? 0.18 : 1;
+    e.transitionDamp = step.state.phase === 'out' ? (isInterior ? 0.18 : 0.04) : 1;
 
     if (step.swap) {
       const from = session.zoneId;

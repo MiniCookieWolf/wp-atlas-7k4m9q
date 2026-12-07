@@ -6,6 +6,7 @@ import { Button, Card, getSystemColor, SYSTEM_META, useColorBlindSafe } from '..
 
 export function ScanCard() {
   const classmateId = useSession((s) => s.classmateId) ?? 'linda';
+  const zoneId = useSession((s) => s.zoneId);
   const lastScan = useSession((s) => s.lastScan);
   const clearScan = useSession((s) => s.clearScan);
   const subtitles = useSettings((s) => s.subtitles);
@@ -50,7 +51,9 @@ export function ScanCard() {
     if (!showMiss) return null;
     return (
       <div className="wp-scan-miss-pill" role="status" aria-live="polite">
-        No catalogued structure in range
+        {zoneId === 'exterior'
+          ? 'Entrances highlighted — fly into a sparkling portal'
+          : 'No catalogued structure in range'}
       </div>
     );
   }

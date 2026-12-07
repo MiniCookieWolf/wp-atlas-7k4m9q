@@ -51,10 +51,16 @@ describe('session store', () => {
     s.toggleUiHidden();
     expect(useSession.getState().uiHidden).toBe(false);
 
+    expect(useSettings.getState().uiScale).toBe(1);
+    expect(useSettings.getState().showCrosshair).toBe(true);
+    useSettings.getState().set({ uiScale: 0.8, showCrosshair: false });
+    expect(useSettings.getState().uiScale).toBe(0.8);
+    expect(useSettings.getState().showCrosshair).toBe(false);
+
     expect(useSettings.getState().hideBusInCleanView).toBe(false);
     useSettings.getState().set({ hideBusInCleanView: true });
     expect(useSettings.getState().hideBusInCleanView).toBe(true);
-    useSettings.getState().set({ hideBusInCleanView: false });
+    useSettings.getState().set({ uiScale: 1, showCrosshair: true, hideBusInCleanView: false });
   });
 });
 

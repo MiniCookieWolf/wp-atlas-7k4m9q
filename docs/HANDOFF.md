@@ -2,6 +2,21 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-07 22:11 · gemini (Project Leader) · Mobile Landscape HUD + In-Game Settings Menu (`UI Size`) + Exterior Warp Nose-Clearance + SCAN Sparkle Beacons
+- Status: done (all checks pass, committed & pushed to `origin/main`).
+- Changed:
+  - `src/state/settings.ts`, `src/ui/menus/SettingsControls.tsx` (new), `src/ui/menus/SettingsScreen.tsx`, `src/ui/kit/ui.tsx`, `src/ui/hud/Hud.tsx`, `src/ui/hud/VirtualJoystick.tsx`: added persisted `uiScale` (`0.65..1.25`, scales corner HUD clusters cleanly with scale-aware touch pad normalization) and `showCrosshair`; extracted shared `SettingsControls` and wired a scrollable in-game **Game Settings** modal under Pause (`☰ → Settings`) and Clean View Options.
+  - `src/ui/hud/DialogueChat.tsx`, `src/ui/hud/Hud.tsx`, `src/styles/theme.css`: fixed mobile landscape (`844×390`) crowding and Comms/explanation overlap — `Comms` collapses on narrow/short screens, hides automatically while a `ScanCard` is open, floats cleanly when opened in landscape, and sits in a separate horizontal lane from compacted landscape sliders/minimap/`ScanCard` (`z-index: 15`).
+  - `src/game/systems/zones.ts` & `src/game/scenes/useZoneTransitions.ts`: added `EXTERIOR_CAPTURE_SCALE = 1.55` + `busRadius * 0.85` nose-clearance padding, exterior auto-shrink assist within `+0.16` of `maxBusScale`, and strong `0.04` whoosh braking so manual exterior approaches warp smoothly into mouth/nostrils/ears right before clipping into Linda.
+  - `src/game/scenes/EntranceBeacons.tsx` (new), `src/game/scenes/Exploration.tsx`, `src/ui/hud/ScanCard.tsx`: pressing **SCAN** pulses sparkly cyan-gold 3D beacons (orbiting twinkling motes + expanding sonar ping ring) on all active zone portals for `10s`, with a subtle close-up shimmer and helpful exterior scan prompt.
+  - `tests/state.test.ts`, `tests/zones.test.ts`, `tests/e2e/smoke.spec.ts`: added coverage for `uiScale`/`showCrosshair`, exterior `busRadius` capture clearance, Pause → Settings **UI Size** slider, and `844×390` landscape non-overlap bounds.
+- How to test:
+  - `npm.cmd run validate-content` → `0 error(s), 20 warning(s)`
+  - `npm.cmd run typecheck` & `npm.cmd run lint` → exit `0`
+  - `npm.cmd test` → 20 files, 91/91 passed
+  - `npm.cmd run build` → exit `0` (`59` precache entries, `5065.97 KiB`)
+  - `npm.cmd run e2e` → 2/2 Playwright tests passed (`17.8s`)
+
 ## 2026-12-07 21:44 · gemini (Project Leader) · Hide UI Button (Slow Fade + Hold for Omnibus Visibility Settings)
 - Status: done (all checks pass, committed & pushed to `origin/main`).
 - Changed:

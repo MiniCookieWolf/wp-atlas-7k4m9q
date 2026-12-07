@@ -18,8 +18,9 @@ export function VirtualJoystick() {
 
   const updateFromPointer = (e: PointerEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    let x = (e.clientX - (rect.left + rect.width / 2)) / RADIUS;
-    let y = (e.clientY - (rect.top + rect.height / 2)) / RADIUS;
+    const effRadius = Math.max(12, rect.width / 2);
+    let x = (e.clientX - (rect.left + rect.width / 2)) / effRadius;
+    let y = (e.clientY - (rect.top + rect.height / 2)) / effRadius;
     const len = Math.hypot(x, y);
     if (len > 1) {
       x /= len;

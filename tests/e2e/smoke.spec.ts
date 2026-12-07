@@ -56,7 +56,18 @@ test.describe('Wanderpaw Omnibus phone smoke & PWA offline check', () => {
 
     await scanBtn.click();
 
-    // Open Teleport Map → verify H9 reproductive_tract is listed → teleport to Esophagus
+    // Open Pause → Game Settings → verify UI Size slider works & closes cleanly
+    await page.getByRole('button', { name: 'Pause menu' }).click();
+    await page.getByRole('button', { name: 'Settings' }).click();
+    const uiSlider = page.getByRole('slider', { name: 'UI Size' });
+    await expect(uiSlider).toBeVisible();
+    await uiSlider.fill('0.85');
+    await uiSlider.fill('1');
+    await page.getByRole('button', { name: 'Done' }).click();
+    await expect(uiSlider).toBeHidden();
+
+    // Verify phone landscape (844x390) layout: ScanCard/miss stays within viewport and never overlaps Comms
+    await page.setViewportSize({ width: 844, height: 390 });
     await page.getByRole('button', { name: 'Open Teleport Map' }).click();
     await expect(page.getByRole('button', { name: /Reproductive Tract/ })).toBeVisible();
     await page.getByRole('button', { name: 'Esophagus' }).click();
@@ -68,7 +79,29 @@ test.describe('Wanderpaw Omnibus phone smoke & PWA offline check', () => {
     // Scan inside Esophagus (wait briefly so GLB loads and collider BVH builds)
     await page.waitForTimeout(1000);
     await scanBtn.click();
-    await expect(page.locator('.wp-scan-card-wrap, .wp-scan-miss-pill')).toBeVisible({ timeout: 5000 });
+    const scanOrMiss = page.locator('.wp-scan-card-wrap, .wp-scan-miss-pill');
+    await expect(scanOrMiss).toBeVisible({ timeout: 5000 });
+    if (await page.locator('.wp-scan-card-wrap').isVisible()) {
+      await expect(page.locator('.wp-dialogue-wrap')).toBeHidden();
+    }
+    const scanBox = await scanOrMiss.boundingBox();
+    const dialogueBox = await page.locator('.wp-dialogue-wrap').boundingBox().catch(() => null);
+    expect(scanBox).not.toBeNull();
+    if (scanBox) {
+      expect(scanBox.x).toBeGreaterThanOrEqual(0);
+      expect(scanBox.x + scanBox.width).toBeLessThanOrEqual(844);
+      expect(scanBox.y + scanBox.height).toBeLessThanOrEqual(390);
+      if (dialogueBox) {
+        const overlapsX = dialogueBox.x < scanBox.x + scanBox.width && dialogueBox.x + dialogueBox.width > scanBox.x;
+        const overlapsY = dialogueBox.y < scanBox.y + scanBox.height && dialogueBox.y + dialogueBox.height > scanBox.y;
+        expect(overlapsX && overlapsY).toBe(false);
+      }
+    }
+
+    // Dismiss scan card if open so Comms returns, then restore portrait for Autopilot test
+    const dismissBtn = page.getByRole('button', { name: 'Dismiss scan card' });
+    if (await dismissBtn.isVisible().catch(() => false)) await dismissBtn.click();
+    await page.setViewportSize({ width: 390, height: 844 });
 
     // Autopilot check: launch Autopilot to Stomach, toggle 1st/3rd person + free-look drag + re-center + stop
     await page.getByRole('button', { name: 'Open Teleport Map' }).click();

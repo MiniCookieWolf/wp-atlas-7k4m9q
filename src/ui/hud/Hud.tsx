@@ -4,6 +4,7 @@ import type { DialogueFile, ScenarioId } from '../../data/types';
 import { eventLines, LinePicker } from '../../game/systems/dialogue';
 import { useSession, useSettings, type TeleportResult } from '../../state';
 import { Button, Modal, Toggle, useColorBlindSafe } from '../kit';
+import { SettingsControls } from '../menus/SettingsControls';
 import { DialogueChat } from './DialogueChat';
 import { buildDialogueMessage } from './dialogueFeed';
 import { FieldJournal } from './FieldJournal';
@@ -42,6 +43,7 @@ export function Hud() {
   const autoLevel = useSession((s) => s.autoLevel);
   const holdingLevel = useSession((s) => s.holdingLevel);
   const uiHidden = useSession((s) => s.uiHidden);
+  const lastScan = useSession((s) => s.lastScan);
 
   const setCameraMode = useSession((s) => s.setCameraMode);
   const setSpeed = useSession((s) => s.setSpeed);
@@ -59,6 +61,8 @@ export function Hud() {
   const goTo = useSession((s) => s.goTo);
 
   const textScale = useSettings((s) => s.textScale);
+  const uiScale = useSettings((s) => s.uiScale) ?? 1;
+  const showCrosshair = useSettings((s) => s.showCrosshair) ?? true;
   const hideBusInCleanView = useSettings((s) => s.hideBusInCleanView);
   const setSettings = useSettings((s) => s.set);
   const [cbSafe] = useColorBlindSafe();
@@ -67,6 +71,7 @@ export function Hud() {
   const [showTeleport, setShowTeleport] = useState(false);
   const [showXray, setShowXray] = useState(false);
   const [showCleanViewSettings, setShowCleanViewSettings] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
   const [teleportNotice, setTeleportNotice] = useState<string | null>(null);
   const [dialogue, setDialogue] = useState<DialogueFile | null>(null);
   const [classmateName, setClassmateName] = useState('Linda');
@@ -113,13 +118,14 @@ export function Hud() {
         (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT');
 
       if (e.key === 'Escape') {
-        if (showJournal || showTeleport || showXray || showCleanViewSettings) {
+        if (showJournal || showTeleport || showXray || showCleanViewSettings || showSettings) {
           e.preventDefault();
           e.stopImmediatePropagation();
           setShowJournal(false);
           setShowTeleport(false);
           setShowXray(false);
           setShowCleanViewSettings(false);
+          setShowSettings(false);
           return;
         }
         if (uiHidden) {
@@ -137,7 +143,7 @@ export function Hud() {
     };
     window.addEventListener('keydown', onKeyDown, true);
     return () => window.removeEventListener('keydown', onKeyDown, true);
-  }, [showJournal, showTeleport, showXray, showCleanViewSettings, uiHidden, setUiHidden, toggleUiHidden]);
+  }, [showJournal, showTeleport, showXray, showCleanViewSettings, showSettings, uiHidden, setUiHidden, toggleUiHidden]);
 
   useEffect(() => {
     let active = true;
@@ -284,10 +290,13 @@ export function Hud() {
     <div
       className={`wp-hud${uiHidden ? ' wp-hud--clean' : ''}`}
       data-cb={cbSafe ? 'true' : undefined}
-      style={{ ['--wp-text-scale' as string]: String(textScale) }}
+      style={{
+        ['--wp-text-scale' as string]: String(textScale),
+        ['--wp-ui-scale' as string]: String(uiScale),
+      }}
     >
       {/* Non-interactive center reticle */}
-      <div className="wp-hud-crosshair wp-hud-clean-hide" aria-hidden="true" />
+      {showCrosshair && <div className="wp-hud-crosshair wp-hud-clean-hide" aria-hidden="true" />}
 
       {/* Top Bar */}
       <div className="wp-hud-top">
@@ -520,8 +529,19 @@ export function Hud() {
         </div>
       )}
 
-      {/* Side-Chat Comms Feed with Speaker Portraits & Expressions */}
-      <DialogueChat hidden={uiHidden || showJournal || showTeleport || showXray || paused || showCleanViewSettings} />
+      {/* Side-Chat Comms Feed with Speaker Portraits & Expressions (hidden while ScanCard or modals are open) */}
+      <DialogueChat
+        hidden={
+          uiHidden ||
+          Boolean(lastScan) ||
+          showJournal ||
+          showTeleport ||
+          showXray ||
+          paused ||
+          showCleanViewSettings ||
+          showSettings
+        }
+      />
 
       {/* Teleport Outcome / Portal Size Hint Toast */}
       {!uiHidden && (teleportNotice ?? portalHint) && (
@@ -546,6 +566,16 @@ export function Hud() {
             checked={hideBusInCleanView}
             onChange={(v) => setSettings({ hideBusInCleanView: v })}
           />
+          <Button
+            variant="onCard"
+            fullWidth
+            onClick={() => {
+              setShowCleanViewSettings(false);
+              setShowSettings(true);
+            }}
+          >
+            All Game Settings
+          </Button>
           <div style={{ display: 'flex', gap: 10 }}>
             <Button
               variant="onCard"
@@ -564,6 +594,18 @@ export function Hud() {
         </div>
       </Modal>
 
+      {/* In-Game Full Settings Modal */}
+      <Modal open={showSettings} title="Game Settings" wide onClose={() => setShowSettings(false)}>
+        <div className="wp-modal-scroll" style={{ maxHeight: 'calc(100vh - 150px)' }}>
+          <SettingsControls compact />
+        </div>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 12 }}>
+          <Button variant="primary" onClick={() => setShowSettings(false)}>
+            Done
+          </Button>
+        </div>
+      </Modal>
+
       {/* G3.4 X-Ray System Overlay Modal */}
       <SystemOverlayPanel open={showXray} onClose={() => setShowXray(false)} />
 
@@ -578,6 +620,16 @@ export function Hud() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <Button variant="primary" fullWidth onClick={() => setPaused(false)}>
             Resume Exploration
+          </Button>
+          <Button
+            variant="onCard"
+            fullWidth
+            onClick={() => {
+              setPaused(false);
+              setShowSettings(true);
+            }}
+          >
+            Settings
           </Button>
           <Button
             variant="onCard"

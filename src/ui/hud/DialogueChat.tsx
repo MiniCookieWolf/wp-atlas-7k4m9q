@@ -41,7 +41,7 @@ export function DialogueChat({ hidden = false }: DialogueChatProps) {
   const subtitles = useSettings((s) => s.subtitles);
 
   const [collapsed, setCollapsed] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? window.innerWidth <= 640 : false,
+    typeof window !== 'undefined' ? window.innerWidth <= 640 || window.innerHeight <= 520 : false,
   );
   const [peekMsg, setPeekMsg] = useState<DialogueMessage | null>(null);
   const [unreadCount, setUnreadCount] = useState(0);

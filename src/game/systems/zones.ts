@@ -17,6 +17,8 @@ const REARM = 1.2;
 const BACK_OUT = 0.2;
 /** Wider capture factor inside interior zones so flying near open sleeve walls never slips past the portal. */
 export const INTERIOR_CAPTURE_SCALE = 1.45;
+/** Outer halo multiplier on exterior entrances so manual warps trigger cleanly outside the lip/nostril surface before clipping. */
+export const EXTERIOR_CAPTURE_SCALE = 1.55;
 
 const tmpSegAB = new THREE.Vector3();
 const tmpSegAP = new THREE.Vector3();
@@ -45,6 +47,8 @@ export interface FindEntranceOptions {
   zoneSpawn?: Vec3 | null;
   /** Optional zone id to ignore (prevents Autopilot ping-ponging back into a just-exited zone). */
   ignoreToZone?: string | null;
+  /** Exterior bus collision radius (adds nose clearance so manual warps trigger right before clipping into surfaces). */
+  busRadius?: number;
 }
 
 export interface FindEntranceResult {
@@ -85,7 +89,8 @@ export function findEntrance(
   opts?: FindEntranceOptions,
 ): FindEntranceResult {
   const isInterior = Boolean(opts?.isInterior);
-  const captureScale = isInterior ? INTERIOR_CAPTURE_SCALE : 1;
+  const captureScale = isInterior ? INTERIOR_CAPTURE_SCALE : EXTERIOR_CAPTURE_SCALE;
+  const radiusPadding = !isInterior ? (opts?.busRadius ?? 0) * 0.85 : 0;
   const ignoreTo = opts?.ignoreToZone ?? null;
   let still = disarmed;
   let hit: ZoneEntrance | null = null;
@@ -97,7 +102,7 @@ export function findEntrance(
     tmpPortal.set(e.position[0], e.position[1], e.position[2]);
     const endDist = pos.distanceTo(tmpPortal);
     const segDist = opts?.prevPos ? distanceToSegment(tmpPortal, opts.prevPos, pos) : endDist;
-    const captureRadius = e.radius * captureScale;
+    const captureRadius = e.radius * captureScale + radiusPadding;
     const fits = busScale <= (e.maxBusScale ?? 1);
     const ignored = ignoreTo !== null && e.to === ignoreTo;
 

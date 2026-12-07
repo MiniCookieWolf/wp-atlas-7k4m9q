@@ -182,18 +182,20 @@ export function Toggle({
 export function Modal({
   open,
   title,
+  wide = false,
   children,
   onClose,
 }: {
   open: boolean;
   title: string;
+  wide?: boolean;
   children: ReactNode;
   onClose: () => void;
 }) {
   if (!open) return null;
   return (
     <div className="wp-modal-backdrop" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
-      <div className="wp-card wp-modal" onClick={(e) => e.stopPropagation()}>
+      <div className={`wp-card wp-modal${wide ? ' wp-modal--wide' : ''}`} onClick={(e) => e.stopPropagation()}>
         <h3 style={{ margin: '0 0 8px', fontFamily: 'var(--wp-font-display)' }}>{title}</h3>
         {children}
       </div>
