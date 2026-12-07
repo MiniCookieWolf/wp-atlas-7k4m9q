@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { loadClassmate } from '../../data/loader';
-import type { DialogueFile } from '../../data/types';
+import type { DialogueFile, ScenarioId } from '../../data/types';
+import { eventLines, LinePicker } from '../../game/systems/dialogue';
 import { useSession, useSettings, type TeleportResult } from '../../state';
 import { Button, Modal, useColorBlindSafe } from '../kit';
+import { DialogueChat } from './DialogueChat';
+import { buildDialogueMessage } from './dialogueFeed';
 import { FieldJournal } from './FieldJournal';
 import { Minimap } from './Minimap';
 import { PitchYawPad } from './PitchYawPad';
@@ -33,7 +36,6 @@ export function Hud() {
   const speed = useSession((s) => s.speed);
   const busScale = useSession((s) => s.busScale);
   const paused = useSession((s) => s.paused);
-  const lastScan = useSession((s) => s.lastScan);
   const autopilot = useSession((s) => s.autopilot);
   const busAttitude = useSession((s) => s.busAttitude);
   const portalHint = useSession((s) => s.portalHint);
@@ -50,10 +52,10 @@ export function Hud() {
   const resetFreeLook = useSession((s) => s.resetFreeLook);
   const toggleAutoLevel = useSession((s) => s.toggleAutoLevel);
   const setHoldingLevel = useSession((s) => s.setHoldingLevel);
+  const pushDialogue = useSession((s) => s.pushDialogue);
   const goTo = useSession((s) => s.goTo);
 
   const textScale = useSettings((s) => s.textScale);
-  const subtitles = useSettings((s) => s.subtitles);
   const [cbSafe] = useColorBlindSafe();
 
   const [showJournal, setShowJournal] = useState(false);
@@ -61,9 +63,9 @@ export function Hud() {
   const [showXray, setShowXray] = useState(false);
   const [teleportNotice, setTeleportNotice] = useState<string | null>(null);
   const [dialogue, setDialogue] = useState<DialogueFile | null>(null);
-  const [commentary, setCommentary] = useState<string | null>(null);
+  const [classmateName, setClassmateName] = useState('Linda');
   const prevZoneRef = useRef(zoneId);
-  const lastLineRef = useRef<string | null>(null);
+  const pickerRef = useRef(new LinePicker());
   const lvlPressRef = useRef(0);
 
   const sizeRange = getZoneScaleRange(zoneId);
@@ -112,7 +114,9 @@ export function Hud() {
     let active = true;
     loadClassmate(classmateId)
       .then((loaded) => {
-        if (active) setDialogue(loaded.dialogue);
+        if (!active) return;
+        setDialogue(loaded.dialogue);
+        setClassmateName(loaded.config.displayName || 'Linda');
       })
       .catch(() => {
         if (active) setDialogue(null);
@@ -123,28 +127,93 @@ export function Hud() {
   }, [classmateId]);
 
   useEffect(() => {
-    if (!dialogue?.omni || !subtitles) return;
-    const key = zoneId === 'exterior' ? `scenario:${scenarioId}` : `enterZone:${zoneId}`;
-    const pool = dialogue.omni[key] ?? dialogue.omni[`enterZone:${zoneId}`];
-    if (!pool || pool.length === 0) return;
-    const filtered = pool.length > 1 ? pool.filter((l) => l !== lastLineRef.current) : pool;
-    const line = filtered[Math.floor(Math.random() * filtered.length)] ?? pool[0]!;
-    lastLineRef.current = line;
-    const timerShow = setTimeout(() => setCommentary(line), 0);
-    const timerHide = setTimeout(() => setCommentary(null), 5500);
-    return () => {
-      clearTimeout(timerShow);
-      clearTimeout(timerHide);
-    };
-  }, [dialogue, zoneId, scenarioId, subtitles]);
+    if (!dialogue) return;
+    const typedScenario = scenarioId as ScenarioId;
+    const primaryKey = zoneId === 'exterior' ? `scenario:${scenarioId}` : `enterZone:${zoneId}`;
+    const key = dialogue.omni?.[primaryKey] || dialogue.classmate?.[primaryKey] ? primaryKey : `enterZone:${zoneId}`;
+    const { omniLine, classmateLine } = eventLines(pickerRef.current, dialogue, key, { scenarioId: typedScenario });
+
+    if (omniLine) {
+      pushDialogue(
+        buildDialogueMessage({
+          speaker: 'omni',
+          classmateId,
+          classmateName,
+          eventKey: key,
+          scenarioId: typedScenario,
+          text: omniLine,
+        }),
+      );
+    }
+
+    if (!classmateLine) return;
+    const replyTimer = setTimeout(() => {
+      pushDialogue(
+        buildDialogueMessage({
+          speaker: 'classmate',
+          classmateId,
+          classmateName,
+          eventKey: key,
+          scenarioId: typedScenario,
+          text: classmateLine,
+        }),
+      );
+    }, 1050);
+    return () => clearTimeout(replyTimer);
+  }, [dialogue, zoneId, scenarioId, classmateId, classmateName, pushDialogue]);
 
   useEffect(() => {
-    let timer: ReturnType<typeof setTimeout> | undefined;
+    let noticeTimer: ReturnType<typeof setTimeout> | undefined;
+    let scanReplyTimer: ReturnType<typeof setTimeout> | undefined;
     const unsub = useSession.subscribe((state, prev) => {
+      const curClassmateId = state.classmateId ?? 'linda';
+      const curScenario = state.scenarioId ?? 'cafeteria';
+
+      if (state.lastScan && state.lastScan !== prev.lastScan) {
+        const scan = state.lastScan;
+        pushDialogue(
+          buildDialogueMessage({
+            speaker: 'omni',
+            classmateId: curClassmateId,
+            classmateName,
+            eventKey: 'scan:hit',
+            scenarioId: curScenario,
+            text: scan.omniLine,
+          }),
+        );
+        if (scan.lindaLine) {
+          if (scanReplyTimer) clearTimeout(scanReplyTimer);
+          const lindaText = scan.lindaLine;
+          scanReplyTimer = setTimeout(() => {
+            pushDialogue(
+              buildDialogueMessage({
+                speaker: 'classmate',
+                classmateId: curClassmateId,
+                classmateName,
+                eventKey: 'scan:hit',
+                scenarioId: curScenario,
+                text: lindaText,
+              }),
+            );
+          }, 850);
+        }
+      }
+
       if (state.lastTeleport && state.lastTeleport !== prev.lastTeleport) {
-        setTeleportNotice(formatTeleportMessage(state.lastTeleport));
-        if (timer) clearTimeout(timer);
-        timer = setTimeout(() => setTeleportNotice(null), 3200);
+        const msg = formatTeleportMessage(state.lastTeleport);
+        setTeleportNotice(msg);
+        pushDialogue(
+          buildDialogueMessage({
+            speaker: 'omni',
+            classmateId: curClassmateId,
+            classmateName,
+            eventKey: state.lastTeleport.ok ? 'teleport' : 'portalHint',
+            scenarioId: curScenario,
+            text: msg,
+          }),
+        );
+        if (noticeTimer) clearTimeout(noticeTimer);
+        noticeTimer = setTimeout(() => setTeleportNotice(null), 3200);
       } else if (state.autopilot && state.autopilot !== prev.autopilot && state.autopilot.phase !== 'flying') {
         const ap = state.autopilot;
         const msg =
@@ -154,15 +223,26 @@ export function Hud() {
               ? 'Autopilot disengaged — manual control active.'
               : 'Autopilot could not route to that target.';
         setTeleportNotice(msg);
-        if (timer) clearTimeout(timer);
-        timer = setTimeout(() => setTeleportNotice(null), 3200);
+        pushDialogue(
+          buildDialogueMessage({
+            speaker: 'omni',
+            classmateId: curClassmateId,
+            classmateName,
+            eventKey: `autopilot:${ap.phase}`,
+            scenarioId: curScenario,
+            text: msg,
+          }),
+        );
+        if (noticeTimer) clearTimeout(noticeTimer);
+        noticeTimer = setTimeout(() => setTeleportNotice(null), 3200);
       }
     });
     return () => {
       unsub();
-      if (timer) clearTimeout(timer);
+      if (noticeTimer) clearTimeout(noticeTimer);
+      if (scanReplyTimer) clearTimeout(scanReplyTimer);
     };
-  }, []);
+  }, [classmateName, pushDialogue]);
 
   return (
     <div
@@ -365,31 +445,8 @@ export function Hud() {
         </div>
       )}
 
-      {/* Live OMNI Scenario / Zone Commentary Banner (gated by Settings.subtitles) */}
-      {subtitles && commentary && !lastScan && autopilot?.phase !== 'flying' && !showJournal && !showTeleport && !showXray && (
-        <div className="wp-commentary-banner wp-hud-interactive" role="status" aria-live="polite">
-          <span className="wp-pill">OMNI</span>
-          <span style={{ flex: 1, lineHeight: 1.38 }}>{commentary}</span>
-          <button
-            type="button"
-            aria-label="Dismiss OMNI commentary"
-            onClick={() => setCommentary(null)}
-            style={{
-              border: 'none',
-              background: 'rgba(255,255,255,0.12)',
-              color: 'var(--wp-hud-ink)',
-              borderRadius: 999,
-              minWidth: 26,
-              minHeight: 26,
-              cursor: 'pointer',
-              fontWeight: 700,
-              flexShrink: 0,
-            }}
-          >
-            ✕
-          </button>
-        </div>
-      )}
+      {/* Side-Chat Comms Feed with Speaker Portraits & Expressions */}
+      <DialogueChat hidden={showJournal || showTeleport || showXray || paused} />
 
       {/* Teleport Outcome / Portal Size Hint Toast */}
       {(teleportNotice ?? portalHint) && (

@@ -51,6 +51,6 @@
 
 ## 5. Original Project Assets & AI-Generated References
 
-- **Concept Art & Texture References (`assets-src/concept/**`, `assets-src/textures/**`):** Generated with Gemini API (`gemini-nano-banana-2.1`, `gemini-3-pro-image`) with exact prompts and parameters logged in matching `.md` sidecars (`PLAN.md §7.3`).
+- **Concept Art, Portraits & Texture References (`assets-src/concept/**`, `assets-src/textures/**`, `public/ui/portraits/**`):** Generated with Gemini API (`gemini-nano-banana-2.1`, `gemini-3-pro-image`, `gemini-3.1-flash-image`) with exact prompts and parameters logged in matching `.md` sidecars (`PLAN.md §7.3`).
 - **3D Models (`public/models/linda/exterior.glb`, `public/models/omnibus/cockpit.glb`, interior zones):** Original project assets built via Tripo Studio (from approved concept art) + Blender cleanup/rigging/modeling, documented in `assets-src/models/**`.
 - **Content & UI (`public/content/**`, `src/ui/**`):** Original Wanderpaw Omnibus IP.

@@ -47,6 +47,21 @@ export interface ScanResult {
   lindaLine?: string;
 }
 
+export type DialogueSpeaker = 'omni' | 'classmate';
+export type LindaExpression = 'warm' | 'teasing' | 'curious' | 'sleepy';
+export type OmniExpression = 'deadpan' | 'alert' | 'scanning';
+export type DialogueExpression = LindaExpression | OmniExpression;
+
+export interface DialogueMessage {
+  id: number;
+  speaker: DialogueSpeaker;
+  speakerName: string;
+  expression: DialogueExpression;
+  portrait: string;
+  text: string;
+  timestamp: number;
+}
+
 export interface AutopilotState {
   target: string;
   label: string;
@@ -73,6 +88,7 @@ export interface SessionState {
   holdingLevel: boolean;
   activeSystem: string | null;
   lastScan: ScanResult | null;
+  dialogueLog: DialogueMessage[];
   paused: boolean;
 
   goTo(screen: Screen): void;
@@ -85,6 +101,8 @@ export interface SessionState {
   setInput(partial: Partial<InputState>): void;
   requestScan(): void;
   clearScan(): void;
+  pushDialogue(msg: Omit<DialogueMessage, 'id' | 'timestamp'>): void;
+  clearDialogue(): void;
   teleport(anatomyIdOrZoneId: string): void;
   startAutopilot(anatomyIdOrZoneId: string): void;
   cancelAutopilot(): void;
@@ -125,6 +143,9 @@ export interface SessionState {
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const PLAYER_NAME_KEY = 'wanderpaw.playerName';
+const MAX_DIALOGUE_MESSAGES = 24;
+const DIALOGUE_DEDUP_MS = 1500;
+let nextDialogueId = 1;
 
 function loadPlayerName(): string {
   try {
@@ -159,6 +180,7 @@ export const useSession = create<SessionState>()((set, get) => ({
   holdingLevel: false,
   activeSystem: null,
   lastScan: null,
+  dialogueLog: [],
   paused: false,
   scanRequest: 0,
   scanMisses: 0,
@@ -180,6 +202,7 @@ export const useSession = create<SessionState>()((set, get) => ({
           zoneId: 'exterior',
           busScale: 1,
           lastScan: null,
+          dialogueLog: [],
           paused: false,
           input: neutralInput,
           cameraMode: useSettings.getState().defaultCamera,
@@ -208,6 +231,28 @@ export const useSession = create<SessionState>()((set, get) => ({
   setInput: (partial) => set((s) => ({ input: { ...s.input, ...partial } })),
   requestScan: () => set((s) => ({ scanRequest: s.scanRequest + 1 })),
   clearScan: () => set({ lastScan: null }),
+  pushDialogue: (msg) =>
+    set((s) => {
+      const text = msg.text.trim();
+      if (!text) return s;
+      const now = Date.now();
+      const prev = s.dialogueLog[s.dialogueLog.length - 1];
+      if (prev && prev.speaker === msg.speaker && prev.text === text && now - prev.timestamp < DIALOGUE_DEDUP_MS) {
+        return s;
+      }
+      const next: DialogueMessage = {
+        ...msg,
+        text,
+        id: nextDialogueId++,
+        timestamp: now,
+      };
+      const log = [...s.dialogueLog, next];
+      if (log.length > MAX_DIALOGUE_MESSAGES) {
+        log.splice(0, log.length - MAX_DIALOGUE_MESSAGES);
+      }
+      return { dialogueLog: log };
+    }),
+  clearDialogue: () => set({ dialogueLog: [] }),
   teleport: (target) => set({ teleportTarget: target, autopilotTarget: null, autopilot: null }),
   startAutopilot: (target) => set({ autopilotTarget: target, teleportTarget: null }),
   cancelAutopilot: () =>

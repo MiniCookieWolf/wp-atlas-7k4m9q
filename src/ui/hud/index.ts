@@ -1,5 +1,6 @@
 import '../kit';
 
+export { DialogueChat } from './DialogueChat';
 export { FieldJournal } from './FieldJournal';
 export { Hud } from './Hud';
 export { Minimap } from './Minimap';

@@ -1113,23 +1113,247 @@
   animation: wp-float 5.5s ease-in-out infinite;
 }
 
-.wp-commentary-banner {
+.wp-dialogue-wrap {
   position: absolute;
-  left: 50%;
-  top: calc(64px + var(--safe-top));
-  transform: translateX(-50%);
-  width: min(420px, calc(100vw - 380px));
+  left: calc(12px + var(--safe-left));
+  top: calc(204px + var(--safe-top));
+  width: min(316px, 34vw);
+  z-index: 6;
+}
+
+.wp-dialogue-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.wp-dialogue-toggle {
+  min-height: 36px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.78em;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.wp-dialogue-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--wp-accent-scanner);
+  box-shadow: 0 0 8px rgba(86, 223, 207, 0.8);
+  flex-shrink: 0;
+}
+
+.wp-dialogue-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--wp-accent-primary);
+  color: var(--wp-accent-primary-ink);
+  font-size: 0.85em;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wp-dialogue-chat {
+  display: flex;
+  flex-direction: column;
+  max-height: min(268px, calc(100vh - 360px));
+  border-radius: 16px;
+  background: rgba(16, 24, 42, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: var(--wp-shadow-soft);
+  overflow: hidden;
+  animation: wp-fade-in 0.18s ease-out;
+}
+
+.wp-dialogue-chat__head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border-radius: 14px;
-  background: var(--wp-hud-surface-strong);
-  border: 1px solid var(--wp-hud-border);
+  justify-content: space-between;
+  padding: 7px 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.wp-dialogue-chat__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--wp-font-display);
+  font-size: 0.78em;
+  font-weight: 700;
   color: var(--wp-hud-ink);
-  font-size: 0.82em;
+  letter-spacing: 0.02em;
+}
+
+.wp-dialogue-count {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--wp-hud-muted);
+  font-size: 0.85em;
+}
+
+.wp-dialogue-collapse-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--wp-hud-ink);
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.wp-dialogue-chat__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px 10px;
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+
+.wp-dialogue-empty {
+  margin: 4px 2px;
+  font-size: 0.78em;
+  color: var(--wp-hud-muted);
+  line-height: 1.4;
+}
+
+.wp-dialogue-peek {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(16, 24, 42, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   box-shadow: var(--wp-shadow-soft);
+  color: var(--wp-hud-ink);
+  cursor: pointer;
   animation: wp-fade-in 0.2s ease-out;
+}
+
+.wp-dialogue-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 6px 7px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.wp-dialogue-msg--classmate {
+  background: rgba(232, 141, 61, 0.08);
+  border-color: rgba(232, 141, 61, 0.2);
+}
+
+.wp-dialogue-msg--omni {
+  background: rgba(86, 223, 207, 0.07);
+  border-color: rgba(86, 223, 207, 0.18);
+}
+
+.wp-dialogue-avatar-ring {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  padding: 2px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.wp-dialogue-avatar-ring--warm {
+  background: linear-gradient(135deg, #f6b25c, #d96f2d);
+}
+.wp-dialogue-avatar-ring--teasing {
+  background: linear-gradient(135deg, #ffb84d, #e55b3c);
+}
+.wp-dialogue-avatar-ring--curious {
+  background: linear-gradient(135deg, #6be5d2, #f5b952);
+}
+.wp-dialogue-avatar-ring--sleepy {
+  background: linear-gradient(135deg, #8ca6d9, #6b7aa1);
+}
+.wp-dialogue-avatar-ring--deadpan {
+  background: linear-gradient(135deg, #56dfcf, #2a839e);
+}
+.wp-dialogue-avatar-ring--alert {
+  background: linear-gradient(135deg, #ffb04a, #e25d4c);
+}
+.wp-dialogue-avatar-ring--scanning {
+  background: linear-gradient(135deg, #74f9e2, #38b8ff);
+}
+
+.wp-dialogue-msg__avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: #141c2f;
+}
+
+.wp-dialogue-msg__body {
+  min-width: 0;
+  flex: 1;
+}
+
+.wp-dialogue-msg__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.wp-dialogue-msg__name {
+  font-family: var(--wp-font-display);
+  font-size: 0.77em;
+  font-weight: 800;
+}
+
+.wp-dialogue-msg__name--omni {
+  color: var(--wp-accent-scanner);
+}
+
+.wp-dialogue-msg__name--classmate {
+  color: #ffb978;
+}
+
+.wp-dialogue-msg__exp {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--wp-hud-muted);
+  font-size: 0.65em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.wp-dialogue-msg__text {
+  margin: 0;
+  font-size: 0.78em;
+  line-height: 1.38;
+  color: var(--wp-hud-ink);
+  overflow-wrap: anywhere;
+}
+
+.wp-dialogue-msg__text--stage {
+  font-style: italic;
+  color: var(--wp-hud-muted);
 }
 
 .wp-autopilot-bar {
@@ -1157,8 +1381,21 @@
   font-size: 0.92em;
 }
 
+@media (max-width: 640px) {
+  .wp-dialogue-wrap {
+    top: calc(246px + var(--safe-top));
+    width: min(262px, calc(100vw - 110px));
+  }
+  .wp-dialogue-chat {
+    max-height: min(195px, calc(100vh - 410px));
+  }
+  .wp-dialogue-avatar-ring {
+    width: 38px;
+    height: 38px;
+  }
+}
+
 @media (max-width: 560px) {
-  .wp-commentary-banner,
   .wp-autopilot-bar {
     top: auto;
     bottom: calc(192px + var(--safe-bottom));
@@ -1174,7 +1411,8 @@
   .wp-scan-miss-pill,
   .wp-bus-marker,
   .wp-hero-bus__img,
-  .wp-commentary-banner,
+  .wp-dialogue-chat,
+  .wp-dialogue-peek,
   .wp-autopilot-bar {
     animation: none !important;
   }

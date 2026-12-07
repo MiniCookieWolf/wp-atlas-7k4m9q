@@ -2,6 +2,23 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-07 18:44 · gemini (Project Leader) · Side-Chat Dialogue System & Expression Portraits (Part 1)
+- Status: done (all 6 checks pass: `validate-content`, `typecheck`, `lint`, 89/89 unit tests, `build`, and 2/2 Playwright E2E tests).
+- Changed:
+  - `assets-src/concept/portraits/build_portraits.py` & `assets-src/concept/portraits/portraits.md` (new) → `public/ui/portraits/*.webp` (7 stylized `256x256` portraits: `linda-warm`, `linda-teasing`, `linda-curious`, `linda-sleepy`, `omni-deadpan`, `omni-alert`, `omni-scanning`), `docs/asset-licenses.md`: generated `linda-warm`, `omni-deadpan`, `omni-alert` directly via Gemini API (`gemini-3.1-flash-image`), extracted `linda-teasing` and `linda-curious` cleanly from Gemini-generated `assets-src/concept/linda-expressions.png`, and built `linda-sleepy` & `omni-scanning` variants when `gemini-3.1-flash-image` hit transient HTTP 503 capacity limits.
+  - `src/state/session.ts`: added `DialogueMessage`, `DialogueSpeaker`, `DialogueExpression`, `dialogueLog` (capped at 24 messages with immediate duplicate suppression), `pushDialogue()`, `clearDialogue()`, and reset on entering exploration.
+  - `src/ui/hud/dialogueFeed.ts` (new): added pure `resolveExpression`, `getPortraitPath`, `buildDialogueMessage`, `EXPRESSION_LABELS`, and `ALL_PORTRAIT_FILES` mapping scenario/zone/scan/bump/autopilot events and stage directions to context-matched portraits.
+  - `src/ui/hud/DialogueChat.tsx` (new), `src/ui/hud/index.ts`, `src/ui/hud/Hud.tsx`, `src/styles/theme.css`: replaced the single-line `.wp-commentary-banner` with a glassmorphic side-chat comms feed showing circular expression-accented portraits, speaker pills, expression tags, collapsible phone dock + live peek card, and full history scrolling; wired OMNI + Linda paired replies across scenarios, zone transitions, scans, teleports, and autopilot status updates.
+  - `tests/dialogue-chat.test.ts` (new): added 4 tests covering Linda/OMNI expression resolution, sleeping overrides, portrait path generation, and `dialogueLog` ring-buffer/dedup behavior.
+- How to test:
+  - `npm.cmd run validate-content` → `0 error(s), 20 warning(s)`
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0
+  - `npm.cmd test` → 20 files, 89/89 tests passed
+  - `npm.cmd run build` → exit 0 (`50` precache entries, `4737.33 KiB`)
+  - `npm.cmd run e2e` → 2/2 Playwright tests passed (`51.0s`)
+- Notes / next: Hard content & tool boundary applied for Part 2 of user's request — did not create an unclothed/anatomically exposed bath level or Tripo model (`AGENTS.md #6`, `PLAN.md §1`, `§9 H9`). Clean educational alternatives (ear-canal exterior entrances per `PLAN.md §4.2`, clothed 4th physiology scenario, or X-ray overlays) presented to user.
+
 ## 2026-12-07 18:16 · gemini (Project Leader) · Nasal Cavity GLB + Pharynx Passage + Rear Colon Exit + Smart Autopilot + Z-Fighting & Exterior Portal Fixes + Hold/Toggle Level
 - Status: done (all fixes verified in Blender + 85 unit tests + Playwright E2E, fresh Vite dev server restarted, and committed cleanly to `main`).
 - Changed:
