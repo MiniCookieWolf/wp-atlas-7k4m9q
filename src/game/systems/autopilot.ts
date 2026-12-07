@@ -1,6 +1,7 @@
-// Pure Autopilot route planning & steering math (no React).
+// Pure Autopilot route planning, centerline waypoints, dynamic sizing, and multi-ray obstacle avoidance (no React).
 import * as THREE from 'three';
-import type { AnatomyDatabase, ClassmateConfig, ScenarioId, ZoneEntrance } from '../../data/types';
+import type { AnatomyDatabase, ClassmateConfig, ScenarioId, Vec3, ZoneEntrance } from '../../data/types';
+import type { CollisionWorld } from './collision';
 import { planTeleport } from './teleport';
 import { entrancesOf } from './zones';
 
@@ -41,6 +42,127 @@ export interface AutopilotDrive {
   lastWallNormal: THREE.Vector3 | null;
   /** Seconds elapsed since the last wall contact. */
   wallHitAge: number;
+  /** Active immediate next-hop zone id, used by useZoneTransitions to block accidental portal ping-pong. */
+  targetNextZone?: string | null;
+}
+
+const ZONE_CRUISE_SCALES: Record<string, number> = {
+  exterior: 1.0,
+  mouth: 0.24,
+  pharynx: 0.18,
+  nasal_cavity: 0.18,
+  esophagus: 0.18,
+  stomach: 0.24,
+  small_intestine: 0.16,
+  large_intestine: 0.24,
+  hepatobiliary: 0.16,
+  trachea: 0.16,
+  lungs: 0.18,
+  reproductive_tract: 0.18,
+};
+
+const ZONE_RAILS: Record<string, Vec3[]> = {
+  mouth: [
+    [0, 0.08, 1.8],
+    [0, 0.06, -1.6],
+  ],
+  nasal_cavity: [
+    [0, 0.05, 1.8],
+    [0.36, 0.02, 1.15],
+    [0.38, -0.02, 0.0],
+    [0.34, -0.08, -1.35],
+    [0, -0.1, -1.85],
+  ],
+  pharynx: [
+    [0, 1.9, 0.45],
+    [0, 1.75, -0.32],
+    [0, 0.45, -0.18],
+    [0, -0.95, -0.22],
+  ],
+  esophagus: [
+    [0.04, 2.2, -0.15],
+    [-0.1, 0.5, 0.7],
+    [-0.35, -4.0, 0.3],
+    [-0.82, -8.5, -1.4],
+  ],
+  stomach: [
+    [-0.25, 1.4, 0.2],
+    [-0.62, 0.76, -0.55],
+    [0.25, -0.15, -1.1],
+    [0.95, -0.65, -1.1],
+  ],
+  small_intestine: [
+    [-1.4, 1.75, 0.35],
+    [0.28, 1.87, 0.18],
+    [0.05, 0.1, -0.55],
+    [1.4, -2.5, 3.8],
+  ],
+  large_intestine: [
+    [-0.1, -1.4, 0.35],
+    [1.6, -0.55, 0.05],
+    [1.4, 2.4, 0.3],
+    [-1.2, 3.4, 1.0],
+    [-2.6, 0.8, -0.25],
+    [-1.2, -3.2, -0.8],
+    [-0.3, -4.9, -1.0],
+  ],
+};
+
+/**
+ * Compute ideal target `busScale` for Autopilot in `zoneId`: automatically shrinks for tight passages,
+ * wall rubs (`wallRubbing`), and narrow upcoming portal thresholds (`nextHopMaxBusScale`).
+ */
+export function getAutopilotCruiseScale(
+  zoneId: string,
+  nextHopMaxBusScale: number | undefined,
+  wallRubbing = false,
+): number {
+  let target = ZONE_CRUISE_SCALES[zoneId] ?? 0.2;
+  if (wallRubbing) target = Math.min(target, zoneId === 'exterior' ? 0.35 : 0.11);
+  if (nextHopMaxBusScale !== undefined) {
+    target = Math.min(target, Math.max(0.02, nextHopMaxBusScale * 0.85));
+  }
+  return THREE.MathUtils.clamp(target, 0.02, 1);
+}
+
+/**
+ * Compute ordered open-lumen centerline waypoints from `fromPos` to `goalPos` inside `zoneId`
+ * (handles both forward and reverse traversal so Autopilot routes around septa, palates, and curves).
+ */
+export function getZoneNavWaypoints(zoneId: string, fromPos: THREE.Vector3, goalPos: THREE.Vector3): THREE.Vector3[] {
+  const rail = ZONE_RAILS[zoneId];
+  if (!rail || rail.length === 0) return [goalPos.clone()];
+
+  const pts = rail.map((p) => new THREE.Vector3(p[0], p[1], p[2]));
+  let startIdx = 0;
+  let endIdx = 0;
+  let bestStart = Infinity;
+  let bestEnd = Infinity;
+  for (let i = 0; i < pts.length; i++) {
+    const ds = pts[i]!.distanceToSquared(fromPos);
+    if (ds < bestStart) {
+      bestStart = ds;
+      startIdx = i;
+    }
+    const de = pts[i]!.distanceToSquared(goalPos);
+    if (de < bestEnd) {
+      bestEnd = de;
+      endIdx = i;
+    }
+  }
+
+  const out: THREE.Vector3[] = [];
+  const step = startIdx <= endIdx ? 1 : -1;
+  for (let i = startIdx; ; i += step) {
+    const p = pts[i]!;
+    // Skip waypoints too close to start or practically identical to goal
+    if (p.distanceTo(fromPos) > 0.35 && p.distanceTo(goalPos) > 0.4) {
+      out.push(p);
+    }
+    if (i === endIdx) break;
+  }
+  out.push(goalPos.clone());
+  return out;
 }
 
 /**
@@ -122,13 +244,79 @@ export function computePortalScaleTarget(
   dt: number,
 ): number | null {
   if (maxBusScale === undefined || dt <= 0) return null;
-  const desired = Math.max(0.02, maxBusScale * 0.88);
+  const desired = Math.max(0.02, maxBusScale * 0.85);
   if (currentScale <= desired + 0.002) return null;
   return THREE.MathUtils.lerp(currentScale, desired, 1 - Math.exp(-dt * 8));
 }
 
 const tmpDelta = new THREE.Vector3();
 const tmpDir = new THREE.Vector3();
+const tmpU = new THREE.Vector3();
+const tmpV = new THREE.Vector3();
+const tmpCand = new THREE.Vector3();
+const tmpRayEnd = new THREE.Vector3();
+
+const WHISKER_ANGLES: ReadonlyArray<readonly [number, number]> = [
+  [0, 0],
+  [0.42, 0],
+  [-0.42, 0],
+  [0, 0.42],
+  [0, -0.42],
+  [0.85, 0],
+  [-0.85, 0],
+  [0, 0.85],
+  [0, -0.85],
+];
+
+/**
+ * Multi-ray forward whisker probe: selects the unobstructed direction best aligned with `goalPos`,
+ * preventing walls or curved obstacles from derailing Autopilot away from its target.
+ */
+export function chooseObstacleAvoidDirection(
+  busPos: THREE.Vector3,
+  goalPos: THREE.Vector3,
+  curForward: THREE.Vector3,
+  collision: CollisionWorld,
+  probeDist: number,
+  radius: number,
+): THREE.Vector3 {
+  tmpDir.subVectors(goalPos, busPos);
+  if (tmpDir.lengthSq() < 1e-10) return curForward.clone().normalize();
+  tmpDir.normalize();
+
+  if (!collision.ready || probeDist <= 1e-6) return tmpDir.clone();
+
+  // Build stable orthogonal basis (tmpDir, tmpU, tmpV)
+  const ref = Math.abs(tmpDir.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
+  tmpU.crossVectors(ref, tmpDir).normalize();
+  tmpV.crossVectors(tmpDir, tmpU).normalize();
+
+  let bestDir = tmpDir.clone();
+  let bestScore = -Infinity;
+
+  for (const [ax, ay] of WHISKER_ANGLES) {
+    tmpCand
+      .copy(tmpDir)
+      .multiplyScalar(Math.cos(ax) * Math.cos(ay))
+      .addScaledVector(tmpU, Math.sin(ax))
+      .addScaledVector(tmpV, Math.cos(ax) * Math.sin(ay))
+      .normalize();
+
+    tmpRayEnd.copy(busPos).addScaledVector(tmpCand, probeDist);
+    const hitDist = collision.sweepDistance(busPos, tmpRayEnd);
+    const clearance = THREE.MathUtils.clamp(hitDist / probeDist, 0, 1);
+    const alignGoal = tmpCand.dot(tmpDir);
+    const alignCur = tmpCand.dot(curForward);
+    const blockedPenalty = hitDist < radius * 1.6 || hitDist < probeDist * 0.55 ? -1.8 : 0;
+    const score = clearance * 2.6 + alignGoal * 0.85 + alignCur * 0.15 + blockedPenalty;
+
+    if (score > bestScore) {
+      bestScore = score;
+      bestDir = tmpCand.clone();
+    }
+  }
+  return bestDir;
+}
 
 /**
  * Compute desired world-space steering unit vector & throttle toward `goalPos`,

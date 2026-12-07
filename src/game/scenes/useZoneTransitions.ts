@@ -1,4 +1,5 @@
-// C3.1 Seamless zone transitions (PLAN.md §4.2): preload neighbours, swept entrance triggers, auto-shrink/OOB guard, whoosh, swap.
+// C3.1 Seamless zone transitions (PLAN.md §4.2): preload neighbours, swept entrance triggers, auto-shrink/OOB guard,
+// oversized exterior portal hints, anti-ping-pong Autopilot guard, whoosh, swap.
 import { useFrame } from '@react-three/fiber';
 import { useEffect, useRef, type RefObject } from 'react';
 import * as THREE from 'three';
@@ -6,6 +7,8 @@ import { audioEngine } from '../../audio';
 import { assetUrl } from '../../data/loader';
 import type { ClassmateConfig, ScenarioId, Vec3 } from '../../data/types';
 import { useSession } from '../../state';
+import type { AutopilotDrive } from '../systems/autopilot';
+import { busLength } from '../systems/busScale';
 import type { FlightBounds, FlightEnv } from '../systems/flight';
 import type { ZoneLibrary } from '../systems/zoneLibrary';
 import {
@@ -29,6 +32,13 @@ function modelUrl(config: ClassmateConfig, zoneId: string): string | undefined {
   return model ? assetUrl(model) : undefined;
 }
 
+function formatLimitLength(slider: number): string {
+  const meters = busLength(slider);
+  if (meters >= 0.01) return `${(meters * 100).toFixed(1)} cm`;
+  if (meters >= 0.001) return `${(meters * 1000).toFixed(1)} mm`;
+  return `${Math.round(meters * 1_000_000)} µm`;
+}
+
 export function useZoneTransitions(opts: {
   config: ClassmateConfig | null;
   scenarioId: ScenarioId;
@@ -42,8 +52,11 @@ export function useZoneTransitions(opts: {
   whoosh: RefObject<number>;
   /** Tight interior mesh bounding box (used as an OOB safety net when away from portals). */
   meshBox?: RefObject<{ zoneId: string; box: THREE.Box3 } | null>;
+  /** Optional Autopilot drive ref to ignore wrong-way neighbors when steering out of a junction. */
+  autopilotDrive?: RefObject<AutopilotDrive | null>;
 }) {
-  const { config, scenarioId, library, env, busRoot, place, exteriorSpawn, roomBounds, whoosh, meshBox } = opts;
+  const { config, scenarioId, library, env, busRoot, place, exteriorSpawn, roomBounds, whoosh, meshBox, autopilotDrive } =
+    opts;
   const state = useRef<TransitionState>(IDLE);
   const disarmed = useRef<string | null>(null);
   const last = useRef<THREE.Vector3 | null>(null);
@@ -99,10 +112,17 @@ export function useZoneTransitions(opts: {
       (en) => en.to === 'exterior' || config.zones.some((z) => z.id === en.to),
     );
 
+    const drive = autopilotDrive?.current ?? null;
+    const apNextZone = drive?.active ? (drive.targetNextZone ?? null) : null;
+
     let hit = null;
     const phase = state.current.phase;
+    let nextPortalHint: string | null = null;
+
     if (phase === 'idle' || phase === 'in') {
-      const found = findEntrance(b.position, session.busScale, list, disarmed.current, {
+      // When Autopilot targets a specific next zone from a junction (e.g. pharynx -> esophagus), don't trigger a sibling portal!
+      const filteredList = apNextZone ? list.filter((en) => en.to === apNextZone) : list;
+      const found = findEntrance(b.position, session.busScale, filteredList, disarmed.current, {
         prevPos,
         isInterior,
         zoneSpawn,
@@ -113,11 +133,19 @@ export function useZoneTransitions(opts: {
       if (!candidate && isInterior && found.tooBig) {
         session.setBusScale(Math.max(0.02, (found.tooBig.maxBusScale ?? 0.25) * 0.92));
         candidate = found.tooBig;
+      } else if (!candidate && !isInterior && found.tooBig) {
+        const destTitle = config.zones.find((z) => z.id === found.tooBig!.to)?.title ?? found.tooBig.to;
+        const limitText = formatLimitLength(found.tooBig.maxBusScale ?? 0.35);
+        nextPortalHint = `Too large for ${destTitle} — shrink to ≤ ${limitText} to enter.`;
       }
       if (candidate) {
         hit = candidate;
         if (phase === 'in') state.current = IDLE;
       }
+    }
+
+    if (session.portalHint !== nextPortalHint) {
+      session.setPortalHint(nextPortalHint);
     }
 
     // Tight interior OOB guard: catches sleeve wall grazing that slips past a portal OR wall clipping into void.
@@ -129,7 +157,8 @@ export function useZoneTransitions(opts: {
       meshBox.current.zoneId === session.zoneId &&
       !meshBox.current.box.isEmpty()
     ) {
-      const guard = checkInteriorBounds(b.position, meshBox.current.box, list);
+      const portalCandidates = apNextZone ? list.filter((en) => en.to === apNextZone) : list;
+      const guard = checkInteriorBounds(b.position, meshBox.current.box, portalCandidates);
       if (guard.kind === 'inside') {
         if (!lastSafePos.current) lastSafePos.current = b.position.clone();
         else lastSafePos.current.copy(b.position);
@@ -165,7 +194,13 @@ export function useZoneTransitions(opts: {
       const spawnOf = (id: string) =>
         id === 'exterior' ? exteriorSpawn : (config.zones.find((z) => z.id === id)?.spawn ?? exteriorSpawn);
       const a = arrival(config, scenarioId, from, step.swap, spawnOf);
+      // Entering an interior from exterior: smoothly cap busScale to fit the interior ceiling immediately on frame 1
+      if (from === 'exterior' && step.swap !== 'exterior') {
+        const cap = step.swap === 'nasal_cavity' ? 0.3 : 0.35;
+        if (session.busScale > cap) session.setBusScale(cap);
+      }
       session.setZone(step.swap); // → scale, bounds, preloading (subscription above)
+      if (session.portalHint !== null) session.setPortalHint(null);
       if (reversing.current) {
         // Face back out of the zone, keep moving in.
         const p = a.position;

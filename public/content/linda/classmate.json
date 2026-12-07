@@ -31,23 +31,23 @@
           "id": "enter_mouth",
           "to": "mouth",
           "position": [
-            -0.02,
-            0.9,
-            0.27
+            -0.029,
+            0.902,
+            0.215
           ],
-          "radius": 0.08,
-          "maxBusScale": 0.35
+          "radius": 0.055,
+          "maxBusScale": 0.68
         },
         {
           "id": "enter_nostrils",
           "to": "nasal_cavity",
           "position": [
-            -0.03,
-            0.92,
-            0.29
+            -0.041,
+            0.925,
+            0.292
           ],
-          "radius": 0.04,
-          "maxBusScale": 0.2
+          "radius": 0.048,
+          "maxBusScale": 0.52
         }
       ]
     },
@@ -77,23 +77,23 @@
           "id": "enter_mouth",
           "to": "mouth",
           "position": [
-            0.01,
-            0.98,
-            0.01
+            0.011,
+            0.962,
+            -0.028
           ],
-          "radius": 0.08,
-          "maxBusScale": 0.35
+          "radius": 0.055,
+          "maxBusScale": 0.68
         },
         {
           "id": "enter_nostrils",
           "to": "nasal_cavity",
           "position": [
             0.01,
-            1.0,
-            0.03
+            1.002,
+            0.038
           ],
-          "radius": 0.04,
-          "maxBusScale": 0.2
+          "radius": 0.048,
+          "maxBusScale": 0.52
         }
       ]
     },
@@ -123,23 +123,23 @@
           "id": "enter_mouth",
           "to": "mouth",
           "position": [
-            0.32,
-            0.67,
-            -0.68
+            0.266,
+            0.728,
+            -0.753
           ],
-          "radius": 0.08,
-          "maxBusScale": 0.35
+          "radius": 0.055,
+          "maxBusScale": 0.68
         },
         {
           "id": "enter_nostrils",
           "to": "nasal_cavity",
           "position": [
-            0.34,
-            0.67,
-            -0.69
+            0.334,
+            0.752,
+            -0.752
           ],
-          "radius": 0.04,
-          "maxBusScale": 0.2
+          "radius": 0.048,
+          "maxBusScale": 0.52
         }
       ]
     }
@@ -167,23 +167,23 @@
           "id": "enter_mouth",
           "to": "mouth",
           "position": [
-            -0.02,
-            0.9,
-            0.27
+            -0.029,
+            0.902,
+            0.215
           ],
-          "radius": 0.08,
-          "maxBusScale": 0.35
+          "radius": 0.055,
+          "maxBusScale": 0.68
         },
         {
           "id": "enter_nostrils",
           "to": "nasal_cavity",
           "position": [
-            -0.03,
-            0.92,
-            0.29
+            -0.041,
+            0.925,
+            0.292
           ],
-          "radius": 0.04,
-          "maxBusScale": 0.2
+          "radius": 0.048,
+          "maxBusScale": 0.52
         }
       ],
       "minimapRegion": "head"
@@ -463,6 +463,17 @@
             0.397
           ],
           "radius": 0.32
+        },
+        {
+          "id": "large_intestine_to_exterior",
+          "to": "exterior",
+          "position": [
+            -0.158,
+            -5.713,
+            -1.06
+          ],
+          "radius": 0.4,
+          "maxBusScale": 0.35
         }
       ],
       "minimapRegion": "abdomen",
@@ -505,6 +516,7 @@
       "title": "Nasal Cavity",
       "model": "models/linda/zones/nasal_cavity.glb",
       "system": "respiratory",
+      "unitScale": 0.016,
       "spawn": {
         "position": [
           0,
@@ -536,7 +548,7 @@
             -0.1,
             -2.0
           ],
-          "radius": 0.4
+          "radius": 0.42
         }
       ],
       "minimapRegion": "head"

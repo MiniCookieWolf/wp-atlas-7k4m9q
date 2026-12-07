@@ -244,6 +244,14 @@
      0.397
     ],
     "radius": 0.32
+   },
+   "large_intestine_to_exterior": {
+    "position": [
+     -0.158,
+     -5.713,
+     -1.06
+    ],
+    "radius": 0.4
    }
   },
   "axes": {
@@ -253,7 +261,7 @@
     0.196
    ]
   },
-  "tris": 42328,
+  "tris": 42456,
   "path_units": 20.27
  },
  "hepatobiliary": {
@@ -305,5 +313,39 @@
   },
   "entrances": {},
   "tris": 67438
+ },
+ "nasal_cavity": {
+  "unitScale": 0.016,
+  "spawn": {
+   "position": [
+    0.0,
+    0.05,
+    1.5
+   ],
+   "lookAt": [
+    0.0,
+    0.0,
+    -1.5
+   ]
+  },
+  "entrances": {
+   "nasal_to_exterior": {
+    "position": [
+     0,
+     0.05,
+     2.2
+    ],
+    "radius": 0.35
+   },
+   "nasal_to_pharynx": {
+    "position": [
+     0,
+     -0.1,
+     -2.0
+    ],
+    "radius": 0.42
+   }
+  },
+  "tris": 25786
  }
 }

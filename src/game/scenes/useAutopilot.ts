@@ -1,14 +1,17 @@
-// Autopilot scene controller: consumes session.startAutopilot(target), plans multi-zone portal routes,
-// auto-adjusts busScale for narrow portals, and drives flight.ts while keeping camera free-look unlocked.
+// Autopilot scene controller: plans multi-zone portal routes, follows open-lumen centerline rails,
+// runs multi-ray obstacle avoidance, dynamically tunes busScale for narrow passages, and prevents ping-ponging.
 import { useFrame } from '@react-three/fiber';
 import { useEffect, useRef, type RefObject } from 'react';
 import * as THREE from 'three';
 import type { AnatomyDatabase, ClassmateConfig, ScenarioId, Vec3 } from '../../data/types';
 import { useSession } from '../../state';
 import {
+  chooseObstacleAvoidDirection,
   computePortalScaleTarget,
   computeSteeringStep,
   findZonePath,
+  getAutopilotCruiseScale,
+  getZoneNavWaypoints,
   resolveAutopilotPlan,
   type AutopilotDrive,
   type AutopilotPlan,
@@ -18,6 +21,8 @@ import type { CollisionWorld } from '../systems/collision';
 import type { FlightEnv } from '../systems/flight';
 import { bodyAxisAt, mapPosition, regionCentre, viewpointNear, type RegionAnchor } from '../systems/regions';
 import { BUILT_ZONES } from './useTeleport';
+
+const fwdTmp = new THREE.Vector3();
 
 function findAnatomyObject(root: THREE.Object3D | null, anatomyId: string): THREE.Object3D | null {
   if (!root) return null;
@@ -55,8 +60,6 @@ function computeZoneLandmarkGoal(
       }
     }
   }
-  // If we started far from spawn (e.g. entered from a portal), cruise to spawn;
-  // if already near spawn (e.g. bridged into a teleport-only zone), glide forward along lookAt.
   if (busPos.distanceTo(spawnV) > 0.5 || !zoneSpawnLookAt) {
     return spawnV;
   }
@@ -83,7 +86,7 @@ export function useAutopilot(opts: {
 }) {
   const { config, anatomy, scenarioId, anchors, collision, colliders, busRoot, spawn, place, env, drive } = opts;
   const activePlan = useRef<AutopilotPlan | null>(null);
-  const cachedGoal = useRef<{ zone: string; target: string; pos: THREE.Vector3 } | null>(null);
+  const cachedGoal = useRef<{ zone: string; target: string; finalPos: THREE.Vector3; waypoints: THREE.Vector3[]; idx: number } | null>(null);
 
   useEffect(() => {
     if (!config) return;
@@ -106,6 +109,7 @@ export function useAutopilot(opts: {
         activePlan.current = null;
         drive.current.active = false;
         drive.current.direction = null;
+        drive.current.targetNextZone = null;
         session.reportAutopilot({
           target,
           label: target,
@@ -131,6 +135,7 @@ export function useAutopilot(opts: {
       drive.current.active = true;
       drive.current.direction = null;
       drive.current.throttle = 1;
+      drive.current.targetNextZone = plan.kind === 'route' ? (plan.hops[0]?.toZone ?? null) : null;
 
       const zonePath =
         plan.kind === 'route'
@@ -161,6 +166,7 @@ export function useAutopilot(opts: {
       if (drive.current.active) {
         drive.current.active = false;
         drive.current.direction = null;
+        drive.current.targetNextZone = null;
       }
       return;
     }
@@ -172,6 +178,7 @@ export function useAutopilot(opts: {
       activePlan.current = null;
       drive.current.active = false;
       drive.current.direction = null;
+      drive.current.targetNextZone = null;
       return;
     }
 
@@ -181,6 +188,7 @@ export function useAutopilot(opts: {
       activePlan.current = null;
       drive.current.active = false;
       drive.current.direction = null;
+      drive.current.targetNextZone = null;
       session.cancelAutopilot();
       return;
     }
@@ -197,6 +205,7 @@ export function useAutopilot(opts: {
       activePlan.current = null;
       drive.current.active = false;
       drive.current.direction = null;
+      drive.current.targetNextZone = null;
       session.reportAutopilot({
         target: plan.target,
         label: plan.label,
@@ -208,37 +217,84 @@ export function useAutopilot(opts: {
       return;
     }
 
+    const wallRubbing = drive.current.wallHitAge < 0.45;
     const wallNormal = drive.current.wallHitAge < 0.35 ? drive.current.lastWallNormal : null;
+    const unit = env.current?.unit ?? 1;
+    const len = busLength(session.busScale) / unit;
+    const radius = busRadius(session.busScale) / unit;
+    const curFwd = b.getWorldDirection(fwdTmp).negate().normalize();
 
     if (hops.length > 0) {
       const nextHop = hops[0]!;
-      const nextScale = computePortalScaleTarget(session.busScale, nextHop.entrance.maxBusScale, dt);
-      if (nextScale !== null) session.setBusScale(nextScale);
+      drive.current.targetNextZone = nextHop.toZone;
 
       const portalPos = new THREE.Vector3(...nextHop.entrance.position);
-      const arrivalRadius = Math.max(nextHop.entrance.radius * 0.25, 0.01);
-      const slowdownDist = Math.max(nextHop.entrance.radius * 2.5, 0.25);
-      const step = computeSteeringStep(b.position, portalPos, arrivalRadius, slowdownDist, wallNormal);
+      const distToPortal = b.position.distanceTo(portalPos);
+
+      // Dynamic Autopilot sizing: shrink smoothly for tight interior passages, wall contact, or upcoming portal limit
+      const desiredScale = getAutopilotCruiseScale(session.zoneId, nextHop.entrance.maxBusScale, wallRubbing);
+      const shouldShrinkNow = session.zoneId !== 'exterior' || distToPortal < 1.35 || wallRubbing;
+      if (shouldShrinkNow && session.busScale > desiredScale + 0.005) {
+        const nextScale = THREE.MathUtils.lerp(session.busScale, desiredScale, 1 - Math.exp(-dt * 5.5));
+        session.setBusScale(nextScale);
+      } else {
+        const portalScale = computePortalScaleTarget(session.busScale, nextHop.entrance.maxBusScale, dt);
+        if (portalScale !== null && shouldShrinkNow) session.setBusScale(portalScale);
+      }
+
+      // Compute / reuse centerline waypoint sequence toward the portal inside current interior zone
+      if (!cachedGoal.current || cachedGoal.current.zone !== session.zoneId || cachedGoal.current.target !== `hop:${nextHop.toZone}`) {
+        const wps =
+          session.zoneId !== 'exterior'
+            ? getZoneNavWaypoints(session.zoneId, b.position, portalPos)
+            : [portalPos.clone()];
+        cachedGoal.current = {
+          zone: session.zoneId,
+          target: `hop:${nextHop.toZone}`,
+          finalPos: portalPos.clone(),
+          waypoints: wps,
+          idx: 0,
+        };
+      }
+
+      const cg = cachedGoal.current;
+      let subGoal = cg.waypoints[Math.min(cg.idx, cg.waypoints.length - 1)]!;
+      if (cg.idx < cg.waypoints.length - 1 && b.position.distanceTo(subGoal) <= Math.max(0.45, 2.2 * len)) {
+        cg.idx += 1;
+        subGoal = cg.waypoints[cg.idx]!;
+      }
+
+      const isFinalSubGoal = cg.idx === cg.waypoints.length - 1;
+      const arrivalRadius = isFinalSubGoal ? Math.max(nextHop.entrance.radius * 0.25, 0.01) : 0.25;
+      const slowdownDist = isFinalSubGoal ? Math.max(nextHop.entrance.radius * 2.2, 0.25) : 0;
+      const step = computeSteeringStep(b.position, subGoal, arrivalRadius, slowdownDist, wallNormal);
+
+      // Multi-ray whisker probe avoids wall traps while keeping trajectory pointed along centerline/portal
+      const avoidDir = chooseObstacleAvoidDirection(
+        b.position,
+        subGoal,
+        curFwd,
+        collision,
+        Math.max(4.5 * len, radius * 4.5, 0.35),
+        radius,
+      );
+      const steerDir = step.direction.lengthSq() > 0.1 ? avoidDir.lerp(step.direction, 0.35).normalize() : avoidDir;
+
       const oversizedNearPortal =
         nextHop.entrance.maxBusScale !== undefined &&
         session.busScale > nextHop.entrance.maxBusScale &&
-        step.distance < nextHop.entrance.radius * 3;
+        distToPortal < nextHop.entrance.radius * 3;
       drive.current.active = true;
-      drive.current.direction = step.direction;
-      drive.current.throttle = oversizedNearPortal ? 0.15 : Math.max(step.throttle, 0.55); // wait briefly to finish shrinking before sphincter
+      drive.current.direction = steerDir;
+      drive.current.throttle = oversizedNearPortal ? 0.15 : Math.max(step.throttle, 0.65);
       return;
     }
 
-    // In destination zone: steer to final landmark / viewpoint / spawn.
-    const unit = env.current?.unit ?? 1;
-    const len = busLength(session.busScale) / unit;
+    // Already inside destination zone: steer along centerline to final landmark / viewpoint / spawn.
+    drive.current.targetNextZone = null;
 
-    let goalPos: THREE.Vector3 | null =
-      cachedGoal.current && cachedGoal.current.zone === session.zoneId && cachedGoal.current.target === plan.target
-        ? cachedGoal.current.pos
-        : null;
-
-    if (!goalPos) {
+    if (!cachedGoal.current || cachedGoal.current.zone !== session.zoneId || cachedGoal.current.target !== plan.target) {
+      let finalPos: THREE.Vector3 | null = null;
       if (plan.destZone === 'exterior' && plan.region) {
         const list = anchors.current ?? [];
         const centre = regionCentre(list, plan.region);
@@ -251,45 +307,64 @@ export function useAutopilot(opts: {
             bodyCentre: body,
             axis: bodyAxisAt(list, plan.region),
             gap: THREE.MathUtils.clamp(4 * len, 0.02, 0.15),
-            radius: busRadius(session.busScale),
+            radius,
             collision,
             prefer: (p) => mapPosition(p, list, config.minimap.regions).region === plan.region,
           });
-          goalPos = view.position;
+          finalPos = view.position;
         }
       }
-
-      if (!goalPos) {
+      if (!finalPos) {
         if (plan.destZone === 'exterior') {
-          goalPos = new THREE.Vector3(...spawn.position);
+          finalPos = new THREE.Vector3(...spawn.position);
         } else {
           const zone = config.zones.find((z) => z.id === plan.destZone);
-          if (zone) {
-            goalPos = computeZoneLandmarkGoal(
-              colliders.current,
-              plan.anatomyId,
-              zone.spawn.position,
-              zone.spawn.lookAt,
-              b.position,
-              Math.max(2.2 * len, 0.15),
-            );
-          } else {
-            goalPos = b.position.clone();
-          }
+          finalPos = zone
+            ? computeZoneLandmarkGoal(
+                colliders.current,
+                plan.anatomyId,
+                zone.spawn.position,
+                zone.spawn.lookAt,
+                b.position,
+                Math.max(2.2 * len, 0.15),
+              )
+            : b.position.clone();
         }
       }
-
-      cachedGoal.current = { zone: session.zoneId, target: plan.target, pos: goalPos };
+      const wps =
+        session.zoneId !== 'exterior'
+          ? getZoneNavWaypoints(session.zoneId, b.position, finalPos)
+          : [finalPos.clone()];
+      cachedGoal.current = { zone: session.zoneId, target: plan.target, finalPos, waypoints: wps, idx: 0 };
     }
 
-    const arrivalRadius = plan.destZone === 'exterior' ? Math.max(1.4 * len, 0.06) : Math.max(1.8 * len, 0.12);
-    const slowdownDist = arrivalRadius * 3;
-    const step = computeSteeringStep(b.position, goalPos, arrivalRadius, slowdownDist, wallNormal);
+    // Auto-size comfortably inside final zone if oversized or rubbing a tight passage
+    const desiredFinalScale = getAutopilotCruiseScale(session.zoneId, undefined, wallRubbing);
+    if (session.zoneId !== 'exterior' && session.busScale > desiredFinalScale + 0.005) {
+      session.setBusScale(THREE.MathUtils.lerp(session.busScale, desiredFinalScale, 1 - Math.exp(-dt * 4)));
+    }
 
-    if (step.arrived) {
+    const cg = cachedGoal.current;
+    let subGoal = cg.waypoints[Math.min(cg.idx, cg.waypoints.length - 1)]!;
+    if (cg.idx < cg.waypoints.length - 1 && b.position.distanceTo(subGoal) <= Math.max(0.45, 2.2 * len)) {
+      cg.idx += 1;
+      subGoal = cg.waypoints[cg.idx]!;
+    }
+
+    const isFinalSubGoal = cg.idx === cg.waypoints.length - 1;
+    const arrivalRadius = isFinalSubGoal
+      ? plan.destZone === 'exterior'
+        ? Math.max(1.4 * len, 0.06)
+        : Math.max(1.8 * len, 0.12)
+      : 0.28;
+    const slowdownDist = isFinalSubGoal ? arrivalRadius * 3 : 0;
+    const step = computeSteeringStep(b.position, subGoal, arrivalRadius, slowdownDist, wallNormal);
+
+    if (isFinalSubGoal && step.arrived) {
       activePlan.current = null;
       drive.current.active = false;
       drive.current.direction = null;
+      drive.current.targetNextZone = null;
       session.reportAutopilot({
         target: plan.target,
         label: plan.label,
@@ -300,8 +375,16 @@ export function useAutopilot(opts: {
       return;
     }
 
+    const avoidDir = chooseObstacleAvoidDirection(
+      b.position,
+      subGoal,
+      curFwd,
+      collision,
+      Math.max(4.5 * len, radius * 4.5, 0.35),
+      radius,
+    );
     drive.current.active = true;
-    drive.current.direction = step.direction;
+    drive.current.direction = avoidDir;
     drive.current.throttle = step.throttle;
   });
 }

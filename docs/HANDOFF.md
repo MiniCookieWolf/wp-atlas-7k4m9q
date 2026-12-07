@@ -2,6 +2,27 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-07 18:16 · gemini (Project Leader) · Nasal Cavity GLB + Pharynx Passage + Rear Colon Exit + Smart Autopilot + Z-Fighting & Exterior Portal Fixes + Hold/Toggle Level
+- Status: done (all fixes verified in Blender + 85 unit tests + Playwright E2E, fresh Vite dev server restarted, and committed cleanly to `main`).
+- Changed:
+  - `assets-src/zones/scripts/build_nasal_cavity.py` (new) → `public/models/linda/zones/nasal_cavity.glb` (`121.11 KB`, `25,786` tris): full canid nasal cavity with coiled ventral maxilloturbinates + dorsal nasoturbinate shelves (`nasal_conchae`), golden ethmoturbinates (`olfactory_epithelium`), paired vaulted `paranasal_sinuses` with open ostia, `nasal_septum`, `nasal_vestibule`, `vomeronasal_organ`, and `rhinarium` (`BUILT_ZONES` updated in `useTeleport.ts`; `unitScale: 0.016` set in `classmate.json`).
+  - `assets-src/zones/scripts/build_pharynx.py` → `public/models/linda/zones/pharynx.glb`: shortened `soft_palate` (`z 0.95..0.30`) opening a wide pharyngeal isthmus so nasopharynx↔oropharynx↔esophagus flight and Autopilot pass cleanly without blockage.
+  - `assets-src/zones/scripts/build_large_intestine.py` → `public/models/linda/zones/large_intestine.glb` + `public/content/linda/classmate.json`: replaced blind rectal cap with a tapered distal anal exit sleeve (`_li_sleeve_exit`) and `large_intestine_to_exterior` (`radius: 0.4, maxBusScale: 0.35`); added `rearExteriorArrival()` in `src/game/systems/zones.ts`.
+  - `src/game/systems/zones.ts`, `public/content/linda/classmate.json`, `src/game/scenes/useZoneTransitions.ts`, `src/state/session.ts`, `src/ui/hud/Hud.tsx`: `findEntrance` now picks the **closest** entrance (so `enter_nostrils` is never swallowed by `enter_mouth`), updated all 3 scenarios' exterior mouth/nostril coordinates & practical `maxBusScale` (`0.68` ≈ 3.3 cm / `0.52` ≈ 1.3 cm), synchronous interior scale cap on entry, and exterior `portalHint` toast when oversized.
+  - `src/game/systems/autopilot.ts` & `src/game/scenes/useAutopilot.ts`: added `getZoneNavWaypoints` centerline rails (routing around septum/palate/organ curves), multi-ray whisker `chooseObstacleAvoidDirection`, dynamic `getAutopilotCruiseScale` shrinkage for tight passages & wall rubs, and `targetNextZone` junction lock in `useZoneTransitions.ts` stopping pharynx↔nasal ping-pong.
+  - `src/game/scenes/Exploration.tsx`, `src/game/systems/flight.ts`, `src/game/scenes/Linda.tsx`: enabled `logarithmicDepthBuffer: true` + tightened `camera.near` to eliminate shrunk-view Z-fighting & background flicker; flagged `_linda_mouth_interior` & `_linda_eyelids` as `noCollide = true` to eliminate invisible static jaw/eyelid walls.
+  - `src/state/session.ts`, `src/game/systems/flight.ts`, `src/game/systems/keyboardInput.ts`, `src/ui/hud/Hud.tsx`, `src/styles/theme.css`: upgraded `Lvl` (`KeyR`) to **hold-to-level** (`> 260 ms`) + **tap-to-toggle** continuous `autoLevel` (`Lvl ●`).
+  - `tests/zones.test.ts` & `tests/flight-autopilot.test.ts`: added regression tests for closest-portal picking across all 3 scenarios, rear colon exterior arrival, centerline rails, dynamic cruise scaling, whisker avoidance, and `autoLevel` / `holdingLevel`.
+- How to test:
+  - `npm.cmd run validate-content` → `0 error(s), 20 warning(s)`
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0
+  - `npm.cmd test` → 19 files, 85/85 tests passed
+  - `npm.cmd run build` → exit 0 (`43` precache entries, `4672.35 KiB`)
+  - `npm.cmd run e2e` → 2/2 Playwright tests passed (`17.8s`)
+- Notes / next: Fresh Vite dev daemon restarted on `:5173` so browser/phone play gets the updated `exterior.glb`, `nasal_cavity.glb`, `pharynx.glb`, and `large_intestine.glb`. Local `main` committed cleanly; ready for obscure GitHub remote URL push.
+- Questions for user: Share or create the blank obscure GitHub repo URL (e.g. `wp-atlas-7k4m9q`) when ready to push `main`.
+
 ## 2026-12-07 17:53 · gemini (Project Leader) · Linda Maw Upgrade + Physics Uvula + Animation/Pose Polish + Pitch/Yaw Stick + Git Prep
 - Status: done (all code, Blender asset polish, unit tests, E2E checks, and local git commit ready for obscure GitHub push).
 - Changed:

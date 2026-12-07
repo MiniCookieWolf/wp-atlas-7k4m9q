@@ -177,11 +177,14 @@ export function useFlight(
       }
     }
 
-    if (s.levelTimer > 0 && !autoActive) {
-      s.levelTimer = Math.max(0, s.levelTimer - dt);
+    if ((s.levelTimer > 0 || session.holdingLevel || session.autoLevel) && !autoActive) {
+      if (s.levelTimer > 0) s.levelTimer = Math.max(0, s.levelTimer - dt);
       basisFromQuat(s.quat, fwd, right, shipUp);
-      levelQuat.copy(orientationFromLookAt([0, 0, 0], [fwd.x, fwd.y, fwd.z], UP));
-      s.quat.slerp(levelQuat, 1 - Math.exp(-dt * 12)).normalize();
+      if (Math.abs(fwd.y) < 0.96) {
+        levelQuat.copy(orientationFromLookAt([0, 0, 0], [fwd.x, fwd.y, fwd.z], UP));
+        const rate = session.holdingLevel || s.levelTimer > 0 ? 12 : 7;
+        s.quat.slerp(levelQuat, 1 - Math.exp(-dt * rate)).normalize();
+      }
     }
 
     if (!autoActive && s.camOffsetQuat.angleTo(IDENTITY_QUAT) > 1e-4) {
@@ -254,8 +257,8 @@ export function useFlight(
     }
     if (rig.exterior.current) rig.exterior.current.visible = !first;
     if (rig.cockpit.current) rig.cockpit.current.visible = first;
-    camera.near = Math.max(1e-5, (first ? 0.02 : 0.05) * len);
-    camera.far = Math.max(50, 400 * len);
+    camera.near = Math.max(1e-4, (first ? 0.04 : 0.1) * len);
+    camera.far = Math.max(35, 300 * len);
     camera.fov = (first ? FIRST.fov : THIRD.fov) + 28 * (e?.fovKick ?? 0);
     camera.updateProjectionMatrix();
 

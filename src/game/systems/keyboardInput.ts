@@ -20,11 +20,14 @@ export function useKeyboardAndMouseInput(target: HTMLElement | null) {
         boost: keys.has('ShiftLeft') || keys.has('ShiftRight'),
       });
     };
+    let keyRDownAt = 0;
     const down = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement) return;
       if (e.code === 'KeyC' && !e.repeat) s().setCameraMode(s().cameraMode === 'third' ? 'first' : 'third');
-      else if (e.code === 'KeyR' && !e.repeat) s().levelHorizon();
-      else if (e.code === 'BracketLeft') s().setBusScale(s().busScale - 0.05);
+      else if (e.code === 'KeyR' && !e.repeat) {
+        keyRDownAt = performance.now();
+        s().setHoldingLevel(true);
+      } else if (e.code === 'BracketLeft') s().setBusScale(s().busScale - 0.05);
       else if (e.code === 'BracketRight') s().setBusScale(s().busScale + 0.05);
       else if (e.code === 'Minus') s().setSpeed(s().speed - 0.1);
       else if (e.code === 'Equal') s().setSpeed(s().speed + 0.1);
@@ -38,11 +41,20 @@ export function useKeyboardAndMouseInput(target: HTMLElement | null) {
       sync();
     };
     const up = (e: KeyboardEvent) => {
+      if (e.code === 'KeyR') {
+        s().setHoldingLevel(false);
+        if (keyRDownAt > 0 && performance.now() - keyRDownAt < 260) {
+          s().toggleAutoLevel();
+        }
+        keyRDownAt = 0;
+      }
       keys.delete(e.code);
       sync();
     };
     const blur = () => {
       keys.clear();
+      s().setHoldingLevel(false);
+      keyRDownAt = 0;
       sync();
     };
 

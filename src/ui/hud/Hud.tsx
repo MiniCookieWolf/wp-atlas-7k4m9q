@@ -36,6 +36,9 @@ export function Hud() {
   const lastScan = useSession((s) => s.lastScan);
   const autopilot = useSession((s) => s.autopilot);
   const busAttitude = useSession((s) => s.busAttitude);
+  const portalHint = useSession((s) => s.portalHint);
+  const autoLevel = useSession((s) => s.autoLevel);
+  const holdingLevel = useSession((s) => s.holdingLevel);
 
   const setCameraMode = useSession((s) => s.setCameraMode);
   const setSpeed = useSession((s) => s.setSpeed);
@@ -45,7 +48,8 @@ export function Hud() {
   const setPaused = useSession((s) => s.setPaused);
   const cancelAutopilot = useSession((s) => s.cancelAutopilot);
   const resetFreeLook = useSession((s) => s.resetFreeLook);
-  const levelHorizon = useSession((s) => s.levelHorizon);
+  const toggleAutoLevel = useSession((s) => s.toggleAutoLevel);
+  const setHoldingLevel = useSession((s) => s.setHoldingLevel);
   const goTo = useSession((s) => s.goTo);
 
   const textScale = useSettings((s) => s.textScale);
@@ -60,6 +64,7 @@ export function Hud() {
   const [commentary, setCommentary] = useState<string | null>(null);
   const prevZoneRef = useRef(zoneId);
   const lastLineRef = useRef<string | null>(null);
+  const lvlPressRef = useRef(0);
 
   const sizeRange = getZoneScaleRange(zoneId);
   const clampedBusScale = Math.min(sizeRange.max, Math.max(sizeRange.min, busScale));
@@ -85,8 +90,9 @@ export function Hud() {
   useEffect(() => {
     return () => {
       setInput({ altitude: 0, boost: false });
+      setHoldingLevel(false);
     };
-  }, [setInput]);
+  }, [setInput, setHoldingLevel]);
 
   useEffect(() => {
     if (!showJournal && !showTeleport && !showXray) return;
@@ -267,12 +273,30 @@ export function Hud() {
         <div className="wp-hud-alt-group wp-hud-interactive">
           <button
             type="button"
-            className="wp-btn wp-btn--secondary"
+            className={`wp-btn wp-btn--secondary${autoLevel || holdingLevel ? ' wp-btn--active' : ''}`}
             aria-label="Level horizon"
-            title="Level horizon (R)"
-            onClick={() => levelHorizon()}
+            aria-pressed={autoLevel}
+            title="Hold to level ship rotation, or tap to toggle auto-level (R)"
+            onPointerDown={() => {
+              lvlPressRef.current = performance.now();
+              setHoldingLevel(true);
+            }}
+            onPointerUp={() => {
+              setHoldingLevel(false);
+              if (lvlPressRef.current > 0 && performance.now() - lvlPressRef.current < 260) {
+                toggleAutoLevel();
+              }
+              lvlPressRef.current = 0;
+            }}
+            onPointerCancel={() => {
+              setHoldingLevel(false);
+              lvlPressRef.current = 0;
+            }}
+            onPointerLeave={() => {
+              setHoldingLevel(false);
+            }}
           >
-            Lvl
+            {autoLevel || holdingLevel ? 'Lvl ●' : 'Lvl'}
           </button>
           <button
             type="button"
@@ -367,10 +391,10 @@ export function Hud() {
         </div>
       )}
 
-      {/* Teleport Outcome Status Toast */}
-      {teleportNotice && (
+      {/* Teleport Outcome / Portal Size Hint Toast */}
+      {(teleportNotice ?? portalHint) && (
         <div className="wp-teleport-toast" role="status" aria-live="polite">
-          {teleportNotice}
+          {teleportNotice ?? portalHint}
         </div>
       )}
 

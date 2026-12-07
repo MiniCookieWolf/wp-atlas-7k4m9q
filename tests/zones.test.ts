@@ -1,7 +1,8 @@
 // C3.1 zone graph, transitions and library.
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
-import type { ClassmateConfig } from '../src/data/types';
+import { exteriorEntrances, type ClassmateConfig, type ScenarioId } from '../src/data/types';
+import lindaConfigJson from '../public/content/linda/classmate.json';
 import { validateClassmateConfig } from '../src/data/validate';
 import { ZoneLibrary } from '../src/game/systems/zoneLibrary';
 import {
@@ -11,6 +12,7 @@ import {
   findEntrance,
   IDLE,
   keepLoaded,
+  rearExteriorArrival,
   stepTransition,
   WHOOSH_IN,
   WHOOSH_OUT,
@@ -162,6 +164,35 @@ describe('zone graph', () => {
 
     // Clipped out through side wall far from portals (x=5) -> oob rescue
     expect(checkInteriorBounds(v(5, 0, 0), meshBox, list).kind).toBe('oob');
+  });
+
+  it('picks the closest matching entrance (so nostrils work independently of mouth)', () => {
+    const overlap = [
+      { id: 'enter_mouth', to: 'mouth', position: [0, 0, 0] as [number, number, number], radius: 0.1, maxBusScale: 0.68 },
+      { id: 'enter_nostrils', to: 'nasal_cavity', position: [0, 0.03, 0.06] as [number, number, number], radius: 0.08, maxBusScale: 0.52 },
+    ];
+    // Bus at nostril center -> chooses enter_nostrils instead of earlier array entry enter_mouth
+    const nearNostril = findEntrance(v(0, 0.03, 0.06), 0.45, overlap, null);
+    expect(nearNostril.hit?.id).toBe('enter_nostrils');
+
+    // Oversized at mouth triggers tooBig cleanly
+    const tooBigMouth = findEntrance(v(0, 0, 0), 0.9, overlap, null);
+    expect(tooBigMouth.hit).toBeNull();
+    expect(tooBigMouth.tooBig?.id).toBe('enter_mouth');
+  });
+
+  it('matches real classmate.json exterior mouth/nostrils in all 3 scenarios and supports rear colon exit', () => {
+    const linda = lindaConfigJson as unknown as ClassmateConfig;
+    for (const sc of ['cafeteria', 'couch', 'sleeping'] as ScenarioId[]) {
+      const list = exteriorEntrances(linda, sc);
+      const mouth = list.find((e) => e.id === 'enter_mouth')!;
+      const nostrils = list.find((e) => e.id === 'enter_nostrils')!;
+      expect(findEntrance(v(...mouth.position), 0.62, list, null).hit?.to).toBe('mouth');
+      expect(findEntrance(v(...nostrils.position), 0.45, list, null).hit?.to).toBe('nasal_cavity');
+    }
+
+    const rear = arrival(linda, 'cafeteria', 'large_intestine', 'exterior', () => ({ position: [0, 1, 1] }));
+    expect(rear).toEqual(rearExteriorArrival('cafeteria'));
   });
 });
 

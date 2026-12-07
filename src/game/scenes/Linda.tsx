@@ -62,6 +62,10 @@ export function Linda({
       if (m.isMesh) {
         m.castShadow = true;
         m.receiveShadow = true;
+        // Mouth interior (static at closed jaw) and blink eyelids must never bake invisible collision walls
+        if (m.name === '_linda_mouth_interior' || m.name === '_linda_eyelids') {
+          m.userData.noCollide = true;
+        }
       }
       if (m.isSkinnedMesh && m.name === '_linda_body') found = m;
     });

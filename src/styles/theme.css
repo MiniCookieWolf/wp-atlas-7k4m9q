@@ -457,6 +457,12 @@
   box-shadow: 0 4px 12px rgba(8, 12, 22, 0.28);
 }
 
+.wp-hud .wp-btn--active {
+  background: rgba(86, 223, 207, 0.24);
+  border-color: var(--wp-accent-scanner);
+  color: var(--wp-accent-scanner);
+}
+
 .wp-hud-top {
   position: absolute;
   top: calc(10px + var(--safe-top));

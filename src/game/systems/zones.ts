@@ -43,6 +43,8 @@ export interface FindEntranceOptions {
   isInterior?: boolean;
   /** Interior zone spawn position, used to detect crossing outward past a disarmed portal plane. */
   zoneSpawn?: Vec3 | null;
+  /** Optional zone id to ignore (prevents Autopilot ping-ponging back into a just-exited zone). */
+  ignoreToZone?: string | null;
 }
 
 export interface FindEntranceResult {
@@ -84,9 +86,12 @@ export function findEntrance(
 ): FindEntranceResult {
   const isInterior = Boolean(opts?.isInterior);
   const captureScale = isInterior ? INTERIOR_CAPTURE_SCALE : 1;
+  const ignoreTo = opts?.ignoreToZone ?? null;
   let still = disarmed;
   let hit: ZoneEntrance | null = null;
+  let bestHitDist = Infinity;
   let tooBig: ZoneEntrance | null = null;
+  let bestTooBigDist = Infinity;
 
   for (const e of list) {
     tmpPortal.set(e.position[0], e.position[1], e.position[2]);
@@ -94,11 +99,12 @@ export function findEntrance(
     const segDist = opts?.prevPos ? distanceToSegment(tmpPortal, opts.prevPos, pos) : endDist;
     const captureRadius = e.radius * captureScale;
     const fits = busScale <= (e.maxBusScale ?? 1);
+    const ignored = ignoreTo !== null && e.to === ignoreTo;
 
     if (e.id === disarmed) {
       if (endDist > captureRadius * REARM) {
         still = null;
-      } else {
+      } else if (!ignored) {
         const backOutRadius = isInterior ? e.radius * 0.45 : e.radius * BACK_OUT;
         let crossedOut = segDist <= backOutRadius;
         if (!crossedOut && isInterior && opts?.zoneSpawn) {
@@ -119,22 +125,28 @@ export function findEntrance(
           }
         }
         if (crossedOut) {
-          if (fits && !hit) {
+          if (fits && segDist < bestHitDist) {
             hit = e;
+            bestHitDist = segDist;
             still = null;
-          } else if (!fits && !tooBig) {
+          } else if (!fits && segDist < bestTooBigDist) {
             tooBig = e;
+            bestTooBigDist = segDist;
           }
         }
       }
       continue;
     }
 
+    if (ignored) continue;
+
     if (segDist <= captureRadius) {
-      if (fits) {
-        if (!hit) hit = e;
-      } else if (!tooBig) {
+      if (fits && segDist < bestHitDist) {
+        hit = e;
+        bestHitDist = segDist;
+      } else if (!fits && segDist < bestTooBigDist) {
         tooBig = e;
+        bestTooBigDist = segDist;
       }
     }
   }
@@ -168,9 +180,20 @@ export function checkInteriorBounds(
   return { kind: 'oob' };
 }
 
+/** Safe rear exterior coordinates when exiting out of the distal large intestine. */
+export function rearExteriorArrival(scenarioId: ScenarioId): { position: Vec3; lookAt: Vec3; entranceId: null } {
+  if (scenarioId === 'sleeping') {
+    return { position: [-0.36, 0.72, -0.34], lookAt: [-0.75, 0.72, -0.34], entranceId: null };
+  }
+  if (scenarioId === 'couch') {
+    return { position: [0.02, 0.74, -0.52], lookAt: [0.02, 0.74, -0.92], entranceId: null };
+  }
+  return { position: [0.02, 0.56, -0.36], lookAt: [0.02, 0.56, -0.78], entranceId: null };
+}
+
 /**
  * Where the bus comes out after moving from zone `from` into zone `to`: just inside the entrance of `to` that leads
- * back to `from`, heading into the zone (toward its spawn). Falls back to the spawn itself.
+ * back to `from`, heading into the zone (toward its spawn). Falls back to rear exit or spawn itself.
  */
 export function arrival(
   config: ClassmateConfig | null,
@@ -179,6 +202,9 @@ export function arrival(
   to: string,
   spawnOf: (zoneId: string) => { position: Vec3; lookAt?: Vec3 },
 ): { position: Vec3; lookAt: Vec3; entranceId: string | null } {
+  if (from === 'large_intestine' && to === 'exterior') {
+    return rearExteriorArrival(scenarioId);
+  }
   const spawn = spawnOf(to);
   const back = entrancesOf(config, scenarioId, to).find((e) => e.to === from);
   if (!back) {

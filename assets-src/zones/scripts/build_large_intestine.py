@@ -103,11 +103,25 @@ def part(s, a):
 
 parts = tube.build(r, part)
 dome_cap(tube, 0.0, 0.9, lambda a: base_r(0.0), parts['cecum'], forward=False)       # blind cecal pouch
-dome_cap(tube, L, 0.5, lambda a: base_r(L), parts['rectum'], forward=True)           # blind end of the ampulla
 objects_from(parts, {
     'cecum': ('cecum', M['cecum']), 'rectum': ('rectum', M['rectum']), 'haustra': ('haustra_of_colon', M['haustra']),
     'asc': ('ascending_colon', M['mucosa']), 'trans': ('transverse_colon', M['mucosa']),
     'desc': ('_li_descending_colon', M['desc'])}, col)
+
+# Distal rear-end anal exit sleeve so the Omnibus can fly cleanly out the end of the digestive tract
+p_end, t_end, _, _ = tube.at(L)
+r_end = base_r(L)
+exit_pts = [p_end + t_end * (-0.05 + 1.25 * i / 16) for i in range(17)]
+exit_bm = sweep(
+    exit_pts,
+    lambda i, t: circle(r_end * (1.0 - 0.44 * math.sin(min(1.0, t * 1.1) * math.pi * 0.72)), 28),
+    up=UP,
+    caps=False,
+    K=28,
+)
+bmesh.ops.reverse_faces(exit_bm, faces=exit_bm.faces)
+mesh_object('_li_sleeve_exit', exit_bm, M['sleeve'], col)
+e_rear = p_end + t_end * 0.85
 
 # ileocecal sleeve (same real size as the small intestine's: r 0.375) and the bilabial valve around the slit
 sl = [hole_c - D * 0.1 + D * (1.6 * i / 20) for i in range(21)]
@@ -130,7 +144,10 @@ sp = tube.at(S_ICV + 0.9)[0]
 look = tube.at(S_ICV + 3.0)[0]
 save_config('large_intestine', {
     'unitScale': UNIT, 'spawn': {'position': gltf(sp), 'lookAt': gltf(look)},
-    'entrances': {'large_intestine_to_small_intestine': {'position': gltf(e_ile), 'radius': 0.32}},
+    'entrances': {
+        'large_intestine_to_small_intestine': {'position': gltf(e_ile), 'radius': 0.32},
+        'large_intestine_to_exterior': {'position': gltf(e_rear), 'radius': 0.4},
+    },
     'axes': {'ileocecal_out': gltf(D)}, 'tris': tris(col), 'path_units': round(L, 2),
 })
 export('large_intestine', col, UNIT, 'Original geometry (Wanderpaw Omnibus) built to textbook large-intestine dimensions')

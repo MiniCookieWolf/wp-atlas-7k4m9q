@@ -183,6 +183,7 @@ function World({
     roomBounds: ROOM_BOUNDS,
     whoosh,
     meshBox,
+    autopilotDrive,
   });
   // Dev-only handle for QA in the browser console (zone loader state, flight scale).
   useEffect(() => {
@@ -285,6 +286,7 @@ export default function Exploration() {
         gl={{
           antialias: preset.antialias,
           powerPreference: 'high-performance',
+          logarithmicDepthBuffer: true,
           toneMapping: THREE.ACESFilmicToneMapping,
           toneMappingExposure: preset.toneMappingExposure,
         }}

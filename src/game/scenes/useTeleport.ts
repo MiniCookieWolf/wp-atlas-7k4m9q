@@ -21,6 +21,7 @@ export const BUILT_ZONES: ReadonlySet<string> = new Set([
   'small_intestine',
   'large_intestine',
   'hepatobiliary',
+  'nasal_cavity',
   'reproductive_tract',
 ]);
 

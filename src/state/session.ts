@@ -68,6 +68,9 @@ export interface SessionState {
   zoneId: string; // 'exterior' or interior zone id
   busPosition: BusPosition;
   busAttitude: BusAttitude;
+  portalHint: string | null;
+  autoLevel: boolean;
+  holdingLevel: boolean;
   activeSystem: string | null;
   lastScan: ScanResult | null;
   paused: boolean;
@@ -87,6 +90,9 @@ export interface SessionState {
   cancelAutopilot(): void;
   resetFreeLook(): void;
   levelHorizon(): void;
+  toggleAutoLevel(): void;
+  setHoldingLevel(holding: boolean): void;
+  setPortalHint(hint: string | null): void;
   setActiveSystem(system: string | null): void;
   setPaused(paused: boolean): void;
 
@@ -148,6 +154,9 @@ export const useSession = create<SessionState>()((set, get) => ({
   zoneId: 'exterior',
   busPosition: { region: null, mapX: 0.5, mapY: 0.5, heading: 0 },
   busAttitude: { pitchDeg: 0, yawDeg: 0 },
+  portalHint: null,
+  autoLevel: false,
+  holdingLevel: false,
   activeSystem: null,
   lastScan: null,
   paused: false,
@@ -176,9 +185,11 @@ export const useSession = create<SessionState>()((set, get) => ({
           cameraMode: useSettings.getState().defaultCamera,
           autopilotTarget: null,
           autopilot: null,
+          portalHint: null,
+          holdingLevel: false,
         };
       }
-      return { screen, input: neutralInput, autopilotTarget: null, autopilot: null };
+      return { screen, input: neutralInput, autopilotTarget: null, autopilot: null, portalHint: null, holdingLevel: false };
     }),
   setPlayerName: (name) => {
     const playerName = name.trim().slice(0, 24);
@@ -206,6 +217,9 @@ export const useSession = create<SessionState>()((set, get) => ({
     })),
   resetFreeLook: () => set((s) => ({ freeLookResetCount: s.freeLookResetCount + 1 })),
   levelHorizon: () => set((s) => ({ levelHorizonCount: s.levelHorizonCount + 1 })),
+  toggleAutoLevel: () => set((s) => ({ autoLevel: !s.autoLevel })),
+  setHoldingLevel: (holdingLevel) => set({ holdingLevel }),
+  setPortalHint: (portalHint) => set({ portalHint }),
   setActiveSystem: (activeSystem) => set({ activeSystem }),
   setPaused: (paused) => set({ paused, input: neutralInput }),
 

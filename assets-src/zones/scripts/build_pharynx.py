@@ -97,10 +97,11 @@ def sheet(fn, nu, nv, thick, name, mat):
 
 
 def palate(u, v):
-    # continues the mouth sleeve's roof back and down to a smooth free border (no uvula in canids)
-    z = 0.95 - 0.95 * v
-    y = 1.8 - 0.25 * v ** 1.5 + 0.06 * (1 - u * u)
-    return gv(0.66 * u * (1 - 0.15 * v), y, z), UP
+    # continues the mouth sleeve's roof back to z = 0.30, leaving a wide-open pharyngeal isthmus (z -0.65..+0.30)
+    # so flight & Autopilot transition effortlessly between nasal_cavity, mouth, esophagus, and trachea!
+    z = 0.95 - 0.65 * v
+    y = 1.68 - 0.16 * v ** 1.4 + 0.05 * (1 - u * u)
+    return gv(0.64 * u * (1 - 0.15 * v), y, z), UP
 
 
 sheet(palate, 24, 14, 0.07, 'soft_palate', M['palate'])

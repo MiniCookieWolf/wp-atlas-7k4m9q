@@ -4,11 +4,15 @@ import lindaAnatomyJson from '../public/content/linda/anatomy.json';
 import lindaConfigJson from '../public/content/linda/classmate.json';
 import type { AnatomyDatabase, ClassmateConfig } from '../src/data/types';
 import {
+  chooseObstacleAvoidDirection,
   computePortalScaleTarget,
   computeSteeringStep,
   findZonePath,
+  getAutopilotCruiseScale,
+  getZoneNavWaypoints,
   resolveAutopilotPlan,
 } from '../src/game/systems/autopilot';
+import { CollisionWorld } from '../src/game/systems/collision';
 import {
   applyLocalLook,
   basisFromQuat,
@@ -111,12 +115,16 @@ describe('Unrestricted 360° quaternion flight orientation', () => {
 describe('Autopilot multi-zone BFS, scaling & steering', () => {
   const { config, anatomy } = loadLindaContent();
 
-  it('routes across portals from exterior to stomach and back to exterior', () => {
+  it('routes across portals from exterior to stomach, nasal_cavity to esophagus, and out the rear exit', () => {
     const toStomach = findZonePath(config, 'cafeteria', 'exterior', 'stomach', builtZones);
     expect(toStomach?.map((h) => h.toZone)).toEqual(['mouth', 'pharynx', 'esophagus', 'stomach']);
 
+    const nasalToEso = findZonePath(config, 'cafeteria', 'nasal_cavity', 'esophagus', builtZones);
+    expect(nasalToEso?.map((h) => h.toZone)).toEqual(['pharynx', 'esophagus']);
+
+    // Shortest route out to exterior from stomach now flows downstream out the distal large intestine exit!
     const toExterior = findZonePath(config, 'cafeteria', 'stomach', 'exterior', builtZones);
-    expect(toExterior?.map((h) => h.toZone)).toEqual(['esophagus', 'pharynx', 'mouth', 'exterior']);
+    expect(toExterior?.map((h) => h.toZone)).toEqual(['small_intestine', 'large_intestine', 'exterior']);
   });
 
   it('resolves connected zones/landmarks as route and disconnected reproductive_tract as bridge', () => {
@@ -163,15 +171,51 @@ describe('Autopilot multi-zone BFS, scaling & steering', () => {
     expect(step.direction.length()).toBeCloseTo(1, 5);
     expect(step.direction.y).toBeGreaterThan(0.1);
   });
+
+  it('provides centerline rails around nasal_septum / soft_palate, dynamic passage sizing, and whisker avoidance', () => {
+    const nasalWps = getZoneNavWaypoints('nasal_cavity', new THREE.Vector3(0, 0.05, 1.9), new THREE.Vector3(0, -0.1, -2.0));
+    expect(nasalWps.length).toBeGreaterThan(1);
+    expect(Math.abs(nasalWps[0]!.x)).toBeGreaterThan(0.25); // steers along clear right meatus away from septum!
+
+    const pharWps = getZoneNavWaypoints('pharynx', new THREE.Vector3(0, 2.0, 0.5), new THREE.Vector3(0, -1.9, -0.45));
+    expect(pharWps.length).toBeGreaterThan(1);
+    expect(pharWps.some((p) => p.z < 0)).toBe(true); // passes cleanly behind shortened soft_palate
+
+    expect(getAutopilotCruiseScale('esophagus', 0.25, false)).toBeLessThanOrEqual(0.18);
+    expect(getAutopilotCruiseScale('stomach', undefined, true)).toBeLessThanOrEqual(0.11);
+
+    // Narrow pillar ahead at z=-0.45: whisker probe steers clearly around instead of straight into box
+    const wall = new CollisionWorld();
+    const boxMesh = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, 0.2), new THREE.MeshBasicMaterial());
+    boxMesh.position.set(0, 0, -0.45);
+    wall.build([boxMesh]);
+    const dir = chooseObstacleAvoidDirection(
+      new THREE.Vector3(0, 0, 0),
+      new THREE.Vector3(0, 0, -3),
+      new THREE.Vector3(0, 0, -1),
+      wall,
+      1.5,
+      0.1,
+    );
+    expect(Math.hypot(dir.x, dir.y)).toBeGreaterThan(0.2);
+  });
 });
 
-describe('Session store Autopilot actions', () => {
+describe('Session store Autopilot & hold/toggle Level actions', () => {
   beforeEach(() => {
     useSession.getState().goTo('exploration');
   });
 
-  it('queues, cancels, resets free-look, and clears autopilot on manual teleport', () => {
+  it('queues, cancels, resets free-look, toggles autoLevel, and tracks holdingLevel', () => {
     const s = useSession;
+    expect(s.getState().autoLevel).toBe(false);
+    expect(s.getState().holdingLevel).toBe(false);
+    s.getState().setHoldingLevel(true);
+    expect(s.getState().holdingLevel).toBe(true);
+    s.getState().toggleAutoLevel();
+    expect(s.getState().autoLevel).toBe(true);
+    s.getState().toggleAutoLevel();
+    expect(s.getState().autoLevel).toBe(false);
     s.getState().startAutopilot('stomach');
     expect(s.getState().consumeAutopilotTarget()).toBe('stomach');
     expect(s.getState().consumeAutopilotTarget()).toBeNull();
