@@ -5,7 +5,7 @@ import { existsSync, mkdirSync } from 'node:fs';
 
 const SRC = 'assets-src/export';
 const OUT = 'public/models/rooms';
-const ROOMS = { cafeteria: 'cafeteria', couch: 'couch', sleeping: 'bedroom' };
+const ROOMS = { cafeteria: 'cafeteria', couch: 'couch', sleeping: 'bedroom', clinic: 'clinic' };
 mkdirSync(OUT, { recursive: true });
 for (const [scenario, file] of Object.entries(ROOMS)) {
   const src = `${SRC}/room_${scenario}_raw.glb`;

@@ -2,6 +2,24 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-07 20:13 · gemini (Project Leader) · Content Rule Update + Clinical Exam Table (`clinic`) Scenario + Tripo Studio MCP Install
+- Status: done (all 6 checks pass: `validate-content`, `typecheck`, `lint`, 89/89 unit tests, `build`, and 2/2 Playwright E2E tests; fresh Vite daemon running on `:5173`).
+- Changed:
+  - `AGENTS.md` (#6) & `PLAN.md` (§1, §3, §4.2): refined the hard content rule to emphasize strict non-sexual medical/clinical focus (no bath, nudity, or fetish framing) while documenting the new `clinic` patient examination table scenario and bilateral ear-canal approaches.
+  - `assets-src/models/linda/polish_linda.py` → `public/models/linda/exterior.glb` (`593.68 KB`): added supine `pose_clinic()` resting on the `y = 0.72` padded exam table/headrest with unobstructed 360° access to oral, nasal, and bilateral ear approaches (`use_fake_user = True`), visually verified via headless Blender Eevee render (`clinic_pose.png`).
+  - `assets-src/rooms/scripts/build_rooms.py` & `tools/build-rooms.mjs` → `public/models/rooms/clinic.glb` (`41 KB`, `1,030` tris) + `docs/asset-licenses.md`: built bright university medical exam room with central pedestal exam table (`y = 0.72`), clinical paper runner, headrest, rolling instrument cart + vitals telemetry screen, rolling stool, articulated overhead exam lamp, cabinets, and framed diagrams.
+  - `public/content/linda/classmate.json`, `public/content/linda/dialogue.json`, `src/game/scenes/Linda.tsx`, `src/game/scenes/RoomModel.tsx`, `src/game/systems/lindaAnimation.ts`, `src/audio/engine.ts`, `src/game/systems/zones.ts`: added 4th scenario `"clinic"` (`64 BPM`, `12 breaths/min`) with posed entrances `enter_mouth` (`-> mouth`), `enter_nostrils` (`-> nasal_cavity`), `enter_ear_left` (`-> pharynx`), and `enter_ear_right` (`-> pharynx`), overhead clinical lighting, `scenario:clinic` dialogue lines for OMNI & Linda, and `rearExteriorArrival('clinic')`.
+  - `tests/linda-model.test.ts` & `tests/zones.test.ts`: verified `pose_clinic` is baked in `exterior.glb` and all 4 `clinic` exterior entrances resolve cleanly without overlap.
+  - Global plugin/MCP install (outside repo): cloned `https://github.com/Tripo-Developer/Tripo-Studio-MCP` into `C:\Users\Jerremilie\.gemini\config\plugins\tripo-studio-mcp` and configured Streamable HTTP OAuth DCR (`https://msapi.tripo3d.ai/mcp`) in `C:\Users\Jerremilie\.gemini\config\mcp_config.json`.
+- How to test:
+  - `npm.cmd run validate-content` → `0 error(s), 20 warning(s)`
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0
+  - `npm.cmd test` → 20 files, 89/89 tests passed
+  - `npm.cmd run build` → exit 0 (`51` precache entries, `4794.89 KiB`)
+  - `npm.cmd run e2e` → 2/2 Playwright tests passed (`35.9s`)
+- Notes / next: Waiting on user to click **Authenticate** next to `tripo` in Antigravity Customizations/MCP Servers to complete browser OAuth sign-in, then verify live Tripo Studio MCP tools in the next turn.
+
 ## 2026-12-07 18:44 · gemini (Project Leader) · Side-Chat Dialogue System & Expression Portraits (Part 1)
 - Status: done (all 6 checks pass: `validate-content`, `typecheck`, `lint`, 89/89 unit tests, `build`, and 2/2 Playwright E2E tests).
 - Changed:

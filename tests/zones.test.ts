@@ -181,15 +181,22 @@ describe('zone graph', () => {
     expect(tooBigMouth.tooBig?.id).toBe('enter_mouth');
   });
 
-  it('matches real classmate.json exterior mouth/nostrils in all 3 scenarios and supports rear colon exit', () => {
+  it('matches real classmate.json exterior entrances across all 4 scenarios and supports rear colon exit', () => {
     const linda = lindaConfigJson as unknown as ClassmateConfig;
-    for (const sc of ['cafeteria', 'couch', 'sleeping'] as ScenarioId[]) {
+    for (const sc of ['cafeteria', 'couch', 'sleeping', 'clinic'] as ScenarioId[]) {
       const list = exteriorEntrances(linda, sc);
       const mouth = list.find((e) => e.id === 'enter_mouth')!;
       const nostrils = list.find((e) => e.id === 'enter_nostrils')!;
       expect(findEntrance(v(...mouth.position), 0.62, list, null).hit?.to).toBe('mouth');
       expect(findEntrance(v(...nostrils.position), 0.45, list, null).hit?.to).toBe('nasal_cavity');
     }
+
+    const clinicList = exteriorEntrances(linda, 'clinic');
+    const earL = clinicList.find((e) => e.id === 'enter_ear_left')!;
+    const earR = clinicList.find((e) => e.id === 'enter_ear_right')!;
+    expect(findEntrance(v(...earL.position), 0.4, clinicList, null).hit?.id).toBe('enter_ear_left');
+    expect(findEntrance(v(...earR.position), 0.4, clinicList, null).hit?.id).toBe('enter_ear_right');
+    expect(findEntrance(v(...earL.position), 0.4, clinicList, null).hit?.to).toBe('pharynx');
 
     const rear = arrival(linda, 'cafeteria', 'large_intestine', 'exterior', () => ({ position: [0, 1, 1] }));
     expect(rear).toEqual(rearExteriorArrival('cafeteria'));

@@ -16,7 +16,7 @@ You play as a **wolf student** (the player names them) who pilots the **Omnibus*
 
 - **Tone:** playful, curious and warm, like a science museum with personality.
 - **Look:** stylized 3D in a Pixar-like style: soft shapes, warm light, appealing characters. Anatomy is detailed and correct but readable, never gory.
-- **Content rule (hard):** educational and **non-sexual**. Reproductive anatomy is either left out or shown at the level of a school textbook. No vore or fetish framing. Entering the mouth is a "body tour" moment.
+- **Content rule (hard):** strictly clinical/medical educational and **non-sexual** — no bath, nudity, vore, or fetish framing. Anatomical exploration (mouth, nostrils, ear canals, clinical examination table) and reproductive textbook topics are presented strictly in a calm, respectful academic/medical setting.
 - **Original IP:** never use "Magic School Bus", Ms. Frizzle or any other existing franchise's names, characters or art.
 
 ---
@@ -49,6 +49,7 @@ Boot → Main Menu ─┬─ Play → [first time] Intro Scene → Level Select 
    - **Cafeteria:** Linda is eating. Fly into her mouth, watch the chewing (jaw, teeth, tongue), follow food down the esophagus.
    - **Couch:** Linda is sitting and relaxed. Idle breathing, normal heart rate.
    - **Bedroom:** Linda is asleep in bed. Slower breathing and heartbeat; scanning the brain shows sleep facts.
+   - **Clinical Exam Table (`clinic`):** Linda lies supine on a clinical university anatomy exam table with unobstructed 360° external access to oral, nasal, and bilateral ear-canal (Eustachian) routes, plus calm resting clinical telemetry.
 6. **Exploration:** the main loop (§4).
 
 ---
@@ -62,7 +63,7 @@ Boot → Main Menu ─┬─ Play → [first time] Intro Scene → Level Select 
 - Soft collisions: the bus bumps off tissue walls and never clips through.
 
 ### 4.2 Two kinds of space
-- **Exterior:** the full Linda model posed for the scenario, inside her room (cafeteria, couch or bedroom).
+- **Exterior:** the full Linda model posed for the scenario, inside her room (cafeteria, couch, bedroom, or clinical exam lab).
 - **Interior zones:** separate, hand-built "inside" environments, loaded on demand:
   `mouth → pharynx → esophagus → stomach → small intestine → large intestine`,
   `nasal cavity → trachea → bronchi → lungs/alveoli`,

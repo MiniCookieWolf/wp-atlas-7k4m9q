@@ -8,6 +8,7 @@ Run:
 """
 import math
 import os
+import sys
 import bpy
 import bmesh
 import mathutils
@@ -495,6 +496,35 @@ def pose_sleeping():
     # Lush S-curved tail curled forward near legs on the mattress (armature coords after Rm)
     tp=[V((-0.09,0.27,0.65)),V((-0.14,0.15,0.58)),V((-0.10,0.01,0.55)),V((0.02,-0.11,0.54)),V((0.16,-0.17,0.55)),V((0.29,-0.15,0.56))]
     chain([f"tail_{i:02d}" for i in range(1,7)],tp)
+
+def pose_clinic():
+    reset()
+    # Supine on clinical exam table: cushion top z = 0.72, headrest pillow top z = 0.77 at y = +0.78
+    # Rotate -90 deg around X so bind +Z (head) -> +Y (game -Z) and bind -Y (face) -> +Z (facing straight up)
+    Rm=M(((1,0,0),(0,0,1),(0,-1,0)))
+    P["root"].matrix=M.Translation((0.0,-0.56,0.91))@Rm.to_4x4()@rig.data.bones["root"].matrix_local; upd()
+
+    # Relaxed supine posture resting naturally against cushion & headrest
+    rotl("spine",(1,0,0),1)
+    rotl("chest",(1,0,0),-2)
+    rotl("neck",(1,0,0),-4)
+    rotl("head",(1,0,0),3)
+
+    # Legs extended comfortably straight along the padded table cushion (z ~ 0.72 top)
+    k_l=V((0.105,-0.16,0.805)); a_l=V((0.115,-0.51,0.79))
+    chain(["thigh.L","shin.L","foot.L"],[k_l, a_l, a_l+V((0.02,-0.12,0.05))])
+    k_r=V((-0.105,-0.16,0.805)); a_r=V((-0.115,-0.51,0.79))
+    chain(["thigh.R","shin.R","foot.R"],[k_r, a_r, a_r+V((-0.02,-0.12,0.05))])
+
+    # Arms relaxed neatly alongside her torso & hips on the exam paper
+    e_l=V((0.23,0.34,0.78)); h_l=V((0.23,0.08,0.77))
+    chain(["upper_arm.L","forearm.L","hand.L"],[e_l, h_l, h_l+V((-0.01,-0.09,-0.005))])
+    e_r=V((-0.23,0.34,0.78)); h_r=V((-0.23,0.08,0.77))
+    chain(["upper_arm.R","forearm.R","hand.R"],[e_r, h_r, h_r+V((0.01,-0.09,-0.005))])
+
+    # Tail draped cleanly past her left knee/calf off the table edge (well clear of left hand!)
+    tp=[V((0.05,0.12,0.73)),V((0.16,-0.04,0.73)),V((0.29,-0.18,0.735)),V((0.40,-0.32,0.695)),V((0.46,-0.46,0.625)),V((0.45,-0.59,0.56))]
+    chain([f"tail_{i:02d}" for i in range(1,7)],tp)
 """
 
 
@@ -511,6 +541,7 @@ def write_actions():
         act = bpy.data.actions.get(action_name)
         if not act:
             act = bpy.data.actions.new(action_name)
+        act.use_fake_user = True
         rig.animation_data_create()
         rig.animation_data.action = act
         bpy.context.scene.frame_set(0)
@@ -522,6 +553,7 @@ def write_actions():
     bake_pose("pose_cafeteria", ns["pose_cafeteria"])
     bake_pose("pose_couch", ns["pose_couch"])
     bake_pose("pose_sleeping", ns["pose_sleeping"])
+    bake_pose("pose_clinic", ns["pose_clinic"])
 
     # Refresh chew action with wider ~22 deg open peak + gentle organic rhythm
     chew = bpy.data.actions.get("chew")
@@ -545,20 +577,36 @@ def write_actions():
             jaw.rotation_quaternion = qx @ qz
             jaw.keyframe_insert(data_path="rotation_quaternion", frame=fr)
 
-    # Report posed mouth tip world coordinates in game (glTF) frame for all 3 poses
+    # Report posed mouth tip world coordinates in game (glTF) frame for all poses
     print("--- POSED MOUTH COORDS (game glTF x, y, z) ---")
-    for name, fn in (("cafeteria", ns["pose_cafeteria"]), ("couch", ns["pose_couch"]), ("sleeping", ns["pose_sleeping"])):
+    for name, fn in (
+        ("cafeteria", ns["pose_cafeteria"]),
+        ("couch", ns["pose_couch"]),
+        ("sleeping", ns["pose_sleeping"]),
+        ("clinic", ns["pose_clinic"]),
+    ):
         fn()
         m_world = rig.matrix_world @ ns["pt"]("head", (0, -0.17, 1.32))
         print(f"  {name}: ({m_world.x:.3f}, {m_world.z:.3f}, {-m_world.y:.3f})")
+        if name == "clinic":
+            for lbl, loc in (
+                ("clinic_nostrils", (0, -0.205, 1.337)),
+                ("clinic_ear_left", (0.118, -0.017, 1.409)),
+                ("clinic_ear_right", (-0.117, -0.018, 1.405)),
+            ):
+                p = rig.matrix_world @ ns["pt"]("head", loc)
+                print(f"  {lbl}: ({p.x:.3f}, {p.z:.3f}, {-p.y:.3f})")
+    sys.stdout.flush()
 
 
 def render_previews():
     os.makedirs(PREVIEW_DIR, exist_ok=True)
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_EEVEE"
-    scene.render.resolution_x = 640
-    scene.render.resolution_y = 480
+    scene.render.resolution_x = 560
+    scene.render.resolution_y = 420
+    if hasattr(scene, "eevee") and hasattr(scene.eevee, "taa_render_samples"):
+        scene.eevee.taa_render_samples = 4
 
     # Ensure simple camera + sun light exist
     cam = bpy.data.objects.get("_QA_Cam")
@@ -591,26 +639,29 @@ def render_previews():
     if rig.animation_data:
         rig.animation_data.action = None
 
-    # 1) Maw closeup in cafeteria with jaw wide open (~24 deg) so teeth, fangs, rugae & tongue are clearly visible
-    ns["pose_cafeteria"]()
-    rig.pose.bones["jaw"].rotation_mode = "QUATERNION"
-    rig.pose.bones["jaw"].rotation_quaternion = Q((1, 0, 0), math.radians(24.0))
-    bpy.context.view_layer.update()
-    mouth_pt = rig.matrix_world @ ns["pt"]("head", (0, -0.165, 1.318))
-    aim_cam((mouth_pt.x + 0.045, mouth_pt.y - 0.145, mouth_pt.z - 0.01), mouth_pt)
-    scene.render.filepath = f"{PREVIEW_DIR}/maw_open.png"
-    bpy.ops.render.render(write_still=True)
-
-    # 2) Sleeping pose overview (also show closed eyelids)
     eyelids = bpy.data.objects.get("_linda_eyelids")
     prev_hide = eyelids.hide_render if eyelids else False
     if eyelids:
-        eyelids.hide_render = False
-    ns["pose_sleeping"]()
+        eyelids.hide_render = True
+    # Render clinical supine pose overview (with temporary reference exam-table plane at z=0.72)
+    ns["pose_clinic"]()
     bpy.context.view_layer.update()
-    aim_cam((1.05, -0.75, 1.35), (0.08, 0.45, 0.65))
-    scene.render.filepath = f"{PREVIEW_DIR}/sleeping_pose.png"
+    deps = bpy.context.evaluated_depsgraph_get()
+    eval_mesh = bpy.data.objects["_linda_body"].evaluated_get(deps).to_mesh()
+    vs = [rig.matrix_world @ v.co for v in eval_mesh.vertices]
+    for lbl, lo, hi in (("head", 0.65, 1.05), ("upper_back", 0.30, 0.60), ("pelvis", 0.05, 0.30), ("legs", -0.60, 0.05)):
+        sub = [p.z for p in vs if lo <= p.y <= hi]
+        if sub:
+            print(f"  clinic eval {lbl}: min_z={min(sub):.3f}, max_z={max(sub):.3f}")
+    sys.stdout.flush()
+
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.68))
+    ref_pad = bpy.context.active_object
+    ref_pad.scale = (0.94, 2.16, 0.08)
+    aim_cam((1.80, -0.55, 1.55), (0.0, 0.15, 0.80))
+    scene.render.filepath = f"{PREVIEW_DIR}/clinic_pose.png"
     bpy.ops.render.render(write_still=True)
+    bpy.data.objects.remove(ref_pad, do_unlink=True)
     if eyelids:
         eyelids.hide_render = prev_hide
 

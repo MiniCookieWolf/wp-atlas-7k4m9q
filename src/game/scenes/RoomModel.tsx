@@ -27,6 +27,16 @@ function RoomLights({ kind }: { kind: string }) {
       </>
     );
   }
+  if (kind === 'clinic') {
+    return (
+      <>
+        {/* Articulated overhead examination lamp over Linda's torso/head */}
+        <pointLight position={[0, 2.35, -0.25]} color="#fff7ea" intensity={2.8} distance={5.5} decay={2} />
+        {/* Frosted clinical daylight window fill */}
+        <directionalLight position={[-4.2, 2.5, 0.8]} color="#e8f6ff" intensity={0.45} />
+      </>
+    );
+  }
   // cafeteria: daylight bounce from the left window
   return <directionalLight position={[-4.5, 2.5, 1.0]} color="#fff1d6" intensity={0.35} />;
 }

@@ -188,6 +188,9 @@ export function rearExteriorArrival(scenarioId: ScenarioId): { position: Vec3; l
   if (scenarioId === 'couch') {
     return { position: [0.02, 0.74, -0.52], lookAt: [0.02, 0.74, -0.92], entranceId: null };
   }
+  if (scenarioId === 'clinic') {
+    return { position: [0.24, 0.96, -0.05], lookAt: [0.58, 0.96, -0.05], entranceId: null };
+  }
   return { position: [0.02, 0.56, -0.36], lookAt: [0.02, 0.56, -0.78], entranceId: null };
 }
 

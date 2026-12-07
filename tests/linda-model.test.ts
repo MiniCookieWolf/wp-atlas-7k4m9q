@@ -17,7 +17,7 @@ describe('Linda exterior GLB', async () => {
 
   it('has a pose clip per scenario plus a chew clip', () => {
     const names = root.listAnimations().map((a) => a.getName());
-    for (const n of ['pose_cafeteria', 'pose_couch', 'pose_sleeping', 'chew']) expect(names).toContain(n);
+    for (const n of ['pose_cafeteria', 'pose_couch', 'pose_sleeping', 'pose_clinic', 'chew']) expect(names).toContain(n);
   });
 
   it('has a jaw bone and tail bones', () => {

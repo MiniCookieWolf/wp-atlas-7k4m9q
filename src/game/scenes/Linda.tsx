@@ -19,6 +19,7 @@ const POSE_CLIP: Record<string, string> = {
   cafeteria: 'pose_cafeteria',
   couch: 'pose_couch',
   sleeping: 'pose_sleeping',
+  clinic: 'pose_clinic',
 };
 const CHEWS_PER_SECOND = 1.3; // mastication cycle ~1–1.5 Hz
 

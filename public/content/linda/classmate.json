@@ -142,6 +142,74 @@
           "maxBusScale": 0.52
         }
       ]
+    },
+    {
+      "id": "clinic",
+      "title": "Clinical Exam Table",
+      "description": "Linda is lying supine on the university anatomy lab examination table. Full 360° external access to oral, nasal, and bilateral auditory (Eustachian) entry routes with calm resting telemetry.",
+      "poseModel": "models/linda/exterior.glb",
+      "roomModel": "models/rooms/clinic.glb",
+      "ambientAnimation": "clinic_breathe",
+      "heartRateBpm": 64,
+      "breathsPerMinute": 12,
+      "busSpawn": {
+        "position": [
+          0.75,
+          1.35,
+          -0.35
+        ],
+        "lookAt": [
+          0,
+          0.95,
+          -0.65
+        ]
+      },
+      "entrances": [
+        {
+          "id": "enter_mouth",
+          "to": "mouth",
+          "position": [
+            0.0,
+            1.069,
+            -0.755
+          ],
+          "radius": 0.05,
+          "maxBusScale": 0.68
+        },
+        {
+          "id": "enter_nostrils",
+          "to": "nasal_cavity",
+          "position": [
+            0.0,
+            1.103,
+            -0.79
+          ],
+          "radius": 0.045,
+          "maxBusScale": 0.52
+        },
+        {
+          "id": "enter_ear_left",
+          "to": "pharynx",
+          "position": [
+            0.118,
+            0.913,
+            -0.85
+          ],
+          "radius": 0.052,
+          "maxBusScale": 0.45
+        },
+        {
+          "id": "enter_ear_right",
+          "to": "pharynx",
+          "position": [
+            -0.117,
+            0.914,
+            -0.846
+          ],
+          "radius": 0.052,
+          "maxBusScale": 0.45
+        }
+      ]
     }
   ],
   "zones": [

@@ -44,40 +44,43 @@ export function computeLindaProceduralOffsets(
   const breathCentered = breatheWeight - 0.5;
 
   const isSleep = scenarioId === 'sleeping';
+  const isClinic = scenarioId === 'clinic';
   const isCafe = scenarioId === 'cafeteria';
 
   // Natural eye blink in awake scenarios (~150 ms blink every 4.4 s; sleeping keeps eyes closed)
   const blinkCycle = elapsedTime % 4.4;
   const blinkClosed = isSleep || (blinkCycle >= 4.18 && blinkCycle <= 4.33);
 
-  const spineAmp = isSleep ? 0.036 : 0.022;
-  const chestAmp = isSleep ? 0.044 : 0.028;
-  const shoulderAmp = isSleep ? 0.042 : 0.022;
+  const spineAmp = isSleep ? 0.036 : isClinic ? 0.030 : 0.022;
+  const chestAmp = isSleep ? 0.044 : isClinic ? 0.036 : 0.028;
+  const shoulderAmp = isSleep ? 0.042 : isClinic ? 0.030 : 0.022;
 
   const bones: Record<string, BoneOffset> = {
     spine: {
       rx: -breathCentered * spineAmp,
-      ry: isSleep ? 0 : Math.sin(elapsedTime * 0.45) * 0.015,
-      rz: isSleep ? 0 : Math.cos(elapsedTime * 0.35) * 0.012,
+      ry: isSleep || isClinic ? 0 : Math.sin(elapsedTime * 0.45) * 0.015,
+      rz: isSleep || isClinic ? 0 : Math.cos(elapsedTime * 0.35) * 0.012,
     },
     chest: {
       rx: -breathCentered * chestAmp,
-      ry: isSleep ? 0 : Math.sin(elapsedTime * 0.65 + 0.4) * 0.018,
-      rz: isSleep ? 0 : Math.sin(elapsedTime * 0.42) * 0.015,
+      ry: isSleep || isClinic ? 0 : Math.sin(elapsedTime * 0.65 + 0.4) * 0.018,
+      rz: isSleep || isClinic ? 0 : Math.sin(elapsedTime * 0.42) * 0.015,
     },
     neck: {
-      rx: breathCentered * (isSleep ? 0.02 : 0.016),
-      ry: isSleep ? Math.sin(breathPhase * 0.5) * 0.015 : Math.sin(elapsedTime * 0.55) * 0.045,
-      rz: isSleep ? 0 : Math.cos(elapsedTime * 0.38) * 0.022,
+      rx: breathCentered * (isSleep ? 0.02 : isClinic ? 0.012 : 0.016),
+      ry: isSleep ? Math.sin(breathPhase * 0.5) * 0.015 : isClinic ? Math.sin(elapsedTime * 0.4) * 0.016 : Math.sin(elapsedTime * 0.55) * 0.045,
+      rz: isSleep || isClinic ? 0 : Math.cos(elapsedTime * 0.38) * 0.022,
     },
     head: {
       rx: isCafe
         ? Math.sin(elapsedTime * 1.3 * Math.PI * 2) * 0.032 + Math.sin(elapsedTime * 0.8) * 0.02
         : isSleep
           ? breathCentered * 0.028
-          : Math.sin(elapsedTime * 0.72) * 0.028,
-      ry: isSleep ? 0 : Math.sin(elapsedTime * 0.48 + 0.7) * 0.065,
-      rz: isSleep ? Math.sin(breathPhase) * 0.012 : Math.sin(elapsedTime * 0.35 + 1.1) * 0.032,
+          : isClinic
+            ? breathCentered * 0.016
+            : Math.sin(elapsedTime * 0.72) * 0.028,
+      ry: isSleep ? 0 : isClinic ? Math.sin(elapsedTime * 0.38 + 0.4) * 0.024 : Math.sin(elapsedTime * 0.48 + 0.7) * 0.065,
+      rz: isSleep ? Math.sin(breathPhase) * 0.012 : isClinic ? Math.sin(elapsedTime * 0.28) * 0.014 : Math.sin(elapsedTime * 0.35 + 1.1) * 0.032,
     },
     'shoulder.L': {
       rx: breathCentered * shoulderAmp,

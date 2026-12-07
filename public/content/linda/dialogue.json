@@ -12,6 +12,10 @@
       "Bedroom scenario active. Parasympathetic tone is elevated and respiratory rate has dropped; I will keep commentary to a respectful murmur.",
       "Sleep state confirmed. Slower cardiac and ventilatory cycles make structural landmarks remarkably calm to inspect."
     ],
+    "scenario:clinic": [
+      "Clinical exam table scenario active. Unobstructed 360-degree exterior access to oral, nasal, and bilateral auditory (Eustachian) routes is online.",
+      "Anatomy lab checkup ready. Baseline supine vitals are steady—clear clearance around every cranial portal and full X-Ray visibility."
+    ],
     "enterZone:exterior": [
       "Returning to exterior room scale. Full visual context restored.",
       "Back outside. Hull sensors recalibrated to ambient room pressure."
@@ -109,6 +113,10 @@
     ],
     "scenario:sleeping": [
       "*breathes slowly and evenly, fast asleep*"
+    ],
+    "scenario:clinic": [
+      "Ready on the exam table! Oral, nasal, and both ear-canal approaches are wide open—keep it clinical and steady up there.",
+      "Supine checkup mode engaged. Fly all the way around to inspect landmarks, or toggle X-Ray to check organ alignment inside."
     ],
     "enterZone:exterior": [
       "Welcome back out! Learn anything good in there?",

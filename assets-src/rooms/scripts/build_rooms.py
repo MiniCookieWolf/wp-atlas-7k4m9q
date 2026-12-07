@@ -373,6 +373,63 @@ def sleeping():
     export('sleeping', col)
 
 
-rooms = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else ['cafeteria', 'couch', 'sleeping']
+# ================================================================================================ clinic
+def clinic():
+    col = new_scene('clinic')
+    teal_pad = mat('clinic_pad', '#3D8B8A', 0.82)
+    linen = mat('clinic_paper', '#F7F7F4', 0.94)
+    steel = mat('clinic_steel', '#B8C0C8', 0.32, 0.82)
+    cabinet_wood = mat('clinic_oak', '#C29B70', 0.62)
+    wall = mat('clinic_wall', '#E6EEEB', 0.90)
+    floor = mat('clinic_floor', '#D8D6CF', 0.72)
+    screen_emit = mat('clinic_vitals', '#56DFCF', 0.25, emit='#56DFCF', strength=1.8)
+    lamp_emit = mat('clinic_lamp_glow', '#FFF7EA', 0.2, emit='#FFF7EA', strength=3.0)
+    frost_win = mat('clinic_window', '#E8F6FF', 0.2, emit='#E8F6FF', strength=1.15)
+    trim = mat('clinic_trim', '#7E9190', 0.55)
+    art_bg = mat('clinic_chart_bg', '#F4ECE0', 0.9)
+    art_teal = mat('clinic_chart_a', '#4B9B96', 0.85)
+    art_coral = mat('clinic_chart_b', '#D97254', 0.85)
+
+    shell(col, floor, wall)
+    window(col, 'room_window_left', (-4.98, 2.3, -0.4), 2.5, 2.1, 'x', trim, frost_win)
+
+    # Central clinical examination table: padded cushion top at y = 0.72, narrow central pedestal so Omnibus flies freely all around & underneath
+    box('room_exam_base', (0.48, 0.05, 0.92), (0, 0, 0), steel, col)
+    box('room_exam_pedestal', (0.36, 0.54, 0.56), (0, 0.05, 0), steel, col)
+    box('room_exam_frame', (0.88, 0.09, 2.10), (0, 0.58, 0.0), steel, col)
+    box('room_exam_pad', (0.94, 0.08, 2.16), (0, 0.64, 0.0), teal_pad, col)
+    # Crisp medical paper runner along torso/legs and soft clinical headrest pillow
+    box('room_exam_paper', (0.64, 0.004, 1.98), (0, 0.72, 0.02), linen, col)
+    box('room_exam_headrest', (0.44, 0.05, 0.30), (0, 0.722, -0.78), linen, col)
+
+    # Rolling instrument cart + vital-signs monitor screen on left (well clear of flight lane)
+    fit(imp(FUR + 'sideTableDrawers.glb', 'room_med_cart', col, {'wood': steel, 'metal': trim}, steel), (0.52, 0.76, 0.44), (-1.35, 0, -0.35))
+    box('room_vitals_chassis', (0.28, 0.22, 0.08), (-1.35, 0.76, -0.42), trim, col)
+    box('room_vitals_screen', (0.22, 0.15, 0.015), (-1.35, 0.795, -0.375), screen_emit, col)
+    # Clinical rolling stool on right
+    fit(imp(FUR + 'stoolBar.glb', 'room_clinic_stool', col, {'wood': teal_pad, 'metal': steel}, steel), (0.40, 0.50, 0.40), (1.28, 0, -0.40))
+
+    # Articulated overhead exam lamp arm anchored cleanly to ceiling/wall at y = 2.45+ (zero collision near Linda)
+    box('room_exam_lamp_boom', (0.04, 1.35, 0.04), (0.0, 2.65, -0.25), steel, col)
+    box('room_exam_lamp_head', (0.38, 0.06, 0.38), (0.0, 2.52, -0.25), steel, col)
+    box('room_exam_lamp_lens', (0.28, 0.02, 0.28), (0.0, 2.505, -0.25), lamp_emit, col)
+
+    # Background medical cabinetry, sink counter & anatomical wall charts along z = -2.35
+    WZ = -2.35
+    box('room_wall_back', (10, 4, 0.1), (0, 0, WZ - 0.05), wall, col)
+    box('room_cabinet_base', (2.6, 0.85, 0.55), (-1.8, 0, WZ + 0.32), cabinet_wood, col)
+    box('room_cabinet_top', (2.66, 0.04, 0.59), (-1.8, 0.85, WZ + 0.32), linen, col)
+    fit(imp(FUR + 'bookcaseOpenLow.glb', 'room_med_shelf', col, {'wood': cabinet_wood}, cabinet_wood), (0.95, 0.95, 0.38), (1.95, 0, WZ + 0.25))
+    fit(imp(FUR + 'pottedPlant.glb', 'room_clinic_plant', col, {'wood': mat('clinic_pot', '#B8734A', 0.7)}), (None, 1.25, None), (3.1, 0, WZ + 0.35))
+
+    for i, x in enumerate((-0.75, 0.75)):
+        box('room_chart_frame%d' % i, (0.64, 0.84, 0.03), (x, 1.35, WZ + 0.03), cabinet_wood, col)
+        box('room_chart_mat%d' % i, (0.56, 0.74, 0.02), (x, 1.40, WZ + 0.045), art_bg, col)
+        box('room_chart_art%d' % i, (0.26, 0.48, 0.015), (x, 1.52, WZ + 0.058), art_teal if i == 0 else art_coral, col)
+
+    export('clinic', col)
+
+
+rooms = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else ['cafeteria', 'couch', 'sleeping', 'clinic']
 for r in rooms:
-    {'cafeteria': cafeteria, 'couch': couch, 'sleeping': sleeping}[r]()
+    {'cafeteria': cafeteria, 'couch': couch, 'sleeping': sleeping, 'clinic': clinic}[r]()

@@ -13,6 +13,7 @@ export interface AudioParams {
 
 const SCENARIO_DEFAULT_BPM: Record<string, number> = {
   sleeping: 54,
+  clinic: 64,
   couch: 68,
   cafeteria: 76,
   exercise: 120,
@@ -20,6 +21,7 @@ const SCENARIO_DEFAULT_BPM: Record<string, number> = {
 
 const SCENARIO_DEFAULT_BREATHS: Record<string, number> = {
   sleeping: 10,
+  clinic: 12,
   couch: 13,
   cafeteria: 15,
   exercise: 28,
