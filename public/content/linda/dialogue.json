@@ -1,0 +1,174 @@
+{
+  "omni": {
+    "scenario:cafeteria": [
+      "Cafeteria scenario active. Mastication and deglutition are in full swing—observe the mechanics without becoming part of the bolus.",
+      "Lunch hour telemetry: elevated salivary flow and brisk temporalis activity. An ideal window for an oral-to-esophageal tour."
+    ],
+    "scenario:couch": [
+      "Lounge scenario active. Baseline cardiac and respiratory rhythms—unhurried conditions for careful anatomical inspection.",
+      "Resting physiology online. Linda is relaxed, heart rate is steady, and no chewing hazards are forecast."
+    ],
+    "scenario:sleeping": [
+      "Bedroom scenario active. Parasympathetic tone is elevated and respiratory rate has dropped; I will keep commentary to a respectful murmur.",
+      "Sleep state confirmed. Slower cardiac and ventilatory cycles make structural landmarks remarkably calm to inspect."
+    ],
+    "enterZone:exterior": [
+      "Returning to exterior room scale. Full visual context restored.",
+      "Back outside. Hull sensors recalibrated to ambient room pressure."
+    ],
+    "enterZone:mouth": [
+      "Entering the oral cavity. Watch for heterodont canid dentition—forty-two adult teeth, including shearing carnassials.",
+      "Oral cavity cleared. Keratinized hard palate above, muscular hydrostat below."
+    ],
+    "enterZone:pharynx": [
+      "Entering the pharynx: the shared crossroads of respiration and digestion. Mind the airway traffic.",
+      "Pharyngeal vault ahead. Glossopharyngeal and vagal reflexes govern this intersection."
+    ],
+    "enterZone:nasal_cavity": [
+      "Entering the nasal cavity. Expect intricately scrolled turbinates, olfactory mucosa, and warm humidified airflow.",
+      "Nasal fossa cleared. Keep clear of the ethmoturbinates—scent resolution here is formidable."
+    ],
+    "enterZone:trachea": [
+      "Entering the larynx and trachea. Hyaline C-rings maintain patency while the mucociliary escalator sweeps upward.",
+      "Descending past the vocal folds into the tracheal lumen. Remember: posterior wall is smooth trachealis muscle."
+    ],
+    "enterZone:lungs": [
+      "Entering the pulmonary tree. Branching bronchi taper rapidly toward alveoli and the blood-air barrier.",
+      "Lungs reached. Watch your size slider—terminal airways drop below half a millimeter shortly."
+    ],
+    "enterZone:heart": [
+      "Entering the cardiac chambers. Mind the valve timing and keep clear of the chordae tendineae.",
+      "Heart cavity reached. Four chambers, two circuits, and an autonomous pacemaker setting the beat."
+    ],
+    "enterZone:brain": [
+      "Entering the cranial cavity. Gyri, white-matter tracts, and clear ventricular CSF channels ahead.",
+      "Brain zone cleared. Observe the enlarged vulpine olfactory bulbs rostrally and foliated cerebellum caudally."
+    ],
+    "enterZone:esophagus": [
+      "Descending into the esophagus. Longitudinal mucosal folds and rhythmic peristaltic waves ahead.",
+      "Esophageal lumen entered. Gravity is optional here; coordinated striated-muscle peristalsis handles transport."
+    ],
+    "enterZone:stomach": [
+      "Entering the stomach. Luminal pH is dropping toward 1.5; our acid-resistant hull coating is earning its keep.",
+      "Gastric chamber reached. Rugal folds, three smooth-muscle layers, and proton pumps hard at work."
+    ],
+    "enterZone:small_intestine": [
+      "Entering the small intestine. Expect spiral plicae circulares and roughly 600-fold surface-area amplification ahead.",
+      "Small intestine cleared. Nutrient absorption and biliary-pancreatic mixing begin right in the duodenum."
+    ],
+    "enterZone:large_intestine": [
+      "Entering the large intestine. Water reclamation and commensal anaerobic fermentation ahead.",
+      "Colonic lumen reached. Transit slows markedly here while colonocytes recover fluids and electrolytes."
+    ],
+    "enterZone:hepatobiliary": [
+      "Entering the hepatobiliary complex: liver sinusoids, gallbladder, biliary ducts, and dual-role pancreas.",
+      "Metabolic headquarters ahead. Portal blood, concentrated bile, and endocrine islets share this neighborhood."
+    ],
+    "enterZone:reproductive_tract": [
+      "Entering the reproductive tract along the oocyte's route: right fimbriae, infundibulum, ampulla, isthmus, uterine cavity, and internal os.",
+      "Teleport-only clinical module active. Follow the uterine tube medially toward the uterus; use Teleport to exit beyond the cervical canal."
+    ],
+    "scale:shrink": [
+      "Reducing hull scale. Collision envelope and camera near-plane adjusted accordingly.",
+      "Miniaturization progressing smoothly. Microscopic landmarks are now within operational range."
+    ],
+    "scale:grow": [
+      "Expanding hull scale. Structural proportions returning toward macro range.",
+      "Scale increased. Maintaining safe clearance from surrounding mucosa."
+    ],
+    "scan:first": [
+      "Logged to the Field Journal. Clean target acquisition—your professors would be mildly impressed.",
+      "New landmark cataloged. Another piece of the anatomical map accounted for."
+    ],
+    "scan:repeat": [
+      "Already logged in your Field Journal, though repetition is statistically correlated with exam survival.",
+      "Revisiting a recorded structure. Nothing wrong with reinforcing spatial recall."
+    ],
+    "scan:miss": [
+      "No catalogued structure within 45 bus lengths. Aim directly at a distinct anatomical landmark.",
+      "Scanner returned empty space—or an uncatalogued structural wall. Try getting closer to a named landmark.",
+      "Nothing catalogued on that vector. Shrink or reposition for a cleaner line of sight."
+    ],
+    "bump": [
+      "Hover-bumpers absorbed the contact. Mucosal integrity remains completely undisturbed.",
+      "Gentle deflection off soft tissue. No harm done—just watch the clearance."
+    ],
+    "idle": [
+      "Scanner is standing by whenever you find a structure worth interrogating.",
+      "Take your time. Anatomy rewards unhurried observation."
+    ]
+  },
+  "classmate": {
+    "scenario:cafeteria": [
+      "Just grabbing lunch—if you're heading into my mouth for the digestive tour, time it between bites!",
+      "Cafeteria shift! Great time to watch chewing and swallowing in action, just don't get stuck in my sandwich."
+    ],
+    "scenario:couch": [
+      "Finally off my feet for a bit. Fly wherever you want—I'm happy to play tour host.",
+      "Nice and relaxed on the couch. No chewing hazards this time, I promise."
+    ],
+    "scenario:sleeping": [
+      "*breathes slowly and evenly, fast asleep*"
+    ],
+    "enterZone:exterior": [
+      "Welcome back out! Learn anything good in there?",
+      "There you are—looks much bigger from out here, huh?"
+    ],
+    "enterZone:mouth": [
+      "Alright, hatch is open. Keep the headlights out of my eyes and try not to bump the incisors.",
+      "Welcome to the oral cavity—watch the carnassials on your way past."
+    ],
+    "enterZone:pharynx": [
+      "Easy through the back of my throat—triggering a gag reflex ends the tour early.",
+      "You're right at the crossroads now. Posterior tunnel for the esophagus, please!"
+    ],
+    "enterZone:nasal_cavity": [
+      "Careful flying up my nose—one sneeze and you're back out in the room!",
+      "Mind the scrolled turbinates in there; they're super delicate."
+    ],
+    "enterZone:trachea": [
+      "Down the windpipe! Let me know how the vocal folds look from inside.",
+      "Watch for the fork at the carina—it's extra ticklish."
+    ],
+    "enterZone:lungs": [
+      "Welcome to my lungs—enjoy the breeze, it comes by every few seconds.",
+      "Shrink way down if you want to see the alveoli up close!"
+    ],
+    "enterZone:heart": [
+      "Welcome to my heart—try to slip through the valves on beat!",
+      "Steady lub-dub in here—makes a pretty dramatic soundtrack."
+    ],
+    "enterZone:brain": [
+      "Into the cranial vault—curious what you make of my olfactory bulbs.",
+      "Quiet tour up here, especially when I'm winding down."
+    ],
+    "enterZone:esophagus": [
+      "All the way down the esophagus already? Enjoy the peristalsis ride.",
+      "Smooth sailing down to the stomach—let me know how the lower sphincter looks."
+    ],
+    "enterZone:stomach": [
+      "Welcome to the stomach—hope the Omnibus paint job likes hydrochloric acid.",
+      "Careful near the antrum, it really likes churning whatever drifts by."
+    ],
+    "enterZone:small_intestine": [
+      "Into the small intestine! Lots of surface area to explore in here.",
+      "Watch the plicae—it's like a spiral maze lined with velvet villi."
+    ],
+    "enterZone:large_intestine": [
+      "Made it to the large intestine—definitely a much slower pace than the esophagus.",
+      "Say hello to my gut microbiome while you're cruising through."
+    ],
+    "enterZone:hepatobiliary": [
+      "Visiting the liver and pancreas next? Keep clear of the gallbladder!",
+      "Busy biochemical corner in there—don't get lost in the bile ducts."
+    ],
+    "scan:first": [
+      "Nice find! You're filling out that Field Journal faster than I expected.",
+      "Ooh, good eye—I like seeing how all these pieces fit together."
+    ],
+    "bump": [
+      "Heh, felt a tiny tickle—nice soft bumpers on that thing.",
+      "No worries, barely felt it!"
+    ]
+  }
+}

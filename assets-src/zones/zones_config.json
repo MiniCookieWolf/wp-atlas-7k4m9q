@@ -1,0 +1,309 @@
+{
+ "esophagus": {
+  "unitScale": 0.02,
+  "spawn": {
+   "position": [
+    -0.106,
+    0.908,
+    0.735
+   ],
+   "lookAt": [
+    -0.078,
+    -2.6,
+    1.198
+   ]
+  },
+  "entrances": {
+   "esophagus_to_pharynx": {
+    "position": [
+     0.046,
+     3.054,
+     -0.238
+    ],
+    "radius": 0.4
+   },
+   "esophagus_to_stomach": {
+    "position": [
+     -0.905,
+     -9.187,
+     -1.631
+    ],
+    "radius": 0.45
+   }
+  },
+  "tris": 19360,
+  "length_units": 14.25
+ },
+ "_es_sleeve_dir_gltf": [
+  -0.249,
+  -0.781,
+  -0.573
+ ],
+ "stomach": {
+  "unitScale": 0.02,
+  "spawn": {
+   "position": [
+    -0.626,
+    0.76,
+    -0.548
+   ],
+   "lookAt": [
+    -0.89,
+    -0.25,
+    -1.422
+   ]
+  },
+  "entrances": {
+   "stomach_to_esophagus": {
+    "position": [
+     -0.145,
+     1.914,
+     0.367
+    ],
+    "radius": 0.4
+   },
+   "stomach_to_small_intestine": {
+    "position": [
+     1.145,
+     -0.74,
+     -1.139
+    ],
+    "radius": 0.4
+   }
+  },
+  "tris": 30960,
+  "real_cm": {
+   "cardia_to_pylorus": 4.6
+  }
+ },
+ "mouth": {
+  "unitScale": 0.016,
+  "spawn": {
+   "position": [
+    0.0,
+    0.1,
+    1.8
+   ],
+   "lookAt": [
+    0.0,
+    0.0,
+    -1.5
+   ]
+  },
+  "entrances": {
+   "mouth_to_exterior": {
+    "position": [
+     0,
+     0.1,
+     2.5
+    ],
+    "radius": 0.45
+   },
+   "mouth_to_pharynx": {
+    "position": [
+     0,
+     0.05,
+     -2.4
+    ],
+    "radius": 0.5
+   }
+  },
+  "tris": 55448,
+  "teeth": 42
+ },
+ "pharynx": {
+  "unitScale": 0.016,
+  "spawn": {
+   "position": [
+    0.0,
+    1.2,
+    0.9
+   ],
+   "lookAt": [
+    0.0,
+    -0.4,
+    -0.2
+   ]
+  },
+  "entrances": {
+   "pharynx_to_mouth": {
+    "position": [
+     0.0,
+     1.35,
+     1.4
+    ],
+    "radius": 0.45
+   },
+   "pharynx_to_nasal": {
+    "position": [
+     0.0,
+     2.1,
+     0.6
+    ],
+    "radius": 0.4
+   },
+   "pharynx_to_esophagus": {
+    "position": [
+     0.0,
+     -1.9,
+     -0.45
+    ],
+    "radius": 0.4
+   },
+   "pharynx_to_trachea": {
+    "position": [
+     0.0,
+     -1.7,
+     0.45
+    ],
+    "radius": 0.32
+   }
+  },
+  "tris": 31916
+ },
+ "small_intestine": {
+  "unitScale": 0.02,
+  "spawn": {
+   "position": [
+    0.286,
+    1.872,
+    0.178
+   ],
+   "lookAt": [
+    1.364,
+    0.615,
+    -0.009
+   ]
+  },
+  "entrances": {
+   "small_intestine_to_stomach": {
+    "position": [
+     -1.805,
+     1.794,
+     0.406
+    ],
+    "radius": 0.3
+   },
+   "small_intestine_to_hepatobiliary": {
+    "position": [
+     0.077,
+     -0.047,
+     -0.779
+    ],
+    "radius": 0.18
+   },
+   "small_intestine_to_large_intestine": {
+    "position": [
+     1.7,
+     -2.905,
+     4.187
+    ],
+    "radius": 0.32
+   }
+  },
+  "axes": {
+   "pylorus_out": [
+    -1.0,
+    0.013,
+    -0.013
+   ],
+   "ileocecal_out": [
+    0.0,
+    -1.0,
+    0.025
+   ],
+   "biliary_out": [
+    -0.849,
+    0.097,
+    -0.519
+   ]
+  },
+  "tris": 60504,
+  "path_units": 28.13,
+  "folds": 84
+ },
+ "large_intestine": {
+  "unitScale": 0.02,
+  "spawn": {
+   "position": [
+    1.6,
+    -0.549,
+    0.048
+   ],
+   "lookAt": [
+    1.644,
+    1.549,
+    0.149
+   ]
+  },
+  "entrances": {
+   "large_intestine_to_small_intestine": {
+    "position": [
+     -0.361,
+     -1.464,
+     0.397
+    ],
+    "radius": 0.32
+   }
+  },
+  "axes": {
+   "ileocecal_out": [
+    -0.981,
+    -0.007,
+    0.196
+   ]
+  },
+  "tris": 42328,
+  "path_units": 20.27
+ },
+ "hepatobiliary": {
+  "unitScale": 0.012,
+  "spawn": {
+   "position": [
+    0.3,
+    2.0,
+    2.4
+   ],
+   "lookAt": [
+    -1.6,
+    4.475,
+    0.3
+   ]
+  },
+  "entrances": {
+   "hepatobiliary_to_small_intestine": {
+    "position": [
+     0.298,
+     -4.1,
+     0.902
+    ],
+    "radius": 0.25
+   }
+  },
+  "axes": {
+   "duodenal_out": [
+    0.005,
+    -1.0,
+    -0.005
+   ]
+  },
+  "tris": 48886
+ },
+ "reproductive_tract": {
+  "unitScale": 0.01,
+  "spawn": {
+   "position": [
+    8.467,
+    -0.421,
+    -0.962
+   ],
+   "lookAt": [
+    9.2,
+    1.5,
+    -1.5
+   ]
+  },
+  "entrances": {},
+  "tris": 67438
+ }
+}

@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 320" role="img" aria-label="Linda body map">
+  <defs>
+    <linearGradient id="wpSilhouette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#354663" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#222d42" stop-opacity="0.92" />
+    </linearGradient>
+  </defs>
+
+  <!-- Tail (curled to viewer's right matching center [0.78, 0.68]) -->
+  <g id="tail">
+    <path
+      d="M 114 205 C 142 200, 168 196, 174 218 C 179 238, 160 258, 134 252 C 122 249, 114 236, 112 222 Z"
+      fill="url(#wpSilhouette)"
+      stroke="#56dfcf"
+      stroke-opacity="0.45"
+      stroke-width="2"
+    />
+    <path
+      d="M 148 208 C 165 212, 168 232, 152 244"
+      fill="none"
+      stroke="#f7ebda"
+      stroke-opacity="0.4"
+      stroke-width="3"
+      stroke-linecap="round"
+    />
+  </g>
+
+  <!-- Limbs (arms & legs) -->
+  <g id="limbs">
+    <!-- Left arm -->
+    <path
+      d="M 67 96 L 44 150 C 40 160, 48 168, 56 160 L 72 122 Z"
+      fill="url(#wpSilhouette)"
+      stroke="#c4833e"
+      stroke-opacity="0.55"
+      stroke-width="1.8"
+    />
+    <!-- Right arm -->
+    <path
+      d="M 133 96 L 156 150 C 160 160, 152 168, 144 160 L 128 122 Z"
+      fill="url(#wpSilhouette)"
+      stroke="#c4833e"
+      stroke-opacity="0.55"
+      stroke-width="1.8"
+    />
+    <!-- Left leg -->
+    <path
+      d="M 74 216 L 68 292 C 67 302, 85 304, 88 294 L 94 222 Z"
+      fill="url(#wpSilhouette)"
+      stroke="#c4833e"
+      stroke-opacity="0.55"
+      stroke-width="1.8"
+    />
+    <!-- Right leg -->
+    <path
+      d="M 126 216 L 132 292 C 133 302, 115 304, 112 294 L 106 222 Z"
+      fill="url(#wpSilhouette)"
+      stroke="#c4833e"
+      stroke-opacity="0.55"
+      stroke-width="1.8"
+    />
+  </g>
+
+  <!-- Pelvis -->
+  <g id="pelvis">
+    <path
+      d="M 71 190 L 129 190 L 127 220 C 115 228, 85 228, 73 220 Z"
+      fill="url(#wpSilhouette)"
+      stroke="#b57c99"
+      stroke-opacity="0.6"
+      stroke-width="1.8"
+    />
+  </g>
+
+  <!-- Abdomen -->
+  <g id="abdomen">
+    <path
+      d="M 72 146 L 128 146 L 129 190 L 71 190 Z"
+      fill="url(#wpSilhouette)"
+      stroke="#e88b7d"
+      stroke-opacity="0.65"
+      stroke-width="1.8"
+    />
+    <path
+      d="M 90 154 C 82 164, 92 178, 108 174 C 118 172, 116 156, 104 154"
+      fill="none"
+      stroke="#e88b7d"
+      stroke-opacity="0.45"
+      stroke-width="1.6"
+      stroke-linecap="round"
+    />
+  </g>
+
+  <!-- Thorax -->
+  <g id="thorax">
+    <path
+      d="M 67 94 C 80 88, 120 88, 133 94 L 128 146 L 72 146 Z"
+      fill="url(#wpSilhouette)"
+      stroke="#f09ca8"
+      stroke-opacity="0.65"
+      stroke-width="1.8"
+    />
+    <!-- Stylized lungs & heart hint -->
+    <path
+      d="M 94 106 C 82 108, 79 128, 92 134 Z M 106 106 C 118 108, 121 128, 108 134 Z"
+      fill="none"
+      stroke="#f09ca8"
+      stroke-opacity="0.4"
+      stroke-width="1.5"
+    />
+    <circle cx="102" cy="122" r="7" fill="none" stroke="#c73642" stroke-opacity="0.55" stroke-width="1.6" />
+  </g>
+
+  <!-- Neck -->
+  <g id="neck">
+    <rect
+      x="88"
+      y="70"
+      width="24"
+      height="22"
+      rx="8"
+      fill="url(#wpSilhouette)"
+      stroke="#56dfcf"
+      stroke-opacity="0.55"
+      stroke-width="1.8"
+    />
+    <line x1="100" y1="73" x2="100" y2="90" stroke="#56dfcf" stroke-opacity="0.4" stroke-width="2" />
+  </g>
+
+  <!-- Head (with red fox ears & cheek tufts) -->
+  <g id="head">
+    <!-- Left ear -->
+    <path
+      d="M 74 36 L 64 8 L 88 26 Z"
+      fill="url(#wpSilhouette)"
+      stroke="#d4622a"
+      stroke-opacity="0.7"
+      stroke-width="1.8"
+    />
+    <!-- Right ear -->
+    <path
+      d="M 126 36 L 136 8 L 112 26 Z"
+      fill="url(#wpSilhouette)"
+      stroke="#d4622a"
+      stroke-opacity="0.7"
+      stroke-width="1.8"
+    />
+    <!-- Cranium & fox cheek tufts -->
+    <path
+      d="M 72 44 C 72 26, 128 26, 128 44 L 134 55 L 122 62 C 115 72, 85 72, 78 62 L 66 55 Z"
+      fill="url(#wpSilhouette)"
+      stroke="#d4622a"
+      stroke-opacity="0.75"
+      stroke-width="1.8"
+    />
+    <!-- Subtle mouth/oral landmark hint -->
+    <ellipse cx="100" cy="60" rx="7" ry="3.5" fill="none" stroke="#e88b7d" stroke-opacity="0.55" stroke-width="1.4" />
+  </g>
+</svg>

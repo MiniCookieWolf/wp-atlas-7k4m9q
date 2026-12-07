@@ -1,0 +1,138 @@
+// C1.5 Linda exterior: Tripo mesh, cleaned/rigged/posed in Blender (assets-src/models/linda/linda.blend).
+// One GLB holds the A-pose bind mesh + pose clips (pose_cafeteria / pose_couch / pose_sleeping) and a jaw-only `chew`
+// clip. Layered procedural breathing, 6-bone tail wave, micro-motion, natural blinking, and an exterior physics uvula.
+import { useGLTF } from '@react-three/drei';
+import { useFrame } from '@react-three/fiber';
+import { useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from 'react';
+import * as THREE from 'three';
+import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
+import { assetUrl } from '../../data/loader';
+import type { BodySystem } from '../../data/types';
+import { useSession } from '../../state';
+import { ANIMATED_BONES, applyBoneOffsets, computeLindaProceduralOffsets } from '../systems/lindaAnimation';
+import { applyExteriorXray } from '../systems/xray';
+import { UvulaProp } from './UvulaProp';
+
+export const LINDA_GLB = assetUrl('models/linda/exterior.glb');
+
+const POSE_CLIP: Record<string, string> = {
+  cafeteria: 'pose_cafeteria',
+  couch: 'pose_couch',
+  sleeping: 'pose_sleeping',
+};
+const CHEWS_PER_SECOND = 1.3; // mastication cycle ~1–1.5 Hz
+
+// The Blender exporter keys every bone in every action, so split by bone: poses never drive the jaw, chew only does.
+const isJawTrack = (t: THREE.KeyframeTrack) => t.name.startsWith('jaw.');
+
+function subClip(src: THREE.AnimationClip, keep: (t: THREE.KeyframeTrack) => boolean): THREE.AnimationClip {
+  const clip = new THREE.AnimationClip(src.name, Math.max(src.duration, 1), src.tracks.filter(keep));
+  return clip;
+}
+
+export function Linda({
+  scenarioId,
+  breathsPerMinute = 14,
+  busRoot,
+  onPosed,
+}: {
+  scenarioId: string;
+  breathsPerMinute?: number;
+  busRoot?: RefObject<THREE.Group | null>;
+  /** Called once the pose is applied (collision rebuild, region anchors from the posed skeleton). */
+  onPosed?: (root: THREE.Object3D) => void;
+}) {
+  const gltf = useGLTF(LINDA_GLB, false, true);
+  const root = useMemo(() => cloneSkinned(gltf.scene), [gltf.scene]);
+  const mixer = useMemo(() => new THREE.AnimationMixer(root), [root]);
+  const activeSystem = useSession((s) => s.activeSystem) as BodySystem | null;
+  const headBoneRef = useRef<THREE.Object3D | null>(null);
+  const eyelidsRef = useRef<THREE.Object3D | null>(null);
+  const animBonesRef = useRef<Map<string, { bone: THREE.Object3D; baseQuat: THREE.Quaternion }>>(new Map());
+
+  useEffect(() => {
+    applyExteriorXray(root, activeSystem);
+    return () => applyExteriorXray(root, null);
+  }, [root, activeSystem]);
+
+  const body = useMemo(() => {
+    let found: THREE.SkinnedMesh | null = null;
+    root.traverse((o) => {
+      const m = o as THREE.SkinnedMesh;
+      if (m.isMesh) {
+        m.castShadow = true;
+        m.receiveShadow = true;
+      }
+      if (m.isSkinnedMesh && m.name === '_linda_body') found = m;
+    });
+    return found as THREE.SkinnedMesh | null;
+  }, [root]);
+  const breatheIndex = body?.morphTargetDictionary?.breathe ?? -1;
+
+  useLayoutEffect(() => {
+    mixer.stopAllAction();
+    const poseSrc = THREE.AnimationClip.findByName(gltf.animations, POSE_CLIP[scenarioId] ?? 'pose_couch');
+    if (poseSrc) mixer.clipAction(subClip(poseSrc, (t) => !isJawTrack(t))).play();
+    const chewSrc = THREE.AnimationClip.findByName(gltf.animations, 'chew');
+    if (chewSrc && scenarioId === 'cafeteria')
+      mixer.clipAction(subClip(chewSrc, isJawTrack)).setEffectiveTimeScale(CHEWS_PER_SECOND).play();
+
+    const eyelids = root.getObjectByName('_linda_eyelids') ?? null;
+    eyelidsRef.current = eyelids;
+    if (eyelids) eyelids.visible = scenarioId === 'sleeping';
+
+    headBoneRef.current = root.getObjectByName('head') ?? null;
+
+    mixer.update(0);
+    root.updateMatrixWorld(true);
+
+    // Capture posed base quaternions before procedural offsets run
+    const boneMap = new Map<string, { bone: THREE.Object3D; baseQuat: THREE.Quaternion }>();
+    for (const name of ANIMATED_BONES) {
+      const bone = root.getObjectByName(name);
+      if (bone) boneMap.set(name, { bone, baseQuat: bone.quaternion.clone() });
+    }
+    animBonesRef.current = boneMap;
+
+    root.traverse((o) => {
+      const m = o as THREE.SkinnedMesh;
+      if (m.isSkinnedMesh) {
+        m.skeleton.update();
+        m.computeBoundingSphere(); // posed bounds (the sleeping pose is far from the bind pose)
+        m.computeBoundingBox();
+      }
+    });
+    onPosed?.(root);
+    return () => {
+      mixer.stopAllAction();
+    };
+  }, [gltf.animations, mixer, root, scenarioId, onPosed]);
+
+  useFrame(({ clock }, dt) => {
+    mixer.update(dt);
+
+    const frame = computeLindaProceduralOffsets(scenarioId, clock.elapsedTime, breathsPerMinute);
+    applyBoneOffsets(animBonesRef.current, frame.bones);
+    if (eyelidsRef.current) eyelidsRef.current.visible = frame.blinkClosed;
+
+    if (body?.morphTargetInfluences && breatheIndex >= 0) {
+      body.morphTargetInfluences[breatheIndex] = frame.breatheWeight;
+    }
+    root.updateMatrixWorld(true);
+  });
+
+  return (
+    <>
+      <primitive object={root} />
+      <UvulaProp
+        length={0.015}
+        tipRadius={0.0038}
+        breathsPerMinute={breathsPerMinute}
+        busRoot={busRoot}
+        unitScale={1}
+        syncBone={headBoneRef}
+        boneLocalOffset={[0, 0.082, -0.112]}
+      />
+    </>
+  );
+}

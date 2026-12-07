@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Wanderpaw Omnibus splash">
+  <defs>
+    <radialGradient id="sbg" cx="50%" cy="44%" r="65%">
+      <stop offset="0%" stop-color="#243352" />
+      <stop offset="100%" stop-color="#141C2C" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sbg)" />
+  <circle cx="600" cy="360" r="240" fill="none" stroke="#56DFCF" stroke-opacity="0.22" stroke-width="4" stroke-dasharray="18 12" />
+  <circle cx="600" cy="360" r="185" fill="none" stroke="#E89B2D" stroke-opacity="0.3" stroke-width="3" />
+  <g transform="translate(472, 232) scale(0.5)">
+    <path d="M108 260c0-66 44-110 140-110h24c88 0 132 42 132 104 0 52-34 84-96 84H192c-52 0-84-26-84-78z" fill="#E89B2D" stroke="#C4833E" stroke-width="10" />
+    <path d="M148 194c18-28 50-44 108-44h18c54 0 88 18 104 44H148z" fill="#F4ECE0" />
+    <path d="M126 304h256c-14 24-42 36-86 36H198c-36 0-60-12-72-36z" fill="#266973" />
+    <path d="M132 214c12-16 32-22 64-22h28v68h-98c0-18 2-34 6-46z" fill="#56DFCF" fill-opacity="0.78" stroke="#182130" stroke-width="8" />
+    <rect x="242" y="198" width="52" height="52" rx="12" fill="#56DFCF" fill-opacity="0.65" stroke="#182130" stroke-width="8" />
+    <rect x="308" y="198" width="52" height="52" rx="12" fill="#56DFCF" fill-opacity="0.65" stroke="#182130" stroke-width="8" />
+    <circle cx="192" cy="146" r="18" fill="#C4833E" stroke="#182130" stroke-width="6" />
+    <circle cx="192" cy="146" r="9" fill="#56DFCF" />
+    <rect x="336" y="274" width="76" height="44" rx="20" fill="#266973" stroke="#C4833E" stroke-width="8" />
+    <circle cx="388" cy="296" r="14" fill="#56DFCF" />
+  </g>
+</svg>

@@ -1,0 +1,228 @@
+import { create } from 'zustand';
+import { useSettings, type CameraMode } from './settings';
+import { useProgress } from './progress';
+
+export type Screen =
+  | 'menu'
+  | 'settings'
+  | 'credits'
+  | 'intro'
+  | 'levelSelect'
+  | 'scenarioSelect'
+  | 'exploration';
+
+export interface InputState {
+  move: { x: number; y: number }; // -1..1, y = forward
+  look: { x: number; y: number }; // per-frame look delta (pixels-ish, scaled by touchSensitivity in game)
+  turn: { pitch: number; yaw: number }; // -1..1 continuous pitch/yaw flight stick & I/J/K/L rate
+  altitude: -1 | 0 | 1;
+  boost: boolean;
+}
+
+export interface BusAttitude {
+  pitchDeg: number;
+  yawDeg: number;
+}
+
+export interface BusPosition {
+  region: string | null;
+  mapX: number; // 0..1
+  mapY: number; // 0..1
+  heading: number; // radians, 0 = facing up on the map
+}
+
+/** Outcome of the last teleport (game-side). `unbuiltZone`: parked outside because that interior isn't built yet. */
+export interface TeleportResult {
+  target: string;
+  ok: boolean;
+  zoneId: string;
+  region?: string;
+  unbuiltZone?: string;
+  reason?: string;
+}
+
+export interface ScanResult {
+  anatomyId: string;
+  omniLine: string;
+  lindaLine?: string;
+}
+
+export interface AutopilotState {
+  target: string;
+  label: string;
+  phase: 'flying' | 'arrived' | 'cancelled' | 'unreachable';
+  zonePath: string[];
+  destinationZone: string;
+  reason?: string;
+}
+
+export interface SessionState {
+  screen: Screen;
+  playerName: string;
+  classmateId: string | null;
+  scenarioId: string | null;
+  cameraMode: CameraMode;
+  speed: number; // 0..1
+  busScale: number; // 0..1 (1 = full size)
+  input: InputState;
+  zoneId: string; // 'exterior' or interior zone id
+  busPosition: BusPosition;
+  busAttitude: BusAttitude;
+  activeSystem: string | null;
+  lastScan: ScanResult | null;
+  paused: boolean;
+
+  goTo(screen: Screen): void;
+  setPlayerName(name: string): void;
+  selectClassmate(id: string): void;
+  selectScenario(id: string): void;
+  setCameraMode(mode: CameraMode): void;
+  setSpeed(v: number): void;
+  setBusScale(v: number): void;
+  setInput(partial: Partial<InputState>): void;
+  requestScan(): void;
+  clearScan(): void;
+  teleport(anatomyIdOrZoneId: string): void;
+  startAutopilot(anatomyIdOrZoneId: string): void;
+  cancelAutopilot(): void;
+  resetFreeLook(): void;
+  levelHorizon(): void;
+  setActiveSystem(system: string | null): void;
+  setPaused(paused: boolean): void;
+
+  // ---- game-side (UI may read but should not call) ----
+  /** Increments on every requestScan(); the scanner system reacts to changes. */
+  scanRequest: number;
+  /** Increments each time a scan finds nothing scannable (UI can show "no target"). */
+  scanMisses: number;
+  /** Pending teleport target, consumed by the game. */
+  teleportTarget: string | null;
+  lastTeleport: TeleportResult | null;
+  /** Pending autopilot destination target, consumed by the autopilot system. */
+  autopilotTarget: string | null;
+  /** Live autopilot state reported by the game for HUD status & free-look indicator. */
+  autopilot: AutopilotState | null;
+  /** Increments when the user requests re-centering the unlocked camera during autopilot. */
+  freeLookResetCount: number;
+  /** Increments when the user triggers Level Horizon to upright the Omnibus smoothly. */
+  levelHorizonCount: number;
+  reportTeleport(result: TeleportResult): void;
+  reportAutopilot(state: AutopilotState | null): void;
+  /** Scanner result; null = the beam found no catalogued part (counts a miss, clears lastScan). */
+  reportScan(result: ScanResult | null): void;
+  setZone(zoneId: string): void;
+  setBusPosition(pos: BusPosition): void;
+  setBusAttitude(att: BusAttitude): void;
+  consumeTeleport(): string | null;
+  consumeAutopilotTarget(): string | null;
+}
+
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+const PLAYER_NAME_KEY = 'wanderpaw.playerName';
+
+function loadPlayerName(): string {
+  try {
+    return window.localStorage.getItem(PLAYER_NAME_KEY) ?? '';
+  } catch {
+    return '';
+  }
+}
+
+export const neutralInput: InputState = {
+  move: { x: 0, y: 0 },
+  look: { x: 0, y: 0 },
+  turn: { pitch: 0, yaw: 0 },
+  altitude: 0,
+  boost: false,
+};
+
+export const useSession = create<SessionState>()((set, get) => ({
+  screen: 'menu',
+  playerName: typeof window === 'undefined' ? '' : loadPlayerName(),
+  classmateId: null,
+  scenarioId: null,
+  cameraMode: useSettings.getState().defaultCamera,
+  speed: 0.5,
+  busScale: 1,
+  input: neutralInput,
+  zoneId: 'exterior',
+  busPosition: { region: null, mapX: 0.5, mapY: 0.5, heading: 0 },
+  busAttitude: { pitchDeg: 0, yawDeg: 0 },
+  activeSystem: null,
+  lastScan: null,
+  paused: false,
+  scanRequest: 0,
+  scanMisses: 0,
+  teleportTarget: null,
+  lastTeleport: null,
+  autopilotTarget: null,
+  autopilot: null,
+  freeLookResetCount: 0,
+  levelHorizonCount: 0,
+
+  goTo: (requested) =>
+    set((s) => {
+      // First play: "Play" (menu → levelSelect) runs the intro once (PLAN.md §3).
+      const screen =
+        requested === 'levelSelect' && s.screen === 'menu' && !useProgress.getState().introSeen ? 'intro' : requested;
+      if (screen === 'exploration') {
+        return {
+          screen,
+          zoneId: 'exterior',
+          busScale: 1,
+          lastScan: null,
+          paused: false,
+          input: neutralInput,
+          cameraMode: useSettings.getState().defaultCamera,
+          autopilotTarget: null,
+          autopilot: null,
+        };
+      }
+      return { screen, input: neutralInput, autopilotTarget: null, autopilot: null };
+    }),
+  setPlayerName: (name) => {
+    const playerName = name.trim().slice(0, 24);
+    try {
+      window.localStorage.setItem(PLAYER_NAME_KEY, playerName);
+    } catch {
+      /* ignore */
+    }
+    set({ playerName });
+  },
+  selectClassmate: (classmateId) => set({ classmateId, scenarioId: null }),
+  selectScenario: (scenarioId) => set({ scenarioId }),
+  setCameraMode: (cameraMode) => set({ cameraMode }),
+  setSpeed: (v) => set({ speed: clamp01(v) }),
+  setBusScale: (v) => set({ busScale: clamp01(v) }),
+  setInput: (partial) => set((s) => ({ input: { ...s.input, ...partial } })),
+  requestScan: () => set((s) => ({ scanRequest: s.scanRequest + 1 })),
+  clearScan: () => set({ lastScan: null }),
+  teleport: (target) => set({ teleportTarget: target, autopilotTarget: null, autopilot: null }),
+  startAutopilot: (target) => set({ autopilotTarget: target, teleportTarget: null }),
+  cancelAutopilot: () =>
+    set((s) => ({
+      autopilotTarget: null,
+      autopilot: s.autopilot?.phase === 'flying' ? { ...s.autopilot, phase: 'cancelled' } : null,
+    })),
+  resetFreeLook: () => set((s) => ({ freeLookResetCount: s.freeLookResetCount + 1 })),
+  levelHorizon: () => set((s) => ({ levelHorizonCount: s.levelHorizonCount + 1 })),
+  setActiveSystem: (activeSystem) => set({ activeSystem }),
+  setPaused: (paused) => set({ paused, input: neutralInput }),
+
+  reportScan: (lastScan) => set((s) => (lastScan ? { lastScan } : { lastScan: null, scanMisses: s.scanMisses + 1 })),
+  setZone: (zoneId) => set({ zoneId }),
+  reportTeleport: (lastTeleport) => set({ lastTeleport }),
+  reportAutopilot: (autopilot) => set({ autopilot }),
+  setBusPosition: (busPosition) => set({ busPosition }),
+  setBusAttitude: (busAttitude) => set({ busAttitude }),
+  consumeTeleport: () => {
+    const t = get().teleportTarget;
+    if (t !== null) set({ teleportTarget: null });
+    return t;
+  },
+  consumeAutopilotTarget: () => {
+    const t = get().autopilotTarget;
+    if (t !== null) set({ autopilotTarget: null });
+    return t;
+  },
+}));

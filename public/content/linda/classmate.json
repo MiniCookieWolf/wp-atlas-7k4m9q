@@ -1,0 +1,738 @@
+{
+  "id": "linda",
+  "displayName": "Linda",
+  "species": "Red Fox (Vulpes vulpes)",
+  "personality": "Clever, warm, and teasingly encouraging—a fellow anatomy student happy to volunteer for a guided body tour.",
+  "cardImage": "ui/cards/linda.webp",
+  "scenarios": [
+    {
+      "id": "cafeteria",
+      "title": "Cafeteria",
+      "description": "Linda is eating lunch. Observe active mastication, salivary secretion, and deglutition down the pharynx and esophagus.",
+      "poseModel": "models/linda/exterior.glb",
+      "roomModel": "models/rooms/cafeteria.glb",
+      "ambientAnimation": "chew_cycle",
+      "heartRateBpm": 76,
+      "breathsPerMinute": 15,
+      "busSpawn": {
+        "position": [
+          0,
+          0.95,
+          0.85
+        ],
+        "lookAt": [
+          0,
+          0.9,
+          0.25
+        ]
+      },
+      "entrances": [
+        {
+          "id": "enter_mouth",
+          "to": "mouth",
+          "position": [
+            -0.02,
+            0.9,
+            0.27
+          ],
+          "radius": 0.08,
+          "maxBusScale": 0.35
+        },
+        {
+          "id": "enter_nostrils",
+          "to": "nasal_cavity",
+          "position": [
+            -0.03,
+            0.92,
+            0.29
+          ],
+          "radius": 0.04,
+          "maxBusScale": 0.2
+        }
+      ]
+    },
+    {
+      "id": "couch",
+      "title": "Couch",
+      "description": "Linda is relaxing on the lounge couch. Baseline resting cardiac and respiratory rhythms with calm conversational banter.",
+      "poseModel": "models/linda/exterior.glb",
+      "roomModel": "models/rooms/couch.glb",
+      "ambientAnimation": "idle_breathe",
+      "heartRateBpm": 68,
+      "breathsPerMinute": 13,
+      "busSpawn": {
+        "position": [
+          0,
+          1.0,
+          0.85
+        ],
+        "lookAt": [
+          0,
+          0.95,
+          0
+        ]
+      },
+      "entrances": [
+        {
+          "id": "enter_mouth",
+          "to": "mouth",
+          "position": [
+            0.01,
+            0.98,
+            0.01
+          ],
+          "radius": 0.08,
+          "maxBusScale": 0.35
+        },
+        {
+          "id": "enter_nostrils",
+          "to": "nasal_cavity",
+          "position": [
+            0.01,
+            1.0,
+            0.03
+          ],
+          "radius": 0.04,
+          "maxBusScale": 0.2
+        }
+      ]
+    },
+    {
+      "id": "sleeping",
+      "title": "Bedroom",
+      "description": "Linda is asleep in her bedroom. Parasympathetic dominance lowers heart and respiratory rates; ideal for studying resting and sleep physiology.",
+      "poseModel": "models/linda/exterior.glb",
+      "roomModel": "models/rooms/bedroom.glb",
+      "ambientAnimation": "sleep_breathe",
+      "heartRateBpm": 54,
+      "breathsPerMinute": 10,
+      "busSpawn": {
+        "position": [
+          0.7,
+          0.95,
+          0.85
+        ],
+        "lookAt": [
+          0,
+          0.65,
+          0
+        ]
+      },
+      "entrances": [
+        {
+          "id": "enter_mouth",
+          "to": "mouth",
+          "position": [
+            0.32,
+            0.67,
+            -0.68
+          ],
+          "radius": 0.08,
+          "maxBusScale": 0.35
+        },
+        {
+          "id": "enter_nostrils",
+          "to": "nasal_cavity",
+          "position": [
+            0.34,
+            0.67,
+            -0.69
+          ],
+          "radius": 0.04,
+          "maxBusScale": 0.2
+        }
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "exterior",
+      "title": "Exterior",
+      "model": "models/linda/exterior.glb",
+      "system": "integumentary",
+      "spawn": {
+        "position": [
+          0,
+          0.95,
+          0.85
+        ],
+        "lookAt": [
+          0,
+          0.9,
+          0.25
+        ]
+      },
+      "entrances": [
+        {
+          "id": "enter_mouth",
+          "to": "mouth",
+          "position": [
+            -0.02,
+            0.9,
+            0.27
+          ],
+          "radius": 0.08,
+          "maxBusScale": 0.35
+        },
+        {
+          "id": "enter_nostrils",
+          "to": "nasal_cavity",
+          "position": [
+            -0.03,
+            0.92,
+            0.29
+          ],
+          "radius": 0.04,
+          "maxBusScale": 0.2
+        }
+      ],
+      "minimapRegion": "head"
+    },
+    {
+      "id": "mouth",
+      "title": "Oral Cavity",
+      "model": "models/linda/zones/mouth.glb",
+      "system": "digestive",
+      "spawn": {
+        "position": [
+          0.0,
+          0.1,
+          1.8
+        ],
+        "lookAt": [
+          0.0,
+          0.0,
+          -1.5
+        ]
+      },
+      "entrances": [
+        {
+          "id": "mouth_to_exterior",
+          "to": "exterior",
+          "position": [
+            0,
+            0.1,
+            2.5
+          ],
+          "radius": 0.45
+        },
+        {
+          "id": "mouth_to_pharynx",
+          "to": "pharynx",
+          "position": [
+            0,
+            0.05,
+            -2.4
+          ],
+          "radius": 0.5,
+          "maxBusScale": 0.3
+        }
+      ],
+      "minimapRegion": "head",
+      "unitScale": 0.016
+    },
+    {
+      "id": "pharynx",
+      "title": "Pharynx",
+      "model": "models/linda/zones/pharynx.glb",
+      "system": "digestive",
+      "spawn": {
+        "position": [
+          0.0,
+          1.2,
+          0.9
+        ],
+        "lookAt": [
+          0.0,
+          -0.4,
+          -0.2
+        ]
+      },
+      "entrances": [
+        {
+          "id": "pharynx_to_mouth",
+          "to": "mouth",
+          "position": [
+            0.0,
+            1.35,
+            1.4
+          ],
+          "radius": 0.45
+        },
+        {
+          "id": "pharynx_to_nasal",
+          "to": "nasal_cavity",
+          "position": [
+            0.0,
+            2.1,
+            0.6
+          ],
+          "radius": 0.4,
+          "maxBusScale": 0.25
+        },
+        {
+          "id": "pharynx_to_esophagus",
+          "to": "esophagus",
+          "position": [
+            0.0,
+            -1.9,
+            -0.45
+          ],
+          "radius": 0.4,
+          "maxBusScale": 0.25
+        },
+        {
+          "id": "pharynx_to_trachea",
+          "to": "trachea",
+          "position": [
+            0.0,
+            -1.7,
+            0.45
+          ],
+          "radius": 0.32,
+          "maxBusScale": 0.22
+        }
+      ],
+      "minimapRegion": "neck",
+      "unitScale": 0.016
+    },
+    {
+      "id": "esophagus",
+      "title": "Esophagus",
+      "model": "models/linda/zones/esophagus.glb",
+      "system": "digestive",
+      "spawn": {
+        "position": [
+          -0.106,
+          0.908,
+          0.735
+        ],
+        "lookAt": [
+          -0.078,
+          -2.6,
+          1.198
+        ]
+      },
+      "entrances": [
+        {
+          "id": "esophagus_to_pharynx",
+          "to": "pharynx",
+          "position": [
+            0.046,
+            3.054,
+            -0.238
+          ],
+          "radius": 0.4
+        },
+        {
+          "id": "esophagus_to_stomach",
+          "to": "stomach",
+          "position": [
+            -0.905,
+            -9.187,
+            -1.631
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.25
+        }
+      ],
+      "minimapRegion": "thorax",
+      "unitScale": 0.02
+    },
+    {
+      "id": "stomach",
+      "title": "Stomach",
+      "model": "models/linda/zones/stomach.glb",
+      "system": "digestive",
+      "spawn": {
+        "position": [
+          -0.626,
+          0.76,
+          -0.548
+        ],
+        "lookAt": [
+          -0.89,
+          -0.25,
+          -1.422
+        ]
+      },
+      "entrances": [
+        {
+          "id": "stomach_to_esophagus",
+          "to": "esophagus",
+          "position": [
+            -0.145,
+            1.914,
+            0.367
+          ],
+          "radius": 0.4
+        },
+        {
+          "id": "stomach_to_small_intestine",
+          "to": "small_intestine",
+          "position": [
+            1.145,
+            -0.74,
+            -1.139
+          ],
+          "radius": 0.4,
+          "maxBusScale": 0.22
+        }
+      ],
+      "minimapRegion": "abdomen",
+      "unitScale": 0.02
+    },
+    {
+      "id": "small_intestine",
+      "title": "Small Intestine",
+      "model": "models/linda/zones/small_intestine.glb",
+      "system": "digestive",
+      "spawn": {
+        "position": [
+          0.286,
+          1.872,
+          0.178
+        ],
+        "lookAt": [
+          1.364,
+          0.615,
+          -0.009
+        ]
+      },
+      "entrances": [
+        {
+          "id": "small_intestine_to_stomach",
+          "to": "stomach",
+          "position": [
+            -1.805,
+            1.794,
+            0.406
+          ],
+          "radius": 0.3
+        },
+        {
+          "id": "small_intestine_to_hepatobiliary",
+          "to": "hepatobiliary",
+          "position": [
+            0.077,
+            -0.047,
+            -0.779
+          ],
+          "radius": 0.18,
+          "maxBusScale": 0.14
+        },
+        {
+          "id": "small_intestine_to_large_intestine",
+          "to": "large_intestine",
+          "position": [
+            1.7,
+            -2.905,
+            4.187
+          ],
+          "radius": 0.32,
+          "maxBusScale": 0.22
+        }
+      ],
+      "minimapRegion": "abdomen",
+      "unitScale": 0.02
+    },
+    {
+      "id": "large_intestine",
+      "title": "Large Intestine",
+      "model": "models/linda/zones/large_intestine.glb",
+      "system": "digestive",
+      "spawn": {
+        "position": [
+          1.6,
+          -0.549,
+          0.048
+        ],
+        "lookAt": [
+          1.644,
+          1.549,
+          0.149
+        ]
+      },
+      "entrances": [
+        {
+          "id": "large_intestine_to_small_intestine",
+          "to": "small_intestine",
+          "position": [
+            -0.361,
+            -1.464,
+            0.397
+          ],
+          "radius": 0.32
+        }
+      ],
+      "minimapRegion": "abdomen",
+      "unitScale": 0.02
+    },
+    {
+      "id": "hepatobiliary",
+      "title": "Liver, Gallbladder & Pancreas",
+      "model": "models/linda/zones/hepatobiliary.glb",
+      "system": "digestive",
+      "spawn": {
+        "position": [
+          0.3,
+          2.0,
+          2.4
+        ],
+        "lookAt": [
+          -1.6,
+          4.475,
+          0.3
+        ]
+      },
+      "entrances": [
+        {
+          "id": "hepatobiliary_to_small_intestine",
+          "to": "small_intestine",
+          "position": [
+            0.298,
+            -4.1,
+            0.902
+          ],
+          "radius": 0.25
+        }
+      ],
+      "minimapRegion": "abdomen",
+      "unitScale": 0.012
+    },
+    {
+      "id": "nasal_cavity",
+      "title": "Nasal Cavity",
+      "model": "models/linda/zones/nasal_cavity.glb",
+      "system": "respiratory",
+      "spawn": {
+        "position": [
+          0,
+          0.05,
+          1.5
+        ],
+        "lookAt": [
+          0,
+          0,
+          -1.5
+        ]
+      },
+      "entrances": [
+        {
+          "id": "nasal_to_exterior",
+          "to": "exterior",
+          "position": [
+            0,
+            0.05,
+            2.2
+          ],
+          "radius": 0.35
+        },
+        {
+          "id": "nasal_to_pharynx",
+          "to": "pharynx",
+          "position": [
+            0,
+            -0.1,
+            -2.0
+          ],
+          "radius": 0.4
+        }
+      ],
+      "minimapRegion": "head"
+    },
+    {
+      "id": "trachea",
+      "title": "Trachea & Bronchi",
+      "model": "models/linda/zones/trachea.glb",
+      "system": "respiratory",
+      "spawn": {
+        "position": [
+          0,
+          2.2,
+          0
+        ],
+        "lookAt": [
+          0,
+          -1.0,
+          0
+        ]
+      },
+      "entrances": [
+        {
+          "id": "trachea_to_pharynx",
+          "to": "pharynx",
+          "position": [
+            0,
+            2.8,
+            0
+          ],
+          "radius": 0.35
+        },
+        {
+          "id": "trachea_to_lungs",
+          "to": "lungs",
+          "position": [
+            0,
+            -2.5,
+            0
+          ],
+          "radius": 0.4,
+          "maxBusScale": 0.2
+        }
+      ],
+      "minimapRegion": "thorax"
+    },
+    {
+      "id": "lungs",
+      "title": "Lungs & Alveoli",
+      "model": "models/linda/zones/lungs.glb",
+      "system": "respiratory",
+      "spawn": {
+        "position": [
+          0,
+          1.1,
+          0.8
+        ],
+        "lookAt": [
+          0,
+          0,
+          -0.4
+        ]
+      },
+      "entrances": [
+        {
+          "id": "lungs_to_trachea",
+          "to": "trachea",
+          "position": [
+            0,
+            1.8,
+            0
+          ],
+          "radius": 0.4
+        }
+      ],
+      "minimapRegion": "thorax"
+    },
+    {
+      "id": "heart",
+      "title": "Heart",
+      "model": "models/linda/zones/heart.glb",
+      "system": "circulatory",
+      "spawn": {
+        "position": [
+          0,
+          0.8,
+          0.8
+        ],
+        "lookAt": [
+          0,
+          0,
+          0
+        ]
+      },
+      "minimapRegion": "thorax"
+    },
+    {
+      "id": "brain",
+      "title": "Brain & Cranial Cavity",
+      "model": "models/linda/zones/brain.glb",
+      "system": "nervous",
+      "spawn": {
+        "position": [
+          0,
+          0.3,
+          1.4
+        ],
+        "lookAt": [
+          0,
+          0,
+          0
+        ]
+      },
+      "minimapRegion": "head"
+    },
+    {
+      "id": "reproductive_tract",
+      "title": "Reproductive Tract (Oocyte Route)",
+      "model": "models/linda/zones/reproductive_tract.glb",
+      "system": "reproductive",
+      "unitScale": 0.01,
+      "spawn": {
+        "position": [
+          8.467,
+          -0.421,
+          -0.962
+        ],
+        "lookAt": [
+          9.2,
+          1.5,
+          -1.5
+        ]
+      },
+      "entrances": [],
+      "minimapRegion": "pelvis"
+    }
+  ],
+  "minimap": {
+    "image": "content/linda/minimap.svg",
+    "regions": [
+      {
+        "id": "head",
+        "label": "Head & Oral Cavity",
+        "center": [
+          0.5,
+          0.14
+        ]
+      },
+      {
+        "id": "neck",
+        "label": "Neck & Pharynx",
+        "center": [
+          0.5,
+          0.25
+        ]
+      },
+      {
+        "id": "thorax",
+        "label": "Thorax",
+        "center": [
+          0.5,
+          0.38
+        ]
+      },
+      {
+        "id": "abdomen",
+        "label": "Abdomen",
+        "center": [
+          0.5,
+          0.52
+        ]
+      },
+      {
+        "id": "pelvis",
+        "label": "Pelvis",
+        "center": [
+          0.5,
+          0.64
+        ]
+      },
+      {
+        "id": "limbs",
+        "label": "Limbs",
+        "center": [
+          0.35,
+          0.8
+        ]
+      },
+      {
+        "id": "tail",
+        "label": "Tail",
+        "center": [
+          0.78,
+          0.68
+        ]
+      }
+    ]
+  }
+}

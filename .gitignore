@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dev-dist/
+.env.local
+.env*.local
+*.blend
+*.blend1
+assets-src/**/*.fbx
+assets-src/export/
+assets-src/reference/
+assets-src/rooms/downloads/
+assets-src/models/linda/previews/
+docs/qa/pass*/
+test-results/
+playwright-report/
+

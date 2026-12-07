@@ -1,0 +1,237 @@
+// C3.1 Zone graph + seamless transitions (PLAN.md §4.2). Pure logic; the scene side is useZoneTransitions/ZoneScene.
+//
+// Each interior zone is its own level in its own coordinates, authored magnified (`unitScale` real metres per zone
+// unit). Flying into an entrance sphere starts a short "whoosh"; at its peak the zones swap and the bus comes out of
+// the matching entrance on the other side (the shared tunnel stretch), keeping its speed in bus lengths per second.
+import * as THREE from 'three';
+import { exteriorEntrances, type ClassmateConfig, type ScenarioId, type Vec3, type ZoneEntrance } from '../../data/types';
+
+/** Real metres per zone unit when a zone doesn't say (mouth: ~5 units ≈ 8 cm of Linda). */
+export const DEFAULT_ZONE_UNIT = 0.016;
+/** Whoosh ramp up to the swap, and back down after it (s). Together under the 0.5 s budget. */
+export const WHOOSH_OUT = 0.2;
+export const WHOOSH_IN = 0.25;
+/** Re-arm an arrival entrance once the bus is this many radii away from it. */
+const REARM = 1.2;
+/** Disarmed entrance still fires if the bus heads back out through its centre (exterior / default). */
+const BACK_OUT = 0.2;
+/** Wider capture factor inside interior zones so flying near open sleeve walls never slips past the portal. */
+export const INTERIOR_CAPTURE_SCALE = 1.45;
+
+const tmpSegAB = new THREE.Vector3();
+const tmpSegAP = new THREE.Vector3();
+const tmpProj = new THREE.Vector3();
+const tmpPortal = new THREE.Vector3();
+const tmpOut = new THREE.Vector3();
+const tmpBox = new THREE.Box3();
+
+/** Closest distance from `point` to the finite line segment `[a, b]`. */
+export function distanceToSegment(point: THREE.Vector3, a: THREE.Vector3, b: THREE.Vector3): number {
+  tmpSegAB.subVectors(b, a);
+  const lenSq = tmpSegAB.lengthSq();
+  if (lenSq < 1e-10) return point.distanceTo(b);
+  tmpSegAP.subVectors(point, a);
+  const t = THREE.MathUtils.clamp(tmpSegAP.dot(tmpSegAB) / lenSq, 0, 1);
+  tmpProj.copy(a).addScaledVector(tmpSegAB, t);
+  return point.distanceTo(tmpProj);
+}
+
+export interface FindEntranceOptions {
+  /** Previous frame bus position for swept-segment portal detection (stops high-speed tunneling). */
+  prevPos?: THREE.Vector3 | null;
+  /** True inside interior zones so sleeve walls capture reliably and reverse-outs don't slip past. */
+  isInterior?: boolean;
+  /** Interior zone spawn position, used to detect crossing outward past a disarmed portal plane. */
+  zoneSpawn?: Vec3 | null;
+}
+
+export interface FindEntranceResult {
+  hit: ZoneEntrance | null;
+  disarmed: string | null;
+  tooBig: ZoneEntrance | null;
+}
+
+export function zoneUnit(config: ClassmateConfig | null, zoneId: string): number {
+  if (zoneId === 'exterior') return 1;
+  return config?.zones.find((z) => z.id === zoneId)?.unitScale ?? DEFAULT_ZONE_UNIT;
+}
+
+/** Entrances of a zone; the exterior's depend on the scenario pose. */
+export function entrancesOf(config: ClassmateConfig | null, scenarioId: ScenarioId, zoneId: string): ZoneEntrance[] {
+  if (!config) return [];
+  if (zoneId === 'exterior') return exteriorEntrances(config, scenarioId);
+  return config.zones.find((z) => z.id === zoneId)?.entrances ?? [];
+}
+
+/** Interior zones to keep in memory: the current one plus every zone one entrance away (never two steps). */
+export function keepLoaded(config: ClassmateConfig | null, scenarioId: ScenarioId, zoneId: string): Set<string> {
+  const keep = new Set<string>();
+  if (zoneId !== 'exterior') keep.add(zoneId);
+  for (const e of entrancesOf(config, scenarioId, zoneId)) if (e.to !== 'exterior') keep.add(e.to);
+  return keep;
+}
+
+/**
+ * The entrance the bus crossed into, if it is small enough to use it. `disarmed` (the entrance the bus just came out
+ * of) is ignored until the bus has left it; also reports `tooBig` when the bus hits an entrance oversized.
+ */
+export function findEntrance(
+  pos: THREE.Vector3,
+  busScale: number,
+  list: ZoneEntrance[],
+  disarmed: string | null,
+  opts?: FindEntranceOptions,
+): FindEntranceResult {
+  const isInterior = Boolean(opts?.isInterior);
+  const captureScale = isInterior ? INTERIOR_CAPTURE_SCALE : 1;
+  let still = disarmed;
+  let hit: ZoneEntrance | null = null;
+  let tooBig: ZoneEntrance | null = null;
+
+  for (const e of list) {
+    tmpPortal.set(e.position[0], e.position[1], e.position[2]);
+    const endDist = pos.distanceTo(tmpPortal);
+    const segDist = opts?.prevPos ? distanceToSegment(tmpPortal, opts.prevPos, pos) : endDist;
+    const captureRadius = e.radius * captureScale;
+    const fits = busScale <= (e.maxBusScale ?? 1);
+
+    if (e.id === disarmed) {
+      if (endDist > captureRadius * REARM) {
+        still = null;
+      } else {
+        const backOutRadius = isInterior ? e.radius * 0.45 : e.radius * BACK_OUT;
+        let crossedOut = segDist <= backOutRadius;
+        if (!crossedOut && isInterior && opts?.zoneSpawn) {
+          tmpOut.set(
+            e.position[0] - opts.zoneSpawn[0],
+            e.position[1] - opts.zoneSpawn[1],
+            e.position[2] - opts.zoneSpawn[2],
+          );
+          if (tmpOut.lengthSq() > 1e-8) {
+            tmpOut.normalize();
+            const pastPlane =
+              (pos.x - e.position[0]) * tmpOut.x +
+              (pos.y - e.position[1]) * tmpOut.y +
+              (pos.z - e.position[2]) * tmpOut.z;
+            if (pastPlane >= 0 && segDist <= captureRadius * 1.15) {
+              crossedOut = true;
+            }
+          }
+        }
+        if (crossedOut) {
+          if (fits && !hit) {
+            hit = e;
+            still = null;
+          } else if (!fits && !tooBig) {
+            tooBig = e;
+          }
+        }
+      }
+      continue;
+    }
+
+    if (segDist <= captureRadius) {
+      if (fits) {
+        if (!hit) hit = e;
+      } else if (!tooBig) {
+        tooBig = e;
+      }
+    }
+  }
+  return { hit, disarmed: still, tooBig };
+}
+
+/**
+ * Interior OOB guard: if `pos` leaves the tight organ `meshBox` (+0.15 margin), check if it slipped past an
+ * open portal sleeve (`kind: 'portal'`) so we can still transition cleanly, or escaped elsewhere (`kind: 'oob'`).
+ */
+export function checkInteriorBounds(
+  pos: THREE.Vector3,
+  meshBox: THREE.Box3,
+  entrances: ZoneEntrance[],
+): { kind: 'inside' } | { kind: 'portal'; entrance: ZoneEntrance } | { kind: 'oob' } {
+  if (meshBox.isEmpty()) return { kind: 'inside' };
+  tmpBox.copy(meshBox).expandByScalar(0.15);
+  if (tmpBox.containsPoint(pos)) return { kind: 'inside' };
+
+  let best: ZoneEntrance | null = null;
+  let bestDist = Infinity;
+  for (const e of entrances) {
+    tmpPortal.set(e.position[0], e.position[1], e.position[2]);
+    const d = pos.distanceTo(tmpPortal);
+    if (d <= Math.max(e.radius * 3.0, 1.2) && d < bestDist) {
+      bestDist = d;
+      best = e;
+    }
+  }
+  if (best) return { kind: 'portal', entrance: best };
+  return { kind: 'oob' };
+}
+
+/**
+ * Where the bus comes out after moving from zone `from` into zone `to`: just inside the entrance of `to` that leads
+ * back to `from`, heading into the zone (toward its spawn). Falls back to the spawn itself.
+ */
+export function arrival(
+  config: ClassmateConfig | null,
+  scenarioId: ScenarioId,
+  from: string,
+  to: string,
+  spawnOf: (zoneId: string) => { position: Vec3; lookAt?: Vec3 },
+): { position: Vec3; lookAt: Vec3; entranceId: string | null } {
+  const spawn = spawnOf(to);
+  const back = entrancesOf(config, scenarioId, to).find((e) => e.to === from);
+  if (!back) {
+    const p = new THREE.Vector3(...spawn.position);
+    const look = spawn.lookAt ? new THREE.Vector3(...spawn.lookAt) : p.clone().add(new THREE.Vector3(0, 0, -1));
+    return { position: p.toArray() as Vec3, lookAt: look.toArray() as Vec3, entranceId: null };
+  }
+  const at = new THREE.Vector3(...back.position);
+  const dir = new THREE.Vector3(...spawn.position).sub(at);
+  if (dir.lengthSq() < 1e-9) dir.set(0, 0, -1);
+  dir.normalize();
+  const position = at.clone().addScaledVector(dir, back.radius * 0.5);
+  return {
+    position: position.toArray() as Vec3,
+    lookAt: position.clone().add(dir).toArray() as Vec3,
+    entranceId: back.id,
+  };
+}
+
+export type TransitionPhase = 'idle' | 'out' | 'hold' | 'in';
+export interface TransitionState {
+  phase: TransitionPhase;
+  t: number;
+  target: string | null;
+}
+export const IDLE: TransitionState = { phase: 'idle', t: 0, target: null };
+
+/**
+ * Advance the transition by `dt`. `hit` = entrance the bus is in this frame (idle only). `ready(zone)` = that zone's
+ * scene can be shown now. Returns the new state, the whoosh strength 0..1 and, on the swap frame, the zone to switch to.
+ * Slow device: if the target isn't ready at the whoosh peak, stay in `hold` (bus held in the tunnel) until it is.
+ */
+export function stepTransition(
+  s: TransitionState,
+  dt: number,
+  hit: ZoneEntrance | null,
+  ready: (zoneId: string) => boolean,
+): { state: TransitionState; whoosh: number; swap?: string } {
+  switch (s.phase) {
+    case 'idle':
+      return hit ? { state: { phase: 'out', t: 0, target: hit.to }, whoosh: 0 } : { state: s, whoosh: 0 };
+    case 'out':
+    case 'hold': {
+      const t = s.t + dt;
+      if (s.phase === 'out' && t < WHOOSH_OUT) return { state: { ...s, t }, whoosh: t / WHOOSH_OUT };
+      if (s.target !== null && ready(s.target))
+        return { state: { phase: 'in', t: 0, target: null }, whoosh: 1, swap: s.target };
+      return { state: { ...s, phase: 'hold', t }, whoosh: 1 };
+    }
+    case 'in': {
+      const t = s.t + dt;
+      if (t >= WHOOSH_IN) return { state: IDLE, whoosh: 0 };
+      return { state: { ...s, t }, whoosh: 1 - t / WHOOSH_IN };
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# Wanderpaw Omnibus: Agent Instructions
+
+This project is built by two AI agents, **Claude** and **Gemini**, working for the user.
+
+1. Read **[PLAN.md](PLAN.md)** before doing anything. It is the source of truth (design, tech stack, contracts, roadmap, collaboration rules).
+2. Read the latest entries in **[docs/HANDOFF.md](docs/HANDOFF.md)** to see what the other agent did last.
+3. Claim a task in PLAN.md §9 (`[~]` + your tag) before editing files.
+4. When you finish, mark the task `[x]` and add a HANDOFF.md entry (format in PLAN.md §11.3).
+5. Decisions listed in PLAN.md §10 belong to the user. Ask; don't decide.
+6. Hard content rule: educational and non-sexual. Original IP only ("Wanderpaw Omnibus", never "Magic School Bus").

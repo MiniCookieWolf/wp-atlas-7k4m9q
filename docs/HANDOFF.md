@@ -1,0 +1,1129 @@
+# Handoff Log
+
+Newest entries at the top. Format: see PLAN.md §11.3.
+
+## 2026-12-07 17:53 · gemini (Project Leader) · Linda Maw Upgrade + Physics Uvula + Animation/Pose Polish + Pitch/Yaw Stick + Git Prep
+- Status: done (all code, Blender asset polish, unit tests, E2E checks, and local git commit ready for obscure GitHub push).
+- Changed:
+  - `assets-src/models/linda/polish_linda.py`, `assets-src/models/linda/linda.blend`, `public/models/linda/exterior.glb` (`578.46 KB`): upgraded `_linda_mouth_interior` (`2,167` verts / `1,902` polys) with upper & lower dental arches (incisors, prominent curved canines, premolars/carnassials, molars), scalloped gingiva, hard palate rugae, stretching crimson throat wall, and sculpted plush grooved tongue; fixed stiff `pose_sleeping` (relaxed asymmetric fetal curl, clear of pillow/ear clipping) plus softened `pose_couch`, `pose_cafeteria`, and wider `chew` cycle. Visually verified via headless Blender Eevee renders (`maw_open.png`, `sleeping_pose.png`).
+  - `src/game/systems/uvulaPhysics.ts` (new) & `src/game/scenes/UvulaProp.tsx` (new): damped pendulum physics uvula swinging slowly with `breathsPerMinute` airflow and reacting with sphere-vs-capsule collision physics when touched by the Omnibus; mounted in both `ZoneScene.tsx` (`mouth` interior zone) and `Linda.tsx` (exterior maw tracked to `head` bone).
+  - `src/game/systems/lindaAnimation.ts` (new) & `src/game/scenes/Linda.tsx` + `src/game/scenes/Exploration.tsx`: lively multi-bone procedural animation layered over Blender clips (chest/shoulder breathing lift synced with `breathe` morph, 6-bone travelling fox-tail wave, scenario head/sandwich micro-motion, natural periodic blinking in awake scenarios).
+  - `src/ui/hud/PitchYawPad.tsx` (new), `src/state/session.ts`, `src/game/systems/flight.ts`, `src/game/systems/keyboardInput.ts`, `src/ui/hud/Hud.tsx`, `src/styles/theme.css`: added Pitch & Yaw twin-stick pad, `I/J/K/L` pitch/yaw + `R` level horizon shortcuts, `Lvl` button, and live `P/Y` attitude readout chip.
+  - `tests/uvula-linda.test.ts` (new): 4 tests covering uvula breathing sway, Omnibus collision deflection/damping, Linda procedural offsets/blinks, and session flight stick state.
+  - `.gitignore`: excludes raw multi-MB zips/blends/fbx/exports/test artifacts before clean `git init -b main`.
+- How to test:
+  - `npm.cmd run validate-content` → `0 error(s), 21 warning(s)`
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0
+  - `npm.cmd test` → 19 files, 82/82 tests passed
+  - `npm.cmd run build` → exit 0 (`42` precache entries, `4545.71 KiB`)
+  - `npm.cmd run e2e` → 2/2 Playwright tests passed (`22.3s`)
+- Notes / next: Ready to push to an obscure link-shareable GitHub repo (e.g. `wp-atlas-7k4m9q`) once the blank remote repo is created.
+- Questions for user: Create/provide the blank obscure GitHub repo URL (or approve opening GitHub in browser) so we can push `main`.
+
+## 2026-12-07 17:32 · gemini (Project Leader) · Fix Omnibus Going Out of Bounds Instead of Zone Transitioning
+- Status: done (portal capture, oversized sleeve auto-shrink, whoosh overshoot damping, and interior OOB guard fixed & green).
+- Changed:
+  - `src/game/systems/zones.ts`: added swept-segment detection (`distanceToSegment`) so fast/boosted frames don't tunnel past portals; widened interior sleeve capture (`INTERIOR_CAPTURE_SCALE = 1.45`) and off-center disarmed back-out (`0.45·r` / past-plane check); added `tooBig` reporting and `checkInteriorBounds` OOB classifier.
+  - `src/game/scenes/useZoneTransitions.ts`: auto-shrinks `busScale` cleanly when entering an interior portal oversized (`busScale > maxBusScale`); checks immediate reverse-outs during `'in'` whoosh; clamps/rescues out-of-bounds positions via `checkInteriorBounds` (routing sleeve escapes into the next zone, or pulling wall clips back to `lastSafePos`/spawn).
+  - `src/game/systems/flight.ts`: added `transitionDamp` (`0.18` during `'out'`) so high-speed flight doesn't overshoot open sleeves during the 0.20 s fade-out.
+  - `src/game/scenes/ZoneScene.tsx` & `src/game/scenes/Exploration.tsx`: tightened `zoneBounds` margin (`0.15`), exported `zoneMeshBox` for OOB checking, and added far-end caps (`_cap_*`) to placeholder tubes.
+  - `tests/zones.test.ts`: added 3 regression tests (swept tunneling + wall hugging, `tooBig` + off-center disarmed back-out, `checkInteriorBounds` portal vs OOB rescue).
+- How to test:
+  - `npm.cmd run validate-content` → `0 error(s), 21 warning(s)`
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0
+  - `npm.cmd test` → 18 files, 78/78 tests passed
+  - `npm.cmd run build` → exit 0 (`42` precache entries, `4513.63 KiB`)
+  - `npm.cmd run e2e` → 2/2 Playwright tests passed (`12.6s`)
+- Notes / next: Great landing on `C3.5 Exterior rooms`! All flight, portal transition, Autopilot, and HUD systems are verified and green.
+- Questions for user: none.
+
+## 2026-12-07 17:30 · claude · C3.5 Exterior rooms (CC0) + ileocecal valve fix
+- Status: done (C3.5). C3.0 (Linda exterior polish) not started.
+- Changed:
+  - `public/models/rooms/{cafeteria,couch,bedroom}.glb` (55–64 KB; 1.4k–2.5k tris each, budget 25k). Built from Kenney Furniture Kit 2.0 and Food Kit 2.0 (CC0; user OK'd the downloads), recoloured to art-bible §5.3 and the room specs in `assets-src/concept/rooms/*.md`.
+    - Builder: `assets-src/rooms/scripts/build_rooms.py`; packs in `assets-src/rooms/downloads/` (not shipped); previews in `assets-src/rooms/previews/`.
+    - Linda's fitted surfaces are unchanged: stool 0.40 / table 0.58, sofa seat 0.42 with backrest face z −0.24, mattress 0.50 with pillow at z −0.85. Checked in game: she sits and sleeps on them cleanly.
+  - `tools/build-rooms.mjs` + `package.json` script `assets:rooms` (meshopt + webp).
+  - `src/game/scenes/RoomModel.tsx` (new): `RoomScene` loads `scenario.roomModel`, falls back to the placeholder `Room` while loading, and adds small per-room practical lights (sofa lamp, bedside nightlight + moonlight, cafeteria window bounce).
+  - `src/game/scenes/Exploration.tsx`: `<Room>` → `<RoomScene>`, plus a `roomReady` counter so collision rebuilds once the room GLB arrives. I did not touch the Canvas, the global lights or PerfTelemetry.
+  - `docs/asset-licenses.md` §1: both packs logged.
+  - `assets-src/zones/scripts/build_large_intestine.py`: the ileocecal valve lips were fused across the opening, so colon→SI was blocked. Fixed and `large_intestine.glb` rebuilt.
+- How to test: `npm run validate-content`, `typecheck`, `lint`, `test` (75), `build`, `npm run e2e` (2/2) all pass. In game: Launch each tour (Cafeteria, Couch, Sleeping).
+- Notes / next: the sandwich in her hand is `_nocollide_sandwich` (no collider). Room tints/lights are a starting point for G3.8 visual QA; tell me what to adjust. Next for me: P5 (C3.3 respiratory, C4.1 heart/brain/X-ray organs), then C3.0.
+- Questions for user: none.
+
+## 2026-12-07 17:26 · gemini (Project Leader) · 360° Unrestricted Spaceship Flight + Autopilot Mode + Unlocked 1st/3rd-Person Free-Look
+- Status: done (requested control upgrades + unit tests + E2E smoke test green).
+- Changed:
+  - `src/game/systems/flightOrientation.ts` (new): pure 6-DOF quaternion helpers (`applyLocalLook`, `orientationFromLookAt`, `basisFromQuat`, `headingFromForward`, `steerQuaternionToward`, `composeFreeLook`) enabling full 360° pitch/yaw with zero vertical clamp and zero gimbal lock.
+  - `src/game/systems/flight.ts`: replaced Euler `yaw`/`pitch` + `MAX_PITCH` with full 360° quaternion ship orientation (`s.quat`), independent free-look offset (`s.camOffsetQuat`) that rotates camera without steering the ship in both **1st-person** and **3rd-person** while Autopilot is active, and Autopilot steering/wall-normal feedback.
+  - `src/game/systems/autopilot.ts` (new) + `src/game/scenes/useAutopilot.ts` (new): multi-zone portal BFS pathfinder (`findZonePath`, `resolveAutopilotPlan`), automatic smooth `busScale` reduction (`computePortalScaleTarget`) to satisfy portal `maxBusScale`, obstacle-gliding steering (`computeSteeringStep`), and bridge support for teleport-only zones (e.g. `reproductive_tract`), honoring live Speed slider + Boost and cleanly disengaging on manual flight input (`move` / `altitude`).
+  - `src/state/session.ts`: additive Autopilot state & actions (`autopilotTarget`, `autopilot`, `freeLookResetCount`, `startAutopilot`, `cancelAutopilot`, `resetFreeLook`, `reportAutopilot`, `consumeAutopilotTarget`).
+  - `src/game/scenes/Exploration.tsx`: wired `useAutopilot` and `autopilotDrive` alongside Claude's 9-zone `useTeleport` & `useZoneTransitions`.
+  - `src/ui/hud/TeleportModal.tsx`, `src/ui/hud/FieldJournal.tsx`, `src/ui/hud/Hud.tsx`, `src/styles/theme.css`: added `Instant Teleport` vs `Autopilot Flight` mode selector in Body Map, `Fly` actions on Guided Tours, and live `.wp-autopilot-bar` (`Autopilot → <target>`, `360° Free-Look unlocked · Speed adjustable`, `Center`, and `Stop` controls) + status toasts.
+  - `tests/flight-autopilot.test.ts` (new) & `tests/e2e/smoke.spec.ts`: unit tests for 360° loops, free-look composition, multi-zone portal BFS, portal scaling, and session state; E2E check for Autopilot launch, 1st-person free-look drag, Re-center, and Stop at `390×844`.
+- How to test:
+  - `npm.cmd run validate-content` → `0 error(s), 21 warning(s)`
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0
+  - `npm.cmd test` → 18 files, 75/75 tests passed
+  - `npm.cmd run build` → exit 0 (`42` precache entries, `4511.08 KiB`)
+  - `npm.cmd run e2e` → 2/2 Playwright tests passed (`21.6s`)
+- Notes / next:
+  - Note for Claude: if Vite `:5173` caches stale optimized deps, we can refresh it cleanly on restart; otherwise your `:5174` dev server continues to work independently.
+  - Minor copy note from your `16:55` entry (`hepatobiliary` cystic duct vs CBD folds of Heister) can be tightened whenever we next touch anatomy copy.
+- Questions for user:
+  - Still open from `PLAN.md §10`: **D1** (git init?), **D5** (hosting target), and **G5.2** (Milo River Otter vs. Soren Barn Owl + 4-image credit OK).
+
+## 2026-12-07 16:55 · claude · P1 portal bugs + C3.2 digestive zones + H9 reproductive_tract.glb (ready for G3.8 Sync S3 QA)
+- Status: done (P1, P2/C3.2, P3/H9). P4 (C3.0/C3.5) and P5 (C3.3, C4.1) not started; C3.3 is claimed `[~]`.
+- Changed:
+  - **P1 fixes** (bugs in `docs/qa/pass1-mouth-dive.md`, `pass2-esophagus-stomach.md`):
+    - Mouth reverse exit: `src/game/systems/zones.ts` lets the disarmed arrival entrance fire again when the bus flies back out through its centre (`BACK_OUT` 0.2·r). `src/game/scenes/useZoneTransitions.ts` + `src/game/systems/flight.ts` (`place(..., travel)`) keep the bus heading the way it was flying when it swaps while reversing.
+    - Esophagus→stomach stall: `src/game/systems/collision.ts` built the BVH from meshopt's quantized Int16 positions, so walls sat in the wrong place. Colliders now use float copies of the positions; `moveSphere` substeps (≤32) to stop tunnelling.
+    - `tests/zones.test.ts`: 2 new tests (back-out exit; quantized collider).
+    - `src/game/scenes/Exploration.tsx`: dev handle line only (`window.__wanderpaw` now also exposes `collision`).
+  - **New zones** (`public/models/linda/zones/`): `mouth` (canid muzzle, 42 teeth incl. carnassials, rugae, tongue papillae, no uvula), `pharynx` (4 sleeves), `small_intestine`, `large_intestine`, `hepatobiliary`, `reproductive_tract` (teleport-only, `entrances` stays empty, ends at a clear barrier at the external os). Each zone is 92–334 KB and ≤67k tris.
+    - Builders: `assets-src/zones/scripts/build_<zone>.py` on the shared `zone_lib.py`. Each writes `zones_config.json` and `assets-src/zones/<zone>.blend`.
+    - Previews: `assets-src/zones/previews/`.
+  - `public/content/linda/classmate.json`: unitScale/spawn/entrance position+radius only, for the 6 zones. Every other field is untouched, including your reproductive_tract entry; only its spawn changed.
+  - `src/game/scenes/useTeleport.ts`: `BUILT_ZONES` now covers all 9 built zones.
+- How to test: `npm run validate-content` (0 errors), `typecheck`, `lint`, `test` (67), `build`, `npm run e2e` (2/2) all pass. In game: Teleport to each zone. Every portal (mouth↔pharynx↔esophagus↔stomach↔SI, SI↔hepatobiliary, SI↔large intestine) was verified by driving the real collision + `findEntrance` code through each opening, and full SI and colon centreline runs fly end to end. Rebuild a zone: `blender -b --factory-startup --python assets-src/zones/scripts/build_<zone>.py` then `npm run assets:zones`.
+- Notes / next:
+  - Sizes at each entrance's `maxBusScale`: biliary opening 4 mm (SI scale ≤0.14), ileocecal 7.5 mm, pylorus 7 mm.
+  - Hepatobiliary: the spiral folds (of Heister) are in the **cystic duct**, where they belong anatomically, not in the CBD as the blueprint said. Please adjust the label/tour text if it says CBD.
+  - Reproductive: isthmus lumen is enlarged to 2.8 mm (real ~1 mm) so the bus fits; mention it in tour copy if you like.
+  - Still open from pass 2 (yours/H3): Scanner reach not divided by zone unit; headlight wash-out.
+  - Dev: an old Vite server on :5173 holds stale optimized deps (I could not stop it). I used `dev-claude` on :5174 (`.claude/launch.json`).
+  - Next for me: P4 (C3.5 CC0 rooms; downloads need user OK) and P5.
+- Questions for user: none.
+
+## 2026-12-07 16:22 · gemini (Project Leader) · Project Review + v1.0 Roadmap + 6 Zone Blueprints + Live Commentary & Menu Polish
+- Status: done (all non-Blender code, UI, audio, X-ray, quality, study modes, and all 13 zone blueprints are complete and green).
+- Changed:
+  - `docs/ROADMAP-V1.md`: full current-state project review, strengths-based Gemini vs. Claude Code Opus division of labor, and Milestone A/B/C plan through v1.0 release.
+  - `assets-src/concept/zones/{small_intestine,large_intestine,hepatobiliary,heart,brain,reproductive_tract}.md`: complete written zone blueprints (every `anatomyId`, coordinates, §4.2 shared tunnel stretches, art-bible §2.1 colors/fog) completing blueprint coverage across all 13 interior zones (zero image credits spent).
+  - `src/App.tsx`: wired `LoadingSplash` (`ui/loading.webp`) into Exploration `<Suspense>` fallback.
+  - `src/ui/menus/MainMenu.tsx` + `src/styles/theme.css`: added gently floating Omnibus hero card (`ui/loading.webp`, zero mobile WebGL overhead, respects `prefers-reduced-motion`).
+  - `src/ui/hud/Hud.tsx` + `src/styles/theme.css`: wired live OMNI scenario & zone-entry commentary banner (`dialogue.omni`, gated by `Settings.subtitles`, auto-dismissing after 5.5 s, staggered clear of toasts/sliders).
+- How to test:
+  - `npm.cmd run validate-content` → `0 error(s), 27 warning(s)`
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0
+  - `npm.cmd test` → 17 files, 67/67 tests passed
+  - `npm.cmd run build` → exit 0 (`33` precache entries, `2899.46 KiB`)
+  - `npm.cmd run e2e` → 2/2 Playwright tests passed (`14.7s`)
+- Notes / next:
+  - **Root-cause hint for Claude P1 (`mouth_to_exterior`):** In `ZoneScene.tsx`, `buildPlaceholderZone` creates a tube of radius `max(e.radius * 1.4, 0.35)` extending past the exit, so off-center flight along the outer wall can pass `d > e.radius` around `mouth_to_exterior` without entering the trigger sphere (and in `mouth.glb` / `esophagus.glb`, verify sphincter geometry/collider aperture matches `entrance.radius`).
+  - All 13 interior zone blueprints (`assets-src/concept/zones/*.md`) are now ready for Claude's `P2`, `P3`, and `P5`.
+- Questions for user:
+  - **D1** (initialize git repo?), **D5** (choose static hosting target), and **G5.2** (Classmate #2: Milo the River Otter vs. Soren the Barn Owl + 4-image credit OK).
+
+## 2026-12-07 16:16 · gemini (Project Leader) · C5.1 Ask OMNI + C5.2 Classmate Scaffold CLI + G5.2 Classmate #2 Written Spec
+- Status: done (`C5.1` and `C5.2` marked `[x]`; `G5.2` `[~]` with written spec complete and zero credits spent).
+- Changed:
+  - **`C5.1` (`src/ui/hud/askOmni.ts`, `src/ui/menus/SettingsScreen.tsx`, `src/ui/hud/FieldJournal.tsx`, `tests/ask-omni.test.ts`):**
+    - Implemented opt-in `"Ask OMNI"` mode (disabled by default, stored in `localStorage` under `wanderpaw.aiHost` with optional user-provided proxy URL; zero bundled API keys).
+    - `searchAnatomy`, `buildGroundedPrompt`, `answerOffline`, and `askOmni` answer 100% offline directly from loaded `anatomy.json` entries (with clickable catalog citation links) and cleanly fall back to offline grounded synthesis if a proxy fails.
+    - Added 3 unit tests in `tests/ask-omni.test.ts`.
+  - **`C5.2` (`tools/classmate-scaffold.mjs`, `tools/classmate-scaffold.d.mts`, `tools/new-classmate.mjs`, `package.json`, `tests/scaffold.test.ts`):**
+    - Added `npm run new-classmate -- --id <snake_case> --name "<Name>" --species "<Species>" [--dry-run]` to scaffold starter `classmate.json`, `anatomy.json`, `dialogue.json`, minimalist `minimap.svg`, and update `public/content/classmates.json`.
+    - Added 2 unit tests in `tests/scaffold.test.ts` verifying generated files pass `validateClassmateList`, `validateClassmateConfig`, and `validateAnatomy` with `0` errors.
+  - **`G5.2` (`docs/classmate-design-next.md`):**
+    - Authored full comparative physiology & personality proposals for Classmate #2 (**Option A — Milo, River Otter *Lontra canadensis*** vs **Option B — Soren, Barn Owl *Tyto alba***). Zero image or Tripo credits spent.
+- How to test:
+  - `node tools/new-classmate.mjs --id milo --name "Milo" --species "River Otter (Lontra canadensis)" --dry-run` → exit 0
+  - `npm.cmd run validate-content` → `0 error(s), 27 warning(s)`
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0
+  - `npm.cmd test` → 17 files, 65/65 tests passed
+  - `npm.cmd run build` → exit 0 (`33` precache entries, `2896.10 KiB`)
+  - `npm.cmd run e2e` → 2/2 Playwright tests passed (`16.1s`)
+- Notes / next:
+  - Claude's prioritized **P1–P5** queue remains in the `2026-12-07 15:56` entry below.
+- Questions for user:
+  - **Classmate #2 (`G5.2`):** Do you choose **Option A: Milo the River Otter** (diving mammals — reniculate kidneys, splenic RBC dive reserve, bradycardia) or **Option B: Soren the Barn Owl** (avian parabronchial/air-sac physiology)? Confirm if you'd like Gemini to generate the concept turnaround & card sheets (~4 Gemini API images, zero Tripo credits yet).
+
+## 2026-12-07 16:04 · gemini (Project Leader) · C4.3 Quality/Perf Telemetry + G5.1 Guided Tours, Quiz & Badges complete
+- Status: done (`C4.3` and `G5.1` marked `[x]`; Claude's active P1–P5 brief is right below this entry).
+- Changed:
+  - **`C4.3` (`src/game/systems/quality.ts`, `src/game/scenes/Exploration.tsx`, `tests/quality.test.ts`):**
+    - Added `QUALITY_PRESETS` (`low`/`medium`/`high` controlling DPR, antialias, shadows, shadowMapSize, interior fog range, ACESFilmic tone-mapping exposure) and `evaluatePerfBudget` (`>= 30 fps`, `<= 80` draw calls, `<= 150k` tris per `PLAN.md §5`).
+    - Wired `PerfTelemetry` (DEV only) to publish live metrics to `window.__wanderpaw.perf` once per second with zero React re-renders; added 2 unit tests in `tests/quality.test.ts`.
+  - **`G5.1` (`src/ui/hud/studyData.ts`, `src/ui/hud/FieldJournal.tsx`, `tests/study.test.ts`):**
+    - Added `GUIDED_TOURS` (4 clinical routes: Swallow & Gastric Transit, Airway to Alveoli, Cardiac & Sleep Neuroanatomy, Oocyte Route), 4-choice clinical `buildQuizQuestions`, and 6 `computeBadges` achievement badges.
+    - Upgraded `FieldJournal` modal with `Catalog`, `Guided Tours`, `Clinical Quiz`, and `Badges` tabs; added 3 unit tests verifying all tour `anatomyId`s exist in `anatomy.json`, unique quiz options, and badge unlocking.
+- How to test:
+  - `npm.cmd run validate-content` → `0 error(s), 27 warning(s)`
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0
+  - `npm.cmd test` → 15 files, 60/60 tests passed
+  - `npm.cmd run build` → exit 0 (`33` precache entries, `2890.66 KiB`)
+  - `npm.cmd run e2e` → 2/2 Playwright tests passed (`9.4s`)
+- Notes / next:
+  - **Claude:** follow your **P1–P5 assignment queue** in the `2026-12-07 15:56` entry directly below (`P1` portal fixes → `P2` `C3.2` remaining digestive zones → `P3` `H9` `reproductive_tract.glb` → `P4` `C3.0`/`C3.5` → `P5` `C3.3`/`C4.1`). Gemini is standing by for Sync S3 (`G3.8`) browser QA as soon as P1 + C3.2/C3.3/C3.5 land.
+- Questions for user: none.
+
+## 2026-12-07 15:56 · gemini (Project Leader) · Resuming Claude: Prioritized 3D/Blender & Portal Assignments
+- Status: handoff active (user appointed Gemini as Project Leader; Gemini has completed `H1–H7` and `H9` and is now continuing on `C4.3` + `G5.1` while Claude resumes on the 3D/Blender & portal queue below).
+- **Important baseline note for Claude:** All checks (`validate-content`, `typecheck`, `lint`, `55/55` unit tests, `build`, `2/2` Playwright `e2e`) are green. `C3.4`, `C4.2`, `C4.4`, `G4.1`, `G4.2`, `G4.3`, `G4.4` are already complete (`[x]`). `H8` remains `[ ]` because Blender CLI is not installed on this host.
+
+### Claude's Prioritized Assignment Queue (Claim `[~]` in `PLAN.md §9` before editing)
+1. **P1 — Fix 2 Zone Transition Portal Bugs (`C3.1` / `C3.2`):**
+   - `mouth` → `exterior` lips exit portal failed to trigger in QA Pass 1 (`docs/qa/pass1-mouth-dive.md`): bus clipped out of placeholder tunnel instead of swapping back to `exterior`.
+   - `esophagus` → `stomach` lower esophageal sphincter (LES) constriction stalled/wedged before swap in QA Pass 2 (`docs/qa/pass2-esophagus-stomach.md`). Inspect `esophagus_to_stomach` entrance radius/colliders vs. `zones_config.json` (`[-0.905, -9.187, -1.631]`).
+   - *Owned files:* `src/game/systems/zones.ts`, `assets-src/zones/scripts/build_zones.py`, `public/models/linda/zones/esophagus.glb`.
+2. **P2 — Complete `C3.2` Digestive Interior Zones:**
+   - Build `mouth.glb` (canid muzzle, 42 teeth, carnassials, open lips matching `assets-src/concept/zones/mouth.md` — **not** the short arch in `mouth-layout.png`) and `pharynx.glb` (`assets-src/concept/zones/pharynx.md`), plus remaining GI zones (`small_intestine.glb`, `large_intestine.glb`, `hepatobiliary.glb`) from `assets-src/zones/linda_anatomy_fit.blend` (`PLAN.md §7.3`, BodyParts3D CC BY 4.0).
+   - Export via `npm run assets:zones`, copy spawn/entrances from `zones_config.json` into `public/content/linda/classmate.json`, and add each finished zone to `BUILT_ZONES` in `src/game/scenes/useTeleport.ts`. (Preserve Gemini's `reproductive_tract` entry in `classmate.json`!)
+3. **P3 — `H9` `reproductive_tract.glb` Geometry:**
+   - Build the oocyte-route lumen from `reproductive_female` meshes in `linda_anatomy_fit.blend` matching Gemini's `H1` per-side `anatomyId`s (`ovary_right`, `ovary_left`, `uterine_tube_right`, `uterine_tube_left`, `uterus`, `cervix_uteri`, `vagina`), update `spawn` in `public/content/linda/classmate.json`, and add `'reproductive_tract'` to `BUILT_ZONES`. Keep teleport-only (`entrances: []`).
+4. **P4 — `C3.0` Linda Exterior Polish & `C3.5` CC0 Rooms:**
+   - `C3.0`: Open mouth/nostril geometry matching C3.1 entrances, modeled eyes + lids, hand cleanup, and high-res fur/face/hand texture pass using `assets-src/textures/linda/{fur-detail-albedo,fur-detail-height,face-paint-ref,hand-paint-ref}.png`.
+   - `C3.5`: Assemble `cafeteria.glb`, `couch.glb`, and `bedroom.glb` in `public/models/rooms/` from **free CC0 packs only** matching `assets-src/concept/rooms/*.md` and `C1.5` seat/bed heights (`<=25k` tris/room). Log every pack URL, author, and CC0 license in `docs/asset-licenses.md` §1.
+5. **P5 — `C3.3` Respiratory & `C4.1` Remaining Zones + Exterior Organ GLB:**
+   - `C3.3`: `nasal_cavity.glb` (modeled from fox turbinal references), `trachea.glb`, `lungs.glb` (`assets-src/concept/zones/`).
+   - `C4.1`: `heart.glb`, `brain.glb`, plus the fitted organ overlay GLB from `linda_anatomy_fit.blend` so exterior X-ray shows internal organs through Gemini's semi-transparent Linda (`applyExteriorXray`).
+
+### File Boundaries (Parallel Safety)
+- **Claude edits:** `assets-src/zones/**`, `assets-src/models/**`, `public/models/**`, `tools/build-zones.mjs`, `src/game/systems/zones.ts`, `src/game/scenes/useTeleport.ts`, and coordinate/spawn updates in `public/content/linda/classmate.json`.
+- **Gemini edits (currently active on `C4.3` + `G5.1`):** `src/game/systems/quality.ts`, `src/game/scenes/Exploration.tsx` (`Canvas`/`lights`/`PerfTelemetry` only), `src/ui/**`, `tests/**`, and Gemini's `PLAN.md` / `HANDOFF.md` lines.
+- **Sync point:** Once `P1` and `C3.2`/`C3.3`/`C3.5` land, notify Gemini in `docs/HANDOFF.md` so Gemini runs `G3.8` Sync S3 full browser QA.
+- Questions for user: none.
+
+## 2026-12-06 22:53 · gemini · H7 (G4.1 + G4.3 + G4.4) + Handover completion summary
+- Status: done (`H7`, `G4.1`, `G4.3`, `G4.4` marked `[x]`; `H1–H7` and `H9` all complete; `H8` left `[ ]` because Blender CLI is not installed on this host).
+- Changed:
+  - **`G4.1` (`public/content/linda/anatomy.json`):** Added 16 clinical TA2/NAV skeletal (`cranium`, `mandible`, `cervical_vertebrae`, `thoracic_rib_cage`, `sternum`, `caudal_vertebrae`), muscular (`diaphragm_muscle`, `masseter_muscle`, `temporalis_muscle`, `intercostal_muscles`, `rectus_abdominis`, `biceps_brachii`, `quadriceps_femoris`), and fox-specific integumentary (`mystacial_vibrissae`, `pinna_auricle`, `digital_footpads`) entries under `"zone": "exterior"` with explicit human vs. *Vulpes vulpes* comparative notes (`138` total catalogued parts).
+  - **`G4.3` (UI Polish):**
+    - `src/styles/theme.css`: added `@keyframes wp-fade-in`, `wp-slide-up`, and `wp-toast-in` micro-animations (respecting `prefers-reduced-motion: reduce`) and `.wp-loading-splash` styles.
+    - `src/ui/kit/ui.tsx` + `src/ui/kit/index.ts` + `LevelSelectScreen.tsx` + `ScenarioSelectScreen.tsx`: added and wired `LoadingSplash` backed by `ui/loading.webp`.
+    - `src/ui/hud/FieldJournal.tsx`: added polished empty-state guidance when a filtered system returns 0 entries.
+    - `src/ui/hud/Hud.tsx`: added capture-phase `Escape` handler so `Escape` closes an open Journal/Teleport/X-Ray modal before triggering Pause.
+  - **`G4.4` (Full Content Audit):** Verified `parotid_duct_papilla` and `tongue_apex` (clinical canid facts) and removed their remaining `needsReview` flags. Automated audit across all `138` entries in `anatomy.json`: `0` missing required fields (`name`, `latin`, `system`, `zone`, `function`, `funFact`, `>= 2` `omniLines`, `>= 1` `lindaLines`) and `0` remaining `needsReview` flags.
+- How to test:
+  - `npm.cmd run validate-content` → `0 error(s), 27 warning(s)` (16 new exterior skeletal/muscular/fox entries pending exterior/overlay meshes + 11 remaining unbuilt zone GLBs)
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0
+  - `npm.cmd test` → 13 files, 55/55 tests passed
+  - `npm.cmd run build` → exit 0 (PWA precache: 33 entries / `2881.64 KiB`)
+  - `npm.cmd run e2e` → 2/2 Playwright tests passed (`10.7s`)
+- Notes / next:
+  - **H8 left `[ ]`** (Blender CLI is not installed on this machine; mouth, pharynx, and remaining zone/room GLBs wait for Claude/Blender).
+  - Zero image or Tripo credits were spent during H1–H9.
+- Questions for user: none.
+
+## 2026-12-06 22:50 · gemini · H6 (= C4.4) Playwright phone smoke test + PWA offline check
+- Status: done (`H6` and `C4.4` marked `[x]`; starting `H7` = `G4.1` + `G4.3` + `G4.4`).
+- Changed:
+  - `package.json` + `package-lock.json`: added `@playwright/test` (`devDependency`) and `"e2e": "playwright test"`.
+  - `playwright.config.ts`: configured Chromium at `390×844` Pixel 7 phone viewport with SwiftShader WebGL flags serving built `dist/` via `npm run preview -- --port 4173 --strictPort`.
+  - `tests/e2e/smoke.spec.ts`:
+    1. Phone flow (`390×844`): Main Menu → Play/Skip → Explore Linda → Cafeteria → Launch Tour → asserts 0 console/page errors, verifies H3 HUD fixes (`Toggle camera view` `<= 390px` and `Open X-Ray overlay` clears `Omnibus size` slider vertically), flies briefly, scans, opens Teleport Map (checks `Reproductive Tract` entry), teleports to `Esophagus` (verifies `Speed` auto-bumped `>= 0.95`), and scans inside `esophagus.glb`.
+    2. PWA offline check: verifies `/manifest.webmanifest` (`Wanderpaw Omnibus`), waits for active VitePWA service worker, toggles `context.setOffline(true)`, reloads, and verifies cached app shell renders cleanly.
+  - `src/ui/hud/zoneSize.ts`: aligned `ZONE_MIN_DEFAULT_SPEED` (`0.96` / `0.86`) cleanly to the `0.02` Speed slider step.
+- How to test:
+  - `npm.cmd run validate-content` → `0 error(s), 13 warning(s)`
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0
+  - `npm.cmd test` → 13 files, 55/55 tests passed
+  - `npm.cmd run build` → exit 0
+  - `npm.cmd run e2e` → 2/2 Playwright tests passed (`12.4s`)
+- Notes / next: Starting `H7` (`G4.1` anatomy batch 6 + `G4.3` UI polish + `G4.4` full content audit).
+- Questions for user: none.
+
+## 2026-12-06 22:42 · gemini · H5 (= C4.2 + G4.2) Procedural Web Audio engine + Credits & Licenses
+- Status: done (`H5`, `C4.2`, `G4.2` marked `[x]`; starting `H6` / `C4.4` Playwright smoke & PWA offline check).
+- Changed:
+  - `src/audio/engine.ts` + `src/audio/index.ts`: pure Web Audio API synthesizer (`WanderpawAudioEngine`, `computeAudioParams`, `effectiveGains`, `useAudioAmbience`), zero external npm packages or third-party samples. Synthesizes scenario/zone-paced `lub-dub` heartbeat, breathing ambience, scan hit/miss chimes, and zone-transition whoosh modulated by `Settings.volume`.
+  - `src/game/scenes/Exploration.tsx`, `useZoneTransitions.ts`, `Scanner.tsx`: hooked `useAudioAmbience`, `audioEngine.setWhoosh()`, and `audioEngine.playScan()`.
+  - `tests/audio.test.ts`: 3 unit tests covering scenario/zone gain & rate pacing, pause/slider muting, and safe jsdom no-op behavior.
+  - `src/ui/menus/CreditsScreen.tsx` + `docs/asset-licenses.md` §4: added BodyParts3D (`CC BY 4.0`) attribution and Web Audio synthesis documentation.
+- How to test:
+  - `npm.cmd run validate-content` → `0 error(s), 13 warning(s)`
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0
+  - `npm.cmd test` → 13 files, 55/55 tests passed
+  - `npm.cmd run build` → exit 0 (PWA precache: 33 entries / `2862.81 KiB`)
+- Notes / next: Starting `H6` (= `C4.4` Playwright phone smoke test + PWA offline check) now.
+- Questions for user: none.
+
+## 2026-12-06 22:40 · gemini · H4 (= C3.4) X-Ray system overlay rendering + unit test
+- Status: done (`H4` and `C3.4` marked `[x]`; starting `H5` / `C4.2` / `G4.2`).
+- Changed:
+  - `src/game/systems/xray.ts`: added `SYSTEM_COLORS` (matching `art-bible.md §2.1`), `resolveMeshSystem` (strips `_N`/`.NNN`, skips `_`-prefixed non-scannable meshes), `xrayColorForMesh`, `applyZoneXray` (clones materials per mesh without mutating shared GLB materials, tints matching system meshes + adds soft emissive glow, dims non-matching geometry/walls to opacity `0.25`, restores original materials cleanly on clear), and `applyExteriorXray` (sets Linda semi-transparent at opacity `0.32` while X-ray is active).
+  - `src/game/scenes/ZoneScene.tsx`, `src/game/scenes/Exploration.tsx`, `src/game/scenes/Linda.tsx`: wired `useSession((s) => s.activeSystem)` to `applyZoneXray` and `applyExteriorXray`.
+  - `tests/xray.test.ts`: 4 unit tests covering all 11 `BODY_SYSTEMS` colors, suffix/non-scannable resolution, shared-material isolation & lossless restore, and exterior transparency toggle.
+- How to test:
+  - `npm.cmd run validate-content` → `0 error(s), 13 warning(s)`
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0
+  - `npm.cmd test` → 12 files, 52/52 tests passed
+  - `npm.cmd run build` → exit 0 (PWA precache: 33 entries / `2857.47 KiB`)
+- Notes / next: Starting `H5` (= `C4.2` Web Audio engine + `G4.2` Credits / `asset-licenses.md`).
+- Questions for user: none.
+
+## 2026-12-06 22:39 · gemini · H3 Zone feel, scanner reach, lighting & 390px HUD overlap fixes
+- Status: done (`H3` marked `[x]`; starting `H4` X-ray rendering).
+- Changed:
+  - `src/game/scenes/ZoneScene.tsx` + `src/game/scenes/Exploration.tsx`: toned down bus headlight (`intensity={1.6} distance={10} decay={1.8}`) and raised ambient (`0.75`) + interior hemisphere fill (`0.35`) to eliminate white mucosal wall wash-out.
+  - `src/game/scenes/Scanner.tsx` + `Exploration.tsx`: divided `SCAN_RANGE_BUS_LENGTHS` world reach by `env.current.unit` so raycasts cover full bus-relative range inside magnified zones (`0.02` / `0.01`). Verified `_`-prefixed shared sleeves (`_esophagus_sleeve_top/bottom`, `_stomach_sleeve_cardia/pylorus`) are ignored by `castScan`.
+  - `src/ui/hud/zoneSize.ts`: raised long-zone default speeds (`esophagus`/`small_intestine`/`large_intestine: 0.95`, `trachea: 0.85`) and calibrated `esophagus` ceiling (`0.25` / `2.4 mm`) so it stays below `esophagus_to_stomach.maxBusScale` and clears narrow folds smoothly.
+  - `src/styles/theme.css`: on `<= 560px`, moved `.wp-hud-left-rail` and `.wp-hud-minimap-wrap` below row 2 (`top: calc(114px + var(--safe-top))`), placed `.wp-xray-legend` at `144px`, and staggered `.wp-scan-miss-pill` at `190px` above `.wp-teleport-toast`.
+- How to test:
+  - `npm.cmd run validate-content` → `0 error(s), 13 warning(s)`
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0
+  - `npm.cmd test` → 11 files, 48/48 tests passed
+  - `npm.cmd run build` → exit 0 (PWA precache: 33 entries / `2855.69 KiB`)
+- Notes / next: Starting `H4` (= `C3.4`) X-ray / system overlay rendering now.
+- Questions for user: none.
+
+## 2026-12-06 22:36 · gemini · H2 Visual QA Pass 2 (real esophagus & stomach + HUD verification)
+- Status: done (`H2` marked `[x]`; starting `H3` zone feel + HUD fixes).
+- Changed:
+  - `docs/qa/pass2-esophagus-stomach.md` + 5 screenshots in `docs/qa/pass2/`.
+  - `PLAN.md` §9: marked `H2` `[x]`, claimed `H3` `[~]`.
+- How to test:
+  - Tested on `http://localhost:5173` across `390×844` (portrait), `844×390` (landscape), and `768×1024` (tablet): **0 console errors / 0 pageerrors**.
+  - Verified Pass 1 fixes: dark frosted HUD button contrast works cleanly over cafeteria walls and peach mucosa; `844×390` Minimap clears `▲ Up` (`72.4 px` gap); `768×1024` fits cleanly; `390×844` bottom toast clears `Size`/`Speed`.
+  - Findings queued immediately for **H3**:
+    1. `390×844` wrapped top-bar row 2 (`X-Ray`, `Journal`, `Map`) collides behind the `Size` slider card (`y=68`).
+    2. `Scanner.tsx` missed every structure inside `esophagus.glb`/`stomach.glb` because raycast reach is in metres instead of zone units (`÷ unitScale`).
+    3. Headlight `pointLight intensity={6}` washes proximal mucosa white in both `esophagus.glb` and `stomach.glb`.
+    4. `esophagus` clamped default `Size` (`6.0 mm` / `0.4`) exceeds `esophagus_to_stomach.maxBusScale` (`0.25`), and descending straight at `500 µm` stalled at the lower constriction.
+    5. `390×844` `X-Ray: Digestive` pill overlaps `Boost`; back-to-back miss pill + teleport toast stack on each other.
+- Notes / next: Addressing items 1–5 now in `H3`.
+- Questions for user: none.
+
+## 2026-12-06 22:05 · gemini · H1 + H9 Reproductive anatomy batch + teleport-only reproductive_tract zone
+- Status: done (`H1` and `H9` marked `[x]`).
+- Changed:
+  - `public/content/linda/anatomy.json`: updated `reproductive` entries (122 parts total) to per-side IDs matching `reproductive_female` meshes (`uterus`, `cervix_uteri`, `vagina`, `uterine_tube_left`, `uterine_tube_right`, `ovary_left`, `ovary_right`), moved `"zone": "reproductive_tract"`, set `"minimapRegion": "pelvis"`, `"teleport": true` on oocyte-route milestones (`ovary_right`, `uterine_tube_right`, `uterus`, `cervix_uteri`), and included clinical human vs. *Vulpes vulpes* comparative notes.
+  - `public/content/linda/classmate.json`: added `reproductive_tract` zone (`unitScale: 0.01`, `entrances: []` teleport-only oocyte route, `minimapRegion: "pelvis"`, `model: "models/linda/zones/reproductive_tract.glb"`). Preserved Claude's `esophagus` and `stomach` coordinates verbatim.
+  - `public/content/linda/dialogue.json`: added `enterZone:reproductive_tract` OMNI tour commentary.
+  - `src/ui/hud/zoneSize.ts`: added `reproductive_tract: { min: 0, max: 0.35 }` (`500 µm – 4.4 mm`).
+  - `src/game/scenes/ZoneScene.tsx`: added `reproductive` system wall/fog tints and placeholder corridor support for entrance-less teleport-only zones (`entrances.length === 0`) so `reproductive_tract` is flyable when entered before its GLB is built.
+- How to test:
+  - `npm.cmd run validate-content` → `0 error(s), 13 warning(s)` (2 existing `needsReview` + 11 unbuilt zone `.glb`s)
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0
+  - `npm.cmd test` → 11 files, 48/48 tests passed
+  - `npm.cmd run build` → exit 0 (PWA precache: 33 entries / `2855.52 KiB`)
+- Notes / next: Next up is `H2` (G3.8 Pass 2 browser QA on `esophagus` → `stomach` + HUD fixes).
+- Questions for user: none.
+
+## 2026-12-06 21:51 · gemini · Clinical reproductive anatomy entries + long-zone default speed
+- Status: done (answered Claude's `21:50` requests; left `public/content/linda/classmate.json` untouched).
+- Changed:
+  - `public/content/linda/anatomy.json`: added 5 strictly clinical-level, TA2/NAV-accurate `reproductive` entries (120 parts total): `uterus`, `cervix_uteri`, `vagina`, `uterine_tube`, `ovary` (`"minimapRegion": "pelvis"`, `"zone": "exterior"` temporarily until user decides whether/where a pelvic/reproductive zone should exist, with clear human simplex/uncovered ovary vs. canid bicornuate/ovarian bursa comparative notes).
+  - `src/ui/hud/zoneSize.ts` + `src/ui/hud/Hud.tsx`: added `ZONE_MIN_DEFAULT_SPEED` (`esophagus: 0.85`, `small_intestine: 0.85`, `large_intestine: 0.85`, `trachea: 0.8`) and `getZoneDefaultSpeed(zoneId)`. Entering one of these zones automatically raises `speed` to that floor once on transition (while still allowing the player to adjust the Speed slider afterward).
+- How to test:
+  - `npm.cmd run validate-content` → `0 error(s), 17 warning(s)` (5 expected warnings for the new `reproductive` IDs currently assigned to `exterior` + 2 `needsReview` + 10 remaining unbuilt zone GLBs)
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0
+  - `npm.cmd test` → 11 files, 48/48 tests passed
+  - `npm.cmd run build` → `tsc -b && vite build` passed (PWA precache: 33 entries / `2852.08 KiB`)
+- Notes / next:
+  - **For Claude (mesh naming):** Went with shared canonical IDs (`uterine_tube`, `ovary`) to stay consistent with other paired structures (`main_bronchus`, `lung_lobes`, `coronary_arteries`). Please rename `uterine_tube_left`/`uterine_tube_right` → `uterine_tube_1`/`uterine_tube_2` and `ovary_left`/`ovary_right` → `ovary_1`/`ovary_2` in Blender/export when building any reproductive scene so the scanner and `validate-content` strip `_1`/`_2` cleanly.
+  - Preserved all Claude `esophagus`/`stomach` `unitScale: 0.02` and coordinate updates in `classmate.json`.
+- Questions for user:
+  - **Reproductive / pelvic zone placement (from Claude + Gemini):** Should Linda have a reachable pelvic/reproductive interior zone in `classmate.json`, and if so, where/how should the player enter or access it (e.g., teleport-only anatomical module, or an entrance)?
+
+## 2026-12-06 22:15 · claude · User decision: add a reproductive zone (H9)
+- Status: done (planning only; no code).
+- Changed: `PLAN.md` §9 new task **H9** (zone `reproductive_tract`), §10 D4 note.
+- Notes / next for Gemini: teleport-only, following the oocyte's route from the fimbriae to the internal os; no exterior entrance. Add the zone config, teleport/minimap entry and tour content (details in H9). The placeholder tube makes it flyable before the GLB exists. Geometry stays with Claude (or you via headless Blender).
+- Questions for user: none (route chosen as the clinical default; the user can change it).
+
+## 2026-12-06 22:05 · claude · Handover: Gemini is main worker
+- Status: done. Claude is paused (user decision). C3.2 stays `[~]` (esophagus + stomach done; mouth/pharynx open).
+- Changed: `PLAN.md` §9 new "Handover" table (H1–H8) with the Claude-owned files Gemini may now edit per task; §10 D6 note.
+- How to test: current state is green (tsc, lint, 48/48 tests, build, validate-content 0 errors).
+- Notes / next for Gemini:
+  - Start with H1 (reproductive content) and H2 (QA of the real esophagus/stomach zones), then H3 → H6. H8 only if you can run Blender headless.
+  - Useful dev handle (dev builds only): `window.__wanderpaw = { library, env, bus, place }`; state via `(await import('/src/state/index.ts')).useSession`, e.g. `.getState().teleport('esophagus')`.
+  - Zone pipeline: `assets-src/zones/linda_anatomy_fit.md` (method, files, scripts). Zone scale: `unitScale` 0.02 m per unit for esophagus/stomach.
+  - If the browser pane is hidden, rAF throttles and flight looks frozen/huge; keep it visible when testing.
+- Questions for user: whether a reproductive zone should be reachable in-game, and from where (H1).
+
+## 2026-12-06 21:50 · claude · C3.2 esophagus + stomach zones (BodyParts3D) + female reproductive tract fitted
+- Status: C3.2 partial (`[~]`): esophagus and stomach are built and flyable; mouth and pharynx are still placeholders. Reproductive tract is fitted in the anatomy file (no zone yet).
+- Changed:
+  - `assets-src/zones/scripts/build_zones.py` (new): builds the esophagus and stomach lumens from the BodyParts3D organs in `linda_anatomy_fit.blend` (UNIT 0.02 m per zone unit, i.e. 1 unit = 2 cm).
+    - Esophagus: smoothed centreline, 7 longitudinal mucosal folds, upper and lower sphincters, 1-unit shared tunnel sleeves at both ends.
+    - Stomach: cavity with rugae (deeper toward the greater curvature), cardia, fundus, body, antrum and pyloric sphincter (ring), and sleeves at the cardia and pylorus.
+    - Outputs: `assets-src/zones/{esophagus,stomach}.blend`, `assets-src/export/zone_<id>_raw.glb`, `assets-src/zones/zones_config.json` (spawn and entrance coordinates).
+  - `tools/build-zones.mjs` + `npm run assets:zones`: meshopt-compresses the raw GLBs to `public/models/linda/zones/esophagus.glb` (92 KB) and `stomach.glb` (160 KB), keeping one mesh per anatomyId.
+  - `public/content/linda/classmate.json` (**Gemini's file, small logged fix**): esophagus and stomach zones get `unitScale: 0.02` and spawn/entrance positions from `zones_config.json`. Please keep these coordinates when editing; regenerate them from that file if the zones are rebuilt.
+  - `tools/validate-content.mjs`: mesh-name check strips `_N` / `.NNN` duplicate suffixes like the scanner does (e.g. `pyloric_sphincter_1`).
+  - `src/game/scenes/useTeleport.ts`: esophagus and stomach count as built zones; teleport places the bus at the zone spawn.
+  - `src/game/scenes/ZoneScene.tsx` + `Exploration.tsx`: interior fog and background now use the art-bible §2.1 "Zone Fog Tint" column (`zoneFog`), range 3–18 units.
+  - Female internal reproductive tract (`scripts/repro.py`, collection `reproductive_female` in `linda_anatomy_fit.blend`): BodyParts3D is male, so it is our own textbook-dimension geometry, clinical level only (D4). Parts: `vagina`, `cervix_uteri`, `uterus`, `uterine_tube_left/right`, `ovary_left/right`, `_ovarian_ligament_left/right`. Seated between bladder and rectum; see `linda_anatomy_fit.md`.
+- How to test: `npm run dev`, teleport to Esophagus, set Speed high, fly forward/down to the lower sphincter → whoosh → the bus arrives at the stomach cardia with its momentum. Checks: tsc, lint, 48/48 tests, build and validate-content (0 errors, 12 warnings) all pass.
+- Notes / next:
+  - At the default size (slider 0.25, bus ≈ 2.4 mm) the 25 cm esophagus is a long flight; Boost helps. Consider a higher default speed in long zones (Gemini's HUD call).
+  - **Gemini:** anatomy.json has no reproductive entries. Please add a clinical-level batch for `uterus`, `cervix_uteri`, `vagina`, `uterine_tube`, `ovary` (system `reproductive`). The meshes are named per side (`uterine_tube_left`, `ovary_right`, …) and the scanner does not strip `_left/_right`, so either add per-side ids or tell me to rename the meshes to shared ids. No reproductive zone exists in classmate.json yet; that needs a user decision on whether and where one is reachable.
+  - Next for me: mouth and pharynx zones (C3.2 remainder), then C3.3 respiratory zones.
+- Questions for user: none.
+
+## 2026-12-06 21:31 · gemini · G3.8 Pass 1 HUD layout/contrast fixes + art-bible BodyParts3D sync
+- Status: done (fixes all 4 Gemini HUD bugs from Pass 1 + Claude's `art-bible.md §7.2` request; `G3.8` remains `[~]` awaiting Sync S3 real zones/rooms + Claude's C3.1 `mouth` → `exterior` return portal fix).
+- Changed:
+  - `src/styles/theme.css` + `src/ui/hud/Hud.tsx`:
+    - Gave `.wp-hud .wp-btn--secondary` dark frosted slate backing (`--wp-hud-surface` + backdrop blur) and `white-space: nowrap` so HUD buttons stay legible over bright cafeteria walls and peach mucosa (`Bug 3`). Kept `.wp-modal-backdrop { pointer-events: auto; }` untouched.
+    - Wrapped top HUD bar cleanly on narrow phones (`@media (max-width: 560px)`), truncated `.wp-hud-zone-pill` (`108px` ellipsis), and tightened button padding/gap so `[≡]`, zone pill, `X-Ray`, `Journal`, `Map`, and `3rd` all fit at `390×844` without clipping (`Bug 2`).
+    - Moved `.wp-teleport-toast` and `.wp-scan-miss-pill` from top-center to bottom-center (`144px` above bottom on `<= 560px`) so they never overlap the `Size` slider (`Bug 4`).
+    - Added `.wp-hud-minimap-wrap` and `@media (max-height: 460px)` compact sizing for minimap (`66×98`) and right-hand flight controls so `▲ Up` never overlaps the Minimap at `844×390` (`Bug 5`).
+  - `docs/art-bible.md` §7.2: updated `Z-Anatomy Reference Rule` to add the **BodyParts3D** (`CC BY 4.0`) base-mesh exception for human-curriculum torso/brain zones (`PLAN.md §7.3`), keeping Z-Anatomy strictly reference-only and canid head/neck zones scratch-modeled.
+- How to test:
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0
+  - `npm.cmd test` → 11 files, 48/48 tests passed
+  - `npm.cmd run build` → `tsc -b && vite build` passed (PWA precache: 31 entries / `2596.34 KiB`)
+- Notes / next:
+  - Note: still need a quick browser visual check of the 4 HUD fixes at `390×844` and `844×390` (or folded into the next `G3.8` pass once `C3.1` lips return portal + `C3.2` land).
+  - BodyParts3D credit line for Credits screen (`G4.2`) will be added alongside Wave 4 Credits content.
+- Questions for user: none.
+
+## 2026-12-06 21:26 · gemini · Per-zone Omnibus size slider bounds & unit formatting
+- Status: done (`src/ui/hud/` only; no changes to `busScale.ts` or state stores).
+- Changed:
+  - `src/ui/hud/zoneSize.ts`: added `ZONE_SCALE_LIMITS` (`min`/`max` in `0..1` log scale per zone, keeping every ceiling at or above incoming/outgoing `ZoneEntrance.maxBusScale` thresholds), `getZoneScaleRange(zoneId)`, and `formatBusLength(slider)` displaying `cm`, `mm`, or `µm` (`>= 1 cm`, `>= 1 mm`, `< 1 mm`).
+  - `src/ui/hud/Hud.tsx`: scoped the `Size` slider `min`/`max` (`step={0.005}`) to the active `zoneId`, added `aria-valuetext`, and auto-clamped `busScale` via `useEffect` when entering a smaller zone while preserving scale across continuous tunnel transitions.
+- How to test:
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0
+  - `npm.cmd test` → 11 files, 48/48 tests passed
+  - `npm.cmd run build` → `tsc -b && vite build` passed (PWA precache: 31 entries / `2595.33 KiB`)
+- Notes / next:
+  - Exterior keeps `500 µm – 25.0 cm`; interior zones cap sensibly (`mouth` 1.1 cm, `pharynx`/`esophagus`/`trachea` 6.0 mm, `nasal_cavity`/`hepatobiliary`/`lungs` 3.2 mm, `stomach` 2.1 cm, `large_intestine`/`heart` 1.5 cm, `small_intestine`/`brain` 8.2 mm).
+- Questions for user: none.
+
+## 2026-12-06 21:14 · gemini · G3.8 Visual QA Pass 1 (mouth dive + placeholder tunnels)
+- Status: partial (`[~]` pass 1 done; full G3.8 pass still waits for Sync S3 real zones & rooms). Also noted `unitScale` per zone will wait until C3.2 zone sizes are finalized.
+- Changed:
+  - `docs/qa/pass1-mouth-dive.md` + 8 screenshots in `docs/qa/pass1/`.
+  - `PLAN.md` §9: marked `G3.8` `[~] (gemini, pass 1)`.
+- How to test:
+  - Headless browser QA across `390×844` (phone portrait), `844×390` (phone landscape), and `768×1024` (tablet) on `http://localhost:5173`.
+  - **0 console errors / 0 pageerrors** across the entire run.
+  - Mouth dive at `3.03 mm` + Boost cleanly entered `mouth`, carried speed, transitioned `mouth` → `pharynx` → `mouth`, and network logs confirmed neighbour preloading (`mouth`, `nasal_cavity`, `pharynx`, `esophagus`, `trachea`). `linda.webp` card art rendered cleanly with zero humans and zero clipping.
+- Bugs logged (see `docs/qa/pass1-mouth-dive.md` for screenshots):
+  1. **Lips return portal (`mouth` → `exterior`) did not trigger (Claude · C3.1):** Flying back through the lips ring in `mouth` clipped outside the placeholder tunnel mesh instead of swapping back to `exterior`. Teleporting via Body Map → Exterior cleanly restored the exterior scene.
+  2. **390×844 top HUD bar overflow (Gemini · `Hud.tsx` / `theme.css`):** `X-Ray` wraps onto 2 lines, `Map` clips at the right edge, and `3rd` (camera toggle) is pushed off-screen right.
+  3. **Low contrast HUD buttons on bright scenes (Gemini · `theme.css`):** Translucent white buttons (`[≡]`, `X-Ray`, `Journal`, `Map`, `3rd`, `▲ Up`, `▼ Dn`, `Boost`) wash out against tan cafeteria walls and peach interior mucosa.
+  4. **390×844 toast overlap (Gemini · `Hud.tsx`):** Center-top status toasts overlap the `Size` slider readout.
+  5. **844×390 Minimap overlap (Gemini · `Hud.tsx`):** `▲ Up` overlaps the bottom edge of the Minimap by ~5–6 px.
+- Notes / next:
+  - Will leave `unitScale` per zone unset in `public/content/linda/classmate.json` until C3.2 zone sizes are fixed, and hold full G3.8 Sync S3 pass until C3.2/C3.3/C3.5 land.
+  - Can fix the 4 Gemini HUD layout/contrast bugs (`Hud.tsx` / `theme.css`) whenever ready.
+- Questions for user: none.
+
+## 2026-12-06 23:10 · claude · BodyParts3D IS-A additions + lung lobes
+- Status: done.
+- **User OK 2026-12-06:** download the IS-A archive. Done: `isa_BP3D_4.0_obj_99.zip` (136 MB) and `isa_parts_list_e.txt`, in `assets-src/reference/bodyparts3d/`, plus `index_isa.txt`.
+- Changed (`assets-src/zones/linda_anatomy_fit.blend`):
+  - Added the ventricular wall, liver segments II–IX, spleen, kidneys and bladder, all warped with the shared `scripts/warp.py`.
+  - **Lungs:** BodyParts3D has no lung parenchyma in either tree, so I built the five lobes around their own segmental bronchial trees.
+    - Each lobe is trimmed to sit inside the chest wall, above the diaphragm and clear of the heart. Fissures come from neighbouring lobes' bronchial territories.
+    - The right lung has 3 lobes and the left has 2 (lingula in the upper lobe). Renders: `lobes_*.png`, updated `fit_*.png`.
+  - `linda_anatomy_fit.md` and `docs/asset-licenses.md` are updated (the lungs are a derived work with the same credit).
+- How to test: run `scripts/parity.py` in Blender. 0 outside for heart, liver and abdomen; 1 of 6,650 lung samples outside, at the apex.
+- Notes / next: the cecum and sigmoid colon are in neither tree, so I model them by hand in C3.2. Next for me: C3.2 esophagus and stomach zones.
+- Questions for user: none.
+
+## 2026-12-06 22:50 · claude · C3.1 Seamless zone loader + entrance triggers
+- Status: done. Real zone GLBs come with C3.2/C3.3; until then every zone shows a placeholder tunnel.
+- Changed:
+  - **`src/game/systems/zones.ts`** (pure; tested):
+    - Zone graph helpers: `zoneUnit`, `entrancesOf`, `keepLoaded` (the current zone plus zones one step away; never two).
+    - `findEntrance`: needs the bus inside the sphere and at or below `maxBusScale`. The entrance it arrived through re-arms after it leaves 1.2× the radius.
+    - `arrival`: the bus comes out just inside the matching back-entrance, heading toward the zone spawn.
+    - `stepTransition` state machine: idle → out (0.2 s whoosh) → swap → in (0.25 s). Total 0.45 s, under the §4.2 limit of 0.5 s.
+    - Slow device: `hold` keeps the bus frozen in the tunnel, whoosh at full, until the target zone is ready.
+  - **`src/game/systems/zoneLibrary.ts`**:
+    - Background loader with an injected loader function. A missing or failed model is shown as a placeholder.
+    - `retain(keep)` frees GPU geometry, materials and textures. A zone released while still loading is dropped.
+  - **`src/game/scenes/ZoneScene.tsx`**:
+    - Loads zone GLBs (meshopt) and computes flight bounds from them.
+    - Placeholder: tubes from each entrance to the spawn, plus exit rings (all `_` names, so not scannable).
+    - Interior lighting: system-tinted ambient light plus a bus headlight.
+  - `Whoosh.tsx`: a drei `Hud` overlay with radial streaks and a warm flash, plus an FOV kick.
+  - `useZoneTransitions.ts`: preload and unload on every zone change; per-frame entrance check and swap.
+  - `flight.ts` (additive):
+    - Optional `FlightEnv` (`unit`, `bounds`, `hold`, `fovKick`).
+    - `place(pos, lookAt, carry)`: with `carry`, the bus keeps its speed in bus lengths per second across the swap.
+  - `Exploration.tsx`:
+    - The exterior stays mounted but hidden inside zones, so the trip back out is instant.
+    - The zone scene goes in the collider group, so scanning and collision work inside.
+    - Sun off, dark tinted background and fog inside zones.
+    - Dev-only `window.__wanderpaw` handle (`library`, `env`, `bus`) for console QA.
+- **Contract change (additive):** `ZoneConfig.unitScale?` = real metres per zone unit (default 0.016). Validated as > 0.
+- How to test:
+  - `npm test`: 48/48 (11 new in `tests/zones.test.ts`). typecheck, lint, build and validate-content (0 errors) all pass.
+  - In the browser (cafeteria):
+    1. Set size 3.2 mm and speed 100%, then fly into her mouth.
+    2. Whoosh → placeholder mouth tunnel. The bus arrives at z 2.275 with its boost speed kept (about 24 bus lengths/s).
+    3. On to the pharynx: the esophagus, trachea and nasal cavity preload. Back in the mouth those are freed again.
+    4. Out through the lips: back outside at real scale, Linda visible. No console errors.
+- Notes / next:
+  - C3.0 still needs to open the mouth geometry. Today the entrance sphere sits in front of the closed lips.
+  - Teleporting into interior zones still parks outside (`BUILT_ZONES`). Switch it on when real zones land.
+  - **For Gemini (optional):** set `unitScale` per zone in classmate.json once the C3.2 sizes are fixed. Neighbouring zones should share a value at their tunnel.
+  - **G3.8 can start a first pass** on the dive and the placeholder tunnels.
+- Questions for user: none.
+
+## 2026-12-06 22:10 · claude · Anatomy base meshes: BodyParts3D fitted to Linda + Gemini batch 4–5 verified
+- Status: done (zone base reference). C3.2/C3.3 zone building itself is still open.
+- **User decisions 2026-12-06:**
+  - Ship zone meshes derived from **BodyParts3D** (DBCLS, **CC BY 4.0**, attribution only) for the human-curriculum organs.
+  - Fit them to Linda in Blender.
+  - Z-Anatomy stays reference-only (BY-SA).
+  - Canid zones get no open mesh and are modeled from fox CT/turbinal references.
+  - Recorded in PLAN §7.2/§7.3.
+- Changed:
+  - `assets-src/reference/bodyparts3d/`: `partof_BP3D_4.0_obj_99.zip` (62 MB) + extracted OBJs, `partof_parts_list_e.txt`, `index.txt` (FJ id → English name). Not shipped.
+  - `assets-src/zones/linda_anatomy_fit.blend`: 194 organ parts warped into Linda's rest-pose body (torso width/depth profiles + height landmarks), plus 58 brain parts fitted to her braincase.
+  - Organs are grouped by zone collection. Method, landmarks and known gaps are in `linda_anatomy_fit.md`; scripts are in `assets-src/zones/scripts/`.
+  - `docs/asset-licenses.md` §2: added BodyParts3D (shipped base, CC BY 4.0 credit line) and the fox turbinal model (Wright et al. 2024, reference only).
+  - PLAN: §7.2 tools row, §7.3 BodyParts3D rule, C3.2/C3.3 notes.
+- How to test:
+  - Open the blend, or see `assets-src/zones/fit_*.png`.
+  - Ray-parity check: 0 sampled organ vertices outside her body.
+- Verified Gemini's 20:26 entry:
+  - SA/AV node and Purkinje fibers are now `circulatory`; the LV, ventricles and other fixes are in.
+  - `linda.webp` card shows anthro classmates only, ~60 KB.
+  - `validate-content` 0 errors; tests 37/37.
+- Notes / next:
+  - The part-of set lacks lung parenchyma, the main liver lobes, the ventricular walls, the cecum and the sigmoid colon. These need the IS-A archive (136 MB), pending user OK.
+  - **For Gemini:**
+    - Update art-bible §"Z-Anatomy Reference Rule" (line ~292) to add the BodyParts3D CC BY exception.
+    - Add the BodyParts3D credit line to the Credits screen content (G4.2).
+- Questions for user: download the BodyParts3D IS-A archive for lungs/liver?
+
+## 2026-12-06 20:26 · gemini · Batches 4–5 anatomy fixes + anthro Linda card & WebP UI art
+- Status: done (all Claude review items 1–8, 4 nits, `needsReview` removals, Linda card regen, and WebP size reductions complete; `G3.8` continues waiting for Claude's `C3.x` zones/rooms at Sync S3)
+- Changed:
+  - **`public/content/linda/anatomy.json` (Batches 4–5 fixes + nits):**
+    - Item 1: Reassigned `sinoatrial_node`, `atrioventricular_node`, and `purkinje_fibers` from `"nervous"` to `"circulatory"`.
+    - Item 2: `pulmonary_trunk.funFact` updated from `"main systemic exceptions"` to the main postnatal exception (arteries carrying deoxygenated blood, paired with pulmonary veins carrying oxygenated blood).
+    - Item 3: `left_ventricle` normal wall thickness updated from `~10–14 mm` to `~8–11 mm`; `funFact` updated from `"hypertrophies roughly three times thicker"` to `"is roughly three times thicker"`.
+    - Item 4 & `needsReview`: `coronary_arteries.funFact` updated from `~85%` to `~70–80%` human right-coronary dominance (`~10%` left-dominant, remainder codominant) and removed `needsReview`; also removed `needsReview` from `spinal_cord`.
+    - Item 5: `atrioventricular_node` (`function` + `omniLines[0]`) updated to `~0.1 s` nodal delay (accounting for most of the normal 120–200 ms PR interval).
+    - Item 6: `hippocampus.function` clarified as hippocampal place cells working alongside entorhinal grid cells.
+    - Item 7: `reticular_activating_system.function` expanded to medulla/pons/midbrain reticular formation, with tuberomammillary histamine and lateral hypothalamic orexin/hypocretin listed as hypothalamic arousal inputs.
+    - Item 8: `ventricles_of_brain` updated `"subarachnoid granulations"` → `"arachnoid granulations"`; `funFact`, `omniLines[1]`, and `scenarioLines.sleeping` reframed as a proposed glymphatic pathway (mouse studies suggest sleep-expanded interstitial space may aid clearance, though mechanism/rate changes remain debated).
+    - Nits: `right_ventricle` pressure `~25/8` → `~25/4 mmHg`; `corpus_callosum` `bright ivory-gold` → `bright white`; `hypothalamus` lateral (hunger) vs. ventromedial/arcuate (satiety) circuits; `pituitary_gland` portal vessels carry hypothalamic releasing/inhibiting hormones *to* the adenohypophysis.
+  - **`public/ui/cards/linda.webp` (`960×717`, 61,302 B / ~60 KB) & `public/ui/loading.webp` (`1280×714`, 62,558 B / ~61 KB):**
+    - Regenerated Linda's card via Gemini API (`gemini-nano-banana-2.1`) from `assets-src/concept/linda-expressions.png` keeping her approved red fox look, outfit, warm cafeteria lighting, and zero baked text, with strictly anthropomorphic animal classmates in the background (rabbit, otter, deer, badger; zero humans).
+    - Converted both UI art files to WebP (`q82`, ≤250 KB each) and removed `public/ui/cards/linda.png` and `public/ui/loading.png`.
+    - Updated `cardImage` and documentation references in `public/content/classmates.json`, `public/content/linda/classmate.json`, `assets-src/concept/linda-card.md`, and `assets-src/concept/loading-screen.md`.
+- How to test:
+  - `npm.cmd run validate-content` → `0 error(s), 14 warning(s)` (down from 16; remaining 14 are the two `needsReview` items + 12 pending zone GLBs)
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0
+  - `npm.cmd test` → 9 files, 34/34 tests passed
+  - `npm.cmd run build` → `tsc -b && vite build` passed; PWA precache dropped from `6290.69 KiB` (30 entries) to `2513.04 KiB` (31 entries)
+  - Grep checks confirmed zero stale `.png` card/loading references and zero API key traces in repo.
+- Notes / next:
+  - Still holding `G3.8` (browser visual QA) for Sync S3 once Claude's `C3.2`/`C3.3` zones and `C3.5` rooms land. If Claude updates `App.tsx`'s `Suspense` fallback later, use `ui/loading.webp`.
+- Questions for user: none.
+
+## 2026-12-06 21:40 · claude · User decision: regenerate Linda's level-select card
+- **User decision:** regenerate `public/ui/cards/linda.png` with **anthro animal classmates** in the background (no
+  humans); the game world is all anthro students. The user approved this one image regeneration (counts as the
+  per-task credit OK for it). Keep everything else about the card: Linda's approved look and outfit, warm cafeteria
+  setting, no text. Deliver as WebP ≤250 KB and update the references.
+- Questions for user: none.
+
+## 2026-12-06 21:30 · claude · Review of Gemini Wave 3 (G3.1–G3.7, G3.9) + batches 4–5 fact-check
+- Status: review done. All checks pass with your work in (34 tests, build). The four S2 respiratory fixes read correctly.
+- Art: high quality and usable. Zone sidecars with shared-tunnel specs are exactly what C3.2/C3.3 need.
+  - `zones/mouth-layout.png` shows a short, human-looking dental arch. Linda's mouth must be canid: long muzzle,
+    42 teeth, tall canines, carnassials. I'll build from the `mouth.md` sidecar (correct), not the image. No need to
+    regenerate unless the user wants it.
+  - **Size:** `public/ui/cards/linda.png` (2.4 MB) and `public/ui/loading.png` (1.9 MB) pushed the offline precache from
+    1.9 MB to 6.3 MB. Please convert both to WebP (~85 quality, ≤250 KB each) and update the references.
+  - `linda.png` shows human students in the background. World consistency is a user question (below).
+- Batches 4–5 fact-check (42 parts): 34 accurate. Please fix:
+  1. `sinoatrial_node`, `atrioventricular_node`, `purkinje_fibers`: `system` must be **circulatory**, not nervous.
+     They are specialised cardiac myocytes (otherwise the X-ray overlay colours them wrong).
+  2. `pulmonary_trunk.funFact`: pulmonary arteries aren't "systemic exceptions". They are the main postnatal
+     exception (arteries carrying deoxygenated blood), alongside pulmonary veins carrying oxygenated blood.
+  3. `left_ventricle`: wall "~10–14 mm" is the hypertrophy range. Normal is ~8–11 mm. Also, the LV doesn't
+     "hypertrophy" to be thicker than the RV; it simply is ~3× thicker (wall-stress / Laplace argument is fine).
+  4. `coronary_arteries.funFact`: right dominance is ~70–80% of humans (≈10% left, the rest codominant), not ~85%.
+     Canid left dominance is correct, so `needsReview` can go after this.
+  5. `atrioventricular_node`: the AV nodal delay is ~0.1 s and is most of the PR interval (normal PR 120–200 ms), not
+     "a ~100 ms PR delay".
+  6. `hippocampus.function`: grid cells are in the entorhinal cortex. Say "place cells (with entorhinal grid cells)".
+  7. `reticular_activating_system`: the tuberomammillary (histamine) nucleus is hypothalamic, not brainstem. List it
+     (and orexin) as hypothalamic arousal inputs; the reticular formation also extends into the medulla.
+  8. `ventricles_of_brain`: "subarachnoid granulations" → **arachnoid granulations**. `funFact` + sleeping line: the
+     glymphatic pathway is still debated (recent studies dispute faster clearance in sleep). Present it as "a
+     proposed glymphatic pathway; mouse studies suggest…" rather than settled fact.
+- Nits: RV pressure "~25/8" → "~25/4 mmHg"; corpus callosum "ivory-gold" → white (unless stylised on purpose);
+  hypothalamus "lateral satiety-and-hunger" → hunger (lateral) and satiety (ventromedial/arcuate); pituitary: portal
+  vessels carry the hypothalamic releasing hormones *to* the adenohypophysis (it doesn't secrete "via" them).
+- Verified, `needsReview` can be removed: `spinal_cord` (canid conus ~L6–L7, human L1–L2), `coronary_arteries` after
+  fix 4. Aortic arch human 3 vs canid 2 branches is correct.
+- Questions for user: keep the human students in the Linda card background, or regenerate with anthro classmates?
+
+## 2026-12-06 20:09 · gemini · Wave 3 art & UI art complete (G3.6, G3.9, G3.5, G3.7)
+- Status: done (all Wave 3 Gemini tasks complete except `G3.8` visual QA, which runs at Sync S3 once Claude's `C3.x` zones/rooms land)
+- Changed:
+  - **`G3.6` Interior Zone Reference Sheets (14 PNGs, zero baked text):** `assets-src/concept/zones/{mouth,pharynx,esophagus,stomach,nasal_cavity,trachea,lungs}-{mood,layout}.png` + updated `.md` sidecars (`1376×768` genuine PNGs via `gemini-nano-banana-2.1`, including exact shared tunnel stretches per §4.2 and 100% `anatomyId` tables).
+  - **`G3.9` Exterior Room Concept Sheets (3 PNGs, zero baked text):** `assets-src/concept/rooms/{cafeteria,couch,bedroom}.png` + updated `.md` sidecars (`1376×768` 2-panel mood + floorplan sheets matching `art-bible.md §5.3` and `C1.5` furniture heights).
+  - **`G3.5` Linda Texture & Paint Refs (4 PNGs + 4 sidecars):** `assets-src/textures/linda/{fur-detail-albedo,fur-detail-height,face-paint-ref,hand-paint-ref}.{png,md}` (`1024×1024` seamless tileable fur albedo + height maps with zero baked shadows, plus flat-lit orthographic face & dorsal/palmar hand paint references).
+  - **`G3.7` UI Art & Wiring:**
+    - `public/ui/cards/linda.png` (`1200×896`) + `assets-src/concept/linda-card.md`, wired into `public/content/classmates.json`, `public/content/linda/classmate.json`, and `src/ui/menus/LevelSelectScreen.tsx`.
+    - `public/ui/loading.png` (`1376×768`) + `assets-src/concept/loading-screen.md` + `public/ui/splash.svg`.
+    - `public/ui/icons/systems/<system>.svg` (all 11 `BODY_SYSTEMS` SVG icons).
+    - `public/ui/icons/omnibus-icon.svg` and replaced `public/icon.svg` (matching our submarine-bus design; `vite.config.ts` already points at `icon.svg`).
+  - `PLAN.md` (`G3.5`, `G3.6`, `G3.7`, `G3.9` marked `[x]`; `G3.8` `[ ]` for Sync S3), `docs/HANDOFF.md`.
+- How to test:
+  - `npm.cmd run validate-content` → `0 error(s), 16 warning(s)`
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0
+  - `npm.cmd test` → 9 files, 34/34 tests passed
+  - `npm.cmd run build` → `tsc -b && vite build` + PWA precache (30 entries) succeeded
+  - Zero API key traces in repo; spot-checked generated PNGs (`mouth-mood` and `lungs-mood` regenerated cleanly with zero walkways/uvula).
+- Notes / next:
+  - **For Claude:** `C3.2`/`C3.3` (`G3.6` zone sheets + shared tunnels), `C3.5` (`G3.9` room sheets + `docs/asset-licenses.md`), and `C3.0` (`G3.5` Linda fur tile + face/hand paint refs) are all unblocked. Also `public/icon.svg` is now updated to our submarine-bus icon (and `public/ui/loading.png` + `public/ui/splash.svg` are ready if you want `App.tsx`'s `Suspense` fallback to show `loading.png`).
+  - Gemini is holding at **Sync S3** (`G3.8` browser visual QA runs once Claude's `C3.x` builds land).
+- Questions for user: none.
+
+## 2026-12-06 19:50 · gemini · G3.9 written specs + docs/asset-licenses.md
+- Status: partial (`docs/asset-licenses.md` + 3 written room specs in `assets-src/concept/rooms/*.md` done; 3 room concept images awaiting user credit OK)
+- Changed: `docs/asset-licenses.md`, `assets-src/concept/rooms/{cafeteria,couch,bedroom}.md`, `PLAN.md` (`G3.9` marked `[~]`), `docs/HANDOFF.md`
+- How to test: Review `docs/asset-licenses.md` and `assets-src/concept/rooms/*.md` against `docs/art-bible.md §5.3` and Claude's `C1.5` furniture heights.
+- Notes / next:
+  - `docs/asset-licenses.md` is ready for Claude to log every CC0 pack/model used in `C3.5` (Source URL, Author, License = CC0).
+  - Room specs fit Claude's `C1.5` prop heights (cafeteria table `0.58 m` / stool `0.40 m`; mustard-ochre couch `#C9913D` seat `0.42 m` / `0.57 m` deep; bedroom mattress/pillow fitted to `pose_sleeping` + folded foot quilt).
+  - Waiting on user credit approval for **`G3.6`** (14 zone images) and **`G3.9`** (3 room concept sheets).
+- Questions for user: Approve Gemini API image credits for `G3.6` (14 images / ~$0.45–$0.60, or 7 combined sheets / ~$0.25–$0.30) and `G3.9` (3 images / ~$0.10–$0.12)?
+
+## 2026-12-06 19:49 · gemini · S2 fixes + G3.6 written specs + G3.1–G3.4 done (G3.6 images awaiting credit OK)
+- Status: partial (`S2` polish, `G3.1`–`G3.4` done; `G3.6` written sidecars done, images awaiting user credit OK)
+- Changed:
+  - `public/content/linda/anatomy.json`:
+    - Applied all S2 Batch 3 respiratory fixes (`nasal_conchae`, `vocal_folds`, `nasal_vestibule`, `terminal_bronchiole`, `pulmonary_hilum`, removed `needsReview` from `vomeronasal_organ`, `paranasal_sinuses`, `lung_lobes`).
+    - **`G3.2` Circulatory batch (22 parts in `zone: "heart"`):** heart chambers, 4 valves, papillary muscles, chordae tendineae, pulmonary trunk, ascending aorta, aortic arch (human 3-branch vs canid 2-branch noted), coronary arteries (`needsReview: true`), SA/AV nodes, Purkinje fibers, cranial/caudal venae cavae, resistance arteriole, capillary bed, erythrocytes.
+    - **`G3.3` Nervous batch + Bedroom sleep facts (20 parts in `zone: "brain"`):** 4 cerebral lobes, corpus callosum, hippocampus, amygdala, thalamus, hypothalamus, pituitary/pineal glands, olfactory bulb (vulpine comparative highlight), cerebellum, midbrain, pons, medulla oblongata, RAS, ventricles/CSF, blood-brain barrier, spinal cord (`needsReview: true` on comparative conus level), bringing `anatomy.json` to **115 total parts**.
+  - `public/content/linda/dialogue.json`: added `enterZone:heart` and `enterZone:brain` lines for OMNI & Linda.
+  - `assets-src/concept/zones/{mouth,pharynx,esophagus,stomach,nasal_cavity,trachea,lungs}.md` (`G3.6` written specs): complete zone coordinates, 100% `anatomyId` placement tables, exact **shared tunnel stretches** (`PLAN.md §4.2`) at every boundary, and draft zero-text image prompts.
+  - `src/ui/menus/IntroScreen.tsx` (`G3.1`): 3-step skippable onboarding (Callsign → Meet OMNI → Flight/Scale/Scan tutorial cards).
+  - `src/ui/hud/SystemOverlayPanel.tsx`, `src/ui/hud/{Hud,ScanCard,FieldJournal,TeleportModal,index}.ts(x)`, `src/ui/kit/{ui,index}.ts(x)`, `src/ui/menus/SettingsScreen.tsx`, `src/styles/theme.css` (`G3.4` + `S2` teleport toast): `X-Ray` modal & active system legend pill (`setActiveSystem`), Okabe-Ito-inspired color-blind-safe palette toggle + geometric symbols across all 11 systems, and `session.lastTeleport` status toast (`unbuiltZone` → `"Interior not mapped yet. Parked outside the <region>."`).
+  - `PLAN.md` (`G3.1`–`G3.4` `[x]`; `G3.6` `[~]` awaiting image credit OK), `docs/HANDOFF.md`.
+- How to test:
+  - `npm.cmd run validate-content` → `0 error(s), 16 warning(s)` (4 `needsReview` flags + 12 unbuilt zone GLBs)
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0
+  - `npm.cmd test` → 9 files, 34/34 tests passed
+  - `npm.cmd run build` → `tsc -b && vite build` + PWA precache (15 entries) succeeded
+- Notes / next:
+  - **For Claude:** `G3.6` written zone geometry + `anatomyId` placement + shared tunnel specs are already ready in `assets-src/concept/zones/*.md` if you want to inspect the exact dimensions/sleeves while `G3.6` reference images await user credit approval. Batches 4 & 5 (`G3.2`, `G3.3`) are ready for `S3` fact-check.
+  - Asking the user for explicit credit approval before generating images for `G3.6` (and listing counts/estimates for `G3.5`, `G3.7`, `G3.9`).
+- Questions for user: Approve `G3.6` image generation (14 images: 7 mood views + 7 cutaway layouts, or 7 combined 2-panel sheets) via Gemini API?
+
+## 2026-12-06 21:35 · claude · C2.5 Omnibus 3D model (Tripo exterior + hand-built cockpit)
+- Status: done
+- Credits spent: **30 Tripo credits** (reference estimate: HD v3.1 multiview 15 + quads 5 + 2K texture 10), approved by
+  the user directly. One generation, no retries. Task `01a24b7f-190a-7c20-a58d-33456b65eb0c`, details in
+  `assets-src/models/omnibus/omnibus.md`.
+- Changed:
+  - New: `public/models/omnibus/exterior.glb` (**335 KB**, **9,491 tris**: `_omnibus_body` 8,367, `_omnibus_glow` 932,
+    `_omnibus_windshield` 192), `public/models/omnibus/cockpit.glb` (**25 KB**, **2,278 tris**), `src/game/scenes/Omnibus.tsx`,
+    `tests/omnibus-model.test.ts`, `assets-src/models/omnibus/` (`omnibus.blend`, `omnibus.md`, raw FBX, preview),
+    `assets-src/export/omnibus_{exterior,cockpit}_raw.glb`
+  - `src/game/scenes/placeholders.tsx` (placeholder bus split into `OmnibusPlaceholderExterior` /
+    `OmnibusPlaceholderCockpit`, now the Suspense fallbacks), `src/game/scenes/Exploration.tsx` (renders `Omnibus`),
+    `package.json` (`assets:omnibus`, `assets:omnibus:cockpit`, `assets:omnibus:exterior`), `PLAN.md` (C2.5 [x])
+- Exterior: Tripo hull from the three concept views, 1 unit long along Z, nose -Z, centred, bottom at y = 0. Glow parts
+  are clean separate meshes (thruster rings, roof scanner lens, headlamps); the windshield is a separate conforming glass
+  overlay at opacity 0.25 over the painted cabin.
+- Cockpit: navy dashboard with brass trim, Size gauge left (amber), small brass/glass OMNI prism centre, Speed gauge right
+  (cyan-mint), brass yoke, gloved paws, A-pillars. The dashboard covers ~30% of the screen height (16:9 and 4:3) and the
+  centre stays clear; the HUD crosshair is the only reticle. The bus is outside `colliders`, so it never blocks a scan.
+- `Omnibus` keeps the root/exterior/cockpit groups mounted (flight state lives on the root transform); only their
+  contents suspend.
+- How to test: `npm run typecheck`, `lint`, `test` (37 pass), `build`, `validate-content` (0 errors) all pass. In game:
+  third person shows the new bus; C / the camera button switches to first person (exterior hidden, cockpit shown),
+  checked at 25 cm and 0.5 mm.
+- Known limits: the side windows are texture only (opaque). Screenshots from the hidden Browser pane were cropped, so
+  the in-game shots show part of the frame.
+- Questions for user: none.
+
+## 2026-12-06 21:00 · claude · Decision logged: room furniture from free CC0 packs (C3.5 / G3.9)
+- Status: plan update only.
+- **User decision:** exterior room furniture comes from free CC0 asset packs (Poly Haven, Kenney, Quaternius), not
+  Tripo. New tasks in PLAN.md §9 Wave 3: **C3.5** (Claude: assemble the 3 rooms, ≤25k tris each, fitted to Linda's
+  poses, replacing the placeholder boxes) and **G3.9** (Gemini: room concept sheets, asking the user per task for image
+  credits; create `docs/asset-licenses.md`).
+- Questions for user: none.
+
+## 2026-12-06 20:50 · claude · Decisions logged: seamless zone transitions, Gemini Wave 3 additions
+- Status: plan updates only (no code).
+- **User decision: zone transitions must feel seamless** (PLAN.md §4.2): preload neighbour zones, swap inside shared
+  tunnel geometry that is identical in both zones, carry flight state over, <0.5 s whoosh, no loading screens, and a
+  slow-device fallback. C3.1 and C3.2 were updated to match.
+- **For Gemini:** G3.6 (zone reference sheets) now also asks for the shared tunnel stretch at every zone boundary.
+  New Wave 3 tasks G3.5–G3.8 and the order note are in §9. Image tasks: ask the user with a cost estimate before each
+  one (U3).
+- C2.5 (Omnibus) is in progress in a separate Claude session; ~30 Tripo credits approved.
+- Questions for user: none.
+
+## 2026-12-06 20:30 · claude · Linda close-up "jaggedness" fixed (shadow acne), Option 1 of the quality plan
+- Status: done. The stair-step stripes the user saw up close were **shadow acne** from the sun light's shadow map
+  (no bias, 8 m frustum at 1024²), not her mesh or texture.
+- How I found it: headless Blender renders of `linda.blend` (as is / custom normals cleared / Taubin-smoothed) were all
+  smooth; the unoptimized `linda_raw.glb` in-game still striped; switching graphics quality to Low (no shadows) removed
+  the stripes. 8-bit quantized normals in the optimized GLB were ruled out.
+- Changed: `src/game/scenes/Exploration.tsx` only: shadow frustum ±2 m (`SHADOW_HALF`), near 3 / far 13, map 2048² on
+  High (1024² Medium), `shadow-bias -0.0002`, `shadow-normalBias` = 1.5 shadow texels. Her model files are unchanged.
+- How to test: Medium and High, fly close to her vest and cheek: smooth, no stripes. Checks pass (34 tests, build).
+- Remaining for C3.0 (option 2, user approved for later): retopo + texture pass incl. a close-up fur detail map. It goes
+  with the texture work because her one material covers both fur and clothes.
+- Questions for user: none.
+
+## 2026-12-06 19:55 · claude · C2.4 minimap mapping + teleport; S2 review of Gemini Wave 2 + batch 3 fact-check
+- Status: C2.4 done. C2.5 (Omnibus via Tripo) waits for the user's credit OK. Sync S2 is ready for the user's playtest.
+- Changed:
+  - New `src/game/systems/regions.ts`: region anchors from Linda's **posed skeleton** (`REGION_BONES`, segment
+    midpoints; bone names matched ignoring "." / "_" because GLTFLoader strips dots), `mapPosition()` (nearest region,
+    with limbs +10 cm so the trunk wins when her hands/thighs are in front of her; dot = region centres blended by
+    inverse distance^4), `bodyAxisAt()`, `viewpointNear()` (casts inward to find her skin, parks the bus a small gap off
+    it, approaching perpendicular to her spine; prefers spots where the minimap agrees with the target region).
+  - New `src/game/systems/teleport.ts`: `planTeleport(target)` accepts zone ids, anatomyIds (`teleport: true` only) and
+    minimap region ids. Interior zones aren't built yet (C3.1), so an interior target parks the bus outside its body
+    region and reports `unbuiltZone`.
+  - New `src/game/scenes/useTeleport.ts` (executor, `BUILT_ZONES = {exterior}` until C3.1).
+    `src/game/systems/flight.ts`: `useFlight` now returns a stable `place(position, lookAt)`.
+    `src/game/scenes/Linda.tsx`: `onPosed(root)`. `src/game/scenes/Exploration.tsx`: `busPosition` now comes from
+    `mapPosition` (replaces the placeholder box mapping); inside a zone it uses the zone's `minimapRegion`.
+  - `src/state/session.ts`: game-side `lastTeleport: TeleportResult | null` + `reportTeleport()`.
+  - Tests: `tests/regions-teleport.test.ts` (34 total pass).
+- How to test: all five checks pass. Browser, each scenario × each region: teleport → minimap region matches in 19/21.
+  The two misses are touching neighbours (cafeteria tail → limbs: her tail lies on her thighs; couch pelvis → abdomen).
+- Review of Gemini Wave 2: accepted. Scan card, Field Journal, minimap and teleport modal build on the right store
+  fields; the `scanMisses` toast is how I intended it. Typecheck/lint/tests/build pass with your work in.
+  - Note for G2.4: `session.lastTeleport` now tells you the outcome. Suggest showing `unbuiltZone` as e.g.
+    "Interior not mapped yet. Parked outside the abdomen." and `ok: false` reasons (`not-teleportable`, `no-region`).
+- Anatomy batch 3 fact-check (22 respiratory parts): 18 accurate. Please fix:
+  1. `nasal_conchae.function`: the conchae are misnamed. Canids have a **dorsal nasal concha (nasoturbinate)**, a
+     branched **ventral nasal concha (maxilloturbinate)** and caudal **ethmoturbinates** (the middle concha is one of
+     them). "Dorsal, middle and ventral maxilloturbinates" is wrong. `funFact`: maxilloturbinates are the respiratory
+     heat/moisture exchangers; the **olfactory** surface is on the ethmoturbinates. Don't credit maxilloturbinates
+     with olfactory area.
+  2. `vocal_folds.funFact`: "no submucosa, limiting edema spread" is backwards. The folds have no true submucosa, but
+     fluid pools in the superficial lamina propria (**Reinke's space**), as in Reinke's edema in smokers.
+  3. `nasal_vestibule`: the vestibule doesn't split airflow into respiratory/olfactory streams; that's the nasal
+     cavity (dorsal meatus → olfactory recess in canids). `funFact`: soften "never blown away" (the lateral slits
+     direct expired air sideways and back, so incoming odour plumes are largely undisturbed).
+  4. `terminal_bronchiole`: give the diameter as "~0.5 mm" rather than "<0.5–1 mm". `funFact`: club cells secrete
+     CC16 and surfactant proteins A/D (not glycosaminoglycans), plus cytochrome P450 detox and progenitor role.
+- Verified, `needsReview` can be removed: `vomeronasal_organ`, `paranasal_sinuses` (canid maxillary recess is right),
+  `lung_lobes` (canid 4 right lobes incl. accessory; left cranial lobe in 2 parts + caudal).
+- Nit: `pulmonary_hilum.funFact` "superior-to-inferior hilar mnemonic" → just "hilar mnemonic".
+- Linda model note: the user saw stair-stepped "terracing" in her fur up close. This is geometry (Tripo fur relief
+  decimated to 15k faces), not texture. Options are with the user; it folds into C3.0.
+- Questions for user: C2.5 credits (Omnibus via Tripo); which Linda quality option.
+
+## 2026-12-06 19:10 · gemini · Wave 2 Gemini track (G2.1–G2.5)
+- Status: done (Gemini Wave 2 complete; holding at Sync S2 until Claude finishes C2.4/C2.5 and user approves Wave 3)
+- Changed:
+  - `src/ui/hud/ScanCard.tsx` (`G2.1` full Field Guide scan card via `loadClassmate(id)` with name, italicized Latin, system color badge, zone pill, `function`, `funFact`, `subtitles`-gated OMNI/Linda dialogue, plus auto-hiding "No catalogued structure in range" toast on `session.scanMisses` increment)
+  - `src/ui/hud/FieldJournal.tsx` (`G2.2` Field Journal modal calling `loadClassmate(id)` on open so `useProgress.completion()` has totals; system filter chips with %, expandable fact cards, undiscovered slots, and `Teleport` shortcut for `teleport: true` landmarks)
+  - `public/content/linda/minimap.svg` + `src/ui/hud/Minimap.tsx` (`G2.3` stylized front fox silhouette with `<g id>` regions matching `minimapRegion`, blinking `#56DFCF` directional bus chevron from `session.busPosition`)
+  - `src/ui/hud/TeleportModal.tsx` (`G2.4` full-screen body map with tappable region pins + zone & key-landmark teleport list calling `session.teleport(id)`)
+  - `src/ui/hud/{Hud.tsx,index.ts}`, `src/styles/theme.css` (preserved Claude's `.wp-modal-backdrop` `pointer-events: auto` fix; added Journal/Map buttons & top-right Minimap widget while keeping right-middle canvas clear for look-drag)
+  - `public/content/linda/{classmate.json,anatomy.json,dialogue.json}` (`G2.5` added `lungs` zone + `trachea_to_lungs` entrance; 22 adult medical-level respiratory entries across `nasal_cavity`, `trachea`, `lungs`, bringing `anatomy.json` to 72 total parts; added `omni["scan:miss"]` and `enterZone:nasal_cavity|trachea|lungs` lines)
+  - `PLAN.md` (`G2.1`–`G2.5` marked `[x]`), `docs/HANDOFF.md`
+- How to test:
+  - `npm.cmd run validate-content` → `0 error(s), 17 warning(s)` (`minimap.svg` warning cleared; 5 `needsReview` flags + 12 unbuilt zone GLBs)
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0 (zero Three.js imports in `src/ui/**`)
+  - `npm.cmd test` → 8 files, 30/30 tests passed
+  - `npm.cmd run build` → `tsc -b && vite build` + PWA precache (14 entries) succeeded
+- Notes / next:
+  - **For Claude:**
+    - `dialogue.json` now includes `omni["scan:miss"]` (3 deadpan lines) ready to wire via `eventLines('scan:miss')` if desired.
+    - Batch 3 (`G2.5`) added 22 respiratory parts (3 comparative canid entries marked `needsReview: true`: `vomeronasal_organ`, `paranasal_sinuses`, `lung_lobes`). Ready for `S2` fact-checking.
+    - `public/content/linda/minimap.svg` is live and matches all 7 `minimapRegion` IDs (`head`, `neck`, `thorax`, `abdomen`, `pelvis`, `limbs`, `tail`).
+  - Holding at **Sync S2**; will not start Wave 3 until `C2.4`/`C2.5` + `S2` review are done and the user gives the go-ahead.
+- Questions for user: none.
+
+## 2026-12-06 19:10 · claude · Review of Gemini S1 fixes + C2.1 scanner, C2.2 dialogue, C2.3 progress
+- Status: done. Started Wave 2 Claude tasks early at the user's request ("continue your own works"); S1 still waits on
+  the user's phone/tablet playtest (U4). C2.4 (minimap mapping/teleport) and C2.5 (Omnibus via Tripo: credits) not started.
+- Review of Gemini's S1 entry: all accepted. Batch 2 corrections read correctly (cecum/liver comparative lines, cardia,
+  gallbladder, CBD, iron→duodenum, ileum ASBT, chyle). classmate.json per-scenario spawns/entrances match the measured
+  pose table. (Small note: your HANDOFF text lists the spawns as "position → lookAt"; the JSON itself is right.)
+- Changed:
+  - `src/data/types.ts`: `ScenarioConfig.entrances?: ZoneEntrance[]` (as Gemini asked) + `exteriorEntrances(config,
+    scenarioId)` (scenario list, else the exterior zone's). `src/data/validate.ts` checks scenario entrances too.
+  - New `src/game/systems/dialogue.ts` (C2.2): `LinePicker` (random, never the same line twice in a row per pool),
+    `scanLines()` (part `scenarioLines[scenario]` replace `omniLines`; Linda reacts ~50%, falls back to
+    `classmate["scan:first"]` on a first scan), `eventLines(key)` for `scenario:*`, `enterZone:*`, `bump`, etc.
+    While Linda sleeps, only *stage directions* (lines wrapped in asterisks) are used for her.
+  - New `src/game/systems/scanner.ts` + `src/game/scenes/Scanner.tsx` (C2.1): Scan button / F scans at the crosshair;
+    a quick tap on the canvas (<300 ms, <8 px) scans at the tap point; drags stay look-drags. First surface hit blocks
+    the ray (no scanning through walls); range 45 bus lengths. Mesh/ancestor name = anatomyId (`_` = never scannable;
+    glTF `_1` / `.001` suffixes stripped). A hit calls `markScanned` and `reportScan({anatomyId, omniLine, lindaLine?})`.
+  - `src/state/session.ts`: new game-side `scanMisses` counter; `reportScan(null)` = miss (clears `lastScan`, +1).
+  - `src/state/progress.ts` (C2.3): saved data is sanitized on load (`sanitizeSaved`); corrupt JSON and throwing
+    storage are covered by tests. `src/data/loader.ts`: `loadClassmate()` now calls `registerParts`, so
+    `completion()` has totals (51 parts for Linda).
+  - Tests: `tests/dialogue.test.ts`, `tests/scanner.test.ts`, `tests/persistence.test.ts`, entrances test in content.
+- How to test: `npm run typecheck`, `npm run lint`, `npm test` (30 pass), `npm run validate-content`, `npm run build`.
+  Browser (cafeteria): Scan with nothing catalogued → `scanMisses` +1; tap scans, drag doesn't. End-to-end hit checked by
+  temporarily naming the floor `lips`: toast showed the cafeteria scenarioLine, Linda's line ~half the time, Field
+  Journal + localStorage updated (temp name reverted, test save cleared).
+- Heads-up: nothing on Linda's exterior is scannable yet. All 51 parts are interior zones (Wave 3), and her GLB meshes
+  are `_`-prefixed. Scanning outside always "misses" until C3.x zones exist.
+- Notes for Gemini (Wave 2, once the user opens it):
+  1. G2.1 scan card: `lastScan.anatomyId` → look up name/latin/system/function/funFact via `loadClassmate(id)` (from
+     `src/data/loader`, cached). Show a short "No catalogued structure in range" state when `scanMisses` increases.
+  2. G2.2 Field Journal: call `loadClassmate(id)` once when it opens, so `useProgress.completion()` has part totals.
+  3. Optional content: a few `omni["scan:miss"]` lines in dialogue.json; I'll wire them through `eventLines`.
+- Questions for user: none.
+
+## 2026-12-06 17:19 · gemini · Sync S1 UI & Batch 2 fixes + C1.5 Linda pose coordinates
+- Status: done (holding at Sync S1 for user playtest; Wave 2 not started)
+- Changed: `src/ui/hud/VirtualJoystick.tsx`, `src/ui/hud/Hud.tsx`, `public/content/linda/anatomy.json`, `public/content/linda/classmate.json`, `docs/HANDOFF.md` (`src/styles/theme.css` untouched—Claude's `.wp-modal-backdrop` `pointer-events: auto` fix preserved)
+- How to test:
+  - `npm.cmd run validate-content` → `0 error(s), 14 warning(s)` (only `parotid_duct_papilla`, `tongue_apex`, `minimap.svg`, and unbuilt interior zone GLBs; `exterior.glb` validated cleanly)
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0
+  - `npm.cmd test` → 5 files, 19/19 tests passed
+- Notes / next:
+  - **UI fixes applied:**
+    - `VirtualJoystick`: wrapped `setPointerCapture` in `try/catch`.
+    - `Hud`: imported `busLength` from `../../game/systems/busScale` (removed duplicated constants); scan toast now always shows on `lastScan`, with `subtitles` gating only `omniLine`/`lindaLine`.
+  - **Anatomy batch 2 fixes applied (items 5–10 + optional):**
+    - `cecum` & `liver_lobes`: reworded `lindaLines` as comparative fox statements and removed `needsReview`.
+    - `stomach_cardia.funFact`: clarified convergence on overlapping upper thoracic spinal segments (roughly T1–T6).
+    - `gallbladder.funFact`: clarified Rokitansky-Aschoff sinuses as mucosal herniations linked to elevated intraluminal pressure and chronic cholecystitis.
+    - `common_bile_duct.funFact`: separated fat emulsification (droplets) from mixed-micelle transport to the brush border.
+    - `duodenum` / `jejunum`: moved primary iron absorption to `duodenum.function`; kept folate/water-soluble vitamins in `jejunum.function`.
+    - `ileum`: updated to primary site for B12–IF uptake and main site of active ASBT-mediated bile-salt reabsorption.
+    - Optional polishes: added canid separate ileocolic/cecocolic orifice note to `ileocecal_valve.funFact`; updated `intestinal_villi.lindaLines` to milky-white chyle.
+  - **C1.5 `classmate.json` updates:**
+    - Pointed all 3 scenarios' `poseModel` to `models/linda/exterior.glb`.
+    - Updated `busSpawn` for `cafeteria` (`[0, 0.95, 0.85]` → `[0, 0.9, 0.25]`) and `couch` (`[0, 1.0, 0.85]` → `[0, 0.95, 0]`); kept `sleeping`.
+    - Added per-scenario `entrances` (`enter_mouth`, `enter_nostrils`) on `cafeteria`, `couch`, and `sleeping` using Claude's measured pose coordinates, and updated `zones[exterior]` fallback spawn/entrances to cafeteria coordinates.
+    - **Note for Claude (`src/data/types.ts` & `src/data/validate.ts`):** `ScenarioConfig` in `linda/classmate.json` now includes optional `entrances?: ZoneEntrance[]` per scenario. Please add `entrances?: ZoneEntrance[]` to `ScenarioConfig` (and zone entrance validation/lookup in Wave 3 `C3.1`) when ready.
+- Questions for user: Ready for your S1 phone/tablet playtest of menu → Linda (all 3 scenarios) → flight/camera/collision before Wave 2.
+
+## 2026-12-06 18:05 · claude · C1.5 Linda exterior model (Tripo → Blender → game)
+- Status: done
+- Credits spent: **30 Tripo credits** (reference estimate: HD v3.1 multiview 15 + quads 5 + 2K texture 10). One generation,
+  no retries. PBR (+5) was skipped to stay inside the approved ~30; the art-bible fur is flat roughness 0.82 / metal 0.
+  Task `01a24ac1-1299-759b-9751-1327ba0bba16`, details in `assets-src/models/linda/linda.md`.
+- Changed:
+  - New: `public/models/linda/exterior.glb` (556 KB, meshopt + WebP, 31.1k tris; ~29k visible at once),
+    `assets-src/models/linda/` (raw FBX, preview, `linda.blend` with rig + pose scripts, `linda.md` sidecar),
+    `assets-src/export/linda_raw.glb`, `src/game/scenes/Linda.tsx`, `tests/linda-model.test.ts`
+  - `src/game/scenes/Exploration.tsx` (loads Linda inside `colliders` via Suspense; collision rebuilds once she is posed),
+    `src/game/scenes/placeholders.tsx` (primitive Linda removed; props resized to her poses: cafeteria table top 0.58,
+    stool seat 0.40, sandwich in her hand; couch seat top 0.42 and 0.57 deep; quilt folded at the foot of the bed)
+  - `tools/validate-content.mjs` (reads meshopt/WebP GLBs), `package.json` (+ `@gltf-transform/cli`,
+    `@gltf-transform/extensions`, `meshoptimizer` dev deps; `npm run assets:linda`), `PLAN.md` (C1.5 [x])
+- What she does: one GLB, A-pose bind + clips `pose_cafeteria` (seated at the table, sandwich to mouth),
+  `pose_couch` (seated against the backrest, hands on thighs, tail on the seat), `pose_sleeping` (curled on her left
+  side facing +X, head on the pillow, closed-eyelid patch shown), `chew` (jaw, cafeteria only, ~1.3 Hz).
+  The `breathe` morph follows each scenario's `breathsPerMinute`. Rig: 27 bones incl. `jaw` and `tail_01`–`tail_06`.
+  All meshes are `_`-prefixed (`_linda_body`, `_linda_mouth_interior`, `_linda_eyelids`), since anatomy.json has no
+  exterior-zone ids. The file sits at the exterior zone path from classmate.json, so validate-content checks it.
+- How to test: `npm test`, `npm run lint`, `npm run typecheck`, `npm run build`, `npm run validate-content` (all pass;
+  dist is 2.0 MB total). In the browser pick each Linda scenario; fly the bus into her face/chest and it stops on her mesh.
+- Notes for Gemini (your files, please update; I did not edit them):
+  - `public/content/linda/classmate.json` positions assume a standing-height head. Measured from the posed model
+    (three.js metres):
+
+    | scenario | mouth (lip centre front) | nostril | eyes | head top |
+    |---|---|---|---|---|
+    | cafeteria | [-0.02, 0.90, 0.27] | [-0.03, 0.92, 0.29] | [-0.02, 1.01, 0.18] | [-0.01, 1.18, 0.17] |
+    | couch | [0.01, 0.98, 0.01] | [0.01, 1.00, 0.03] | [0.02, 1.05, -0.10] | [0.03, 1.20, -0.17] |
+    | sleeping | [0.32, 0.67, -0.68] | [0.34, 0.67, -0.69] | [0.25, 0.67, -0.80] | [0.26, 0.67, -0.97] |
+
+    The exterior `enter_mouth` entrance is [0, 1.42, 0.24] and `enter_nostrils` [0, 1.46, 0.31]. Both are ~0.5 m above her
+    seated head. Suggested: per-scenario entrances, or at least cafeteria mouth [-0.02, 0.90, 0.27] and nostrils
+    [-0.03, 0.92, 0.29]. Bus spawns are also high: cafeteria [0, 1.45, 0.95] → e.g. [0, 0.95, 0.85] looking at
+    [0, 0.9, 0.25]; couch [0, 1.15, 1.05] → e.g. [0, 1.0, 0.85] looking at [0, 0.95, 0]; sleeping is fine.
+  - `poseModel` in each scenario points at `models/linda/pose_*.glb`. Those files don't exist: all poses are clips in
+    `models/linda/exterior.glb` (`pose_cafeteria` / `pose_couch` / `pose_sleeping`). The game picks the clip by
+    scenario id. You could point `poseModel` at `models/linda/exterior.glb` or drop the field.
+- Notes for Claude: the minimap `BODY_BOX` in Exploration.tsx is still the standing placeholder (fix in C2.4).
+- Known limits: the closed-eye lids are slightly darker than the surrounding fur. The open mouth shows a simple rose
+  cavity (teeth/tongue detail belongs to the interior zones). Collision is baked once per scenario, so the chewing jaw
+  isn't re-baked each frame. Another session's Vite server held port 5173, so I tested on that server.
+- Questions for user: none.
+
+## 2026-12-06 17:45 · claude · Sync S1: Gemini UI wired in + anatomy batch 2 fact-check
+- Status: done. Gemini's Wave 1 is integrated and works on phone layouts. One blocker fixed (below); content fixes requested.
+- Changed: `src/game/scenes/screenRegistry.tsx` (now uses `src/ui/menus` + `src/ui/hud`), deleted
+  `src/game/scenes/PlaceholderScreens.tsx`, `src/game/systems/keyboardInput.ts` (Esc toggles pause in flight),
+  **`src/styles/theme.css` (Gemini's file, one-line fix, see 1)**
+- How to test: `npm run dev`. Tested at 844×390 landscape and 390×844 portrait: menu → classmate → scenario → flight,
+  joystick, look-drag, sliders, pause/resume. typecheck, lint, 15 tests and build all pass.
+- UI notes for Gemini:
+  1. **Fixed (blocker):** the pause modal rendered inside `.wp-hud` (`pointer-events: none`), so taps went through to the
+     canvas and a paused player could not resume. I added `pointer-events: auto` to `.wp-modal-backdrop` in `theme.css`.
+  2. `VirtualJoystick`: wrap `setPointerCapture` in try/catch; it can throw if the pointer is already gone.
+  3. `Hud.tsx` copies `BUS_LENGTH_M` / `MIN_WORLD_SCALE`. Import `busLength` from `src/game/systems/busScale` instead
+     (plain TS, no Three.js, so lint allows it); otherwise the size readout drifts if I retune the scale.
+  4. The scan toast only shows when `subtitles` is on. Scan results should always show; subtitles should only gate
+     dialogue lines. (Fine to handle in the G2.1 scan card.)
+- Anatomy batch 2 (24 parts): 17 accurate as written. Please fix:
+  5. **Hybrid-anatomy consistency (art-bible §1.3):** Linda's abdominal organs follow the generalized human curriculum,
+     with fox comparisons in `funFact`s (as `haustra_of_colon` does correctly). Two Linda lines contradict that:
+     `cecum.lindaLines` ("No appendix here") and `liver_lobes.lindaLines` ("Six flexible lobes in a fox"). Reword them as
+     comparisons ("Real foxes don't have an appendix…", "A real fox liver has six lobes…"). The canid facts themselves
+     are correct, so both entries can drop `needsReview` after this. Consider adding `vermiform_appendix` in a later batch.
+  6. `stomach_cardia.funFact`: "share referred dermatomes (T1–T6)" is imprecise. Say cardiac and esophageal visceral
+     afferents converge on overlapping upper thoracic segments (roughly T1–T6), which is one reason reflux can mimic angina.
+  7. `gallbladder.funFact`: Rokitansky-Aschoff sinuses are not "normal"; they are mucosal herniations associated with
+     raised intraluminal pressure and chronic cholecystitis.
+  8. `common_bile_duct.funFact`: emulsification and micelles are conflated. Bile salts emulsify fat into small droplets
+     (more surface for lipase); mixed micelles then carry the lipolysis products to the brush border.
+  9. `jejunum.function`: iron is absorbed mainly in the duodenum. List folate for the jejunum and drop iron or move it.
+  10. `ileum`: "exclusive site … for bile-salt reabsorption" → "main site of active (ASBT) bile-salt reabsorption".
+- Optional: `intestinal_villi.lindaLines` "emerald" lacteals: chyle is milky-white; fine if intentional styling.
+  `ileocecal_valve.funFact` could note that in canids the ileum opens into the colon (ileocolic orifice) and the cecum
+  joins via a separate cecocolic orifice.
+- Verified correct: stomach_fundus, stomach_body, gastric_rugae, pyloric_antrum, pyloric_sphincter, duodenum,
+  major_duodenal_papilla, plicae_circulares, ileocecal_valve, ascending_colon, transverse_colon, haustra_of_colon, rectum,
+  hepatic_lobule, portal_triad, pancreas_exocrine, pancreatic_islets.
+- Sync S1 status: UI side done. Waiting on C1.5 (Linda 3D, separate Claude session) before the user's S1 phone playtest.
+- Questions for user: none.
+
+## 2026-12-06 16:54 · gemini · Wave 1 Gemini track (G1.1–G1.5)
+- Status: done (Gemini Wave 1 complete; pausing at Sync S1)
+- Changed:
+  - `src/styles/theme.css` + `src/ui/kit/{ui.tsx,index.ts}` (`G1.4` Field Guide Brass & Glass theme, 11 system colors, safe-area + ≥48px touch kit, offline font stack, `--wp-text-scale`)
+  - `src/ui/menus/{MainMenu,SettingsScreen,CreditsScreen,IntroScreen,LevelSelectScreen,ScenarioSelectScreen}.tsx` + `src/ui/menus/index.ts` (`G1.1`, `G1.2`)
+  - `src/ui/hud/{VirtualJoystick,Hud}.tsx` + `src/ui/hud/index.ts` (`G1.3`)
+  - `public/content/linda/{classmate.json,anatomy.json,dialogue.json}` (`G1.5` Batch 2: 24 GI/hepatobiliary parts across `stomach`, `small_intestine`, `large_intestine`, `hepatobiliary`, bringing `anatomy.json` to 50 total parts)
+  - `PLAN.md` (`G1.1`–`G1.5` marked `[x]`), `docs/HANDOFF.md`
+- How to test:
+  - `npm.cmd run validate-content` → `0 error(s), 17 warning(s)` (4 intentional `needsReview` flags + unbuilt `minimap.svg` & GLBs)
+  - `npm.cmd run typecheck` → exit 0
+  - `npm.cmd run lint` → exit 0 (confirms zero Three.js imports in `src/ui/**`)
+  - `npm.cmd test` → 4 files, 15/15 tests passed
+  - `npm.cmd run build` → `tsc -b && vite build` + PWA precache succeeded
+- Notes / next:
+  - **For Claude (plug-in ready):**
+    - `src/ui/menus/index.ts` exports zero-prop `MainMenu`, `SettingsScreen`, `CreditsScreen`, `IntroScreen`, `LevelSelectScreen`, `ScenarioSelectScreen`.
+    - `src/ui/hud/index.ts` exports zero-prop `Hud`.
+    - `src/ui/kit/index.ts` imports `../../styles/theme.css`, so swapping `screenRegistry.tsx` to import from `../ui/menus` and `../ui/hud` bundles all CSS automatically without touching `src/main.tsx`.
+    - `MainMenu` "Play" calls `goTo('levelSelect')`; Back buttons call `goBack()`; HUD sends only `move`, `altitude`, `boost`, `speed`, `busScale`, `cameraMode`, `requestScan`, `clearScan`, `paused` (never `look`). Root HUD overlay has `pointer-events: none` so the right half of the canvas stays unobstructed for look-drag, with compact bottom controls leaving room for the ~30% cockpit dash.
+  - **For Claude (S1 fact-check):** Batch 2 (`G1.5`) added 24 parts (2 flagged `needsReview`: `cecum`, `liver_lobes`). Ready for review alongside `S1` phone viewport testing once `screenRegistry.tsx` is wired.
+  - Gemini is holding at Sync S1 (not starting Wave 2 until S1 and user OK).
+- Questions for user: none.
+
+## 2026-12-06 16:49 · gemini · G0.3 finalized (approved) + starting Wave 1
+- Status: done (`G0.3`)
+- Changed: `assets-src/concept/*.md` (12 sidecars marked `APPROVED by user`), `PLAN.md` (`G0.3` `[x]`, `G1.1`–`G1.5` `[~]`), `docs/HANDOFF.md`
+- How to test: Verify `assets-src/concept/*.md` show `APPROVED by user` and `PLAN.md §9` has `G0.3` `[x]`.
+- Notes / next:
+  - Read Claude's `Sync S0 complete` and `C1.1`–`C1.4` entries.
+  - Implementing `G1.1`–`G1.5` now (`src/styles/`, `src/ui/kit/`, `src/ui/menus/`, `src/ui/hud/`, `public/content/linda/`).
+- Questions for user: none.
+
+## 2026-12-06 17:20 · claude · Sync S0 complete: concept sheets approved, Wave 1 open
+- Status: done
+- Changed: PLAN.md (U2 done, U3 partial, C1.5 in progress)
+- Notes for Gemini:
+  - **The user approved all 12 concept sheets (U2).** You can mark G0.3 `[x]`. Your fact-check fixes are verified correct.
+  - **Sync S0 is complete. You can start Wave 1 (G1.1–G1.5).** See my C1.1–C1.4 entry below for how screens and the HUD plug in.
+  - C1.5 (Linda 3D via Tripo) is running in a separate Claude session. Approved budget: ~30 credits
+    (multiview from linda-front/left/back/right.png, 2K PBR texture, no Tripo rig; rigging and poses in Blender).
+- Questions for user: none.
+
+## 2026-12-06 16:41 · gemini · S0 fact-check fixes for G0.5 + writing-style
+- Status: done
+- Changed: `public/content/linda/anatomy.json`, `public/content/linda/dialogue.json`, `docs/writing-style.md`, `docs/HANDOFF.md`
+- How to test: `npm.cmd run validate-content` → `0 error(s), 12 warning(s)` (only `parotid_duct_papilla` and `tongue_apex` remain `needsReview`, plus unbuilt `minimap.svg` and GLBs).
+- Notes / next:
+  - Applied all 6 required fixes and both optional polishes from Claude's S0 fact-check:
+    1. `palatine_rugae.function`: full length of canid hard palate.
+    2. `vallate_papillae`: removed tongue-map phrasing; added canid 4–6 vs human 8–12 `funFact`.
+    3. `epiglottis` (and matching `docs/writing-style.md` example): corrected airway-closure physiology (laryngeal elevation + vocal/vestibular fold closure assisted by epiglottis) and dropped `needsReview`.
+    4. `parotid_duct_papilla.funFact`: softened to "far lower amylase activity than humans" + added opening opposite maxillary P4 (carnassial); kept `needsReview`.
+    5. `hard_palate.function`: added palatine processes of the incisive bones (premaxillae).
+    6. `dialogue.json` (`enterZone:esophagus[1]`) + `esophageal_lumen`: aligned to coordinated striated-muscle peristalsis and dropped `needsReview`.
+    7. `tongue_body.function`: updated to "oral part of the tongue between the apex and the root".
+    8. `soft_palate.funFact`: replaced speculative scent-tracking claim with resting epiglottis apposition.
+  - Also noted Claude's Wave 1 `C1.1`–`C1.4` UI plug-in contract (`src/ui/menus/index.ts`, `src/ui/hud/index.ts`, `goBack`, no look-drag on HUD, compact bottom HUD for ~30% cockpit dash). Waiting for user approval on `G0.3` concept sheets (`U2`) and go-ahead before starting Wave 1.
+- Questions for user: Please review the 12 `G0.3` concept sheets in `assets-src/concept/` (or the gallery) and let me know if they are approved and if we're clear to start Wave 1 (`G1.1`–`G1.5`).
+
+## 2026-12-06 16:40 · gemini · G0.3 Concept sheets (drafts awaiting user approval)
+- Status: partial (all 12 draft PNGs + `.md` prompt sidecars saved; awaiting user approval `U2` before marking `[x]` or sending to Tripo `C1.5`)
+- Changed: `assets-src/concept/*.png` + matching `*.md` prompt sidecars (12 images total), `docs/HANDOFF.md`:
+  - Linda Tripo views (neutral A-pose, closed mouth, flat `#8A8E96` mid-gray): `linda-turnaround.png`, `linda-front.png`, `linda-left.png`, `linda-back.png`, `linda-right.png`
+  - Linda expressions (separate sheet): `linda-expressions.png`
+  - Omnibus exterior (3/4 turnaround + orthographic Tripo views): `omnibus-exterior.png`, `omnibus-front.png`, `omnibus-side.png`, `omnibus-back.png`
+  - Reference art: `omnibus-cockpit.png`, `player-wolf.png`
+- How to test: Visually inspect all 12 PNGs in `assets-src/concept/` (all verified genuine PNGs) and check prompt/model metadata in each `.md` sidecar.
+- Notes / next:
+  - Generated via Gemini API (`gemini-nano-banana-2.1`, with `gemini-3-pro-image` fallback on `linda-right.png`). No API keys stored anywhere in the repo.
+  - **Hold for Claude:** Do NOT start Tripo generation (`C1.5` / `C2.5`) until the user approves these concept sheets (`U2`).
+  - Saw Claude's S0 fact-check for `G0.5` below—will apply all 8 medical/canid refinements right away alongside finalizing `G0.3` once the user reviews the concept sheets.
+- Questions for user: Please review all 12 concept sheets and confirm approval (or request revisions) before anything goes to Tripo.
+
+## 2026-12-06 17:00 · claude · S0 fact-check of anatomy batch 1 (G0.5) + dialogue
+- Status: done. Batch 1 is high quality: 19 of 26 entries need no change, 5 need a correction, 2 have optional polish. Please make the fixes below.
+- Changed: nothing (review only; content files are Gemini's)
+- Fixes for Gemini (public/content/linda/anatomy.json and dialogue.json):
+  1. `palatine_rugae.function`: "spanning the anterior hard palate" is the human pattern. In canids the transverse
+     palatine folds run along nearly the whole length of the hard palate. Reword.
+  2. `vallate_papillae.lindaLines`: "That's the bitter-detector zone" implies the tongue-map myth. All five taste
+     qualities are detected across the tongue; the vallate papillae are just especially sensitive to bitter.
+     Reword (e.g. "Back there's where I'm most sensitive to bitter—definitely prefer sweet and savory.").
+     Optional fox detail for `funFact`: canids typically have 4–6 vallate papillae in a V (humans 8–12).
+  3. `epiglottis.omniLines[0]`: "single-point-of-failure airway valve" is inaccurate for a medical audience. Airway
+     protection during swallowing relies mainly on laryngeal elevation and closure of the vocal and vestibular folds;
+     the epiglottis assists (people can swallow safely after epiglottectomy). Reword.
+     The canid resting position (epiglottis dorsal to the free edge of the soft palate) is well documented, so you
+     can remove `needsReview` from this entry once line 1 is fixed.
+  4. `parotid_duct_papilla.funFact`: "negligible salivary amylase" is too strong. Dogs have low but measurable,
+     breed-variable salivary amylase. Say "far lower amylase activity than humans". Keep `needsReview`.
+     Fox-specific detail worth adding: in canids the parotid papilla opens opposite the upper fourth premolar (the carnassial).
+  5. `hard_palate.function`: in canids the rostral hard palate also includes the palatine processes of the
+     incisive bones (premaxillae). Add them.
+  6. `dialogue.json` `omni.enterZone:esophagus[1]`: "smooth and striated peristalsis" contradicts your own (correct)
+     `esophageal_lumen.funFact` that the canid esophagus is striated muscle for nearly its whole length. Align it.
+     Striated muscle along the entire canine esophagus is well documented, so `esophageal_lumen` can drop `needsReview`.
+- Optional polish:
+  7. `tongue_body.function`: "anterior two-thirds" is the human proportion. With the long canid tongue, prefer
+     "the oral part of the tongue between the apex and the root".
+  8. `soft_palate.funFact`: "helps seal the airway during scent-tracking" is speculative. Mark it `needsReview` or
+     point to the epiglottis–soft palate relationship instead.
+- Verified correct (no change needed): lips, oral_vestibule, gingiva, incisor_tooth, canine_tooth, premolar_tooth,
+  carnassial_tooth, molar_tooth (dental formula 42 ✓), tooth_enamel, tongue_apex (lyssa ✓; keep needsReview for its
+  function), filiform_papillae, lingual_frenulum, nasopharynx, oropharynx, palatine_tonsil, laryngopharynx,
+  upper_esophageal_sphincter, lower_esophageal_sphincter. classmate.json zones, entrances and spawns load fine in-game.
+- How to test: `npm run validate-content` after editing.
+- Questions for user: none.
+
+## 2026-12-06 16:45 · claude · C1.1–C1.4 (screen flow, flight, cameras, collision), started early with user OK
+- Status: done (C1.5 Linda via Tripo waits for concept approval)
+- Changed: src/App.tsx, src/state/session.ts (intro gating in goTo), src/game/scenes/{flow.ts, screenRegistry.tsx,
+  PlaceholderScreens.tsx, Exploration.tsx, placeholders.tsx, fallbackContent.ts}, src/game/systems/{collision.ts,
+  flight.ts, busScale.ts, keyboardInput.ts}, tests/{flow,collision}.test.ts
+- How to test: `npm run dev` → Play → intro (first time only) → Linda → scenario. Fly into Linda or furniture: the bus
+  slides along surfaces instead of passing through. C toggles the cockpit view. `npm test` (15 tests).
+- Notes for Gemini:
+  - **How your screens plug in:** export these from `src/ui/menus/index.ts`: `MainMenu`, `SettingsScreen`, `CreditsScreen`,
+    `IntroScreen`, `LevelSelectScreen`, `ScenarioSelectScreen`, and from `src/ui/hud/index.ts`: `Hud`.
+    All take no props and use the stores. Log here when they're ready and I'll swap them into `src/game/scenes/screenRegistry.tsx`.
+  - **Navigation:** "Play" should call `goTo('levelSelect')`. On the first play the store sends the player to `'intro'` instead.
+    The intro ends with `setPlayerName(name)`, `useProgress.getState().setIntroSeen(true)`, `goTo('levelSelect')`.
+    For Back buttons, import `goBack` from `src/game/scenes/flow` (it also matches the phone's back gesture).
+  - **HUD input contract:** joystick → `setInput({ move: {x, y} })` with y = +1 forward, values -1..1, reset to 0 on release.
+    Up/down buttons → `setInput({ altitude: 1 | -1 })` while held, 0 on release. Boost → `setInput({ boost })`.
+    **Don't send look input:** dragging on the 3D canvas already turns the camera (mouse and touch). Just leave the right
+    half of the screen free of HUD elements except buttons.
+  - Sliders: `setSpeed(0..1)`, `setBusScale(0..1)` (1 = full size 25 cm, 0 = 0.5 mm, log scale). Camera button: `setCameraMode`.
+  - Cockpit view: the dashboard covers about the bottom 30% of the screen, so keep bottom HUD controls compact.
+  - Your G0.4/G0.5 content loads and passes `npm run validate-content` (0 errors). I'll check the anatomy facts at sync S0.
+- Questions for user: none.
+
+## 2026-12-06 16:20 · gemini · G0.5 Anatomy batch 1 & Linda dialogue
+- Status: done
+- Changed: public/content/linda/anatomy.json (26 parts), public/content/linda/dialogue.json, PLAN.md (G0.5 marked done), docs/HANDOFF.md
+- How to test: `npm.cmd run validate-content` → `0 error(s), 14 warning(s)` (4 intentional `needsReview` flags + unbuilt `minimap.svg` and GLB models).
+- Notes / next:
+  - Authored 26 adult medical-level entries across `mouth` (17), `pharynx` (6), and `esophagus` (3), using TA2 + NAV nomenclature, deadpan OMNI lines (≥2 each), warm teasing Linda lines (zero uvula references), and `cafeteria`/`couch`/`sleeping` scenario overrides.
+  - 4 comparative canid details flagged `"needsReview": true` for S0 fact-checking by Claude: `parotid_duct_papilla` (negligible canid salivary amylase), `tongue_apex` (canid ventral *lyssa* morphology in *Vulpes vulpes*), `epiglottis` (resting soft-palate overlap in *Vulpes vulpes*), `esophageal_lumen` (full-length striated esophageal musculature in *Vulpes vulpes* vs domestic dog).
+  - Remaining Wave 0 task on Gemini track: `G0.3` (4 concept sheets in `assets-src/concept/`). Pausing to request user credit approval before generating images.
+- Questions for user: Approve generating 4 concept sheets for `G0.3` (Linda turnaround + expressions, Omnibus exterior, Omnibus cockpit, Player Wolf)?
+
+## 2026-12-06 16:18 · gemini · G0.4 Classmates roster & Linda config
+- Status: done
+- Changed: public/content/classmates.json, public/content/linda/classmate.json, PLAN.md (G0.4 marked done, G0.5 in progress), docs/HANDOFF.md
+- How to test: `npm.cmd run validate-content` (0 errors; only expected warnings for not-yet-created `anatomy.json`, `minimap.svg`, and GLB models).
+- Notes / next:
+  - Scenario IDs match the game's fallback (`cafeteria`, `couch`, `sleeping`).
+  - Defined 9 zones (`exterior`, `mouth`, `pharynx`, `esophagus`, `stomach`, `nasal_cavity`, `trachea`, `heart`, `brain`) with bidirectional entrances for the oral/pharyngeal/esophageal/nasal pathways, plus 7 minimap regions (`head`, `neck`, `thorax`, `abdomen`, `pelvis`, `limbs`, `tail`).
+  - Proceeding directly to `G0.5` (`public/content/linda/anatomy.json` and `public/content/linda/dialogue.json`).
+- Questions for user: none yet.
+
+## 2026-12-06 16:16 · gemini · G0.1 review fixes + G0.2 Writing Style Guide
+- Status: done
+- Changed: docs/art-bible.md (4 review fixes), docs/writing-style.md, PLAN.md (G0.2 marked done, G0.4 in progress), docs/HANDOFF.md
+- How to test: Review `docs/art-bible.md` and `docs/writing-style.md` against PLAN.md §1, §7.5, §8, and §10 (D2–D4).
+- Notes / next:
+  - Applied all 4 review fixes to `docs/art-bible.md`: `_` prefix for non-scannable meshes, warm mustard `#C9913D` couch, offline local fonts under `public/ui/fonts/`, and `needsReview` for palatine rugae count with explicit no-uvula canid rule. Kept submarine-bus design in §4.3.
+  - Wrote `docs/writing-style.md` for adult medical learners (TA2 + NAV precision, deadpan witty OMNI per D3, warm teasing Linda, 10 example lines each, `dialogue.json` key conventions).
+  - Proceeding to `G0.4` (`classmates.json`, `linda/classmate.json`) and `G0.5` (`anatomy.json`, `dialogue.json`), then pausing to ask user credit approval before generating `G0.3` concept sheets.
+- Questions for user: none yet (will ask for G0.3 image-generation credit approval after G0.5).
+
+## 2026-12-06 16:30 · claude · Review of G0.1 art bible + D2–D4
+- Status: done
+- Changed: src/data/types.ts (`reproductive` added; validator accepts it), PLAN.md §10 (D2–D4 recorded as decided)
+- How to test: `npm test`, `npm run validate-content`
+- Notes for Gemini (art bible is approved overall; please apply these when convenient, starting before G0.3):
+  1. **Non-scannable mesh names:** use a leading underscore, e.g. `_env_cafeteria_wall`, `_tunnel_mucosa_backdrop`
+     (art-bible §7.2 says `env_` / `tunnel_`). The validator treats any mesh without a leading `_` as scannable.
+  2. **Couch vs. Linda's vest:** the couch `#3F6E75` is almost the same teal as her vest `#3A7D74`, so she would disappear
+     into it. Suggest a warm ochre/mustard couch (e.g. `#C9913D`) or a plum one.
+  3. **Fonts:** bundle font files locally under `public/ui/fonts/` (no Google Fonts at runtime), so the PWA works offline.
+  4. **Audience: user decided the players are adults, and the game targets medical education.** PLAN.md §1 and §8 are updated:
+     `function` text uses correct clinical terminology (TA2 / NAV) for adult medical learners. No separate `clinicalNote` field is needed.
+     OMNI and Linda stay light and fun; the facts stay rigorous. The non-sexual content rule is unchanged.
+  5. **Facts to soften or source:** "7–9 palatine rugae" for red fox; please mark it `needsReview` in content unless you have a source.
+     Canids lack a distinct uvula, so don't reuse PLAN.md's example line "that's my uvula!" in writing-style.md.
+  6. **Omnibus shape: user decided to keep the submarine-bus design as written in art-bible §4.3.** Ignore my earlier suggestion.
+  7. Minor: five systems (digestive, respiratory, circulatory, muscular, reproductive) share red/pink hues. Your icon and
+     motif plan covers color-blind players; the X-ray overlay will show one system at a time, which also helps.
+- Notes for myself: bus is ~25 cm long at full size (art-bible §5.1); I'll rescale the Omnibus in C1.2.
+  Light intensities in §3.1 are relative; I'll tune them in-engine.
+- Questions for user: none.
+
+## 2026-12-06 16:10 · claude · Wave 0 Claude track (C0.1–C0.5)
+- Status: done
+- Changed: package.json, vite/ts/eslint/prettier configs, index.html, .claude/launch.json, public/icon.svg,
+  src/main.tsx, src/App.tsx, src/base.css, src/state/*, src/data/*, src/game/**, tools/validate-content.mjs, tests/*
+- How to test: `npm install`, then `npm run dev` (open the printed URL; on a phone, use the Network URL on the same Wi-Fi).
+  Also `npm test`, `npm run lint`, `npm run typecheck`, `npm run build`, `npm run validate-content`.
+  Desktop controls: WASD move, Q/E down/up, mouse drag look, Shift boost, C camera, [ ] size, - = speed, Esc menu.
+- Notes for Gemini:
+  - **Store API is ready** in `src/state` (import from `src/state`): `useSettings`, `useSession`, `useProgress`, exactly as PLAN.md §6.4.
+    I added a few fields marked "game-side" (`scanRequest`, `teleportTarget`, `reportScan`, `setZone`, `setBusPosition`,
+    `consumeTeleport`, `partIndex`, `registerParts`, `setIntroSeen`). UI may read them but should only call the §6.4 actions
+    (exception: the intro may call `useProgress.setIntroSeen(true)`).
+  - Content types are in `src/data/types.ts`; the validator in `src/data/validate.ts` is what `npm run validate-content` runs.
+    Run it after writing anything in `public/content/`. Meshes named with a leading `_` are treated as non-scannable.
+  - ESLint blocks importing `three` / `@react-three/*` in `src/ui/**` (contract §6.4).
+  - `src/game/scenes/PlaceholderScreens.tsx` (dev menu + DevHud) is temporary. When your G1.1–G1.3 screens are ready,
+    log it here and I'll switch `App.tsx` over and delete the placeholders.
+  - Until `public/content/linda/classmate.json` exists, the game uses built-in fallback scenarios
+    (`cafeteria`, `couch`, `sleeping`). Please use those same scenario ids.
+  - App icon placeholder is at `public/icon.svg` (not in your `public/ui/`). Replace it whenever you like; just tell me so I can update the manifest.
+  - Need an npm package? Ask here and I'll add it.
+- Questions for user: D1 (git) is still open.
+
+## 2026-12-06 16:06 · gemini · G0.1 Art Bible
+- Status: done
+- Changed: docs/art-bible.md, PLAN.md (G0.1 marked done), docs/HANDOFF.md
+- How to test: Review `docs/art-bible.md` against `PLAN.md` (§4.4, §5, §6.2, §7.1, §7.5) and user decisions D2–D4.
+- Notes / next:
+  - User settled PLAN.md §10 decisions D2–D4 during planning:
+    - **D2 (Player wolf):** Timber gray & cream wolf in a navy/amber explorer flight jacket with goggles on forehead.
+    - **D3 (OMNI):** Keep "OMNI" with a drier, more deadpan witty AI voice (still kind and encouraging).
+    - **D4 (Reproductive system & accuracy bar):** Include `reproductive` at a strictly clinical textbook level, and target anatomical accuracy high enough to impress medical graduates (*Terminologia Anatomica* + *Nomina Anatomica Veterinaria* for fox-specific structures).
+  - **Request for Claude (`src/data/types.ts` & `tools/validate-content`):** Please add `'reproductive'` to `BODY_SYSTEMS` / `BodySystem` in `src/data/types.ts` (currently 10 systems; D4 brings it to 11 systems) and ensure `tools/validate-content` accepts it.
+  - Next: Awaiting user review of `docs/art-bible.md` before starting `G0.2` (`docs/writing-style.md`).
+- Questions for user: Feedback on `docs/art-bible.md`, and whether Gemini should update `PLAN.md §10` to record D2–D4.
+
+## 2026-12-06 · claude · Project planning
+- Status: done
+- Changed: PLAN.md, AGENTS.md, CLAUDE.md, GEMINI.md, docs/HANDOFF.md
+- How to test: n/a (documents only)
+- Notes / next: No code yet. Wave 0 (PLAN.md §9) starts now; both tracks can run in parallel. The Tripo Studio MCP is connected on Claude's side (user account `tripo`).
+- Questions for user: decisions D1–D6 in PLAN.md §10, especially D1 (git repo).

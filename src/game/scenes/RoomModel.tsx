@@ -1,0 +1,65 @@
+// C3.5 Exterior rooms: the scenario's room GLB (public/models/rooms/*.glb, built by assets-src/rooms/scripts/
+// build_rooms.py from CC0 Kenney packs) with the primitive placeholder room as its loading fallback. Every room mesh is a
+// collider except `_nocollide_*` ones (the sandwich in Linda's hand). Per-room practical lights per the room specs in
+// assets-src/concept/rooms/*.md (the sun/hemisphere rig stays in Exploration).
+import { useGLTF } from '@react-three/drei';
+import { Suspense, useEffect, useMemo } from 'react';
+import * as THREE from 'three';
+import { assetUrl } from '../../data/loader';
+import type { ScenarioConfig } from '../../data/types';
+import { Room } from './placeholders';
+
+/** Room meshes that receive shadows only (large flat shell pieces). */
+const SHELL = /^room_(floor|wall|wainscot|rail|rug)/;
+
+function RoomLights({ kind }: { kind: string }) {
+  if (kind === 'couch') {
+    // warm brass floor lamp beside the sofa
+    return <pointLight position={[1.55, 1.45, -0.35]} color="#ffdca8" intensity={2.2} distance={4.5} decay={2} />;
+  }
+  if (kind === 'sleeping') {
+    return (
+      <>
+        {/* bedside planet nightlight on her face and pillow */}
+        <pointLight position={[-0.95, 0.78, -0.75]} color="#ffc982" intensity={1.4} distance={2.6} decay={2} />
+        {/* cool moonlight through the window beside the bed */}
+        <directionalLight position={[2.2, 2.6, -1.0]} color="#9bb8eb" intensity={0.45} />
+      </>
+    );
+  }
+  // cafeteria: daylight bounce from the left window
+  return <directionalLight position={[-4.5, 2.5, 1.0]} color="#fff1d6" intensity={0.35} />;
+}
+
+function RoomModel({ url, kind, onReady }: { url: string; kind: string; onReady?: () => void }) {
+  const gltf = useGLTF(url, false, true);
+  const scene = useMemo(() => {
+    const root = gltf.scene.clone(true);
+    root.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh) return;
+      m.receiveShadow = true;
+      m.castShadow = !SHELL.test(m.name);
+    });
+    return root;
+  }, [gltf.scene]);
+  useEffect(() => {
+    onReady?.();
+  }, [scene, onReady]);
+  return (
+    <>
+      <primitive object={scene} />
+      <RoomLights kind={kind} />
+    </>
+  );
+}
+
+/** The scenario's room: its GLB when `roomModel` is set, else (and while loading) the placeholder. */
+export function RoomScene({ scenario, onReady }: { scenario: ScenarioConfig; onReady?: () => void }) {
+  if (!scenario.roomModel) return <Room kind={scenario.id} />;
+  return (
+    <Suspense fallback={<Room kind={scenario.id} />}>
+      <RoomModel url={assetUrl(scenario.roomModel)} kind={scenario.id} onReady={onReady} />
+    </Suspense>
+  );
+}

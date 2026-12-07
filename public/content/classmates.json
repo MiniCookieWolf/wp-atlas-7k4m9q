@@ -1,0 +1,35 @@
+{
+  "classmates": [
+    {
+      "id": "linda",
+      "displayName": "Linda",
+      "species": "Red Fox (Vulpes vulpes)",
+      "locked": false,
+      "cardImage": "ui/cards/linda.webp"
+    },
+    {
+      "id": "coming_soon_1",
+      "displayName": "Coming Soon",
+      "species": "Future Classmate",
+      "locked": true
+    },
+    {
+      "id": "coming_soon_2",
+      "displayName": "Coming Soon",
+      "species": "Future Classmate",
+      "locked": true
+    },
+    {
+      "id": "coming_soon_3",
+      "displayName": "Coming Soon",
+      "species": "Future Classmate",
+      "locked": true
+    },
+    {
+      "id": "coming_soon_4",
+      "displayName": "Coming Soon",
+      "species": "Future Classmate",
+      "locked": true
+    }
+  ]
+}

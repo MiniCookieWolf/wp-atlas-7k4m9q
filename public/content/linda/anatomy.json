@@ -1,0 +1,2574 @@
+{
+  "lips": {
+    "name": "Lips",
+    "latin": "Labia oris",
+    "system": "digestive",
+    "zone": "mouth",
+    "function": "Musculomembranous folds framing the oral fissure, driven primarily by orbicularis oris (CN VII) with dense somatic sensory innervation from the infraorbital and mental branches of CN V. They seal the oral cavity during mastication and deglutition.",
+    "funFact": "In red foxes (Vulpes vulpes), elongated labial commissures and specialized upper-lip vibrissae extend lateral oral gape and provide tactile feedback when handling food.",
+    "omniLines": [
+      "Orbicularis oris holding the perimeter. Please wait for voluntary clearance before breaching the oral fissure.",
+      "High mechanoreceptor density here. Try not to treat the labial margin like a bumper car arena."
+    ],
+    "lindaLines": [
+      "Give me a second to open wide before you fly in—no need to bounce off my snout."
+    ],
+    "scenarioLines": {
+      "cafeteria": [
+        "Active labial seal maintaining bolus containment during mastication."
+      ],
+      "sleeping": [
+        "Relaxed orbicularis oris tone while Linda sleeps."
+      ]
+    },
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "oral_vestibule": {
+    "name": "Oral vestibule",
+    "latin": "Vestibulum oris",
+    "system": "digestive",
+    "zone": "mouth",
+    "function": "Slit-like space bounded externally by the lips and cheeks (buccinator muscle) and internally by the gingivae and dental arches. Buccinator contraction returns displaced food from the vestibule back onto the occlusal surfaces.",
+    "funFact": "The buccal mucosa lining the lateral vestibule is non-keratinized stratified squamous epithelium, making it highly vascular and permeable for rapid sublingual/buccal drug absorption.",
+    "omniLines": [
+      "The narrow corridor between cheeks and teeth. Buccinator keeps stray food from taking up permanent residence here.",
+      "Non-keratinized mucosa with generous capillary beds—clinicians appreciate the absorption kinetics."
+    ],
+    "lindaLines": [
+      "A little cramped between my cheek and teeth, isn't it? Watch the mirrors."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "gingiva": {
+    "name": "Gums (gingiva)",
+    "latin": "Gingiva",
+    "system": "digestive",
+    "zone": "mouth",
+    "function": "Keratinized stratified squamous mucosa tightly bound to the periosteum of the alveolar processes (mucoperiosteum). It forms a protective collar around each tooth neck and seals the periodontal ligament space from oral flora.",
+    "funFact": "Healthy attached gingiva often shows faint orange-peel stippling from connective tissue papillae anchoring the epithelium directly to alveolar bone.",
+    "omniLines": [
+      "Keratinized mucoperiosteum holding the line against oral commensals. Periodontal health starts right here.",
+      "Notice the tight junctional collar around each cervical margin—no loose tissue allowed."
+    ],
+    "lindaLines": [
+      "I brush twice a day, so your scanner shouldn't find any gingivitis in there."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "parotid_duct_papilla": {
+    "name": "Parotid duct papilla",
+    "latin": "Papilla parotidea",
+    "system": "digestive",
+    "zone": "mouth",
+    "function": "Small mucosal elevation on the buccal wall marking the orifice of the parotid duct (Stensen's duct), which drains predominantly serous saliva from the parotid gland under parasympathetic secretomotor drive (CN IX via the otic ganglion).",
+    "funFact": "In canids, the parotid duct papilla opens into the oral vestibule opposite the maxillary fourth premolar (upper carnassial, PM4), compared with opposite the maxillary second molar in humans. Canid saliva also shows minimal to absent amylase activity, functioning chiefly for bolus lubrication and evaporative cooling.",
+    "omniLines": [
+      "Parotid duct orifice online. Serous output scales briskly with parasympathetic CN IX signaling.",
+      "Watch your windshield near Stensen's duct during lunch—secretory flow is not subtle."
+    ],
+    "lindaLines": [
+      "Smell of lunch already has my parotid glands working overtime. Good timing for a salivary tour."
+    ],
+    "scenarioLines": {
+      "cafeteria": [
+        "Gustatory and masticatory reflexes are driving peak parotid secretion right now."
+      ],
+      "sleeping": [
+        "Basal salivary flow drops markedly during sleep."
+      ]
+    },
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "incisor_tooth": {
+    "name": "Incisor tooth",
+    "latin": "Dens incisivus",
+    "system": "digestive",
+    "zone": "mouth",
+    "function": "Anterior, chisel-crowned tooth anchored by a gomphosis joint and periodontal ligament. Incisors perform initial prehension, nipping, and fine biting while periodontal mechanoreceptors regulate jaw-closing force via the mesencephalic nucleus of CN V.",
+    "funFact": "Red foxes have three incisors per quadrant (I 3/3 = 12 total), compared with two per quadrant (I 2/2 = 8 total) in adult humans.",
+    "omniLines": [
+      "Anterior prehension hardware: twelve incisors in a canid arcade, versus eight in humans.",
+      "Periodontal mechanoreceptors in the socket can detect forces measured in fractions of a newton. Respect the feedback loop."
+    ],
+    "lindaLines": [
+      "Alright, hatch is open—keep the hull clear of my front incisors on the way in."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "canine_tooth": {
+    "name": "Canine tooth",
+    "latin": "Dens caninus",
+    "system": "digestive",
+    "zone": "mouth",
+    "function": "Elongated, conical, slightly recurved tooth (1/1 per quadrant) stabilized by an exceptionally deep alveolar root. Designed to resist heavy torsional and lateral loads during grasping and tearing.",
+    "funFact": "In canids, the mandibular canine fits cleanly into a diastema just rostral to the maxillary canine when the jaw closes, creating an interlocking occlusion.",
+    "omniLines": [
+      "Deeply rooted conical architecture engineered for high shear and torque. Do not scrape the paint on it.",
+      "Four canines total, each anchored by a root longer than the visible crown."
+    ],
+    "lindaLines": [
+      "Watch the fangs, pilot—they're polished, not padded."
+    ],
+    "scenarioLines": {
+      "cafeteria": [
+        "Interlocking canine occlusion—best observed from a respectful hovering distance during chewing."
+      ]
+    },
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "premolar_tooth": {
+    "name": "Premolar tooth",
+    "latin": "Dens premolaris",
+    "system": "digestive",
+    "zone": "mouth",
+    "function": "Intermediate cheek teeth positioned between the canines and molars that grip, pierce, and coarsely partition food boluses during lateral and vertical masticatory strokes.",
+    "funFact": "Red foxes carry four premolars per quadrant (P 4/4 = 16 total), double the human adult premolar count (P 2/2 = 8 total).",
+    "omniLines": [
+      "Four premolars per quadrant—generously spaced to handle varied omnivorous fare.",
+      "Transitional cusps bridging anterior grasping and posterior shearing."
+    ],
+    "lindaLines": [
+      "Lots of premolar real estate along a fox muzzle. Plenty of landmarks for your Field Journal."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "carnassial_tooth": {
+    "name": "Carnassial tooth",
+    "latin": "Dens sectorius",
+    "system": "digestive",
+    "zone": "mouth",
+    "function": "Specialized canid shearing complex formed by the enlarged maxillary fourth premolar (P4) gliding scissor-like past the buccal face of the mandibular first molar (M1) to slice tough fibrous tissues.",
+    "funFact": "True carnassials are a hallmark of order Carnivora (NAV: Dens sectorius) and are absent in humans. Their opposing enamel blades maintain a crisp shearing edge through normal occlusal wear.",
+    "omniLines": [
+      "Upper fourth premolar shearing past lower first molar. Nature's trauma shears, conveniently self-sharpening.",
+      "Maximum bite leverage concentrates right here—directly beneath the temporalis and masseter vectors."
+    ],
+    "lindaLines": [
+      "Every time a classmate scans my carnassials, they forget humans don't have a shearing pair. Perks of being a fox."
+    ],
+    "scenarioLines": {
+      "cafeteria": [
+        "Scissor occlusion in motion. Kindly stay above the occlusal plane."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "head"
+  },
+  "molar_tooth": {
+    "name": "Molar tooth",
+    "latin": "Dens molaris",
+    "system": "digestive",
+    "zone": "mouth",
+    "function": "Posterior multi-rooted cheek teeth bearing broader crushing basins (talonids/trigons) that pulverize food particles and increase surface area for enzymatic digestion.",
+    "funFact": "A red fox's full adult dental formula is I 3/3, C 1/1, P 4/4, M 2/3 = 42 teeth—ten more than a typical adult human's 32—with relatively broad crushing molars suited to an omnivorous diet.",
+    "omniLines": [
+      "Posterior crushing basins: forty-two adult teeth in total for Vulpes vulpes, ten ahead of the human curriculum.",
+      "Broad occlusal surfaces built for mechanical comminution before swallowing."
+    ],
+    "lindaLines": [
+      "Omnivore perks—sharp up front, solid grinders in the back."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "tooth_enamel": {
+    "name": "Tooth enamel",
+    "latin": "Enamelum",
+    "system": "digestive",
+    "zone": "mouth",
+    "function": "Acellular, densely mineralized outer crown layer (~96% inorganic hydroxyapatite crystals arranged in enamel rods) secreted by ameloblasts prior to eruption. It protects underlying dentin and pulp from mechanical wear and chemical erosion.",
+    "funFact": "Because ameloblasts degenerate once tooth eruption completes, mature enamel cannot biologically regenerate—making it the hardest yet least repairable mineralized tissue in the body.",
+    "omniLines": [
+      "Ninety-six percent hydroxyapatite by weight. Harder than cortical bone, and entirely non-regenerative once erupted.",
+      "Acellular mineral armor. A good reason to take fluoride and pH seriously."
+    ],
+    "lindaLines": [
+      "No regenerating enamel once it's gone—I'm glad I don't chew on ice cubes."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "tongue_apex": {
+    "name": "Apex (tip) of the tongue",
+    "latin": "Apex linguae",
+    "system": "digestive",
+    "zone": "mouth",
+    "function": "Highly mobile anterior extremity of the tongue formed by interwoven intrinsic skeletal muscle fibers (CN XII). It performs fine tactile exploration, sweeps the oral vestibule, and initiates bolus positioning.",
+    "funFact": "Canids possess a slender ventral midline cord of fibrous, adipose, and cartilaginous tissue called the lyssa (NAV: Lyssa) within the anterior tongue, thought to act as a structural midline core and possible proprioceptive stabilizer.",
+    "omniLines": [
+      "Interwoven intrinsic fibers functioning as a muscular hydrostat—constant volume, remarkable agility.",
+      "Innervated by hypoglossal motor fibers (CN XII) with high-resolution tactile feedback via CN V3."
+    ],
+    "lindaLines": [
+      "Easy on the anterior tongue—I'm actually trying to taste my lunch while you're taking notes."
+    ],
+    "scenarioLines": {
+      "cafeteria": [
+        "Rapid anterior tongue sweeps gathering dispersed food fragments into a cohesive bolus."
+      ]
+    },
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "tongue_body": {
+    "name": "Body of the tongue",
+    "latin": "Corpus linguae",
+    "system": "digestive",
+    "zone": "mouth",
+    "function": "The oral part of the tongue between the apex and the root, elevated against the hard palate by intrinsic and extrinsic muscles (CN XII, except palatoglossus via CN X) to compress and propel the food bolus posteriorly during the oral phase of swallowing.",
+    "funFact": "Dual sensory wiring splits cleanly here: general sensation (touch, pain, temperature) travels via the lingual nerve (CN V3), whereas special gustation hitches a ride on the chorda tympani (CN VII).",
+    "omniLines": [
+      "Motor via CN XII, general sensation via CN V3, taste via CN VII. Neuroanatomy exam writers adore this structure.",
+      "Compressing the bolus cleanly against the hard palate initiates voluntary deglutition."
+    ],
+    "lindaLines": [
+      "Trying not to talk while you're hovering over my tongue—just wave if you need me to hold still."
+    ],
+    "teleport": true,
+    "minimapRegion": "head"
+  },
+  "filiform_papillae": {
+    "name": "Filiform papillae",
+    "latin": "Papillae filiformes",
+    "system": "digestive",
+    "zone": "mouth",
+    "function": "Abundant, caudally angled keratinized mucosal projections covering the dorsal tongue. Unlike gustatory papillae, they contain no taste buds; instead they provide mechanical traction for gripping food and grooming.",
+    "funFact": "Filiform papillae are the only lingual papillae completely devoid of taste buds—their role is purely abrasive and tactile.",
+    "omniLines": [
+      "Keratinized mechanical ridges with zero taste buds. Pure traction engineering.",
+      "Caudally angled micro-hooks designed to keep boluses moving in one socially acceptable direction."
+    ],
+    "lindaLines": [
+      "Not as scratchy as a cat's tongue, but still plenty grippy."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "vallate_papillae": {
+    "name": "Vallate (circumvallate) papillae",
+    "latin": "Papillae vallatae",
+    "system": "digestive",
+    "zone": "mouth",
+    "function": "Large, dome-shaped gustatory papillae aligned in a V-shaped row near the posterior tongue, each encircled by a moat-like trench lined with taste buds and flushed by serous von Ebner's glands. Both taste and general sensation travel via CN IX.",
+    "funFact": "Von Ebner's lingual serous glands continuously rinse the circular trenches around vallate papillae so tastants clear rapidly. Canids typically have 4–6 vallate papillae arranged in a V, compared with 8–12 in humans.",
+    "omniLines": [
+      "Gustatory fortresses with their own serous moats courtesy of von Ebner's glands.",
+      "Glossopharyngeal territory (CN IX) begins here—both taste and general sensation."
+    ],
+    "lindaLines": [
+      "Back there's where I'm most sensitive to bitter—definitely prefer sweet and savory."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "lingual_frenulum": {
+    "name": "Lingual frenulum",
+    "latin": "Frenulum linguae",
+    "system": "digestive",
+    "zone": "mouth",
+    "function": "Midline fold of non-keratinized mucosa connecting the ventral tongue to the floor of the mouth, stabilizing lingual movement while flanking the sublingual caruncles where the submandibular ducts (Wharton's ducts) open.",
+    "funFact": "The sublingual mucosa lateral to the frenulum is thin and richly vascularized, allowing nitroglycerin and similar lipophilic drugs to bypass hepatic first-pass metabolism directly into systemic venous circulation.",
+    "omniLines": [
+      "Ventral midline tether flanked by the submandibular duct openings. Prime real estate for sublingual pharmacology.",
+      "Thin mucosa, dense venous plexus—first-pass metabolism politely bypassed."
+    ],
+    "lindaLines": [
+      "Careful under the tongue—there isn't much headroom down there."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "hard_palate": {
+    "name": "Hard palate",
+    "latin": "Palatum durum",
+    "system": "digestive",
+    "zone": "mouth",
+    "function": "Rigid osseous partition formed by the palatine processes of the incisive bones (premaxillae), the palatine processes of the maxillae, and the horizontal plates of the palatine bones, covered in keratinized mucoperiosteum. It separates the oral and nasal cavities and serves as a firm counter-surface for the tongue during chewing.",
+    "funFact": "Just behind the upper central incisors sits the incisive papilla, which in canids houses paired incisive ducts communicating with the vomeronasal (Jacobson's) organ for pheromone detection.",
+    "omniLines": [
+      "Maxillary and palatine bone, armored in keratinized mucosa. Built to survive crunchier lunches than this one.",
+      "An efficient structural ceiling keeping respiration and mastication on separate floors."
+    ],
+    "lindaLines": [
+      "Solid roof overhead—at least you won't accidentally drift into my nasal cavity from here."
+    ],
+    "teleport": true,
+    "minimapRegion": "head"
+  },
+  "palatine_rugae": {
+    "name": "Palatine rugae (transverse palatine folds)",
+    "latin": "Plicae palatinae transversae",
+    "system": "digestive",
+    "zone": "mouth",
+    "function": "Prominent transverse ridges of keratinized mucosa running along nearly the entire length of the canid hard palate. They resist anterior slip of food boluses, assist tactile texture assessment, and guide chewed material caudally toward the oropharynx.",
+    "funFact": "Palatine rugae are far more pronounced and numerous along the elongated hard palate of canids than in humans, acting like a directional washboard during feeding.",
+    "omniLines": [
+      "Transverse keratinized ridges acting as one-way traction baffles along the hard palate.",
+      "Notice how pronounced they are on a fox's rostrum—nature's built-in conveyor ribs."
+    ],
+    "lindaLines": [
+      "Okay, that definitely tickles the roof of my mouth. Those ridges do a lot of work, though, don't they?"
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "soft_palate": {
+    "name": "Soft palate",
+    "latin": "Palatum molle (Velum palatinum)",
+    "system": "digestive",
+    "zone": "pharynx",
+    "function": "Mobile fibromuscular curtain extending caudally from the hard palate, actuated by tensor veli palatini (CN V3) and levator veli palatini (CN X via pharyngeal plexus). It elevates against the posterior pharyngeal wall during swallowing to prevent nasopharyngeal reflux.",
+    "funFact": "Unlike humans, canids such as red foxes lack a distinct palatine uvula; their elongated soft palate ends in a smooth caudal free border that normally rests in apposition with the epiglottis between swallows.",
+    "omniLines": [
+      "Fibromuscular drawbridge sealing off the nasopharynx on cue. No uvula here—strictly smooth canid architecture.",
+      "Elevated by levator veli palatini, tensed by tensor veli palatini. Two muscles, one clean seal."
+    ],
+    "lindaLines": [
+      "Careful drifting near the soft palate—trigger my gag reflex and this field trip gets cut short."
+    ],
+    "scenarioLines": {
+      "cafeteria": [
+        "Watch the soft palate elevate rhythmically with each swallow to keep lunch out of the nasopharynx."
+      ],
+      "sleeping": [
+        "Relaxed velar tone during sleep—gentle vibration here is what produces snoring."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "head"
+  },
+  "nasopharynx": {
+    "name": "Nasopharynx",
+    "latin": "Pars nasalis pharyngis",
+    "system": "respiratory",
+    "zone": "pharynx",
+    "function": "Superior, strictly respiratory segment of the pharynx posterior to the choanae and above the soft palate, lined by pseudostratified ciliated columnar epithelium. Its lateral walls contain the pharyngeal openings of the auditory (Eustachian) tubes for middle-ear pressure equalization.",
+    "funFact": "Because the nasopharynx conducts air rather than food, it retains ciliated respiratory epithelium, whereas the oropharynx and laryngopharynx below switch to tough stratified squamous lining.",
+    "omniLines": [
+      "Upper respiratory mezzanine. Ciliated columnar lining here, plus direct pressure-equalization ports to the middle ear.",
+      "Strictly air traffic only—assuming the soft palate does its job during lunch."
+    ],
+    "lindaLines": [
+      "So that's where my ears pop from on steep drives. Good to put a landmark to the feeling."
+    ],
+    "teleport": true,
+    "minimapRegion": "neck"
+  },
+  "oropharynx": {
+    "name": "Oropharynx",
+    "latin": "Pars oralis pharyngis",
+    "system": "digestive",
+    "zone": "pharynx",
+    "function": "Shared digestive and respiratory corridor posterior to the faucial isthmus, extending from the soft palate to the superior border of the epiglottis. Lined by non-keratinized stratified squamous epithelium, its mucosa supplies the afferent limb (CN IX) of the gag reflex.",
+    "funFact": "The gag reflex is a classic brainstem arc: glossopharyngeal (CN IX) sensory fibers detect pharyngeal touch and trigger bilateral vagal (CN X) pharyngeal constrictor contraction.",
+    "omniLines": [
+      "Shared airspace for both oxygen and lunch. Glossopharyngeal nerve (CN IX) is standing guard.",
+      "Stratified squamous mucosa takes over here—cilia would not survive a single sandwich."
+    ],
+    "lindaLines": [
+      "Gentle through the oropharynx, please—CN IX is very opinionated about uninvited visitors."
+    ],
+    "scenarioLines": {
+      "cafeteria": [
+        "Bolus entry here triggers the involuntary pharyngeal phase of swallowing in under a second."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "neck"
+  },
+  "palatine_tonsil": {
+    "name": "Palatine tonsil",
+    "latin": "Tonsilla palatina",
+    "system": "lymphatic",
+    "zone": "pharynx",
+    "function": "Paired ovoid mass of mucosa-associated lymphoid tissue (MALT) seated in the tonsillar fossa between the palatoglossal and palatopharyngeal arches. Deep epithelial crypts sample ingested and inhaled antigens to prime B- and T-lymphocyte responses.",
+    "funFact": "Together with the pharyngeal, tubal, and lingual tonsils, the palatine tonsils form Waldeyer's lymphatic ring—an immunological security checkpoint encircling the aerodigestive entrance.",
+    "omniLines": [
+      "Waldeyer's ring security checkpoint. Antigens entering the pharynx get audited promptly.",
+      "Note the mucosal crypts—increased surface area for immune surveillance."
+    ],
+    "lindaLines": [
+      "Glad they're calm today—nobody misses a sore throat."
+    ],
+    "teleport": false,
+    "minimapRegion": "neck"
+  },
+  "laryngopharynx": {
+    "name": "Laryngopharynx (hypopharynx)",
+    "latin": "Pars laryngea pharyngis",
+    "system": "digestive",
+    "zone": "pharynx",
+    "function": "Inferior pharyngeal chamber running from the upper margin of the epiglottis to the inferior border of the cricoid cartilage, where it becomes continuous with the esophagus. Paired piriform recesses laterally channel liquids and boluses safely past the laryngeal inlet.",
+    "funFact": "The internal branch of the superior laryngeal nerve (CN X) runs directly beneath the mucosa of the piriform recess, providing the sensory trigger for the protective cough reflex above the vocal folds.",
+    "omniLines": [
+      "Final junction before the esophagus and larynx diverge. Piriform recesses steer traffic cleanly around the airway.",
+      "Inferior pharyngeal constrictor walls here—coordinated sequential firing keeps everything moving downward."
+    ],
+    "lindaLines": [
+      "Take the posterior exit for the esophagus—definitely don't take a wrong turn into my airway."
+    ],
+    "teleport": false,
+    "minimapRegion": "neck"
+  },
+  "epiglottis": {
+    "name": "Epiglottis",
+    "latin": "Epiglottis (Cartilago epiglottica)",
+    "system": "respiratory",
+    "zone": "pharynx",
+    "function": "Leaf-shaped elastic cartilage flap anchored to the thyroid cartilage by the thyroepiglottic ligament. During pharyngeal swallowing, laryngeal elevation and tongue-base retraction fold it posteriorly over the laryngeal inlet (aditus laryngis) to prevent aspiration.",
+    "funFact": "In canids like red foxes, the epiglottis normally rests dorsal to the free caudal edge of the elongated soft palate, maintaining a direct nasal airway until swallowing briefly disengages it.",
+    "omniLines": [
+      "Elastic cartilage assisting airway closure—laryngeal elevation and vocal-fold adduction do the heavy lifting, while the epiglottis deflects boluses laterally.",
+      "One misplaced millimeter and the cough reflex takes over. Evolution runs a tight ship."
+    ],
+    "lindaLines": [
+      "Definitely don't park on that flap—I'd rather not test my cough reflex mid-tour."
+    ],
+    "scenarioLines": {
+      "cafeteria": [
+        "Active swallowing cycles in progress: watch the epiglottis retroflex as each bolus clears the oropharynx."
+      ],
+      "sleeping": [
+        "Resting respiratory posture. The airway remains cleanly open while Linda sleeps."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "neck"
+  },
+  "upper_esophageal_sphincter": {
+    "name": "Upper esophageal sphincter",
+    "latin": "Sphincter esophagi superior",
+    "system": "digestive",
+    "zone": "esophagus",
+    "function": "Tonically contracted striated muscle high-pressure zone formed primarily by the cricopharyngeus muscle (CN X) at the pharyngoesophageal junction. It blocks air entry into the esophagus during inspiration and relaxes transiently during swallowing.",
+    "funFact": "Killian's dehiscence—a triangular zone of muscular weakness just superior to the cricopharyngeus—is the classic anatomical site where a Zenker's diverticulum can herniate in humans.",
+    "omniLines": [
+      "Cricopharyngeus muscle maintaining tonic closure. It only opens for boluses and, apparently, miniature research craft.",
+      "Preventing aerophagia with every breath you take. Quietly underappreciated musculature."
+    ],
+    "lindaLines": [
+      "Blink and you'll miss it opening—time your entry with a swallow."
+    ],
+    "scenarioLines": {
+      "cafeteria": [
+        "Brief vagally mediated relaxation detected—bolus clearing the pharyngoesophageal junction."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "neck"
+  },
+  "esophageal_lumen": {
+    "name": "Esophageal lumen and wall",
+    "latin": "Lumen esophagi",
+    "system": "digestive",
+    "zone": "esophagus",
+    "function": "Collapsible fibromuscular conduit lined by non-keratinized stratified squamous epithelium and submucosal mucous glands. Coordinated primary and secondary peristaltic waves propel boluses through the posterior mediastinum to the stomach independent of gravity.",
+    "funFact": "In humans, the esophageal muscularis externa transitions from striated muscle (upper third) to mixed (middle third) to smooth muscle (lower third); in domestic canids, striated muscle extends along nearly the entire length—a notable comparative difference.",
+    "omniLines": [
+      "Stratified squamous mucosa folded into longitudinal pleats until a bolus distends the lumen.",
+      "Peristalsis works upside down, which is reassuring if you ever invert the Omnibus."
+    ],
+    "lindaLines": [
+      "Feel that wave passing by? That's peristalsis doing the heavy lifting so I don't have to think about it."
+    ],
+    "scenarioLines": {
+      "cafeteria": [
+        "Primary peristaltic wave advancing caudally—keep pace or tuck neatly against the mucosal folds."
+      ],
+      "sleeping": [
+        "Swallowing frequency drops sharply during sleep, leaving the lumen quietly collapsed."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "thorax"
+  },
+  "lower_esophageal_sphincter": {
+    "name": "Lower esophageal sphincter",
+    "latin": "Sphincter esophagi inferior",
+    "system": "digestive",
+    "zone": "esophagus",
+    "function": "Physiological high-pressure barrier at the esophagogastric junction formed by tonic smooth muscle contraction and reinforced externally by the right crus of the diaphragm. Vagal nitric oxide and VIP signaling induce relaxation to pass boluses while preventing gastric acid reflux.",
+    "funFact": "The abrupt transition from pale stratified squamous esophageal mucosa to pink simple columnar gastric epithelium creates the clinically important Z-line (ora serrata) viewed on upper endoscopy.",
+    "omniLines": [
+      "A physiological high-pressure zone rather than a textbook anatomical ring. Reflux prevention is mostly good pressure management.",
+      "Right diaphragmatic crus lending external support. Beyond this threshold, the pH drops dramatically."
+    ],
+    "lindaLines": [
+      "That's the doorstep to my stomach—hope your hull coating is acid-rated."
+    ],
+    "scenarioLines": {
+      "cafeteria": [
+        "Receptive relaxation triggered by oncoming peristalsis—the esophagogastric junction is opening."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "thorax"
+  },
+  "stomach_cardia": {
+    "name": "Cardia of the stomach",
+    "latin": "Pars cardiaca gastris",
+    "system": "digestive",
+    "zone": "stomach",
+    "function": "Narrow proximal gastric zone immediately surrounding the esophagogastric junction, lined by mucin-secreting cardiac glands rich in bicarbonate. It buffers incoming swallowed boluses and protects the distal squamous mucosa from acidic backwash.",
+    "funFact": "Named 'cardia' because it sits directly inferior to the heart across the diaphragm; cardiac and esophageal visceral afferents converge on overlapping upper thoracic spinal segments (roughly T1–T6), which is one reason gastroesophageal reflux can mimic angina.",
+    "omniLines": [
+      "Welcome to the cardia. Mucous neck cells are working full shifts to neutralize the local neighborhood.",
+      "Named for its proximity to the heart across the diaphragm. Anatomy enjoys recycling thoracic vocabulary."
+    ],
+    "lindaLines": [
+      "Right past the threshold—let me know if lunch actually made it down safely."
+    ],
+    "teleport": false,
+    "minimapRegion": "abdomen"
+  },
+  "stomach_fundus": {
+    "name": "Fundus of the stomach",
+    "latin": "Fundus gastricus",
+    "system": "digestive",
+    "zone": "stomach",
+    "function": "Superior dome-shaped gastric compartment lying above the horizontal plane of the cardiac orifice. Its compliant smooth muscle undergoes vagally mediated receptive relaxation (nitric oxide/VIP) to accommodate ingested volume and collect swallowed gas.",
+    "funFact": "On an upright chest or abdominal radiograph, the gastric air bubble inside the fundus provides a reliable anatomical landmark just beneath the left hemidiaphragm.",
+    "omniLines": [
+      "The upper gastric dome: equal parts expansion chamber and radiographic air-bubble landmark.",
+      "Receptive relaxation lets stomach volume climb sharply with minimal rise in intraluminal pressure."
+    ],
+    "lindaLines": [
+      "Plenty of headroom up in the dome—good place to park before the mixing starts."
+    ],
+    "scenarioLines": {
+      "cafeteria": [
+        "Gastric accommodation active—fundal wall tension is relaxing to receive the incoming meal."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "abdomen"
+  },
+  "stomach_body": {
+    "name": "Body of the stomach",
+    "latin": "Corpus gastricum",
+    "system": "digestive",
+    "zone": "stomach",
+    "function": "Largest central gastric chamber, containing oxyntic glands where parietal cells secrete hydrochloric acid (pH 1.5–2.0) and intrinsic factor, while chief cells release pepsinogen. Three smooth muscle layers (oblique, circular, longitudinal) churn chyme.",
+    "funFact": "Parietal cell loss—whether autoimmune (pernicious anemia) or surgical—eliminates intrinsic factor, causing vitamin B12 malabsorption in the terminal ileum.",
+    "omniLines": [
+      "H+ / K+ ATPase proton pumps driving luminal pH below 2.0. Our hull shielding is earning its grant money.",
+      "Three smooth muscle coats—including a dedicated inner oblique layer—built for mechanical homogenization."
+    ],
+    "lindaLines": [
+      "Hope that enamel coating on the Omnibus is genuinely acid-proof."
+    ],
+    "scenarioLines": {
+      "cafeteria": [
+        "Gastrin and vagal acetylcholine stimulation are driving vigorous acid and pepsinogen secretion."
+      ],
+      "sleeping": [
+        "Minimal interdigestive secretion; migrating motor complexes sweep residual contents intermittently."
+      ]
+    },
+    "teleport": false,
+    "minimapRegion": "abdomen"
+  },
+  "gastric_rugae": {
+    "name": "Gastric rugae (folds)",
+    "latin": "Plicae gastricae",
+    "system": "digestive",
+    "zone": "stomach",
+    "function": "Prominent longitudinal mucosal and submucosal folds along the collapsed gastric interior that flatten outward as the stomach distends. Along the lesser curvature, straighter folds form the gastric canal (Magenstrasse) guiding liquids directly toward the pylorus.",
+    "funFact": "Because gastric rugae flatten as the stomach fills, they are reserve pleats for distension rather than permanent absorptive structures like small-intestinal plicae circulares.",
+    "omniLines": [
+      "Temporary accordion pleats of mucosa and submucosa. They flatten out once dinner arrives.",
+      "Follow the straighter longitudinal channel along the lesser curvature if you prefer the liquid express lane."
+    ],
+    "lindaLines": [
+      "Looks like canyon ridges in there until I actually finish a meal."
+    ],
+    "teleport": false,
+    "minimapRegion": "abdomen"
+  },
+  "pyloric_antrum": {
+    "name": "Pyloric antrum",
+    "latin": "Antrum pyloricum",
+    "system": "digestive",
+    "zone": "stomach",
+    "function": "Distal funnel-shaped grinding compartment powered by thick circular smooth muscle. G-cells within the antral mucosa secrete gastrin into the bloodstream in response to peptides and distension, while retropulsion shears chyme particles below ~2 mm.",
+    "funFact": "Antral contractions sweep toward a closed pylorus to bounce solid particles backward (retropulsion), acting as a built-in particle-size sieve before duodenal entry.",
+    "omniLines": [
+      "Retropulsion in action: anything larger than two millimeters gets bounced back for another round.",
+      "Antral G-cells broadcasting gastrin into the circulation whenever amino acids show up."
+    ],
+    "lindaLines": [
+      "Feels like the industrial mixer section of the tour."
+    ],
+    "teleport": false,
+    "minimapRegion": "abdomen"
+  },
+  "pyloric_sphincter": {
+    "name": "Pyloric sphincter",
+    "latin": "Sphincter pylori",
+    "system": "digestive",
+    "zone": "stomach",
+    "function": "Thickened anatomical ring of circular smooth muscle at the gastroduodenal junction regulating metered gastric emptying into the duodenum. Duodenal acid, fat, and hyperosmolarity slow emptying via CCK, secretin, and enterogastric neural reflexes.",
+    "funFact": "A classic clinical contrast: the lower esophageal sphincter is primarily physiological, whereas the pyloric sphincter is a true, palpably thickened anatomical smooth-muscle ring.",
+    "omniLines": [
+      "An actual anatomical muscular ring, metering acidic chyme so the duodenum isn't overwhelmed.",
+      "If duodenal fat or acid spikes, CCK and secretin politely tap the brakes right here."
+    ],
+    "lindaLines": [
+      "Wait for the gate to pulse open—next stop is the small intestine."
+    ],
+    "scenarioLines": {
+      "cafeteria": [
+        "Coordinated antral waves are metering small pulses of chyme through the pyloric canal."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "abdomen"
+  },
+  "duodenum": {
+    "name": "Duodenum",
+    "latin": "Duodenum",
+    "system": "digestive",
+    "zone": "small_intestine",
+    "function": "Short, C-shaped first segment of the small intestine—largely retroperitoneal in the human curriculum—where acidic gastric chyme is neutralized by bicarbonate from submucosal Brunner's glands and pancreatic juice, mixed with bile, and where primary dietary iron absorption occurs.",
+    "funFact": "Submucosal mucus-secreting Brunner's glands are the histological signature of the duodenum, distinguishing it cleanly from the jejunum and ileum on microscopic sections.",
+    "omniLines": [
+      "Brunner's glands and pancreatic bicarbonate collaborating to rescue the local pH.",
+      "Short, largely retroperitoneal, and responsible for receiving both hepatic bile and pancreatic enzymes."
+    ],
+    "lindaLines": [
+      "First bend of the small intestine—hope you brought a good chemical sensor."
+    ],
+    "teleport": true,
+    "minimapRegion": "abdomen"
+  },
+  "major_duodenal_papilla": {
+    "name": "Major duodenal papilla",
+    "latin": "Papilla duodeni major",
+    "system": "digestive",
+    "zone": "small_intestine",
+    "function": "Posteromedial mucosal elevation in the descending duodenum containing the hepatopancreatic ampulla (ampulla of Vater), guarded by the sphincter of Oddi. It delivers bile and pancreatic digestive zymogens in response to cholecystokinin (CCK).",
+    "funFact": "Historically termed the papilla of Vater, this landmark marks the embryological junction between the foregut and midgut—where celiac trunk and superior mesenteric artery territories overlap.",
+    "omniLines": [
+      "The hepatopancreatic ampulla: bile and pancreatic zymogens arriving at the exact same intersection.",
+      "Embryological boundary between foregut and midgut. Arterial collaterals appreciate the overlap."
+    ],
+    "lindaLines": [
+      "Busy intersection—definitely check both ways before hovering past that duct."
+    ],
+    "teleport": false,
+    "minimapRegion": "abdomen"
+  },
+  "jejunum": {
+    "name": "Jejunum",
+    "latin": "Jejunum",
+    "system": "digestive",
+    "zone": "small_intestine",
+    "function": "Proximal-to-middle intraperitoneal small intestine specialized for bulk nutrient absorption (monosaccharides, amino acids, fatty acids, folate, and water-soluble vitamins). It features tall plicae circulares, thick vascular walls, and long vasa recta with few arterial arcades.",
+    "funFact": "Named from the Latin 'jejunus' (fasting/empty) because cadaveric dissections routinely found this rapid-transit, highly absorptive segment empty after death.",
+    "omniLines": [
+      "Thick wall, tall plicae, long vasa recta—built for rapid macro-nutrient uptake.",
+      "Named 'empty' by classical anatomists. Clearly they never visited right after cafeteria lunch."
+    ],
+    "lindaLines": [
+      "This is where my lunch actually starts paying the bills."
+    ],
+    "teleport": true,
+    "minimapRegion": "abdomen"
+  },
+  "plicae_circulares": {
+    "name": "Circular folds (plicae circulares)",
+    "latin": "Plicae circulares",
+    "system": "digestive",
+    "zone": "small_intestine",
+    "function": "Permanent spiral-to-circular folds of mucosa and submucosa (valves of Kerckring) most prominent in the distal duodenum and jejunum. They triple macroscopic surface area and slow luminal transit via spiral turbulence to maximize mucosal contact.",
+    "funFact": "Together, plicae circulares (~3×), villi (~10×), and enterocyte microvilli (~20×) amplify small-intestinal absorptive surface area roughly 600-fold compared with a smooth cylinder.",
+    "omniLines": [
+      "Permanent mucosal-submucosal baffles—unlike gastric rugae, these do not flatten out when full.",
+      "One of three nested surface-area multipliers turning a narrow tube into a massive absorptive surface."
+    ],
+    "lindaLines": [
+      "Like flying through corkscrew speed bumps—everything slows down to absorb."
+    ],
+    "teleport": false,
+    "minimapRegion": "abdomen"
+  },
+  "intestinal_villi": {
+    "name": "Intestinal villi",
+    "latin": "Villi intestinales",
+    "system": "digestive",
+    "zone": "small_intestine",
+    "function": "Finger-like mucosal projections (~0.5–1.5 mm tall) lined by absorptive enterocytes and goblet cells, each containing an arteriole-capillary-venule loop for amino acids/monosaccharides plus a central lymphatic lacteal for chylomicron transport.",
+    "funFact": "While portal venous capillaries carry absorbed sugars and peptides straight to the liver, dietary long-chain lipids packaged as chylomicrons bypass the portal vein via lacteals into the thoracic duct.",
+    "omniLines": [
+      "Capillary loop for sugars and peptides; central lacteal for chylomicrons. Separate shipping lanes.",
+      "At capillary scale, these villi look like a dense, softly swaying forest."
+    ],
+    "lindaLines": [
+      "Try shrinking way down—the lacteals carry milky-white chyle down through each villus."
+    ],
+    "teleport": true,
+    "minimapRegion": "abdomen"
+  },
+  "ileum": {
+    "name": "Ileum and Peyer's patches",
+    "latin": "Ileum (Noduli lymphoidei aggregati)",
+    "system": "digestive",
+    "zone": "small_intestine",
+    "function": "Distal segment of the small intestine distinguished by thinner walls, shorter vasa recta with multiple arterial arcades, and aggregated submucosal lymphoid follicles (Peyer's patches). It is the primary site for vitamin B12–intrinsic factor uptake and the main site of active (ASBT-mediated) conjugated bile-salt reabsorption.",
+    "funFact": "Over 90–95% of secreted bile salts are reclaimed in the terminal ileum via the apical sodium-dependent bile acid transporter (ASBT) and recycled back to the liver (enterohepatic circulation).",
+    "omniLines": [
+      "Primary pickup zone for vitamin B12 and active bile-salt recycling. Also heavily patrolled by Peyer's patches.",
+      "Multiple mesenteric arterial arcades and dense immune surveillance before the colonic border."
+    ],
+    "lindaLines": [
+      "Recycling bile salts in the terminal ileum—the body really hates wasting good chemistry."
+    ],
+    "teleport": false,
+    "minimapRegion": "abdomen"
+  },
+  "ileocecal_valve": {
+    "name": "Ileocecal valve (junction)",
+    "latin": "Ostium ileocecale (Valva ileocecalis)",
+    "system": "digestive",
+    "zone": "large_intestine",
+    "function": "Sphincteric muscular fold at the junction of the terminal ileum and cecum. It regulates ileal effluent delivery into the large intestine and limits retrograde reflux of dense colonic microbiota into the ileum.",
+    "funFact": "When the stomach distends after eating, the gastroileal reflex increases ileal motility and relaxes the ileocecal sphincter. In canids, the ileum opens directly into the colon at the ileocolic orifice while the cecum joins via a separate cecocolic orifice.",
+    "omniLines": [
+      "Border control between the low-flora ileum and the bustling colonic microbiome.",
+      "Triggered to relax by the gastroileal reflex whenever a new meal enters the stomach."
+    ],
+    "lindaLines": [
+      "Pass through the valve carefully—the microbiome gets a lot livelier on the far side."
+    ],
+    "teleport": true,
+    "minimapRegion": "abdomen"
+  },
+  "cecum": {
+    "name": "Cecum",
+    "latin": "Cecum",
+    "system": "digestive",
+    "zone": "large_intestine",
+    "function": "Blind-ended proximal pouch of the large intestine inferior to the ileocecal junction that receives ileal chyme and initiates water/electrolyte reclamation and microbial fermentation.",
+    "funFact": "Comparative anatomy note: humans carry a narrow vermiform appendix attached to a roomy cecum, whereas canids lack a vermiform appendix and have a short, coiled comma-shaped cecum.",
+    "omniLines": [
+      "The colonic entry pouch. Note the absence of a human-style vermiform appendix in vulpine anatomy.",
+      "Short, tidy, and immediately handed over to water and electrolyte recovery."
+    ],
+    "lindaLines": [
+      "Real foxes don't have a vermiform appendix—one less vestigial organ to worry about getting inflamed."
+    ],
+    "teleport": false,
+    "minimapRegion": "abdomen"
+  },
+  "ascending_colon": {
+    "name": "Ascending colon",
+    "latin": "Colon ascendens",
+    "system": "digestive",
+    "zone": "large_intestine",
+    "function": "Vertical colonic segment rising along the right abdominal flank toward the right colic (hepatic) flexure. Its absorptive colonocytes reclaim water and sodium via epithelial sodium channels (ENaC) while secreting potassium and mucus.",
+    "funFact": "Colonic commensal bacteria synthesize absorbable vitamin K and short-chain fatty acids (especially butyrate), which serve as the primary metabolic fuel for colonocytes themselves.",
+    "omniLines": [
+      "Commensal anaerobes fermenting fiber into butyrate—colonocytes burn it as their preferred fuel.",
+      "Climbing the right paracolic gutter toward the hepatic flexure."
+    ],
+    "lindaLines": [
+      "Good reminders to keep hydrated—this whole corridor is reclaiming water."
+    ],
+    "teleport": false,
+    "minimapRegion": "abdomen"
+  },
+  "transverse_colon": {
+    "name": "Transverse colon",
+    "latin": "Colon transversum",
+    "system": "digestive",
+    "zone": "large_intestine",
+    "function": "Intraperitoneal horizontal colonic span suspended by the transverse mesocolon from the right colic (hepatic) flexure to the left colic (splenic) flexure. It marks the embryological watershed between midgut (SMA) and hindgut (IMA) arterial and vagal supply.",
+    "funFact": "Roughly two-thirds along the transverse colon sits Cannon-Böhm's point, where vagal (CN X) parasympathetic innervation yields to pelvic splanchnic nerves (S2–S4).",
+    "omniLines": [
+      "Suspended by its own mesocolon and bridging the midgut-to-hindgut vascular watershed.",
+      "Past Cannon-Böhm's point, vagus nerve control hands the baton to sacral parasympathetics."
+    ],
+    "lindaLines": [
+      "Cruising straight across the abdomen—watch the turn at the splenic flexure."
+    ],
+    "teleport": true,
+    "minimapRegion": "abdomen"
+  },
+  "haustra_of_colon": {
+    "name": "Haustra and teniae coli",
+    "latin": "Haustra coli",
+    "system": "digestive",
+    "zone": "large_intestine",
+    "function": "Sacculated pouches along the colon created by three longitudinal smooth-muscle ribbons (teniae coli) in the human-curriculum colon that are shorter than the bowel wall. Slow haustral contractions turn luminal contents gently to maximize fluid absorption.",
+    "funFact": "Unlike the human colon, true carnivorans generally lack prominent teniae coli and deep haustral sacculations—making Linda's segmented haustra a classic generalized-curriculum torso feature.",
+    "omniLines": [
+      "Three longitudinal muscle ribbons gathering the colon into tidy mixing pouches.",
+      "Slow, deliberate haustral churning—patience is built into the smooth muscle pacemaker."
+    ],
+    "lindaLines": [
+      "Looks like a string of velvet alcoves all the way across."
+    ],
+    "teleport": false,
+    "minimapRegion": "abdomen"
+  },
+  "rectum": {
+    "name": "Rectum",
+    "latin": "Rectum",
+    "system": "digestive",
+    "zone": "large_intestine",
+    "function": "Distal pelvic storage and sensory chamber lined by simple columnar epithelium with prominent goblet cells and internal transverse folds (valves of Houston in human anatomy). Stretch mechanoreceptors initiate the defecation reflex while maintaining continence.",
+    "funFact": "The lower rectum drains into both the portal system (superior rectal vein) and systemic circulation (middle and inferior rectal veins), forming an important portosystemic venous anastomosis.",
+    "omniLines": [
+      "Portosystemic venous watershed and stretch-mediated reservoir. Tour route ends cleanly right here.",
+      "Strictly an observation deck today—we will reverse course back up the lumen shortly."
+    ],
+    "lindaLines": [
+      "End of the digestive line! Time to flip the Omnibus around or teleport back up."
+    ],
+    "teleport": true,
+    "minimapRegion": "pelvis"
+  },
+  "liver_lobes": {
+    "name": "Liver parenchyma and lobes",
+    "latin": "Hepar",
+    "system": "digestive",
+    "zone": "hepatobiliary",
+    "function": "Largest internal visceral organ, receiving dual blood supply from the nutrient-rich hepatic portal vein (~75%) and oxygen-rich hepatic artery (~25%). Hepatocytes perform gluconeogenesis, plasma protein synthesis, xenobiotic detoxification, and bile production.",
+    "funFact": "Canids have a deeply fissured six-lobed liver (right/left lateral and medial, caudate, and quadrate) that flexes easily during galloping, whereas humans have four functionally divided anatomical lobes.",
+    "omniLines": [
+      "Dual vascular inflow—portal vein for substrates, hepatic artery for oxygen. Metabolic headquarters.",
+      "Hepatocytes regenerate remarkably well, though I still advise against testing that capacity."
+    ],
+    "lindaLines": [
+      "A real fox liver has six flexible lobes—comes in handy when sprinting."
+    ],
+    "teleport": true,
+    "minimapRegion": "abdomen"
+  },
+  "hepatic_lobule": {
+    "name": "Hepatic lobule",
+    "latin": "Lobulus hepaticus",
+    "system": "digestive",
+    "zone": "hepatobiliary",
+    "function": "Hexagonal functional unit of the liver composed of radiating plates of hepatocytes separated by fenestrated sinusoids (lined with phagocytic Kupffer cells) draining radially inward from peripheral portal triads toward a central vein.",
+    "funFact": "Hepatic zonation (Rappaport acinus zones 1–3) means periportal zone 1 hepatocytes see oxygen and toxins first, while pericentral zone 3 hepatocytes perform most cytochrome P450 drug biotransformation.",
+    "omniLines": [
+      "Hexagonal architecture repeating by the hundreds of thousands: portal blood flows in, bile flows out.",
+      "Fenestrated sinusoids plus resident Kupffer macrophages—nothing enters systemic blood uninspected."
+    ],
+    "lindaLines": [
+      "Shrink down near the sinusoids—the hexagonal pattern looks like biological honeycomb."
+    ],
+    "teleport": false,
+    "minimapRegion": "abdomen"
+  },
+  "portal_triad": {
+    "name": "Portal triad",
+    "latin": "Trias hepatica",
+    "system": "digestive",
+    "zone": "hepatobiliary",
+    "function": "Microscopic anatomical bundle at each corner of a hepatic lobule containing a branch of the hepatic portal vein, a hepatic arteriole, and a bile ductule (plus lymphatic vessels and vagal fibers) ensheathed by Glisson's capsule connective tissue.",
+    "funFact": "Note the countercurrent flow: portal venous and hepatic arterial blood stream inward toward the central vein, while bile synthesized by hepatocytes flows outward in canaliculi toward the bile ductule.",
+    "omniLines": [
+      "Two vessels carrying blood in, one ductule carrying bile out. Tidy countercurrent plumbing.",
+      "Every corner of every lobule receives this exact three-part utility bundle."
+    ],
+    "lindaLines": [
+      "Three tiny pipes at every hexagon corner—hard to beat that symmetry."
+    ],
+    "teleport": false,
+    "minimapRegion": "abdomen"
+  },
+  "gallbladder": {
+    "name": "Gallbladder",
+    "latin": "Vesica biliaris",
+    "system": "digestive",
+    "zone": "hepatobiliary",
+    "function": "Pear-shaped fibromuscular sac nestled beneath the liver that stores and concentrates hepatic bile up to ~5–10-fold via active Na+/Cl- and water reabsorption across its simple columnar mucosa. Cholecystokinin (CCK) triggers smooth-muscle contraction after fatty meals.",
+    "funFact": "The spiral valve of Heister inside the cystic duct helps keep the duct patent; Rokitansky-Aschoff sinuses are mucosal herniations into the muscularis associated with elevated intraluminal pressure and chronic cholecystitis.",
+    "omniLines": [
+      "Bile concentrator on standby. Fatty meals trigger CCK, and the gallbladder contracts on cue.",
+      "Simple columnar epithelium with microvilli actively pumping out salt and water to concentrate bile salts."
+    ],
+    "lindaLines": [
+      "Don't bump the emerald sac—it's packed full of concentrated bile."
+    ],
+    "scenarioLines": {
+      "cafeteria": [
+        "Dietary lipids arriving in the duodenum trigger CCK release, prompting brisk gallbladder contraction."
+      ],
+      "sleeping": [
+        "Fasting state: sphincter of Oddi remains tonically closed, diverting hepatic bile into the gallbladder for storage."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "abdomen"
+  },
+  "common_bile_duct": {
+    "name": "Common bile duct",
+    "latin": "Ductus choledochus",
+    "system": "digestive",
+    "zone": "hepatobiliary",
+    "function": "Fibromuscular conduit formed by the union of the common hepatic duct and cystic duct, coursing behind the superior duodenum and through the pancreatic head to join the main pancreatic duct at the major duodenal papilla.",
+    "funFact": "Amphipathic bile salts delivered via the common bile duct emulsify dietary triglycerides into tiny fat droplets (expanding surface area for pancreatic lipase), then form mixed micelles that shuttle lipolysis products to the enterocyte brush border.",
+    "omniLines": [
+      "Express pipeline from cystic and common hepatic ducts straight down to the duodenum.",
+      "Delivering amphipathic bile salts so dietary fats stop clumping together."
+    ],
+    "lindaLines": [
+      "Careful in the duct—it's a narrow flight lane back out to the duodenum."
+    ],
+    "teleport": false,
+    "minimapRegion": "abdomen"
+  },
+  "pancreas_exocrine": {
+    "name": "Exocrine pancreas (acini and ducts)",
+    "latin": "Pars exocrina pancreatis",
+    "system": "digestive",
+    "zone": "hepatobiliary",
+    "function": "Lobulated serous acinar tissue producing digestive enzymes (trypsinogen, chymotrypsinogen, pancreatic amylase, lipase) and centroacinar/ductal cells secreting bicarbonate-rich fluid. Proteases ship as inactive zymogens to prevent autodigestion until enteropeptidase activates trypsin in the duodenum.",
+    "funFact": "Secretin stimulates ductal bicarbonate secretion to neutralize gastric acid, whereas CCK drives acinar enzyme release—two hormones splitting pH control and enzymatic digestion cleanly.",
+    "omniLines": [
+      "Proteases shipped safely as inactive zymogens—activating trypsin prematurely is a famously bad day.",
+      "Centroacinar cells pumping bicarbonate to make the duodenum hospitable for pancreatic lipase."
+    ],
+    "lindaLines": [
+      "Good thing those enzymes stay locked until they actually reach the small intestine."
+    ],
+    "teleport": true,
+    "minimapRegion": "abdomen"
+  },
+  "pancreatic_islets": {
+    "name": "Pancreatic islets (islets of Langerhans)",
+    "latin": "Insulae pancreaticae",
+    "system": "endocrine",
+    "zone": "hepatobiliary",
+    "function": "Vascularized endocrine micro-organs scattered throughout the pancreatic parenchyma (especially the tail). Beta cells secrete insulin to drive anabolic glucose uptake, alpha cells secrete glucagon to raise blood glucose, and delta cells release paracrine somatostatin.",
+    "funFact": "Though pancreatic islets make up only ~1–2% of total pancreatic mass, they receive roughly 10–15% of total pancreatic blood flow through dense fenestrated capillaries.",
+    "omniLines": [
+      "Two percent of the pancreas by mass, commanding over ten percent of its blood flow. Priority endocrine real estate.",
+      "Beta cells lowering glucose, alpha cells raising it, delta cells telling both to pace themselves."
+    ],
+    "lindaLines": [
+      "Wait until after lunch—my beta cells are about to earn their keep."
+    ],
+    "scenarioLines": {
+      "cafeteria": [
+        "Postprandial glucose rise and incretin (GLP-1/GIP) signaling stimulate pulsatile beta-cell insulin secretion."
+      ],
+      "sleeping": [
+        "Overnight fasting tone: low insulin and steady glucagon maintain euglycemia via hepatic glycogenolysis."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "abdomen"
+  },
+  "rhinarium": {
+    "name": "Rhinarium (nasal planum)",
+    "latin": "Planum nasale",
+    "system": "respiratory",
+    "zone": "nasal_cavity",
+    "function": "Hairless, pigmented, textured cutaneous pad encircling the external nares, kept moist by lateral nasal gland secretions and lacrimal drainage via the nasolacrimal duct. Evaporative cooling and surface moisture dissolve airborne odorants before sniffing.",
+    "funFact": "The polygonal skin ridges on a fox's or dog's rhinarium form a pattern as unique as a human fingerprint, and humans lack a wet rhinarium entirely—having a dry philtrum instead.",
+    "omniLines": [
+      "Moist, ridge-textured planum nasale—part odorant trap, part evaporative radiator.",
+      "Every canid rhinarium carries a unique dermatoglyphic pattern. No two are identical."
+    ],
+    "lindaLines": [
+      "Cold and slightly damp means everything's working properly—just don't park right across a nostril."
+    ],
+    "scenarioLines": {
+      "sleeping": [
+        "Reduced sniffing frequency during sleep, though basal lateral nasal gland moisture keeps the planum supple."
+      ]
+    },
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "nasal_vestibule": {
+    "name": "Nasal vestibule",
+    "latin": "Vestibulum nasi",
+    "system": "respiratory",
+    "zone": "nasal_cavity",
+    "function": "Anterior dilated chamber just inside each nostril, supported by alar cartilages and lined by keratinized stratified squamous epithelium, channeling inspired air into the nasal cavity where the dorsal meatus routes odorant airflow toward the caudal olfactory recess in canids.",
+    "funFact": "In canids, the lateral alar slits act as fluid-mechanical baffles: during sniffing, expired air is directed laterally and caudally so incoming odor plumes from the front remain largely undisturbed.",
+    "omniLines": [
+      "Aerodynamic intake manifold: alar geometry separates incoming sniff plumes from outgoing exhaust.",
+      "Transitioning shortly from keratinized squamous vestibule to pseudostratified ciliated respiratory mucosa."
+    ],
+    "lindaLines": [
+      "Careful through the nostril—it's narrower than the oral entrance, so check your size slider."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "nasal_septum": {
+    "name": "Nasal septum",
+    "latin": "Septum nasi",
+    "system": "respiratory",
+    "zone": "nasal_cavity",
+    "function": "Median osteocartilaginous partition dividing the nasal cavity into symmetrical left and right fossae, formed caudally by the vomer and perpendicular plate of the ethmoid bone and rostrally by hyaline septal cartilage.",
+    "funFact": "The anteroinferior septal mucosa (Kiesselbach's plexus / Little's area in human clinical anatomy) is a rich watershed of four arterial branches and the most common source of anterior epistaxis.",
+    "omniLines": [
+      "Hyaline cartilage rostrally, ethmoid and vomer caudally. Clean symmetry down the sagittal midline.",
+      "Dense submucosal arteriovenous plexuses along the septum warm inspired air rapidly."
+    ],
+    "lindaLines": [
+      "Pick left or right fossa—either lane meets back up at the nasopharynx."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "nasal_conchae": {
+    "name": "Nasal conchae (turbinates)",
+    "latin": "Conchae nasales",
+    "system": "respiratory",
+    "zone": "nasal_cavity",
+    "function": "Scroll-like osteomucosal shelves projecting into the nasal cavity: a dorsal nasal concha (nasoturbinate), an intricately branched ventral nasal concha (maxilloturbinate), and caudal ethmoturbinates (including the middle nasal concha). They warm, humidify, and filter inspired air while routing odorants caudally.",
+    "funFact": "While humans have three simple curved conchae per side, red foxes possess elaborately scrolled ventral maxilloturbinates for respiratory heat and moisture exchange, alongside extensive caudal ethmoturbinates housing the olfactory mucosa.",
+    "omniLines": [
+      "Elaborately branched canid turbinates—air-conditioning coils and scent-sorting manifolds in one.",
+      "Notice the cavernous submucosal venous plexuses swelling and contracting to alternate nasal airflow."
+    ],
+    "lindaLines": [
+      "Easy around those delicate scrolls—it's like flying through paper-thin coral."
+    ],
+    "scenarioLines": {
+      "cafeteria": [
+        "Warm food aromas are sweeping smoothly up toward the caudal ethmoturbinates."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "head"
+  },
+  "olfactory_epithelium": {
+    "name": "Olfactory epithelium",
+    "latin": "Tunica mucosa olfactoria",
+    "system": "nervous",
+    "zone": "nasal_cavity",
+    "function": "Specialized pseudostratified neuroepithelium lining the dorsal ethmoturbinates and roof of the nasal cavity. Bipolar olfactory receptor neurons project ciliated dendrites into mucus secreted by Bowman's glands, while their unmyelinated axons (CN I) pass through the cribriform plate to the olfactory bulb.",
+    "funFact": "Olfactory receptor neurons are among the very few CNS-connected neurons in adult mammals that continuously regenerate from basal stem cells throughout life.",
+    "omniLines": [
+      "Bipolar primary sensory neurons extending unmyelinated CN I axons straight through the cribriform plate.",
+      "Basal stem cells quietly replacing worn receptor neurons on a recurring schedule."
+    ],
+    "lindaLines": [
+      "Don't linger up here with heavy engine exhaust—my olfactory bulbs notice everything."
+    ],
+    "teleport": true,
+    "minimapRegion": "head"
+  },
+  "vomeronasal_organ": {
+    "name": "Vomeronasal organ (Jacobson's organ)",
+    "latin": "Organum vomeronasale",
+    "system": "nervous",
+    "zone": "nasal_cavity",
+    "function": "Paired tubular chemosensory organ nestled in the ventral nasal septum, opening rostrally into the incisive ducts that connect the nasal and oral cavities just behind the upper incisors. It detects non-volatile pheromones and socio-environmental chemical cues via the accessory olfactory pathway.",
+    "funFact": "Functional in red foxes and most non-primate mammals, the vomeronasal organ is vestigial and lacks functional accessory olfactory connections in adult humans.",
+    "omniLines": [
+      "Independent accessory chemosensory tubes tucked along the ventral septum—largely absent in human anatomy.",
+      "Linked directly to the incisive papilla behind the upper incisors for sampling non-volatile cues."
+    ],
+    "lindaLines": [
+      "One of the fox-specific upgrades—gives a whole second channel of chemical context."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "paranasal_sinuses": {
+    "name": "Paranasal sinuses",
+    "latin": "Sinus paranasales",
+    "system": "respiratory",
+    "zone": "nasal_cavity",
+    "function": "Air-filled cavities within cranial bones (principally the frontal and maxillary spaces) lined by thin pseudostratified ciliated columnar epithelium. Mucociliary clearance sweeps secretions continuously through small ostia into the nasal meatuses while lightening skull mass.",
+    "funFact": "In canids, the maxillary recess communicates broadly with the nasal cavity rather than forming an enclosed maxillary sinus with a tiny ostium like humans—making frontal sinus anatomy especially prominent.",
+    "omniLines": [
+      "Pneumatized cranial chambers lined with ciliated epithelium—lightening the skull without sacrificing strength.",
+      "Cilia beating steadily toward the ostia to keep mucus from stagnating."
+    ],
+    "lindaLines": [
+      "Quiet, echoey air pockets up there—definitely glad they're clear today."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "thyroid_cartilage": {
+    "name": "Larynx and thyroid cartilage",
+    "latin": "Larynx (Cartilago thyroidea)",
+    "system": "respiratory",
+    "zone": "trachea",
+    "function": "Shield-shaped hyaline cartilage forming the largest skeletal frame of the larynx, articulating inferiorly with the complete ring of the cricoid cartilage. Together they protect the vocal apparatus and suspend the airway via extrinsic laryngeal muscles.",
+    "funFact": "The cricoid cartilage directly below the thyroid cartilage is the only complete 360-degree cartilaginous ring anywhere in the respiratory tract—all tracheal cartilages below it are C-shaped.",
+    "omniLines": [
+      "Hyaline cartilage armor around the larynx, anchored directly above the complete cricoid ring.",
+      "Note the cricothyroid membrane below—an essential landmark in emergency airway anatomy."
+    ],
+    "lindaLines": [
+      "Right past the epiglottis and into the voice box—mind the vocal folds just inside."
+    ],
+    "teleport": true,
+    "minimapRegion": "neck"
+  },
+  "vocal_folds": {
+    "name": "Vocal folds (true vocal cords)",
+    "latin": "Plicae vocales",
+    "system": "respiratory",
+    "zone": "trachea",
+    "function": "Paired elastic vocal ligaments covered by non-keratinized stratified squamous epithelium and tensioned by the vocalis and cricothyroid muscles. Intrinsic laryngeal muscles (all innervated by the recurrent laryngeal nerve except cricothyroid via external superior laryngeal nerve) abduct them for breathing and adduct/vibrate them for phonation.",
+    "funFact": "Unlike surrounding respiratory mucosa, true vocal folds wear durable stratified squamous epithelium to withstand high-frequency mechanical vibration—and they lack a true submucosa, so interstitial fluid pools within the superficial lamina propria (Reinke's space), as seen in Reinke's edema.",
+    "omniLines": [
+      "Stratified squamous mucosa over vocalis muscle. Recurrent laryngeal nerve controls every muscle except cricothyroid.",
+      "Adducted for phonation and airway protection, abducted cleanly when you fly past during inspiration."
+    ],
+    "lindaLines": [
+      "Try not to fly through mid-sentence—those folds vibrate faster than they look!"
+    ],
+    "scenarioLines": {
+      "sleeping": [
+        "Gentle passive abduction on inspiration; smooth low-velocity airflow across the glottis."
+      ],
+      "couch": [
+        "Relaxed respiratory glottal aperture, ready to adduct briskly for conversation."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "neck"
+  },
+  "trachea_lumen": {
+    "name": "Tracheal lumen and mucociliary escalator",
+    "latin": "Cavitas tracheae",
+    "system": "respiratory",
+    "zone": "trachea",
+    "function": "Conducting airway tube lined by pseudostratified ciliated columnar epithelium with abundant mucin-producing goblet cells. Coordinated metachronal ciliary beating propels trapped inhaled particulates upward at roughly 1–2 cm/min toward the pharynx.",
+    "funFact": "Because the mucociliary escalator sweeps mucus continuously up into the laryngopharynx, healthy airways clear inhaled debris automatically through silent swallowing.",
+    "omniLines": [
+      "Ciliated columnar epithelium running an upward conveyor belt for trapped particulates.",
+      "If you shrink down near the mucosal blanket, watch the metachronal wave of the cilia."
+    ],
+    "lindaLines": [
+      "Self-cleaning airway escalator—just don't try flying against a cough."
+    ],
+    "teleport": false,
+    "minimapRegion": "neck"
+  },
+  "tracheal_cartilages": {
+    "name": "Tracheal C-rings (hyaline cartilages)",
+    "latin": "Cartilagines tracheales",
+    "system": "respiratory",
+    "zone": "trachea",
+    "function": "Series of incomplete C-shaped hyaline cartilage rings embedded in the fibrous tracheal wall and joined by annular ligaments. Their rigidity prevents airway collapse during negative intrathoracic inspiratory pressure while preserving axial flexibility for neck motion.",
+    "funFact": "A classic clinical distinction: trachea and main bronchi retain cartilage plates/rings to resist collapse, whereas bronchioles lack cartilage entirely and rely on smooth-muscle tone and radial alveolar traction.",
+    "omniLines": [
+      "Hyaline C-rings keeping the trachea patent against negative inspiratory pressure.",
+      "Rigid enough to stay open, spaced by annular ligaments so Linda can still turn her head."
+    ],
+    "lindaLines": [
+      "Feels like flying down a ribbed tunnel all the way into my chest."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "trachealis_muscle": {
+    "name": "Trachealis muscle",
+    "latin": "Musculus trachealis",
+    "system": "respiratory",
+    "zone": "trachea",
+    "function": "Band of smooth muscle bridging the open posterior gap of the tracheal C-rings directly anterior to the esophagus. It permits esophageal expansion when large food boluses pass posteriorly and contracts during coughing to narrow the tracheal lumen and accelerate expiratory air velocity.",
+    "funFact": "Leaving the posterior ring open and bridged by trachealis muscle solves two problems at once: swallowed boluses get room to bulge forward, and cough velocity spikes sharply when the muscle contracts.",
+    "omniLines": [
+      "Smooth muscle spanning the open dorsal arc—leaving room for the esophagus right behind it.",
+      "Contraction during a cough narrows the lumen to turn exhalation into a high-velocity jet."
+    ],
+    "lindaLines": [
+      "Smart design—otherwise every big swallow would bump straight into rigid cartilage."
+    ],
+    "scenarioLines": {
+      "cafeteria": [
+        "Posterior tracheal wall flexing slightly inward as swallowed food boluses descend the adjacent esophagus."
+      ]
+    },
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "carina_of_trachea": {
+    "name": "Carina of the trachea",
+    "latin": "Carina tracheae",
+    "system": "respiratory",
+    "zone": "trachea",
+    "function": "Keel-shaped sagittal cartilaginous ridge at the tracheal bifurcation where airflow divides into the right and left main bronchi. Its mucosa is richly innervated by vagal (CN X) irritant receptors, making it one of the most sensitive cough-trigger zones in the airway.",
+    "funFact": "Widening or blunting of the carinal angle on chest imaging or bronchoscopy is a classic sign of subcarinal lymphadenopathy or left atrial enlargement.",
+    "omniLines": [
+      "Bifurcation keel dividing airflow left and right—and packed with vagal cough receptors.",
+      "Pick a main bronchus cleanly; hovering on the ridge is impolite."
+    ],
+    "lindaLines": [
+      "Definitely don't tap the keel at the fork—that's the fastest way to earn a cough."
+    ],
+    "teleport": true,
+    "minimapRegion": "thorax"
+  },
+  "main_bronchus": {
+    "name": "Main (primary) bronchus",
+    "latin": "Bronchus principalis",
+    "system": "respiratory",
+    "zone": "trachea",
+    "function": "Primary conducting airway branching from the carina into each pulmonary hilum, supported by irregular cartilage plates and rings. In the generalized human curriculum, the right main bronchus is wider, shorter, and more vertical than the left.",
+    "funFact": "Because the right main bronchus aligns more vertically with the trachea in upright humans, aspirated objects enter the right lung far more often than the left.",
+    "omniLines": [
+      "Wider, shorter, steeper on the right—gravity's favorite detour for aspirated peanuts.",
+      "Irregular hyaline cartilage plates replacing the neat C-rings as we approach the hilum."
+    ],
+    "lindaLines": [
+      "Left or right branch—both lead straight into the pulmonary lobes."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "lobar_bronchus": {
+    "name": "Lobar and segmental bronchi",
+    "latin": "Bronchus lobaris",
+    "system": "respiratory",
+    "zone": "lungs",
+    "function": "Secondary (lobar) and tertiary (segmental) conducting bronchi supplying discrete bronchopulmonary segments, accompanied by branches of the pulmonary artery. Wall thickness shifts progressively toward helical smooth muscle controlled by autonomic beta-2 adrenergic bronchodilation and vagal bronchoconstriction.",
+    "funFact": "Each bronchopulmonary segment is aerated by its own tertiary bronchus and supplied by a dedicated segmental pulmonary artery, allowing surgeons to resect single diseased segments cleanly.",
+    "omniLines": [
+      "Bronchopulmonary segments: independent airways and arterial trees packaged for modular resilience.",
+      "Beta-2 adrenergic tone dilates these passages; parasympathetic muscarinic signaling tightens them."
+    ],
+    "lindaLines": [
+      "Branches keep splitting like an inverted tree—watch your clearance as we descend."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "terminal_bronchiole": {
+    "name": "Terminal bronchiole",
+    "latin": "Bronchiolus terminalis",
+    "system": "respiratory",
+    "zone": "lungs",
+    "function": "Smallest purely conducting airway (~0.5 mm diameter), lacking cartilage and submucosal glands, lined by simple ciliated cuboidal epithelium interspersed with secretory Club (Clara) cells. Marks the distal limit of anatomical dead space.",
+    "funFact": "Club (formerly Clara) cells secrete club cell secretory protein (CC16) and surfactant proteins A and D (SP-A/SP-D), metabolize inhaled xenobiotics via cytochrome P450 enzymes, and serve as progenitor cells that regenerate bronchiolar epithelium.",
+    "omniLines": [
+      "Cartilage is gone; smooth muscle and Club cells run the show here.",
+      "End of anatomical dead space—gas exchange begins immediately past the next fork."
+    ],
+    "lindaLines": [
+      "Time to nudge the size slider down—the passages are getting microscopic."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "respiratory_bronchiole": {
+    "name": "Respiratory bronchiole",
+    "latin": "Bronchiolus respiratorius",
+    "system": "respiratory",
+    "zone": "lungs",
+    "function": "Transitional airway bearing scattered alveolar outpouchings directly in its cuboidal-to-squamous wall, marking the proximal start of the pulmonary acinus and genuine gas exchange.",
+    "funFact": "Everything distal to a single terminal bronchiole—respiratory bronchioles, alveolar ducts, and alveolar sacs—constitutes one pulmonary acinus, the functional gas-exchange unit of the lung.",
+    "omniLines": [
+      "First alveoli budding directly off the airway wall—dead space officially behind us.",
+      "Entrance to the pulmonary acinus. Watch your hull scale around these fragile walls."
+    ],
+    "lindaLines": [
+      "Almost at the capillary scale now—those little pockets already trade oxygen."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "alveolar_sac": {
+    "name": "Alveolus and alveolar sac",
+    "latin": "Sacculus alveolaris (Alveolus pulmonis)",
+    "system": "respiratory",
+    "zone": "lungs",
+    "function": "Clustered terminal gas-exchange chambers lined by ultra-thin squamous type I pneumocytes (~95% of surface area, forming the ~0.5 μm blood-air barrier with capillary endothelium) and cuboidal type II pneumocytes secreting phospholipid-rich pulmonary surfactant to reduce alveolar surface tension.",
+    "funFact": "According to Laplace's law (P = 2T/r), surfactant lowers surface tension T proportionally more in smaller alveoli, preventing them from collapsing into larger ones while resident alveolar macrophages ('dust cells') patrol the lumen.",
+    "omniLines": [
+      "Type I pneumocytes for diffusion, Type II pneumocytes secreting surfactant to outsmart Laplace's law.",
+      "Half-micron blood-air barrier. Carbon dioxide exits and oxygen binds hemoglobin right across this film."
+    ],
+    "lindaLines": [
+      "Look at the capillary mesh wrapping every sac—feels like floating inside glowing pink soap bubbles."
+    ],
+    "scenarioLines": {
+      "sleeping": [
+        "Slow, steady tidal ventilation (~10 breaths/min) maintains smooth alveolar gas equilibration."
+      ],
+      "cafeteria": [
+        "Steady ventilatory rhythm matching resting-active metabolic oxygen demand."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "thorax"
+  },
+  "pulmonary_hilum": {
+    "name": "Pulmonary hilum",
+    "latin": "Hilum pulmonis",
+    "system": "respiratory",
+    "zone": "lungs",
+    "function": "Wedge-shaped medial depression on each lung where the main bronchus, pulmonary artery, two pulmonary veins, bronchial vessels, lymphatics, and autonomic pulmonary plexus enter and exit, enclosed within a sleeve of reflecting pleura.",
+    "funFact": "In human anatomy, the classic hilar mnemonic 'RALS' notes that the pulmonary Artery sits Anterior to the bronchus on the Right and Superior to it on the Left.",
+    "omniLines": [
+      "Root of the lung: main bronchus, pulmonary artery, paired pulmonary veins, and hilar lymph nodes.",
+      "Classic anatomical ordering: pulmonary artery sits anterior on the right, superior on the left."
+    ],
+    "lindaLines": [
+      "Grand Central Station for the chest—airways and blood vessels all bundled together."
+    ],
+    "teleport": true,
+    "minimapRegion": "thorax"
+  },
+  "lung_lobes": {
+    "name": "Pulmonary lobes and fissures",
+    "latin": "Lobi pulmonis",
+    "system": "respiratory",
+    "zone": "lungs",
+    "function": "Discrete anatomical divisions separated by visceral-pleura-lined fissures that allow lobes to glide smoothly against one another as thoracic volume changes. In the generalized human curriculum, the right lung has three lobes (superior, middle, inferior) and the left has two (superior, inferior) with a cardiac notch.",
+    "funFact": "Comparative anatomy note: while humans have 3 right / 2 left lobes, true canids possess 4 right lobes (cranial, middle, caudal, accessory) and a left lung with a divided cranial lobe plus caudal lobe.",
+    "omniLines": [
+      "Interlobar fissures let pulmonary lobes slide independently during deep inspiration.",
+      "Notice the cardiac notch carving room along the left medial border for the heart."
+    ],
+    "lindaLines": [
+      "Real foxes actually pack four lobes on the right side—including a small accessory lobe tucked beneath the heart."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "visceral_pleura": {
+    "name": "Pleura and pleural cavity",
+    "latin": "Pleura visceralis",
+    "system": "respiratory",
+    "zone": "lungs",
+    "function": "Serous mesothelial membrane investing the outer lung parenchyma (visceral pleura) and reflecting onto the thoracic wall and diaphragm (parietal pleura). A thin film of serous fluid inside the potential pleural space maintains negative intrapleural pressure (-4 to -8 cmH2O), coupling lung expansion to chest-wall motion.",
+    "funFact": "Visceral pleura lacks somatic pain fibers (sensitive only to stretch via autonomic afferents), whereas parietal pleura is richly innervated by intercostal and phrenic somatic nerves—producing sharp, localized pleuritic pain when inflamed.",
+    "omniLines": [
+      "Subatmospheric intrapleural pressure couples elastic lungs seamlessly to chest-wall expansion.",
+      "Zero somatic pain fibers on the visceral sheet; parietal pleura carries all the intercostal and phrenic alerts."
+    ],
+    "lindaLines": [
+      "Like two wet glass panes sliding smoothly—kept sealed so my lungs inflate effortlessly."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "diaphragm": {
+    "name": "Thoracic diaphragm",
+    "latin": "Diaphragma",
+    "system": "muscular",
+    "zone": "lungs",
+    "function": "Dome-shaped musculotendinous partition separating the thoracic and abdominal cavities, composed of peripheral skeletal muscle fibers converging onto a central trefoil aponeurotic tendon. Innervated by the phrenic nerves (C3–C5), its downward contraction generates ~70–75% of resting tidal inspiration.",
+    "funFact": "Three major structures traverse the diaphragm at classic vertebral levels in humans: IVC at T8 (caval opening), esophagus and vagal trunks at T10 (esophageal hiatus), and aorta/thoracic duct at T12 (aortic hiatus).",
+    "omniLines": [
+      "C3, 4, 5 keeps the diaphragm alive—responsible for roughly three-quarters of quiet tidal breathing.",
+      "T8, T10, T12: caval opening, esophageal hiatus, and aortic hiatus, neatly spaced from front to back."
+    ],
+    "lindaLines": [
+      "Look up—you can watch the whole dome flatten out every time I inhale."
+    ],
+    "scenarioLines": {
+      "sleeping": [
+        "Uninterrupted rhythmic diaphragmatic excursions driving calm ~10 breaths/min abdominal breathing."
+      ],
+      "couch": [
+        "Relaxed baseline excursion (~13 breaths/min) beneath the pulmonary bases."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "thorax"
+  },
+  "right_atrium": {
+    "name": "Right atrium",
+    "latin": "Atrium dextrum",
+    "system": "circulatory",
+    "zone": "heart",
+    "function": "Low-pressure receiving chamber collecting systemic venous blood from the superior vena cava, inferior vena cava, and coronary sinus. Its smooth sinus venarum contrasts with the ridged pectinate muscles of the right auricle across the crista terminalis.",
+    "funFact": "A shallow depression on the interatrial septum—the fossa ovalis—marks the closed embryonic foramen ovale that shunted oxygenated placental blood straight to the left atrium before birth.",
+    "omniLines": [
+      "Systemic venous return arrives here via both venae cavae and the coronary sinus.",
+      "Note the fossa ovalis on the interatrial septum—a tidy anatomical souvenir from fetal circulation."
+    ],
+    "lindaLines": [
+      "Welcome to the right atrium—just drift gently with the venous inflow."
+    ],
+    "scenarioLines": {
+      "sleeping": [
+        "Calm, slower atrial filling (~54 BPM) under elevated resting vagal tone."
+      ],
+      "cafeteria": [
+        "Steady ~76 BPM venous return with mild postprandial splanchnic blood flow rise."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "thorax"
+  },
+  "tricuspid_valve": {
+    "name": "Tricuspid valve (right atrioventricular valve)",
+    "latin": "Valva atrioventricularis dextra (Valva tricuspidalis)",
+    "system": "circulatory",
+    "zone": "heart",
+    "function": "Three-cusped (anterior, posterior, septal) atrioventricular valve guarding the right AV orifice. It opens passively during ventricular diastole and snaps shut against ventricular systolic pressure, producing the first heart sound (S1) alongside mitral closure.",
+    "funFact": "In the generalized human curriculum, the right AV valve has three cusps ('try before you buy'—tricuspid right, bicuspid/mitral left), tethered against prolapse by chordae tendineae.",
+    "omniLines": [
+      "Three cusps gating flow into the right ventricle. Closure contributes to the 'lub' of S1.",
+      "Time your transit for ventricular diastole unless you enjoy waiting against closed cusps."
+    ],
+    "lindaLines": [
+      "Three leaflets opening and closing on beat—keep clear of the hinges."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "right_ventricle": {
+    "name": "Right ventricle",
+    "latin": "Ventriculus dexter",
+    "system": "circulatory",
+    "zone": "heart",
+    "function": "Crescent-shaped muscular pumping chamber (~3–5 mm wall thickness) that propels deoxygenated blood into the low-resistance pulmonary circulation (~25/4 mmHg). Its interior displays coarse muscular trabeculae carneae and the moderator band (septomarginal trabecula) carrying right bundle-branch Purkinje fibers.",
+    "funFact": "The moderator band bridges the interventricular septum directly to the anterior papillary muscle so the papillary muscle depolarizes synchronously just before ventricular systole.",
+    "omniLines": [
+      "Thinner crescent wall calibrated for the low-pressure pulmonary circuit—around a fifth of systemic pressure.",
+      "Follow the moderator band across the lumen; it shortcuts conduction straight to the anterior papillary muscle."
+    ],
+    "lindaLines": [
+      "Notice how much lighter the wall feels here compared with the left side."
+    ],
+    "teleport": true,
+    "minimapRegion": "thorax"
+  },
+  "pulmonary_valve": {
+    "name": "Pulmonary valve",
+    "latin": "Valva trunci pulmonalis",
+    "system": "circulatory",
+    "zone": "heart",
+    "function": "Three-cusped semilunar valve (right, left, anterior cusps) at the apex of the right ventricular infundibulum (conus arteriosus). It opens passively during systole and closes during diastole via blood-filled cusp pockets to prevent pulmonary regurgitation, contributing to the second heart sound (S2).",
+    "funFact": "Unlike AV valves, semilunar valves require no chordae tendineae or papillary muscles; their cup-shaped cusps balloon shut cleanly as arterial pressure rebounds.",
+    "omniLines": [
+      "Three semilunar pockets closing cleanly without chordae tendineae. Pure fluid-pressure engineering.",
+      "During inspiration, increased right-sided venous return delays P2 slightly—producing physiological splitting of S2."
+    ],
+    "lindaLines": [
+      "Next exit leads straight up to my lungs for a fresh oxygen refill."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "pulmonary_trunk": {
+    "name": "Pulmonary trunk and arteries",
+    "latin": "Truncus pulmonalis",
+    "system": "circulatory",
+    "zone": "heart",
+    "function": "Short, wide elastic arterial trunk arising from the right ventricle and bifurcating beneath the aortic arch into left and right pulmonary arteries to deliver deoxygenated blood to alveolar capillaries.",
+    "funFact": "The pulmonary arteries are the main postnatal exception (arteries carrying deoxygenated blood), paired with the pulmonary veins carrying oxygenated blood to the left atrium.",
+    "omniLines": [
+      "Elastic artery carrying deoxygenated blood—always check direction of flow before assuming oxygen content.",
+      "Ligamentum arteriosum tethers the bifurcation to the aortic arch: the closed remnant of the fetal ductus arteriosus."
+    ],
+    "lindaLines": [
+      "Deoxygenated blood heading out to pick up fresh oxygen at the alveoli."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "left_atrium": {
+    "name": "Left atrium",
+    "latin": "Atrium sinistrum",
+    "system": "circulatory",
+    "zone": "heart",
+    "function": "Smooth-walled posterior cardiac chamber receiving freshly oxygenated blood from four pulmonary veins and delivering it across the mitral orifice into the left ventricle. Its atrial kick provides roughly 20% of resting ventricular end-diastolic filling.",
+    "funFact": "Because the left atrium forms most of the posterior base of the heart directly anterior to the esophagus, transesophageal echocardiography (TEE) achieves crystal-clear cardiac views right across the esophageal wall.",
+    "omniLines": [
+      "Four pulmonary veins delivering oxygenated blood directly from the lungs.",
+      "Positioned directly anterior to the esophagus—a favorite acoustic window for transesophageal ultrasound."
+    ],
+    "lindaLines": [
+      "Bright oxygenated crimson inflow here—looks completely different from the right atrium."
+    ],
+    "teleport": true,
+    "minimapRegion": "thorax"
+  },
+  "mitral_valve": {
+    "name": "Mitral valve (left atrioventricular valve)",
+    "latin": "Valva atrioventricularis sinistra (Valva mitralis)",
+    "system": "circulatory",
+    "zone": "heart",
+    "function": "Bicuspid atrioventricular valve composed of a larger anterior (aortic) leaflet and posterior (mural) leaflet guarding the left AV junction. Anchored by stout chordae tendineae, it seals against ~120 mmHg systolic left-ventricular pressure without eversion.",
+    "funFact": "Named 'mitral' by Andreas Vesalius for its resemblance to a two-pointed bishop's miter—and its anterior leaflet sits in direct fibrous continuity with the aortic root.",
+    "omniLines": [
+      "Two stout leaflets holding back ~120 mmHg of left ventricular pressure.",
+      "Fibrous continuity directly links the anterior mitral leaflet to the aortic valve annulus."
+    ],
+    "lindaLines": [
+      "Wait for diastole before slipping through—the pressure gradient is no joke."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "left_ventricle": {
+    "name": "Left ventricle",
+    "latin": "Ventriculus sinister",
+    "system": "circulatory",
+    "zone": "heart",
+    "function": "Thick-walled (~8–11 mm), conical high-pressure pumping chamber generating systemic arterial pressure (~120/80 mmHg) to perfuse the entire body. Helically arranged myocardial fibers twist during systole to eject blood briskly through the aortic outflow tract.",
+    "funFact": "Because Laplace's wall-stress law scales inversely with wall thickness, the left ventricle is roughly three times thicker than the right ventricle to handle systemic vascular resistance.",
+    "omniLines": [
+      "Three times thicker than the right ventricle—engineered to drive blood all the way to the tail tip and back.",
+      "Helical myocardial wringing motion makes ejection remarkably energy-efficient."
+    ],
+    "lindaLines": [
+      "That's the powerhouse of the whole chest—feel the floor pulse every beat."
+    ],
+    "scenarioLines": {
+      "sleeping": [
+        "Calm ~54 BPM ventricular rhythm with longer diastolic filling intervals."
+      ],
+      "couch": [
+        "Baseline resting cardiac output at ~68 BPM."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "thorax"
+  },
+  "papillary_muscles": {
+    "name": "Papillary muscles",
+    "latin": "Musculi papillares",
+    "system": "circulatory",
+    "zone": "heart",
+    "function": "Conical projections of ventricular myocardium (two large in the left ventricle, three in the right) that anchor the chordae tendineae. They contract early in ventricular systole to pre-tension the valve apparatus rather than pulling the cusps open.",
+    "funFact": "In the left ventricle, the anterolateral papillary muscle receives dual blood supply (LAD and LCx), whereas the posteromedial papillary muscle typically relies on a single artery (PDA), making it more vulnerable to ischemia.",
+    "omniLines": [
+      "Conical myocardial anchors contracting right on time to keep AV leaflets from blowing backward into the atria.",
+      "Note the posteromedial papillary muscle's single-vessel vulnerability compared with its dual-supplied partner."
+    ],
+    "lindaLines": [
+      "They look like muscular pillars holding up suspension cables."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "chordae_tendineae": {
+    "name": "Chordae tendineae",
+    "latin": "Chordae tendineae",
+    "system": "circulatory",
+    "zone": "heart",
+    "function": "High-tensile collagenous cords linking the ventricular papillary muscles to the free margins and ventricular surfaces of the tricuspid and mitral valve leaflets. They prevent leaflet prolapse into the atria during peak ventricular systole.",
+    "funFact": "Each chorda is composed of densely packed, crimped type I collagen bundles wrapped in elastin and endocardium—strong enough to withstand millions of high-pressure cycles over a lifetime.",
+    "omniLines": [
+      "Tendinous heartstrings preventing mitral and tricuspid prolapse every single beat.",
+      "Do not park the Omnibus between the cords; visibility is lovely, clearance is narrow."
+    ],
+    "lindaLines": [
+      "Actual heartstrings—just much tougher collagen cables than poetry gives them credit for."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "aortic_valve": {
+    "name": "Aortic valve",
+    "latin": "Valva aortae",
+    "system": "circulatory",
+    "zone": "heart",
+    "function": "Three-cusped semilunar valve (right, left, and posterior non-coronary cusps) at the left ventricular outflow tract. Immediately above the right and left cusps lie the dilated aortic sinuses (of Valsalva), whose diastolic backpressure closes the valve cleanly (A2) and perfuses the coronary ostia.",
+    "funFact": "Vortices swirling inside the sinuses of Valsalva during systole keep the aortic cusps from slapping flat against the aortic wall and ensure rapid, synchronized closure as systole ends.",
+    "omniLines": [
+      "Three semilunar cusps flanked by the sinuses of Valsalva—where coronary perfusion begins during diastole.",
+      "Sinus vortices prevent the leaflets from sticking to the aortic wall at peak ejection."
+    ],
+    "lindaLines": [
+      "Through that three-pocket gate lies the main systemic highway."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "ascending_aorta": {
+    "name": "Ascending aorta",
+    "latin": "Pars ascendens aortae",
+    "system": "circulatory",
+    "zone": "heart",
+    "function": "Initial ~5 cm elastic arterial conduit emerging from the aortic root within the fibrous pericardium, giving off only the left and right coronary arteries from the aortic sinuses. Its elastin-rich tunica media expands during systole and recoils during diastole (Windkessel effect) to maintain diastolic pressure.",
+    "funFact": "Without the Windkessel elastic recoil of the ascending aorta and aortic arch, arterial blood flow would drop nearly to zero between every heartbeat.",
+    "omniLines": [
+      "Thick elastin lamellae implementing the Windkessel effect—smoothing pulsatile ejection into continuous perfusion.",
+      "Only two branches arise here: the left and right coronary arteries, feeding the heart itself first."
+    ],
+    "lindaLines": [
+      "Elastic walls flexing like a shock absorber every pulse."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "aortic_arch": {
+    "name": "Aortic arch",
+    "latin": "Arcus aortae",
+    "system": "circulatory",
+    "zone": "heart",
+    "function": "Curved superior continuation of the ascending aorta arching posteriorly and leftward over the left pulmonary artery and bronchus before descending as the thoracic aorta. Baroreceptors in its adventitia sense stretch and signal via the vagus nerve (CN X) to buffer blood pressure.",
+    "funFact": "Human vs. canid comparative note: the generalized human aortic arch gives off three major branches (brachiocephalic trunk, left common carotid, left subclavian), whereas true canids have only two main arch branches (a long brachiocephalic trunk giving off both common carotids and the right subclavian, followed by the left subclavian).",
+    "omniLines": [
+      "Three classic arch branches in human anatomy versus two in canids—an instant comparative tell.",
+      "Adventitial stretch baroreceptors reporting mean arterial pressure continuously via CN X."
+    ],
+    "lindaLines": [
+      "Big sweeping arch overhead—great view of the great vessels branching toward my head and forelimbs."
+    ],
+    "teleport": true,
+    "minimapRegion": "thorax"
+  },
+  "coronary_arteries": {
+    "name": "Coronary arteries",
+    "latin": "Arteriae coronariae",
+    "system": "circulatory",
+    "zone": "heart",
+    "function": "Left and right epicardial arteries arising from the aortic sinuses to supply the myocardium. Unlike most systemic beds, left-ventricular coronary perfusion occurs predominantly during ventricular diastole when intramural compression relaxes.",
+    "funFact": "Comparative anatomy note: ~70–80% of humans are right-coronary dominant (~10% left-dominant, the remainder codominant; posterior descending artery from the RCA when right-dominant), whereas domestic dogs/canids are characteristically left-coronary dominant via the circumflex branch.",
+    "omniLines": [
+      "Perfused primarily during diastole—the heart feeds itself while relaxing between beats.",
+      "Notice the epicardial course before perforating branches dive deep into the subendocardium."
+    ],
+    "lindaLines": [
+      "The heart takes first dibs right off the aortic root—pretty sensible priority."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "sinoatrial_node": {
+    "name": "Sinoatrial (SA) node",
+    "latin": "Nodus sinuatrialis",
+    "system": "circulatory",
+    "zone": "heart",
+    "function": "Primary cardiac pacemaker located subepicardially at the junction of the superior vena cava and right atrium (upper crista terminalis). Specialized nodal myocytes generate spontaneous phase-4 pacemaker depolarization (HCN 'funny' Na+ and T-type Ca2+ currents), modulated by vagal acetylcholine (slowing) and sympathetic norepinephrine (accelerating).",
+    "funFact": "Because the SA node has the steepest spontaneous diastolic depolarization slope, it normally suppresses slower subsidiary pacemakers in the AV node and Purkinje network (overdrive suppression).",
+    "omniLines": [
+      "Spontaneous phase-4 depolarization setting the tempo for the entire cardiovascular tour.",
+      "Vagal tone brakes the funny current; sympathetic tone accelerates it."
+    ],
+    "lindaLines": [
+      "That glowing amber spark by the upper atrium is what keeps my pulse steady."
+    ],
+    "scenarioLines": {
+      "sleeping": [
+        "Parasympathetic muscarinic M2 signaling slows SA firing cleanly to ~54 BPM."
+      ],
+      "cafeteria": [
+        "SA firing briskly at ~76 BPM to support postprandial digestive perfusion."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "thorax"
+  },
+  "atrioventricular_node": {
+    "name": "Atrioventricular (AV) node",
+    "latin": "Nodus atrioventricularis",
+    "system": "circulatory",
+    "zone": "heart",
+    "function": "Subendocardial conduction relay in the posteroinferior interatrial septum (triangle of Koch, near the coronary sinus ostium). Slow Ca2+-dependent conduction introduces an essential ~0.1 s nodal delay (accounting for most of the normal 120–200 ms PR interval) so atrial contraction completes ventricular filling before ventricular systole begins.",
+    "funFact": "In the healthy heart, the AV node and bundle of His provide the sole normal electrical bridge across the insulating fibrous cardiac skeleton between atria and ventricles.",
+    "omniLines": [
+      "Intentional ~0.1-second nodal delay station (driving most of the 120–200 ms PR interval) inside the triangle of Koch so atria finish topping off the ventricles.",
+      "Slow calcium-channel action potentials here keep atrial arrhythmias from racing unchecked into the ventricles."
+    ],
+    "lindaLines": [
+      "Built-in pause button so the top chambers finish squeezing before the bottom ones fire."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "purkinje_fibers": {
+    "name": "Purkinje fibers (subendocardial conducting network)",
+    "latin": "Rami subendocardiales",
+    "system": "circulatory",
+    "zone": "heart",
+    "function": "Large-diameter, glycogen-rich specialized cardiac myocytes lined with abundant connexin-40 gap junctions radiating from the bundle branches through the ventricular subendocardium. They conduct impulses at ~2–4 m/s so ventricular depolarization spreads rapidly from apex to base.",
+    "funFact": "Apex-to-base depolarization via the Purkinje network ensures ventricular contraction squeezes blood upward toward the semilunar outflow valves like squeezing a tube from the bottom.",
+    "omniLines": [
+      "Rapid ~4 m/s subendocardial conduction fibers depolarizing the ventricles from apex to base.",
+      "Abundant gap junctions turning two thick muscular chambers into one coordinated squeeze."
+    ],
+    "lindaLines": [
+      "Lightning-fast golden tracks lining the chamber walls—makes the whole ventricle fire at once."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "superior_vena_cava": {
+    "name": "Superior (cranial) vena cava",
+    "latin": "Vena cava superior",
+    "system": "circulatory",
+    "zone": "heart",
+    "function": "Large valveless systemic vein formed by the confluence of the left and right brachiocephalic veins, draining venous return from the head, neck, forelimbs, and thoracic wall (via the azygos vein) directly into the superior right atrium.",
+    "funFact": "In Veterinary Anatomy (NAV), this vessel is termed the cranial vena cava because quadruped posture places it cranial rather than superior to the heart.",
+    "omniLines": [
+      "Returning venous blood from cranium, neck, and forelimbs—plus azygos drainage from the chest wall.",
+      "No valves required; negative intrathoracic inspiratory pressure assists venous return."
+    ],
+    "lindaLines": [
+      "Deep cobalt river pouring straight down into the right atrium."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "inferior_vena_cava": {
+    "name": "Inferior (caudal) vena cava",
+    "latin": "Vena cava inferior",
+    "system": "circulatory",
+    "zone": "heart",
+    "function": "Massive systemic vein ascending through the caval opening of the diaphragm (T8) after receiving hepatic, renal, and lower-body venous return, entering the posteroinferior right atrium near the Eustachian valve ridge.",
+    "funFact": "The hepatic veins drain straight into the inferior vena cava immediately beneath the diaphragm, completing the post-hepatic leg of portal nutrient delivery.",
+    "omniLines": [
+      "Ascending through the T8 caval opening with hepatic, renal, and pelvic venous return.",
+      "Notice the crescentic Eustachian ridge—in fetal life it aimed oxygenated blood straight toward the fossa ovalis."
+    ],
+    "lindaLines": [
+      "Main return route from the abdomen and hind legs."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "systemic_arteriole": {
+    "name": "Systemic resistance arteriole",
+    "latin": "Arteriola",
+    "system": "circulatory",
+    "zone": "heart",
+    "function": "Small muscular resistance vessel (~10–100 μm diameter) wrapped in 1–2 layers of sympathetically innervated vascular smooth muscle. Because Poiseuille's resistance scales inversely with radius to the fourth power, arteriolar tone governs total peripheral resistance and regional blood flow distribution.",
+    "funFact": "Halving an arteriole's radius increases hydraulic resistance 16-fold—allowing local metabolites (adenosine, CO2, H+, K+) and sympathetic alpha-1 tone to redirect blood flow rapidly.",
+    "omniLines": [
+      "Radius to the fourth power: tiny smooth-muscle adjustments here control blood pressure and organ perfusion.",
+      "Primary site of total peripheral resistance and pre-capillary pressure drop."
+    ],
+    "lindaLines": [
+      "Shrink down a bit more—past these muscular rings, the pressure drops smoothly for the capillaries."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "capillary_bed": {
+    "name": "Capillary bed",
+    "latin": "Rete capillare",
+    "system": "circulatory",
+    "zone": "heart",
+    "function": "Microscopic exchange network (~5–8 μm lumen) composed of a single endothelial cell layer resting on a basement membrane, optimized for short-distance Fick diffusion of O2, CO2, glucose, and metabolites governed by Starling hydrostatic and oncotic pressures.",
+    "funFact": "Although each capillary is minuscule, the vast cross-sectional area of parallel capillary beds slows blood velocity to under 1 mm/s—providing ample dwell time for gas and nutrient exchange.",
+    "omniLines": [
+      "Single-cell-thick endothelium and sub-millimeter-per-second flow. Ideal conditions for Fick diffusion.",
+      "We are officially smaller than a grain of sand here—mind the single-file erythrocytes."
+    ],
+    "lindaLines": [
+      "Capillary scale! Everything slows down to a gentle drift through glowing glass-thin tubes."
+    ],
+    "teleport": true,
+    "minimapRegion": "thorax"
+  },
+  "erythrocytes": {
+    "name": "Erythrocytes (red blood cells)",
+    "latin": "Erythrocyti",
+    "system": "circulatory",
+    "zone": "heart",
+    "function": "Anucleate, biconcave discoid blood cells (~7–8 μm diameter) packed with hemoglobin tetramers to transport O2 (cooperative sigmoidal binding) and buffer CO2 via carbonic anhydrase and the chloride shift. Their flexible spectrin cytoskeleton lets them fold through narrow capillaries.",
+    "funFact": "Mature mammalian erythrocytes eject both their nucleus and mitochondria during maturation, leaving maximal interior volume for hemoglobin and relying solely on anaerobic glycolysis so they do not consume the oxygen they carry.",
+    "omniLines": [
+      "Biconcave, anucleate, and mitochondrion-free—pure hemoglobin delivery drones running on anaerobic glycolysis.",
+      "Flexible spectrin scaffolding lets them squeeze single-file through capillaries narrower than their resting width."
+    ],
+    "lindaLines": [
+      "Look at those crimson discs tumbling past the windshield—busy hauling oxygen everywhere."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "frontal_lobe": {
+    "name": "Frontal lobe",
+    "latin": "Lobus frontalis",
+    "system": "nervous",
+    "zone": "brain",
+    "function": "Anterior cerebral lobe rostral to the central sulcus, housing the primary motor cortex (precentral gyrus, Brodmann area 4), premotor/supplementary motor areas, and prefrontal cortex governing executive planning, working memory, and behavioral inhibition.",
+    "funFact": "In the motor homunculus along the precentral gyrus, cortical surface area reflects fine motor control precision rather than muscle mass—dedicating disproportionately vast territory to face, mouth, and forepaw digits.",
+    "omniLines": [
+      "Precentral motor strip and prefrontal executive suite—planning movements and suppressing questionable impulses.",
+      "Motor homunculus real estate scales with dexterity, not muscle weight."
+    ],
+    "lindaLines": [
+      "Front office of the brain—also where I'm currently deciding how much to tease you on this tour."
+    ],
+    "scenarioLines": {
+      "sleeping": [
+        "Prefrontal metabolic activity and slow-wave synchrony quiet executive networks during NREM sleep."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "head"
+  },
+  "parietal_lobe": {
+    "name": "Parietal lobe",
+    "latin": "Lobus parietalis",
+    "system": "nervous",
+    "zone": "brain",
+    "function": "Dorsal cerebral lobe between the central and parieto-occipital sulci containing the primary somatosensory cortex (postcentral gyrus, Brodmann areas 3, 1, 2) and posterior parietal association cortex integrating spatial awareness, proprioception, and tactile localization.",
+    "funFact": "Posterior parietal cortex merges somatosensory, visual, and vestibular cues into an egocentric spatial map—essentially the brain's own internal 3D navigation HUD.",
+    "omniLines": [
+      "Postcentral somatosensory strip receiving contralateral touch, vibration, and proprioception via VPL/VPM thalamus.",
+      "Posterior association cortex computes spatial orientation—much like our cockpit attitude indicator."
+    ],
+    "lindaLines": [
+      "So that's the region mapping every little bump from the Omnibus!"
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "temporal_lobe": {
+    "name": "Temporal lobe",
+    "latin": "Lobus temporalis",
+    "system": "nervous",
+    "zone": "brain",
+    "function": "Lateral cerebral lobe inferior to the lateral sulcus (Sylvian fissure) housing the primary auditory cortex (transverse temporal gyri of Heschl), auditory/language comprehension networks, and medial temporal memory structures.",
+    "funFact": "In canids, the medial temporal and ventral piriform-amygdaloid regions integrate rich acoustic and olfactory associations alongside spatial memory.",
+    "omniLines": [
+      "Primary auditory processing tucked along the superior temporal plane, with memory circuits deep medially.",
+      "High-frequency sound discrimination is particularly sharp in vulpine auditory pathways."
+    ],
+    "lindaLines": [
+      "Keep engine volume reasonable near the auditory cortex—fox ears pick up high frequencies easily."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "occipital_lobe": {
+    "name": "Occipital lobe",
+    "latin": "Lobus occipitalis",
+    "system": "nervous",
+    "zone": "brain",
+    "function": "Posterior cerebral pole bordering the calcarine sulcus, containing the primary visual cortex (V1, striate cortex, Brodmann area 17) and visual association cortices (V2–V5) extracting edge orientation, motion, depth, and color.",
+    "funFact": "Visual cortex maps the retina retinotopically—with the central high-acuity visual field expanded dramatically (cortical magnification) along the occipital pole.",
+    "omniLines": [
+      "Calcarine sulcus and striate cortex: retinotopic visual decoding at the caudal pole.",
+      "Central acuity commands far more cortical surface area than the visual periphery."
+    ],
+    "lindaLines": [
+      "Back of the skull—explains why a bump on the back of the head makes you see stars."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "corpus_callosum": {
+    "name": "Corpus callosum",
+    "latin": "Corpus callosum",
+    "system": "nervous",
+    "zone": "brain",
+    "function": "Largest cerebral commissural white-matter tract (~200 million myelinated axons) spanning the longitudinal fissure across rostrum, genu, body, and splenium to synchronize sensory, motor, and cognitive processing between the left and right hemispheres.",
+    "funFact": "Interhemispheric white-matter tracts appear bright white in cross-section due to dense oligodendrocyte myelin sheaths accelerating saltatory conduction across the midline.",
+    "omniLines": [
+      "Two hundred million myelinated axons forming the main interhemispheric bridge.",
+      "Rostrum, genu, body, and splenium—coordinating left and right cortical hemispheres in real time."
+    ],
+    "lindaLines": [
+      "Look at that sweeping white-matter arch connecting both halves of the brain."
+    ],
+    "teleport": true,
+    "minimapRegion": "head"
+  },
+  "hippocampus": {
+    "name": "Hippocampus",
+    "latin": "Hippocampus",
+    "system": "nervous",
+    "zone": "brain",
+    "function": "Curved medial temporal allocortical structure (dentate gyrus, CA1–CA4 fields, subiculum) essential for consolidating short-term declarative events into long-term neocortical memory and building allocentric spatial maps via hippocampal place cells working alongside entorhinal grid cells.",
+    "funFact": "During slow-wave (NREM) sleep, hippocampal CA3–CA1 sharp-wave ripples replay daytime learning sequences roughly 10–20× faster, synchronized with thalamocortical sleep spindles to stabilize memory.",
+    "omniLines": [
+      "Named for its seahorse silhouette; indispensable for spatial navigation and declarative memory consolidation.",
+      "If you recall tonight's landmarks tomorrow, thank CA1–CA3 synaptic plasticity."
+    ],
+    "lindaLines": [
+      "Memorize your anatomy before bedtime—the hippocampus does its best filing while I sleep."
+    ],
+    "scenarioLines": {
+      "sleeping": [
+        "Sharp-wave ripples active during NREM sleep, replaying daytime spatial and factual traces to the neocortex."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "head"
+  },
+  "amygdala": {
+    "name": "Amygdala (amygdaloid body)",
+    "latin": "Corpus amygdaloideum",
+    "system": "nervous",
+    "zone": "brain",
+    "function": "Almond-shaped limbic nuclear complex seated immediately anterior to the hippocampus in the medial temporal lobe. It assigns emotional salience—especially vigilance, threat evaluation, and reward conditioning—and modulates autonomic output via the stria terminalis to the hypothalamus.",
+    "funFact": "Unlike indirect sensory pathways that route first through neocortex, olfactory signals reach the cortical amygdala after only two synapses—explaining why scents trigger immediate vivid emotion.",
+    "omniLines": [
+      "Limbic salience hub positioned right ahead of the hippocampus.",
+      "Direct olfactory inputs bypass neocortical bureaucracy to flag meaningful scents fast."
+    ],
+    "lindaLines": [
+      "Calm and steady today—no threats on the radar, just a tiny glowing bus."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "thalamus": {
+    "name": "Thalamus",
+    "latin": "Thalamus",
+    "system": "nervous",
+    "zone": "brain",
+    "function": "Paired egg-shaped diencephalic gray-matter relay flanking the third ventricle. Nearly all sensory modalities (except direct primary olfaction) synapse in specific thalamic nuclei (VPL, VPM, LGN, MGN) before cortical projection, gated dynamically by the thalamic reticular nucleus.",
+    "funFact": "During NREM sleep, burst-firing between the GABAergic thalamic reticular nucleus and thalamocortical relay neurons generates 11–16 Hz sleep spindles that gate out external sensory noise to protect sleep.",
+    "omniLines": [
+      "Diencephalic sensory switchboard flanking the third ventricle—every modality except primary olfaction checks in here.",
+      "Thalamic reticular gating filters background noise so cortex isn't flooded with irrelevant telemetry."
+    ],
+    "lindaLines": [
+      "Gatekeeper to the cortex—especially helpful when I'm trying to sleep through distant noise."
+    ],
+    "scenarioLines": {
+      "sleeping": [
+        "Thalamocortical burst-mode oscillation generating 11–16 Hz sleep spindles to shield sleep from minor external stimuli."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "head"
+  },
+  "hypothalamus": {
+    "name": "Hypothalamus",
+    "latin": "Hypothalamus",
+    "system": "nervous",
+    "zone": "brain",
+    "function": "Ventral diencephalic homeostatic regulator forming the floor and lower lateral walls of the third ventricle. Dedicated nuclei coordinate thermoregulation, osmolality, appetite, circadian timing (suprachiasmatic nucleus), sleep-wake switching (VLPO), autonomic balance, and pituitary hormone release.",
+    "funFact": "The suprachiasmatic nucleus (SCN) receives direct melanopsin retinal ganglion input via the retinohypothalamic tract to entrain circadian rhythms, while the ventrolateral preoptic nucleus (VLPO) inhibits arousal centers to initiate sleep.",
+    "omniLines": [
+      "Compact homeostatic command center governing temperature, thirst, satiety, circadian clock, and sleep onset.",
+      "Lateral (hunger) and ventromedial/arcuate (satiety) hypothalamic circuits are paying close attention whenever lunch arrives."
+    ],
+    "lindaLines": [
+      "Tiny region, huge job description—from telling me I'm hungry to reminding me it's bedtime."
+    ],
+    "scenarioLines": {
+      "sleeping": [
+        "VLPO GABAergic/galaninergic neurons active, inhibiting brainstem monoaminergic arousal nuclei to sustain sleep."
+      ],
+      "cafeteria": [
+        "Arcuate and lateral hypothalamic feeding circuits integrating gut-brain satiety hormones (CCK, GLP-1)."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "head"
+  },
+  "pituitary_gland": {
+    "name": "Pituitary gland (hypophysis)",
+    "latin": "Hypophysis",
+    "system": "endocrine",
+    "zone": "brain",
+    "function": "Pea-sized master endocrine gland seated in the sphenoid sella turcica and suspended from the hypothalamus by the infundibular stalk. Hypothalamic releasing and inhibiting hormones travel to the anterior adenohypophysis via hypophyseal portal vessels, regulating secretion of TSH, ACTH, FSH, LH, GH, and prolactin into systemic blood, while the posterior neurohypophysis releases hypothalamic oxytocin and ADH (vasopressin).",
+    "funFact": "Because the optic chiasm sits immediately superior to the sella turcica, upward pituitary enlargement classically compresses crossing nasal retinal fibers, producing bitemporal hemianopia.",
+    "omniLines": [
+      "Adenohypophysis regulated by hypothalamic portal peptides; neurohypophysis releasing oxytocin and ADH directly.",
+      "Tucked neatly inside the sella turcica directly beneath the optic chiasm."
+    ],
+    "lindaLines": [
+      "Master hormone dispatcher sitting right beneath the optic crossroads."
+    ],
+    "scenarioLines": {
+      "sleeping": [
+        "Deep slow-wave NREM sleep triggers the day's largest pulsatile growth-hormone (GH) surge from somatotrophs."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "head"
+  },
+  "pineal_gland": {
+    "name": "Pineal gland",
+    "latin": "Glandula pinealis",
+    "system": "endocrine",
+    "zone": "brain",
+    "function": "Midline epithalamic neuroendocrine organ projecting posteriorly from the roof of the third ventricle above the superior colliculi. Driven by dark-phase sympathetic norepinephrine signaling from the SCN via the superior cervical ganglion, pinealocytes convert serotonin into melatonin to signal biological night.",
+    "funFact": "Melatonin does not force unconsciousness like an anesthetic; rather, it acts on SCN MT1/MT2 receptors as a chronobiotic phase cue lowering core temperature and opening the sleep gate.",
+    "omniLines": [
+      "Epithalamic circadian transducer converting darkness telemetry from the SCN into systemic melatonin.",
+      "Watch it sit neatly above the midbrain colliculi—small, pine-cone-shaped, and punctual."
+    ],
+    "lindaLines": [
+      "Dim the bedroom lights and my pineal gland starts punching the night-shift clock."
+    ],
+    "scenarioLines": {
+      "sleeping": [
+        "Peak nocturnal melatonin synthesis and secretion, reinforcing circadian sleep consolidation."
+      ],
+      "cafeteria": [
+        "Daylight melanopsin input suppresses sympathetic pineal drive, keeping daytime melatonin near baseline."
+      ]
+    },
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "olfactory_bulb": {
+    "name": "Olfactory bulb",
+    "latin": "Bulbus olfactorius",
+    "system": "nervous",
+    "zone": "brain",
+    "function": "Rostral telencephalic laminated neural structure resting above the ethmoid cribriform plate, receiving unmyelinated CN I axons from olfactory receptor neurons. Mitral and tufted cells converge within spherical glomeruli to refine odorant identity before projecting via the olfactory tract to piriform cortex and amygdala.",
+    "funFact": "Canid comparative highlight: unlike humans' relatively small flattened olfactory bulbs, red foxes (Vulpes vulpes) possess massive, protruding rostral olfactory bulbs with ventricular extensions—reflecting extraordinary olfactory receptor diversity.",
+    "omniLines": [
+      "Substantially enlarged in vulpine neuroanatomy—glomerular sorting hubs sitting straight atop the cribriform plate.",
+      "Each glomerulus pools signals from thousands of receptor neurons expressing the same odorant receptor."
+    ],
+    "lindaLines": [
+      "Definitely oversized compared with a human brain—comes with the fox territory."
+    ],
+    "teleport": true,
+    "minimapRegion": "head"
+  },
+  "cerebellum": {
+    "name": "Cerebellum",
+    "latin": "Cerebellum",
+    "system": "nervous",
+    "zone": "brain",
+    "function": "Foliated hindbrain coordinator tucked beneath the tentorium cerebelli posterior to the pons, containing over half of the brain's neurons despite ~10% of its volume. Spinocerebellar and cerebro-ponto-cerebellar loops fine-tune posture, balance, motor timing, and error-correction learning without initiating movement directly.",
+    "funFact": "Unlike cerebral hemispheres (which control the contralateral body), cerebellar hemispheres coordinate the ipsilateral side via double-crossed superior cerebellar peduncle and corticospinal pathways.",
+    "omniLines": [
+      "More than half the brain's neurons packed into tightly folded folia for real-time motor error correction.",
+      "Deep cerebellar nuclei compare intended commands against proprioceptive feedback in milliseconds."
+    ],
+    "lindaLines": [
+      "Thank the cerebellum for keeping a big fluffy tail balanced when turning sharp corners."
+    ],
+    "teleport": true,
+    "minimapRegion": "head"
+  },
+  "midbrain": {
+    "name": "Midbrain (mesencephalon)",
+    "latin": "Mesencephalon",
+    "system": "nervous",
+    "zone": "brain",
+    "function": "Rostral brainstem segment surrounding the cerebral aqueduct, housing the tectum (superior colliculi for visual orienting, inferior colliculi for auditory relay), ventral cerebral peduncles (descending corticospinal/corticobulbar tracts), substantia nigra, red nucleus, and CN III/IV nuclei.",
+    "funFact": "The superior and inferior colliculi form four rounded dorsal bumps called the corpora quadrigemina—orchestrating reflexive head and ear turns toward sudden sights or sounds.",
+    "omniLines": [
+      "Corpora quadrigemina dorsally for rapid visual-auditory orienting; descending motor peduncles ventrally.",
+      "Dopaminergic substantia nigra and CN III/IV oculomotor centers reside right inside this compact segment."
+    ],
+    "lindaLines": [
+      "Whenever a twig snaps outside, those colliculi swivel my ears before I even think about it."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "pons": {
+    "name": "Pons",
+    "latin": "Pons",
+    "system": "nervous",
+    "zone": "brain",
+    "function": "Ventral bulging brainstem bridge between midbrain and medulla containing transverse pontocerebellar fibers, respiratory pneumotaxic/apneustic centers, cranial nerve nuclei V–VIII, and REM-sleep switching circuitry (sublaterodorsal and pedunculopontine nuclei).",
+    "funFact": "During REM sleep, pontine REM-on circuits activate medullary descending glycinergic/GABAergic interneurons that hyperpolarize spinal alpha motor neurons—producing protective REM muscle atonia so dreams aren't physically acted out.",
+    "omniLines": [
+      "Relay bridge into the cerebellum, home to CN V–VIII, and command center for REM-sleep motor atonia.",
+      "Pontine respiratory centers fine-tune the smooth switch between inspiration and expiration."
+    ],
+    "lindaLines": [
+      "Pretty grateful for REM atonia—otherwise running in my dreams would kick the blankets off the bed."
+    ],
+    "scenarioLines": {
+      "sleeping": [
+        "During REM sleep cycles, pontine-medullary descending inhibition maintains skeletal muscle atonia while eye movements dart."
+      ]
+    },
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "medulla_oblongata": {
+    "name": "Medulla oblongata",
+    "latin": "Medulla oblongata",
+    "system": "nervous",
+    "zone": "brain",
+    "function": "Caudal brainstem transitioning into the spinal cord at the foramen magnum. It houses the medullary pyramids (corticospinal decussation), dorsal column nuclei, cranial nerve nuclei IX–XII, baroreceptor/chemoreceptor cardiovascular centers (nucleus tractus solitarius), and the pre-Bötzinger respiratory rhythm generator.",
+    "funFact": "Central chemoreceptors on the ventral medullary surface respond rapidly to CSF pH changes driven by arterial CO2 crossing the blood-brain barrier—providing the primary minute-to-minute drive to breathe.",
+    "omniLines": [
+      "Pre-Bötzinger complex for automatic breathing rhythm, NTS for baroreflexes, and pyramids for motor decussation.",
+      "Essential autonomic housekeeping runs smoothly down here without conscious supervision."
+    ],
+    "lindaLines": [
+      "Quiet autopilot keeping my breathing and pulse right on target while I sleep."
+    ],
+    "scenarioLines": {
+      "sleeping": [
+        "Pre-Bötzinger pacemaker sustaining calm, steady ~10 breaths/min automatic ventilation."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "head"
+  },
+  "reticular_activating_system": {
+    "name": "Reticular activating system (ascending arousal)",
+    "latin": "Formatio reticularis",
+    "system": "nervous",
+    "zone": "brain",
+    "function": "Distributed brainstem reticular formation network spanning the medulla, pons, and midbrain (including locus coeruleus norepinephrine, dorsal raphe serotonin, and pedunculopontine acetylcholine projections), integrated with hypothalamic arousal inputs (tuberomammillary histamine and lateral hypothalamic orexin/hypocretin), projecting via thalamus and basal forebrain to maintain cortical wakefulness and attention.",
+    "funFact": "Switching between wakefulness and sleep works like a mutual-inhibition 'flip-flop' circuit between brainstem monoaminergic arousal nuclei and the hypothalamic VLPO sleep center.",
+    "omniLines": [
+      "Ascending brainstem arousal network keeping neocortex awake and responsive via monoaminergic and cholinergic tracts.",
+      "Mutual-inhibition flip-flop architecture prevents awkward half-awake transitions."
+    ],
+    "lindaLines": [
+      "Quietly dialed down right now—don't honk the horn unless you want to wake me up."
+    ],
+    "scenarioLines": {
+      "sleeping": [
+        "Ascending monoaminergic arousal tone suppressed by hypothalamic VLPO inhibition during consolidated sleep."
+      ],
+      "cafeteria": [
+        "Steady ascending arousal firing supporting alert conversation and coordinated lunch movement."
+      ]
+    },
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "ventricles_of_brain": {
+    "name": "Cerebral ventricles and CSF",
+    "latin": "Ventriculi encephali",
+    "system": "nervous",
+    "zone": "brain",
+    "function": "Interconnected ependyma-lined cavities (paired lateral ventricles, third ventricle, cerebral aqueduct, fourth ventricle) filled with clear cerebrospinal fluid (CSF) produced by choroid plexus. CSF cushions brain buoyancy, buffers intracranial pressure, and drains into dural venous sinuses via arachnoid granulations.",
+    "funFact": "A proposed glymphatic pathway links CSF-interstitial fluid exchange to metabolic waste clearance: mouse studies suggest expanded cortical interstitial space during deep NREM slow-wave sleep may accelerate convective clearance of solutes like beta-amyloid, though the mechanism remains debated.",
+    "omniLines": [
+      "Choroid plexus ultrafiltration and secretion keeping the brain buoyantly cushioned inside the cranium.",
+      "Through a proposed glymphatic pathway, CSF-interstitial exchange may clear perivascular solutes during NREM sleep, though the rate changes remain debated."
+    ],
+    "lindaLines": [
+      "Like flying through a crystal-clear underwater cavern—and apparently sleep is when housekeeping flushes it clean."
+    ],
+    "scenarioLines": {
+      "sleeping": [
+        "Mouse studies suggest expanded NREM interstitial space may support proposed glymphatic perivascular CSF clearance, though how strongly sleep boosts clearance remains debated."
+      ]
+    },
+    "teleport": true,
+    "minimapRegion": "head"
+  },
+  "blood_brain_barrier": {
+    "name": "Blood-brain barrier (neurovascular unit)",
+    "latin": "Membrana haematoencephalica",
+    "system": "nervous",
+    "zone": "brain",
+    "function": "Selective microvascular interface formed by non-fenestrated brain capillary endothelial cells sealed by tight junctions (claudin-5, occludin), pericytes embedded in basement membrane, and enveloping astrocytic end-feet. It admits O2, CO2, lipophilic solutes, and carrier-mediated glucose (GLUT1) while excluding toxins and most polar drugs.",
+    "funFact": "Circumventricular organs—such as the area postrema (chemoreceptor trigger zone) and median eminence—intentionally lack a tight blood-brain barrier so the brain can sample circulating hormones and toxins directly.",
+    "omniLines": [
+      "Tight endothelial junctions plus astrocytic end-feet: strict customs inspection for every solute in plasma.",
+      "GLUT1 transporters shuttle glucose cleanly across while P-glycoprotein efflux pumps bounce uninvited xenobiotics."
+    ],
+    "lindaLines": [
+      "Tough perimeter security—keeps fluctuating plasma chemistry from rattling my neurons."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "spinal_cord": {
+    "name": "Spinal cord",
+    "latin": "Medulla spinalis",
+    "system": "nervous",
+    "zone": "brain",
+    "function": "Cylindrical CNS conduit extending caudally from the foramen magnum inside the vertebral canal. Central butterfly-shaped gray matter (dorsal sensory horns, ventral somatic motor horns, thoracolumbar autonomic lateral horns) is surrounded by myelinated ascending (DCML, spinothalamic) and descending (corticospinal) white-matter tracts.",
+    "funFact": "A classic species comparison: in adult humans the spinal cord conus medullaris terminates around vertebral level L1–L2, whereas in canids it extends more caudally to approximately L6–L7.",
+    "omniLines": [
+      "Butterfly gray matter inside, myelinated ascending and descending highways outside.",
+      "Canid conus medullaris extends farther caudally into the lumbar canal (around L6–L7) than in adult humans (L1–L2)."
+    ],
+    "lindaLines": [
+      "Main trunk line carrying signals down to my paws and all the way out to my tail."
+    ],
+    "teleport": true,
+    "minimapRegion": "neck"
+  },
+  "uterus": {
+    "name": "Uterus",
+    "latin": "Uterus",
+    "system": "reproductive",
+    "zone": "reproductive_tract",
+    "function": "Hollow, pear-shaped (in human simplex morphology) thick-walled pelvic muscular organ seated between the urinary bladder anteriorly and the rectum posteriorly. Its three layers—inner endometrium (functional and basal layers), thick smooth-muscle myometrium, and outer serosa or adventitia—support implantation, gestation, and parturition.",
+    "funFact": "Human vs. canid comparative note: human anatomy features a single fused pear-shaped (simplex) uterus, whereas female canids (Vulpes vulpes) possess a Y-shaped bicornuate uterus with a short uterine body and two elongated uterine horns.",
+    "omniLines": [
+      "Three-layered pelvic organ tucked cleanly between bladder and rectum: endometrium, myometrium, and serosa.",
+      "After migrating through the uterine tube, an embryo reaches the uterine cavity for implantation."
+    ],
+    "lindaLines": [
+      "Right between the bladder and rectum—classic pelvic anatomy textbook landmarks."
+    ],
+    "teleport": true,
+    "minimapRegion": "pelvis"
+  },
+  "cervix_uteri": {
+    "name": "Uterine cervix",
+    "latin": "Cervix uteri",
+    "system": "reproductive",
+    "zone": "reproductive_tract",
+    "function": "Narrow fibromuscular lower segment connecting the uterine cavity at the internal os to the vaginal lumen at the external os via the endocervical canal. Smooth muscle and dense collagen fibers maintain structural closure during pregnancy, while endocervical mucous glands modulate cervical mucus viscosity across hormonal cycles.",
+    "funFact": "At the squamocolumnar transformation zone near the external os, mucus-secreting simple columnar epithelium of the endocervix transitions abruptly to stratified squamous epithelium continuous with the vaginal vault.",
+    "omniLines": [
+      "Internal os and endocervical canal ahead—this fibromuscular gate marks the end of the uterine tour route.",
+      "Note the epithelial shift toward the external os: simple columnar glands meeting stratified squamous epithelium."
+    ],
+    "lindaLines": [
+      "Stout collagenous gatekeeper at the base of the uterus—use Teleport to exit from here."
+    ],
+    "teleport": true,
+    "minimapRegion": "pelvis"
+  },
+  "vagina": {
+    "name": "Vagina",
+    "latin": "Vagina",
+    "system": "reproductive",
+    "zone": "reproductive_tract",
+    "function": "Fibromuscular, distensible pelvic canal extending from the vaginal fornices surrounding the uterine cervix to the external vestibule between the urethra anteriorly and rectum posteriorly. It is lined by non-keratinized stratified squamous epithelium thrown into transverse rugae and supported by pelvic floor musculature.",
+    "funFact": "Glycogen stored in superficial squamous epithelial cells is fermented by commensal lactobacilli into lactic acid, maintaining an acidic luminal environment (~pH 3.8–4.5 in adult humans) that inhibits opportunistic pathogens.",
+    "omniLines": [
+      "Collapsed H-shaped fibromuscular canal seated cleanly between urethra anteriorly and rectum posteriorly.",
+      "Non-keratinized stratified squamous mucosa plus lactobacilli maintaining a protective acidic pH barrier."
+    ],
+    "lindaLines": [
+      "Textbook pelvic landmarks right down to the anterior and posterior fornices."
+    ],
+    "teleport": false,
+    "minimapRegion": "pelvis"
+  },
+  "uterine_tube_left": {
+    "name": "Left uterine tube (fallopian tube)",
+    "latin": "Tuba uterina sinistra",
+    "system": "reproductive",
+    "zone": "reproductive_tract",
+    "function": "Left fibromuscular conduit (infundibulum with fimbriae, ampulla, isthmus, and intramural segment) extending from the left superolateral uterine horn toward the left ovary. Ciliated simple columnar epithelium and smooth-muscle peristalsis propel oocytes medially toward the uterine cavity, with fertilization typically occurring in the ampulla.",
+    "funFact": "Tubal mucosa balances ciliated columnar cells (densest in the infundibulum and ampulla to sweep the cumulus-oocyte complex inward) with non-ciliated secretory peg cells that nourish the migrating oocyte.",
+    "omniLines": [
+      "Left uterine tube: infundibulum and fimbriae sweep medially into ampulla, isthmus, and the intramural segment.",
+      "Look closely at the longitudinal ampullary mucosal folds—this wide segment is the classic site of fertilization."
+    ],
+    "lindaLines": [
+      "Left pelvic pathway running cleanly alongside the broad ligament."
+    ],
+    "teleport": false,
+    "minimapRegion": "pelvis"
+  },
+  "uterine_tube_right": {
+    "name": "Right uterine tube (fallopian tube)",
+    "latin": "Tuba uterina dextra",
+    "system": "reproductive",
+    "zone": "reproductive_tract",
+    "function": "Right fibromuscular conduit (infundibulum with fimbriae, ampulla, isthmus, and intramural segment) extending from the right superolateral uterine horn toward the right ovary. Ciliated simple columnar epithelium and smooth-muscle peristalsis guide ovulated oocytes medially from the fimbriae through ampulla and isthmus into the uterine cavity.",
+    "funFact": "During ovulation, ciliary beating on the fimbriae sweeps the oocyte out of peritoneal fluid directly into the infundibular ostium, launching the 3–4 day journey toward the uterus.",
+    "omniLines": [
+      "Follow the oocyte's classic right-sided route: fimbriae → infundibulum → ampulla → isthmus → uterine cavity.",
+      "Smooth-muscle peristalsis and ciliated epithelium work in concert here to move cargo medially without rushing."
+    ],
+    "lindaLines": [
+      "Follow the ciliated fold currents down the right tube toward the uterus."
+    ],
+    "teleport": true,
+    "minimapRegion": "pelvis"
+  },
+  "ovary_left": {
+    "name": "Left ovary",
+    "latin": "Ovarium sinistrum",
+    "system": "reproductive",
+    "zone": "reproductive_tract",
+    "function": "Left almond-shaped pelvic gonad suspended in the broad ligament by the mesovarium, anchored medially by the proper ovarian ligament and laterally by the suspensory ligament carrying the ovarian vessels. An outer cortex houses developing follicles around a vascular medulla, producing oocytes as well as estrogen and progesterone.",
+    "funFact": "Human vs. canid comparative note: the human ovary sits uncovered within the peritoneal cavity adjacent to mobile fimbriae, whereas in female canids (Vulpes vulpes) each ovary lies largely inside a peritoneal pouch called the ovarian bursa.",
+    "omniLines": [
+      "Left gonad: outer cortical zone of maturing follicles surrounding a fibrovascular medulla.",
+      "Anchored via mesovarium, proper ovarian ligament, and suspensory ligament of the ovary."
+    ],
+    "lindaLines": [
+      "In a wild red fox this sits tucked inside a peritoneal ovarian bursa—here it matches the human pelvic layout."
+    ],
+    "teleport": false,
+    "minimapRegion": "pelvis"
+  },
+  "ovary_right": {
+    "name": "Right ovary",
+    "latin": "Ovarium dextrum",
+    "system": "reproductive",
+    "zone": "reproductive_tract",
+    "function": "Right almond-shaped pelvic gonad suspended in the broad ligament by the mesovarium, anchored medially by the ovarian ligament and laterally by the suspensory ligament containing the ovarian artery and vein. Cortical follicles mature sequentially toward ovulation while secreting ovarian steroid hormones.",
+    "funFact": "Human vs. canid comparative note: venous drainage from the right ovarian vein empties directly into the inferior vena cava, whereas in humans the left ovarian vein drains into the left renal vein; female canids enclose each ovary in an ovarian bursa.",
+    "omniLines": [
+      "Starting point of the oocyte tour right beside the fimbriae—notice the asymmetric venous drainage on the right vs. left.",
+      "Outer cortex for folliculogenesis and endocrine hormone output; inner vascular medulla entering at the hilum."
+    ],
+    "lindaLines": [
+      "Right beside the fimbriae is where the oocyte's journey begins."
+    ],
+    "teleport": true,
+    "minimapRegion": "pelvis"
+  },
+  "cranium": {
+    "name": "Cranium (neurocranium and viscerocranium)",
+    "latin": "Cranium",
+    "system": "skeletal",
+    "zone": "exterior",
+    "function": "Fused bony skull encasing the brain and special sense organs (neurocranium) and supporting the nasal cavity, orbits, and upper dental arcade (viscerocranium). Sutures and cranial foramina transmit cranial nerves and major cerebral vessels.",
+    "funFact": "Comparative anatomy note: unlike the short, vaulted human facial skeleton, red foxes (Vulpes vulpes) have an elongated rostrum housing expanded nasal turbinates and a prominent sagittal crest anchoring large temporalis muscles.",
+    "omniLines": [
+      "Vaulted neurocranium protecting the brain, seamlessly joined to an elongated vulpine rostrum anteriorly.",
+      "Notice how the zygomatic arch flares wide laterally to give the temporalis muscle room to work."
+    ],
+    "lindaLines": [
+      "Hard bony helmet keeping my braincase and oversized olfactory bulbs safe."
+    ],
+    "teleport": true,
+    "minimapRegion": "head"
+  },
+  "mandible": {
+    "name": "Mandible",
+    "latin": "Mandibula",
+    "system": "skeletal",
+    "zone": "exterior",
+    "function": "Mobile lower jawbone articulating with the temporal bone at the paired temporomandibular joints (TMJ) and housing the lower dental arcade in alveolar sockets. Its vertical ramus, coronoid process, and angular process provide leverage for the muscles of mastication.",
+    "funFact": "Human vs. canid comparative note: the adult human mandible is a single fused bone at the midline, whereas in canids (Vulpes vulpes) the left and right dentaries remain joined anteriorly by a fibrocartilaginous mandibular symphysis that permits slight independent compliance during biting.",
+    "omniLines": [
+      "Lower jaw pivoting at the TMJ—built like a class-three lever maximizing speed anteriorly and bite force at the carnassials.",
+      "In canids, a persistent fibrocartilaginous mandibular symphysis joins the left and right halves."
+    ],
+    "lindaLines": [
+      "Keep clear of my lower jaw during lunch—those hinge mechanics pack real leverage."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "cervical_vertebrae": {
+    "name": "Cervical vertebrae (C1–C7)",
+    "latin": "Vertebrae cervicales",
+    "system": "skeletal",
+    "zone": "exterior",
+    "function": "Seven cranialmost vertebral segments bridging the occipital condyles to the thoracic spine while enclosing the cervical spinal cord and vertebral arteries (via transverse foramina in C1–C6). Atlas (C1) supports nodding, while axis (C2) pivots around its dens (odontoid process) for head rotation.",
+    "funFact": "Nearly all mammals—from humans and red foxes to giraffes—share the conserved count of seven cervical vertebrae, regardless of neck length.",
+    "omniLines": [
+      "Seven cervical vertebrae: C1 atlas for yes-nodding, C2 axis and its dens for head rotation.",
+      "Transverse foramina carry the vertebral arteries cleanly upward toward the posterior cranial fossa."
+    ],
+    "lindaLines": [
+      "Flexible neck column letting me pivot my ears toward every hallway sound."
+    ],
+    "teleport": false,
+    "minimapRegion": "neck"
+  },
+  "thoracic_rib_cage": {
+    "name": "Thoracic cage and ribs",
+    "latin": "Cavea thoracis et costae",
+    "system": "skeletal",
+    "zone": "exterior",
+    "function": "Osteocartilaginous cage formed by thoracic vertebrae, paired ribs, costal cartilages, and the sternum protecting the heart, lungs, and great vessels. External rib elevation expands intrathoracic volume during inspiration.",
+    "funFact": "Comparative anatomy note: generalized human anatomy features 12 pairs of ribs, whereas red foxes and most domestic canids possess 13 pairs of ribs arching around a laterally compressed thorax.",
+    "omniLines": [
+      "Bucket-handle and pump-handle rib mechanics expanding chest volume on every breath.",
+      "Twelve rib pairs in classic human anatomy versus thirteen pairs in Vulpes vulpes."
+    ],
+    "lindaLines": [
+      "Watch the ribs rise slightly on every inhale—great shield around my lungs and heart."
+    ],
+    "teleport": true,
+    "minimapRegion": "thorax"
+  },
+  "sternum": {
+    "name": "Sternum",
+    "latin": "Sternum",
+    "system": "skeletal",
+    "zone": "exterior",
+    "function": "Anterior midline flat bone composed of the manubrium, body, and xiphoid process anchoring the true costal cartilages and clavicular joints (in humans) to stabilize the anterior thoracic wall.",
+    "funFact": "Comparative anatomy note: the adult human sternum fuses into three solid plates (manubrium, body, xiphoid), whereas in canids it remains a segmented chain of eight sternebrae joined by intersternebral cartilages—plus only vestigial clavicles in dogs and foxes.",
+    "omniLines": [
+      "Midline anterior anchor for the costal cartilages—the sternal angle (T4–T5) marks the tracheal carina and aortic arch.",
+      "Three fused parts in adult humans; eight distinct sternebrae in canid anatomy."
+    ],
+    "lindaLines": [
+      "Solid midline breastbone right in front of the pericardium."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "caudal_vertebrae": {
+    "name": "Caudal (tail) vertebrae",
+    "latin": "Vertebrae caudales",
+    "system": "skeletal",
+    "zone": "exterior",
+    "function": "Distal axial series of vertebrae extending caudally from the sacrum to support the muscular tail (NAV: Vertebrae caudales). Proximal segments preserve vertebral arches and transverse processes, tapering distally into simple cylindrical centra with ventral hemal arches.",
+    "funFact": "Canid comparative highlight: while humans carry 3–5 fused coccygeal remnants, red foxes (Vulpes vulpes) possess roughly 18–23 mobile caudal vertebrae enabling rapid counterbalance during sprints, sharp turns, and thermal wrapping while sleeping.",
+    "omniLines": [
+      "Segmented caudal column tapering from complete vertebral arches proximally to nimble cylindrical centra at the brush tip.",
+      "About twenty mobile tail vertebrae give a fox dynamic counterbalance—far beyond a fused human coccyx."
+    ],
+    "lindaLines": [
+      "Helps me steer tight turns—and doubles as a built-in pillow when I curl up to sleep."
+    ],
+    "teleport": true,
+    "minimapRegion": "tail"
+  },
+  "diaphragm_muscle": {
+    "name": "Thoracic diaphragm",
+    "latin": "Diaphragma",
+    "system": "muscular",
+    "zone": "exterior",
+    "function": "Dome-shaped musculotendinous partition separating the thoracic and abdominal cavities, inserting into a central trefoil tendon and innervated by the paired phrenic nerves (C3–C5). Contraction flattens the dome to lower intrapleural pressure, generating roughly two-thirds of quiet inspiratory tidal volume.",
+    "funFact": "Three major structures cross the diaphragm at classic anatomical levels: the inferior vena cava at T8 (caval opening), the esophagus and vagal trunks at T10 (esophageal hiatus), and the descending aorta at T12 (aortic hiatus).",
+    "omniLines": [
+      "Primary inspiratory piston—phrenic motor drive (C3, C4, C5 keeps the diaphragm alive).",
+      "Three classic portals: IVC through the central tendon (T8), esophagus (T10), and aorta behind the crura (T12)."
+    ],
+    "lindaLines": [
+      "Smooth dome pulsing below my lungs—quietly doing most of the breathing work."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "masseter_muscle": {
+    "name": "Masseter muscle",
+    "latin": "Musculus masseter",
+    "system": "muscular",
+    "zone": "exterior",
+    "function": "Broad, multipennate elevator muscle of mastication stretching from the zygomatic arch to the lateral mandibular ramus and angle, innervated by the mandibular nerve (CN V3). It generates high vertical closing force between the cheek teeth.",
+    "funFact": "In carnivores like red foxes, a deep masseteric fossa carved into the lateral mandible expands the muscle's attachment area to stabilize the jaw against lateral torque during carnassial shearing.",
+    "omniLines": [
+      "Thick cheek-jaw powerplant innervated by the mandibular division of the trigeminal nerve (CN V3).",
+      "Deep masseteric fossa on the vulpine mandible anchors massive bite stability at the carnassials."
+    ],
+    "lindaLines": [
+      "You can see it flexing whenever I crunch through lunch."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "temporalis_muscle": {
+    "name": "Temporalis muscle",
+    "latin": "Musculus temporalis",
+    "system": "muscular",
+    "zone": "exterior",
+    "function": "Fan-shaped masticatory muscle filling the temporal fossa and converging beneath the zygomatic arch onto the mandibular coronoid process (CN V3). Anterior fibers elevate the mandible forcefully, while posterior horizontal fibers retract it.",
+    "funFact": "Because canids rely heavily on rapid snapping and shearing bites rather than broad molar grinding, the temporalis is their largest muscle of mastication, rising up to meet a midline sagittal crest.",
+    "omniLines": [
+      "Fan-shaped CN V3 jaw elevator routing beneath the zygomatic arch to the coronoid process.",
+      "Largest jaw muscle in carnivores—notice how it dominates the temporal fossa behind her orbits."
+    ],
+    "lindaLines": [
+      "Sits tucked neatly beneath my ears—doing heavy lifting on every bite."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "intercostal_muscles": {
+    "name": "Intercostal muscles",
+    "latin": "Musculi intercostales",
+    "system": "muscular",
+    "zone": "exterior",
+    "function": "Layered skeletal sheets spanning each intercostal space, innervated segmentally by intercostal nerves (anterior rami of T1–T11). External intercostals run inferomedially ('hands in pockets') to elevate ribs during inspiration, while internal and innermost intercostals depress ribs during forced expiration and shelter the intercostal neurovascular bundle.",
+    "funFact": "The intercostal vein, artery, and nerve (VAN from superior to inferior) run cleanly inside the costal groove along the inferior border of each rib, between the internal and innermost muscle layers.",
+    "omniLines": [
+      "External intercostals lift the ribs on inhalation; internal intercostals assist active exhalation.",
+      "Neurovascular bundle—vein, artery, nerve—safely tucked inside the inferior costal groove."
+    ],
+    "lindaLines": [
+      "Tight little muscle ribbons stitching every rib together smoothly."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "rectus_abdominis": {
+    "name": "Rectus abdominis",
+    "latin": "Musculus rectus abdominis",
+    "system": "muscular",
+    "zone": "exterior",
+    "function": "Paired midline strap muscles enclosed within the fibrous rectus sheath along either side of the linea alba, segmented by tendinous intersections. They flex the thoracolumbar trunk, stabilize pelvic tilt, and raise intra-abdominal pressure.",
+    "funFact": "Above the arcuate line the internal oblique aponeurosis splits around the rectus abdominis, whereas below it all three lateral abdominal aponeuroses pass anteriorly—an arrangement conserved with minor variation across therian mammals.",
+    "omniLines": [
+      "Long strap muscle separated cleanly along the midline by the avascular linea alba.",
+      "Supports core posture and abdominal compression alongside the oblique and transversus layers."
+    ],
+    "lindaLines": [
+      "Keeping posture steady whether I'm sitting upright at a table or curled on the couch."
+    ],
+    "teleport": false,
+    "minimapRegion": "abdomen"
+  },
+  "biceps_brachii": {
+    "name": "Biceps brachii",
+    "latin": "Musculus biceps brachii",
+    "system": "muscular",
+    "zone": "exterior",
+    "function": "Anterior compartment flexor of the brachium crossing both shoulder and elbow joints (two heads in humans; single fused head from the supraglenoid tubercle in canids), innervated by the musculocutaneous nerve. It flexes the elbow and assists shoulder stabilization.",
+    "funFact": "Human vs. canid comparative note: humans have short and long heads inserting on the radial tuberosity for powerful supination, whereas cursorial canids (Vulpes vulpes) have a single biceps origin coursing through the intertubercular groove that splits to anchor both radius and ulna.",
+    "omniLines": [
+      "Primary anterior arm flexor supplied by the musculocutaneous nerve.",
+      "Two heads with strong supination leverage in humans versus a single elongated head in running canids."
+    ],
+    "lindaLines": [
+      "Handy for holding lunch trays, textbooks, and tiny shrinking explorers' rescue lines."
+    ],
+    "teleport": false,
+    "minimapRegion": "limbs"
+  },
+  "quadriceps_femoris": {
+    "name": "Quadriceps femoris",
+    "latin": "Musculus quadriceps femoris",
+    "system": "muscular",
+    "zone": "exterior",
+    "function": "Four-headed anterior thigh complex (rectus femoris, vastus lateralis, vastus medialis, vastus intermedius) converging into the patellar tendon/ligament to insert on the tibial tuberosity, innervated by the femoral nerve (L2–L4). It serves as the primary extensor of the stifle/knee joint.",
+    "funFact": "Only rectus femoris crosses both the hip and knee joints; the three vasti originate on the femur strictly to extend the knee and track the patella cleanly along the femoral trochlea.",
+    "omniLines": [
+      "Four muscular heads channeling femoral-nerve extension force across the patella to the tibial tuberosity.",
+      "Essential anti-gravity extensor keeping limb posture locked or launching a leap."
+    ],
+    "lindaLines": [
+      "Built for bounding—can't beat four heads working in unison across the kneecap."
+    ],
+    "teleport": false,
+    "minimapRegion": "limbs"
+  },
+  "mystacial_vibrissae": {
+    "name": "Mystacial vibrissae (whiskers)",
+    "latin": "Pili tactiles (Vibrissae)",
+    "system": "integumentary",
+    "zone": "exterior",
+    "function": "Specialized sinus-hair mechanoreceptors embedded in blood-filled follicle-sinus complexes on the vulpine muzzle (NAV: Pili tactiles). Deflection of the stiff tapered shaft triggers richly innervated trigeminal endings (CN V2 infraorbital branch) to gauge airflow, gap width, and nearby surfaces.",
+    "funFact": "Unlike ordinary guard hairs, each mystacial vibrissa sits inside an endothelial-lined cavernous blood sinus surrounded by dense Merkel cells and lanceolate endings—giving red foxes crisp somatosensory spatial resolution right in front of the nose.",
+    "omniLines": [
+      "Vulpine tactile array: blood-sinus follicles transmitting micrometer whisker deflections via CN V2.",
+      "Notice their broad spread—ideal for judging narrow clearances in dim light."
+    ],
+    "lindaLines": [
+      "Do not yank on those—they're wired straight into high-gain trigeminal touch sensors."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "pinna_auricle": {
+    "name": "External ear (pinna / auricle)",
+    "latin": "Auricula",
+    "system": "integumentary",
+    "zone": "exterior",
+    "function": "Funnel-shaped elastic cartilage framework covered by skin and fur (auricular muscles innervated by CN VII) that collects and localizes acoustic waves toward the external acoustic meatus while aiding directional sound filtering.",
+    "funFact": "Canid comparative highlight: whereas human auricular muscles are largely vestigial, red foxes (Vulpes vulpes) control nearly twenty independent auricular muscles to swivel each tall triangular pinna independently across ~150 degrees to triangulate faint rustles.",
+    "omniLines": [
+      "Elastic-cartilage acoustic funnel lined with protective tragus hair and CN VII directional steering.",
+      "Red foxes independently rotate those tall pinnae to pinpoint low-frequency sounds even beneath snow."
+    ],
+    "lindaLines": [
+      "Wait until you hear the cafeteria from up here—tall triangular ears catch everything."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "digital_footpads": {
+    "name": "Metacarpal and digital footpads",
+    "latin": "Tori digitales et metacarpei",
+    "system": "integumentary",
+    "zone": "exterior",
+    "function": "Thickened, heavily keratinized epidermal cushions underlain by compartmentalized fibro-adipose shock absorbers (NAV: Tori) and eccrine sweat glands. They distribute weight, dampen impact forces, and provide high-friction traction.",
+    "funFact": "Canids lack widespread thermal sweat glands over their furred torso; instead, merocrine (eccrine) sweat glands are concentrated inside the digital and metacarpal footpads—leaving subtle damp pawprints when warm or nervous.",
+    "omniLines": [
+      "Keratinized epidermis over fibro-adipose shock cushions—nature's quiet all-terrain tread.",
+      "One of the rare anatomical spots in a fox carrying merocrine eccrine sweat glands."
+    ],
+    "lindaLines": [
+      "Thick padded soles—tough outside, cushioned fat compartments underneath."
+    ],
+    "teleport": false,
+    "minimapRegion": "limbs"
+  }
+}
