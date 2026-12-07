@@ -48,8 +48,28 @@ export function Scanner({
       }
       audioEngine.playScan(true);
       const progress = useProgress.getState();
+      const prevPct = Math.round(progress.completion(classmateId) * 100);
       const firstScan = !(progress.scanned[classmateId] ?? []).includes(anatomyId);
       progress.markScanned(classmateId, anatomyId);
+      const nextPct = Math.round(useProgress.getState().completion(classmateId) * 100);
+      if (prevPct < 10 && nextPct >= 10) {
+        session.pushDialogue({
+          speaker: 'omni',
+          speakerName: 'OMNI',
+          expression: 'alert',
+          portrait: 'ui/portraits/omni-alert.webp',
+          text: `Milestone: ${nextPct}% anatomy discovered! Clinical Exam Table scenario unlocked!`,
+        });
+      }
+      if (prevPct < 50 && nextPct >= 50) {
+        session.pushDialogue({
+          speaker: 'omni',
+          speakerName: 'OMNI',
+          expression: 'alert',
+          portrait: 'ui/portraits/omni-alert.webp',
+          text: `Milestone: ${nextPct}% anatomy discovered! Next Classmate slot unlocked on the Roster!`,
+        });
+      }
       session.reportScan({ anatomyId, ...scanLines(picker, anatomyId, entry, { scenarioId, firstScan, dialogue }) });
     };
 

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { APP_VERSION, CHANGELOG } from '../../data/changelog';
 import { useSettings, type CameraMode, type Quality } from '../../state';
 import { useAiHostConfig } from '../hud/askOmni';
 import { Button, Modal, Panel, Slider, Toggle, useColorBlindSafe } from '../kit';
@@ -17,11 +18,14 @@ const CAMERA_OPTIONS: { value: CameraMode; label: string }[] = [
 export function SettingsControls({ compact = false }: { compact?: boolean }) {
   const settings = useSettings();
   const [confirmReset, setConfirmReset] = useState(false);
+  const [confirmDebug, setConfirmDebug] = useState(false);
+  const [showChangelog, setShowChangelog] = useState(false);
   const [cbSafe, setCbSafe] = useColorBlindSafe();
   const [aiHost, setAiHost] = useAiHostConfig();
 
   const uiScale = settings.uiScale ?? 1;
   const showCrosshair = settings.showCrosshair ?? true;
+  const debugUnlockAll = settings.debugUnlockAll ?? false;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: compact ? 12 : 16 }}>
@@ -174,16 +178,88 @@ export function SettingsControls({ compact = false }: { compact?: boolean }) {
       </Panel>
 
       <Panel>
+        <Toggle
+          label="Unlock All Teleports & Unlocks (Debug)"
+          hint="Allow Instant Teleport to undiscovered areas and bypass 10%/50% discovery locks"
+          checked={debugUnlockAll}
+          onChange={(next) => {
+            if (next) setConfirmDebug(true);
+            else settings.set({ debugUnlockAll: false });
+          }}
+        />
+      </Panel>
+
+      <Panel>
         <div className="wp-row">
           <div className="wp-row__label">
             <span className="wp-row__title">Field Journal Progress</span>
-            <span className="wp-row__hint">Clear scanned anatomy entries and replay the intro</span>
+            <span className="wp-row__hint">Clear scanned anatomy entries, zone discoveries, and replay the intro</span>
           </div>
           <Button variant="danger" onClick={() => setConfirmReset(true)}>
             Reset Progress
           </Button>
         </div>
       </Panel>
+
+      <Panel>
+        <div className="wp-row">
+          <div className="wp-row__label">
+            <span className="wp-row__title">Wanderpaw Omnibus v{APP_VERSION}</span>
+            <span className="wp-row__hint">Version history &amp; anatomical atlas release notes</span>
+          </div>
+          <Button variant="secondary" onClick={() => setShowChangelog((v) => !v)}>
+            {showChangelog ? 'Hide Changelog' : 'View Changelog'}
+          </Button>
+        </div>
+        {showChangelog && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, paddingTop: 10 }}>
+            {CHANGELOG.map((rel) => (
+              <div
+                key={rel.version}
+                style={{
+                  padding: '10px 12px',
+                  borderRadius: 12,
+                  background: 'rgba(13, 19, 30, 0.55)',
+                  border: '1px solid rgba(244, 198, 122, 0.18)',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                  <strong style={{ color: 'var(--wp-accent-primary)', fontFamily: 'var(--wp-font-display)' }}>
+                    v{rel.version} · {rel.title}
+                  </strong>
+                  <span style={{ fontSize: '0.78em', color: 'var(--wp-hud-muted)' }}>{rel.date}</span>
+                </div>
+                <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: '0.84em', lineHeight: 1.45, color: 'var(--wp-hud-ink)' }}>
+                  {rel.items.map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+      </Panel>
+
+      <Modal open={confirmDebug} title="Are you sure?" onClose={() => setConfirmDebug(false)}>
+        <p style={{ margin: '0 0 16px', color: 'var(--wp-card-muted)', lineHeight: 1.45 }}>
+          Enabling Debug Unlock lets you Instant Teleport to undiscovered body areas and bypasses the 10% Clinical Exam
+          Table and 50% classmate unlock requirements. You can turn this back off anytime in Settings.
+        </p>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
+          <Button variant="onCard" onClick={() => setConfirmDebug(false)}>
+            Cancel
+          </Button>
+          <Button
+            variant="primary"
+            onClick={() => {
+              settings.set({ debugUnlockAll: true });
+              setConfirmDebug(false);
+            }}
+          >
+            Yes, Enable Debug
+          </Button>
+        </div>
+      </Modal>
 
       <Modal open={confirmReset} title="Reset all progress?" onClose={() => setConfirmReset(false)}>
         <p style={{ margin: '0 0 16px', color: 'var(--wp-card-muted)', lineHeight: 1.45 }}>

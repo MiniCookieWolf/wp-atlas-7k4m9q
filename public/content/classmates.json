@@ -9,9 +9,13 @@
     },
     {
       "id": "coming_soon_1",
-      "displayName": "Coming Soon",
-      "species": "Future Classmate",
-      "locked": true
+      "displayName": "Classmate #2",
+      "species": "Unlocks at 50% Linda Anatomy Discovery",
+      "locked": true,
+      "unlockAfter": {
+        "classmateId": "linda",
+        "percent": 50
+      }
     },
     {
       "id": "coming_soon_2",

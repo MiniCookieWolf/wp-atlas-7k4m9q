@@ -14,8 +14,8 @@ describe('progress persistence (C2.3)', () => {
     useProgress.getState().markScanned('linda', 'lips');
     useProgress.getState().setIntroSeen(true);
     const raw = localStorage.getItem(KEY)!;
-    expect(JSON.parse(raw).state).toEqual({ introSeen: true, scanned: { linda: ['lips'] } });
-    useProgress.setState({ introSeen: false, scanned: {} }); // simulate a fresh page (this also writes storage)…
+    expect(JSON.parse(raw).state).toEqual({ introSeen: true, scanned: { linda: ['lips'] }, discoveredZones: {} });
+    useProgress.setState({ introSeen: false, scanned: {}, discoveredZones: {} }); // simulate a fresh page (this also writes storage)…
     localStorage.setItem(KEY, raw); // …so put the earlier save back before reloading it
     await useProgress.persist.rehydrate();
     expect(useProgress.getState().scanned.linda).toEqual(['lips']);

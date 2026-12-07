@@ -87,6 +87,7 @@ export interface SessionState {
   autoLevel: boolean;
   holdingLevel: boolean;
   uiHidden: boolean;
+  headlampOn: boolean;
   activeSystem: string | null;
   lastScan: ScanResult | null;
   dialogueLog: DialogueMessage[];
@@ -114,6 +115,7 @@ export interface SessionState {
   setPortalHint(hint: string | null): void;
   setUiHidden(hidden: boolean): void;
   toggleUiHidden(): void;
+  toggleHeadlamp(): void;
   setActiveSystem(system: string | null): void;
   setPaused(paused: boolean): void;
 
@@ -182,6 +184,7 @@ export const useSession = create<SessionState>()((set, get) => ({
   autoLevel: false,
   holdingLevel: false,
   uiHidden: false,
+  headlampOn: true,
   activeSystem: null,
   lastScan: null,
   dialogueLog: [],
@@ -272,6 +275,7 @@ export const useSession = create<SessionState>()((set, get) => ({
   setPortalHint: (portalHint) => set({ portalHint }),
   setUiHidden: (uiHidden) => set({ uiHidden }),
   toggleUiHidden: () => set((s) => ({ uiHidden: !s.uiHidden })),
+  toggleHeadlamp: () => set((s) => ({ headlampOn: !s.headlampOn })),
   setActiveSystem: (activeSystem) => set({ activeSystem }),
   setPaused: (paused) => set({ paused, input: neutralInput }),
 

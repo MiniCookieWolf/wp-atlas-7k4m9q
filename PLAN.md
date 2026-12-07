@@ -367,8 +367,9 @@ Claude is paused. Gemini takes the tasks below, in this order, and for them may 
 | D2 | Player wolf's default look (outfit, colors) | Decided: timber-gray and cream wolf, navy/amber flight jacket, goggles on forehead (details in docs/art-bible.md §4.2) |
 | D3 | OMNI's final name and voice | Decided: keep the name "OMNI"; drier, deadpan wit, still kind and encouraging (overrides the "enthusiastic" note in §2 and §8) |
 | D4 | Include the reproductive system at textbook level, or leave it out? | Decided: include `reproductive` at a strictly clinical textbook level; accuracy bar high enough for medical graduates (TA2 + NAV terms) **2026-12-06 (user): add a reachable reproductive zone**; route and access per §9 H9 |
-| D5 | Hosting target (GitHub Pages, Netlify, itch.io…) | Open |
+| D5 | Hosting target (GitHub Pages, Netlify, itch.io…) | Decided: GitHub Pages auto-deploy (`minicookiewolf.github.io/wp-atlas-7k4m9q/`) |
 | D6 | Who builds what | Decided: parallel tracks in §9, file ownership in §11.1 (the user can change it). **2026-12-06 (user):** Claude paused, Gemini is main worker; see §9 "Handover" for tasks and the temporary file-ownership exceptions. **2026-12-07 (user):** Gemini is Project Leader; assigns Claude's 3D/Blender queue in `docs/HANDOFF.md` while continuing non-Blender engineering |
+| D7 | HUD X-Ray Overlay visibility | Deferred/hidden from HUD (2026-12-07 user): X-Ray button/overlay removed from active HUD until a dedicated volumetric shader pass makes it useful |
 
 ---
 

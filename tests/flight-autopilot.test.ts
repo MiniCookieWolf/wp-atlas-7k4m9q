@@ -4,6 +4,8 @@ import lindaAnatomyJson from '../public/content/linda/anatomy.json';
 import lindaConfigJson from '../public/content/linda/classmate.json';
 import type { AnatomyDatabase, ClassmateConfig } from '../src/data/types';
 import {
+  buildExteriorSafeTrack,
+  buildSmoothZoneTrack,
   chooseObstacleAvoidDirection,
   computePortalScaleTarget,
   computeSteeringStep,
@@ -32,6 +34,12 @@ const builtZones = new Set([
   'small_intestine',
   'large_intestine',
   'hepatobiliary',
+  'nasal_cavity',
+  'trachea',
+  'lungs',
+  'heart',
+  'brain',
+  'urinary',
   'reproductive_tract',
 ]);
 
@@ -148,9 +156,30 @@ describe('Autopilot multi-zone BFS, scaling & steering', () => {
       currentZone: 'exterior',
       builtZones,
     });
-    expect(planRepro.kind).toBe('bridge');
-    if (planRepro.kind === 'bridge') {
+    expect(planRepro.kind).toBe('route');
+    if (planRepro.kind === 'route') {
       expect(planRepro.destZone).toBe('reproductive_tract');
+    }
+
+    // Every single built interior zone must be reachable from exterior across ALL 4 scenarios without Instant Teleport.
+    for (const sc of config.scenarios) {
+      for (const zId of builtZones) {
+        if (zId === 'exterior') continue;
+        const route = findZonePath(config, sc.id, 'exterior', zId, builtZones);
+        expect(route, `scenario=${sc.id} zone=${zId}`).not.toBeNull();
+      }
+    }
+
+    // Any anatomical part (including teleport=false items & newly built BodyParts3D organs) resolves cleanly as a route.
+    for (const partId of ['uvula', 'gingiva', 'sinoatrial_node', 'hippocampus', 'left_kidney']) {
+      const planPart = resolveAutopilotPlan(partId, {
+        config,
+        anatomy,
+        scenarioId: 'clinic',
+        currentZone: 'exterior',
+        builtZones,
+      });
+      expect(planPart.kind, partId).toBe('route');
     }
   });
 
@@ -198,6 +227,17 @@ describe('Autopilot multi-zone BFS, scaling & steering', () => {
       0.1,
     );
     expect(Math.hypot(dir.x, dir.y)).toBeGreaterThan(0.2);
+
+    // Smooth spline track generator produces finely spaced points inside small_intestine and safe arc on exterior
+    const siTrack = buildSmoothZoneTrack('small_intestine', new THREE.Vector3(-1.8, 1.8, 0.4), new THREE.Vector3(1.7, -2.9, 4.2));
+    expect(siTrack.length).toBeGreaterThan(15);
+    expect(siTrack.every((p) => Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.z))).toBe(true);
+
+    const extArc = buildExteriorSafeTrack(new THREE.Vector3(0, 0.9, 1.0), new THREE.Vector3(0, 0.9, -1.0), new THREE.Vector3(0, 0.9, 0.0), 0.5);
+    expect(extArc.length).toBeGreaterThan(5);
+    // Mid-track stays safely clear of body center (0, 0.9, 0) instead of cutting straight through Linda
+    const minBodyDist = Math.min(...extArc.map((p) => p.distanceTo(new THREE.Vector3(0, 0.9, 0))));
+    expect(minBodyDist).toBeGreaterThan(0.42);
   });
 });
 

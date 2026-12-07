@@ -8,6 +8,15 @@ const tmpHit: HitPointInfo = { point: new THREE.Vector3(), distance: 0, faceInde
 const push = new THREE.Vector3();
 const ray = new THREE.Ray();
 const stepTarget = new THREE.Vector3();
+const remStep = new THREE.Vector3();
+const hitNorm = new THREE.Vector3();
+
+function isSoftOrCutawayMesh(m: THREE.Mesh): boolean {
+  if (m.name === 'intestinal_villi' || m.name.startsWith('intestinal_villi_')) return true;
+  if (m.name.includes('barrier')) return false;
+  const mat = Array.isArray(m.material) ? m.material[0] : m.material;
+  return Boolean(mat && mat.transparent && mat.opacity < 0.85);
+}
 
 /**
  * Meshopt/quantized GLBs store positions as normalized integers (-1..1) with the real scale in the node transform.
@@ -45,7 +54,9 @@ export class CollisionWorld {
       root.updateWorldMatrix(true, true);
       root.traverseVisible((o) => {
         const m = o as THREE.Mesh;
-        if (m.isMesh && !m.name.startsWith('_nocollide') && !m.userData.noCollide) keep.push(floatPositions(m));
+        if (m.isMesh && !m.name.startsWith('_nocollide') && !m.userData.noCollide && !isSoftOrCutawayMesh(m)) {
+          keep.push(floatPositions(m));
+        }
       });
     }
     if (keep.length === 0) return;
@@ -99,17 +110,37 @@ export class CollisionWorld {
   moveSphere(from: THREE.Vector3, delta: THREE.Vector3, radius: number, normalOut?: THREE.Vector3): boolean {
     const len = delta.length();
     if (len < 1e-9) return this.resolveSphere(from, radius, normalOut);
-    const steps = Math.min(32, Math.max(1, Math.ceil(len / (radius * 0.5))));
-    const stepLen = len / steps;
+    const steps = Math.min(32, Math.max(1, Math.ceil(len / (radius * 0.4))));
+    remStep.copy(delta).divideScalar(steps);
     let hit = false;
     for (let i = 0; i < steps; i++) {
-      // Guard: never step past a surface straight ahead, even when steps are longer than the radius.
-      stepTarget.copy(from).addScaledVector(delta, 1 / steps);
-      const free = this.bvh ? this.sweepDistance(from, stepTarget.addScaledVector(delta, radius / len)) : Infinity;
-      const travel = Math.max(0, Math.min(stepLen, free - radius));
-      if (travel < stepLen) hit = true;
-      from.addScaledVector(delta, travel / len);
-      if (this.resolveSphere(from, radius, normalOut)) hit = true;
+      const stepLen = remStep.length();
+      if (stepLen < 1e-9) break;
+      // Anti-tunnel guard only if a single sub-step is still fast relative to the bus radius.
+      if (this.bvh && stepLen > radius * 0.55) {
+        stepTarget.copy(from).add(remStep).addScaledVector(remStep, radius / stepLen);
+        const free = this.sweepDistance(from, stepTarget);
+        const allowed = Math.max(0, free - radius);
+        if (allowed < stepLen) {
+          from.addScaledVector(remStep, allowed / stepLen);
+          hit = true;
+        } else {
+          from.add(remStep);
+        }
+      } else {
+        from.add(remStep);
+      }
+
+      hitNorm.set(0, 0, 0);
+      if (this.resolveSphere(from, radius, hitNorm)) {
+        hit = true;
+        if (hitNorm.lengthSq() > 0.5) {
+          normalOut?.copy(hitNorm);
+          // Project out the inward velocity component from remaining sub-steps so curved walls slide fluidly.
+          const into = remStep.dot(hitNorm);
+          if (into < 0) remStep.addScaledVector(hitNorm, -into);
+        }
+      }
     }
     return hit;
   }

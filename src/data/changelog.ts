@@ -1,0 +1,52 @@
+export const APP_VERSION = '0.4.0';
+
+export interface ChangelogEntry {
+  version: string;
+  date: string;
+  title: string;
+  items: string[];
+}
+
+export const CHANGELOG: ReadonlyArray<ChangelogEntry> = [
+  {
+    version: '0.4.0',
+    date: '2026-12-07',
+    title: 'Field Atlas, BodyParts3D Expansion & Flight Polish',
+    items: [
+      'Unified Field Atlas modal combining interactive Body Map, area/part navigation, checklist checkmarks, tours, quiz, and badges.',
+      'Smooth invisible Catmull-Rom Autopilot tracks with crosshair-guided aiming straight at any selected anatomical part.',
+      'Built five new interior zones from fitted BodyParts3D reference anatomy: Trachea & Bronchi, Lungs & Alveoli, Heart, Brain, and Kidneys/Bladder/Spleen.',
+      'Added discovery-gated Instant Teleport, 10% Clinical Exam Table unlock, 50% next-classmate milestone, and Settings Debug Override ("Are you sure?").',
+      'Added bus headlamp on/off toggle (☀/☾ and G key), fixed uvula scanning, fixed curved-wall interior slide stalls, and 0% fade on Hide UI.',
+    ],
+  },
+  {
+    version: '0.3.0',
+    date: '2026-12-07',
+    title: 'Clinical Table, PWA & Mobile Landscape',
+    items: [
+      'Added Clinical Exam Table scenario with supine resting physiology and bilateral auditory routes.',
+      'Added installable Chrome Mobile PWA manifest, icons, and offline cache support.',
+      'Added UI Size scaling slider, in-game Settings menu, Clean View Hide UI toggle, and SCAN entrance sparkle beacons.',
+    ],
+  },
+  {
+    version: '0.2.0',
+    date: '2026-12-07',
+    title: '360° Flight, Autopilot & Character Portraits',
+    items: [
+      'Upgraded flight to unrestricted 360° 6-DOF quaternion navigation and Autopilot unlocked 360° free-look.',
+      'Added side-chat Comms feed with Linda & OMNI expression portraits.',
+      'Added live airflow-driven swinging uvula physics.',
+    ],
+  },
+  {
+    version: '0.1.0',
+    date: '2026-12-06',
+    title: 'Initial Omnibus Exploration Prototype',
+    items: [
+      'Interactive 3D tour around Linda across Cafeteria, Couch, and Bedroom scenarios.',
+      'Seamless zone transitions through digestive and nasal cavities with interactive Field Journal & scanner.',
+    ],
+  },
+];

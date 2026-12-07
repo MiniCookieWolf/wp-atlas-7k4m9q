@@ -64,6 +64,7 @@ export function UvulaProp({
 }) {
   const anchorRef = useRef<THREE.Group>(null);
   const swingRef = useRef<THREE.Group>(null);
+  const meshRef = useRef<THREE.Mesh>(null);
   const phys = useRef(createUvulaState());
   const prevBus = useRef<THREE.Vector3 | null>(null);
 
@@ -79,6 +80,9 @@ export function UvulaProp({
   );
 
   useEffect(() => {
+    if (meshRef.current) {
+      meshRef.current.userData.noCollide = true;
+    }
     return () => {
       geometry.dispose();
       material.dispose();
@@ -144,7 +148,7 @@ export function UvulaProp({
   return (
     <group ref={anchorRef} position={position} rotation={rotation}>
       <group ref={swingRef}>
-        <mesh name="_nocollide_uvula_pendulum" geometry={geometry} material={material} castShadow receiveShadow />
+        <mesh ref={meshRef} name="uvula" geometry={geometry} material={material} castShadow receiveShadow />
       </group>
     </group>
   );

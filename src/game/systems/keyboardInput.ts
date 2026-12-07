@@ -32,6 +32,7 @@ export function useKeyboardAndMouseInput(target: HTMLElement | null) {
       else if (e.code === 'Minus') s().setSpeed(s().speed - 0.1);
       else if (e.code === 'Equal') s().setSpeed(s().speed + 0.1);
       else if (e.code === 'KeyF' && !e.repeat) s().requestScan();
+      else if (e.code === 'KeyG' && !e.repeat) s().toggleHeadlamp();
       else if (e.code === 'Escape') {
         // In flight, Esc toggles the pause menu; elsewhere it goes back a screen.
         if (s().screen === 'exploration') s().setPaused(!s().paused);

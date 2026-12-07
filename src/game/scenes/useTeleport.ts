@@ -2,11 +2,13 @@
 import { useEffect, type RefObject } from 'react';
 import * as THREE from 'three';
 import type { AnatomyDatabase, ClassmateConfig, Vec3 } from '../../data/types';
-import { useSession } from '../../state';
+import { useProgress, useSession, useSettings } from '../../state';
 import { busLength, busRadius } from '../systems/busScale';
 import type { CollisionWorld } from '../systems/collision';
+import { computeZoneLandmarkGoal } from '../systems/landmarkGoal';
 import { bodyAxisAt, mapPosition, regionCentre, viewpointNear, type RegionAnchor } from '../systems/regions';
 import { planTeleport } from '../systems/teleport';
+import { zoneUnit } from '../systems/zones';
 
 /**
  * Interior zones with real geometry: teleports go inside them. Others still park outside over their region (their
@@ -22,20 +24,27 @@ export const BUILT_ZONES: ReadonlySet<string> = new Set([
   'large_intestine',
   'hepatobiliary',
   'nasal_cavity',
+  'trachea',
+  'lungs',
+  'heart',
+  'brain',
+  'urinary',
   'reproductive_tract',
 ]);
 
 const toVec3 = (v: THREE.Vector3): Vec3 => [v.x, v.y, v.z];
 
 export function useTeleport(opts: {
+  classmateId: string;
   config: ClassmateConfig | null;
   anatomy: AnatomyDatabase;
   anchors: RefObject<RegionAnchor[]>;
   collision: CollisionWorld;
+  colliders: RefObject<THREE.Group | null>;
   spawn: { position: Vec3; lookAt?: Vec3 };
   place: (position: Vec3, lookAt?: Vec3) => void;
 }) {
-  const { config, anatomy, anchors, collision, spawn, place } = opts;
+  const { classmateId, config, anatomy, anchors, collision, colliders, spawn, place } = opts;
 
   useEffect(() => {
     if (!config) return;
@@ -43,22 +52,80 @@ export function useTeleport(opts: {
       const session = useSession.getState();
       const target = session.consumeTeleport();
       if (target === null) return;
-      const plan = planTeleport(target, { config, anatomy, builtZones: BUILT_ZONES });
+      const plan = planTeleport(target, { config, anatomy, builtZones: BUILT_ZONES, allowAnyAnatomy: true });
       const fail = (reason: string) => session.reportTeleport({ target, ok: false, zoneId: session.zoneId, reason });
 
       if (plan.kind === 'fail') return fail(plan.reason);
+
+      const debugUnlockAll = useSettings.getState().debugUnlockAll;
+      const progress = useProgress.getState();
+
       if (plan.kind === 'zone') {
-        if (plan.zoneId !== session.zoneId) session.setZone(plan.zoneId);
-        if (plan.zoneId === 'exterior') place(spawn.position, spawn.lookAt);
-        else {
-          // setZone above already switched the flight scale (useZoneTransitions subscription); park at the zone spawn.
+        if (!debugUnlockAll && !progress.isZoneDiscovered(classmateId, plan.zoneId)) {
+          return fail('undiscovered');
+        }
+        const sameZone = plan.zoneId === session.zoneId;
+        if (!sameZone) session.setZone(plan.zoneId);
+        if (plan.zoneId === 'exterior') {
+          place(spawn.position, spawn.lookAt);
+        } else {
+          // setZone above already switched the flight scale (useZoneTransitions subscription); park at the zone spawn
+          // or directly facing the requested anatomical part if already in that zone.
           const z = config.zones.find((zone) => zone.id === plan.zoneId);
-          if (z) place(z.spawn.position, z.spawn.lookAt);
+          if (z) {
+            if (sameZone && plan.anatomyId) {
+              const unit = zoneUnit(config, plan.zoneId);
+              const len = busLength(session.busScale) / unit;
+              const rad = busRadius(session.busScale) / unit;
+              const goal = computeZoneLandmarkGoal({
+                colliders: colliders.current,
+                collision,
+                anatomyId: plan.anatomyId,
+                zoneSpawnPos: z.spawn.position,
+                zoneSpawnLookAt: z.spawn.lookAt,
+                busPos: new THREE.Vector3(...z.spawn.position),
+                standoff: Math.max(2.2 * len, 0.16),
+                busRadius: rad,
+              });
+              place(toVec3(goal.pos), goal.aimAt ? toVec3(goal.aimAt) : z.spawn.lookAt);
+            } else {
+              place(z.spawn.position, z.spawn.lookAt);
+            }
+          }
         }
         return session.reportTeleport({ target, ok: true, zoneId: plan.zoneId });
       }
 
-      // Region: park just off the body surface over that region, looking at it.
+      if (plan.unbuiltZone && !debugUnlockAll && !progress.isZoneDiscovered(classmateId, plan.unbuiltZone)) {
+        return fail('undiscovered');
+      }
+
+      // Region or exterior anatomy landmark: park just off the body surface looking at it.
+      if (plan.anatomyId && session.zoneId === 'exterior') {
+        const len = busLength(session.busScale);
+        const rad = busRadius(session.busScale);
+        const goal = computeZoneLandmarkGoal({
+          colliders: colliders.current,
+          collision,
+          anatomyId: plan.anatomyId,
+          zoneSpawnPos: spawn.position,
+          zoneSpawnLookAt: spawn.lookAt,
+          busPos: new THREE.Vector3(...spawn.position),
+          standoff: Math.max(2.5 * len, 0.08),
+          busRadius: rad,
+        });
+        if (goal.aimAt) {
+          place(toVec3(goal.pos), toVec3(goal.aimAt));
+          return session.reportTeleport({
+            target,
+            ok: true,
+            zoneId: 'exterior',
+            region: plan.region,
+            ...(plan.unbuiltZone && { unbuiltZone: plan.unbuiltZone }),
+          });
+        }
+      }
+
       const list = anchors.current ?? [];
       const centre = regionCentre(list, plan.region);
       if (!centre) return fail('no-region');
@@ -87,5 +154,5 @@ export function useTeleport(opts: {
     return useSession.subscribe((s, prev) => {
       if (s.teleportTarget !== null && s.teleportTarget !== prev.teleportTarget) run();
     });
-  }, [config, anatomy, anchors, collision, spawn, place]);
+  }, [classmateId, config, anatomy, anchors, collision, colliders, spawn, place]);
 }

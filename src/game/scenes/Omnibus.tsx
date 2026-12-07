@@ -7,6 +7,7 @@ import { useGLTF } from '@react-three/drei';
 import { Suspense, useMemo } from 'react';
 import * as THREE from 'three';
 import { assetUrl } from '../../data/loader';
+import { useSession } from '../../state';
 import { OmnibusPlaceholderCockpit, OmnibusPlaceholderExterior } from './placeholders';
 
 export const OMNIBUS_COCKPIT_GLB = assetUrl('models/omnibus/cockpit.glb');
@@ -57,8 +58,11 @@ export function Omnibus({
   exteriorRef: React.Ref<THREE.Group>;
   cockpitRef: React.Ref<THREE.Group>;
 }) {
+  const headlampOn = useSession((s) => s.headlampOn);
+
   return (
     <group ref={rootRef}>
+      <pointLight position={[0, 0.05, -0.6]} color="#fff3d6" intensity={headlampOn ? 0.55 : 0} distance={2.4} decay={2} />
       <group ref={exteriorRef}>
         {OMNIBUS_EXTERIOR_GLB ? (
           <Suspense fallback={<OmnibusPlaceholderExterior />}>

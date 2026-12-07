@@ -23,22 +23,27 @@ test.describe('Wanderpaw Omnibus phone smoke & PWA offline check', () => {
     const scanBtn = page.getByRole('button', { name: 'Scan target' });
     await expect(scanBtn).toBeVisible({ timeout: 20_000 });
 
-    // Verify Pass 1 & H3 HUD layout fixes on 390px phone portrait: no right clipping and no overlap with Size slider
+    // Verify Pass 1 & H3 HUD layout fixes on 390px phone portrait: no right clipping, no X-Ray, Headlamp + Atlas present
     const sizeSlider = page.getByRole('slider', { name: 'Omnibus size' });
-    const xrayBtn = page.getByRole('button', { name: 'Open X-Ray overlay' });
+    const lampBtn = page.getByRole('button', { name: 'Toggle bus headlamp' });
+    const atlasBtn = page.getByRole('button', { name: 'Open Body Atlas' });
     const camBtn = page.getByRole('button', { name: 'Toggle camera view' });
-    await expect(xrayBtn).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Open X-Ray overlay' })).toHaveCount(0);
+    await expect(lampBtn).toBeVisible();
+    await expect(atlasBtn).toBeVisible();
     await expect(camBtn).toBeVisible();
+    await lampBtn.click();
+    await lampBtn.click();
 
     const sizeBox = await sizeSlider.boundingBox();
-    const xrayBox = await xrayBtn.boundingBox();
+    const atlasBox = await atlasBtn.boundingBox();
     const camBox = await camBtn.boundingBox();
     expect(sizeBox).not.toBeNull();
-    expect(xrayBox).not.toBeNull();
+    expect(atlasBox).not.toBeNull();
     expect(camBox).not.toBeNull();
-    if (sizeBox && xrayBox && camBox) {
+    if (sizeBox && atlasBox && camBox) {
       expect(camBox.x + camBox.width).toBeLessThanOrEqual(390);
-      expect(xrayBox.y + xrayBox.height).toBeLessThanOrEqual(sizeBox.y);
+      expect(atlasBox.y + atlasBox.height).toBeLessThanOrEqual(sizeBox.y);
     }
 
     // Brief flight + Hide UI toggle/restore + exterior scan
@@ -56,21 +61,41 @@ test.describe('Wanderpaw Omnibus phone smoke & PWA offline check', () => {
 
     await scanBtn.click();
 
-    // Open Pause → Game Settings → verify UI Size slider works & closes cleanly
+    // Open Pause → Game Settings → verify UI Size slider & Version/Changelog
     await page.getByRole('button', { name: 'Pause menu' }).click();
     await page.getByRole('button', { name: 'Settings' }).click();
     const uiSlider = page.getByRole('slider', { name: 'UI Size' });
     await expect(uiSlider).toBeVisible();
+    await expect(page.getByText(/Wanderpaw Omnibus v0\./)).toBeVisible();
     await uiSlider.fill('0.85');
     await uiSlider.fill('1');
+
+    // Close Settings, then verify Unified Atlas discovery-gated Instant Teleport → Debug Unlock → Esophagus scan
     await page.getByRole('button', { name: 'Done' }).click();
     await expect(uiSlider).toBeHidden();
 
-    // Verify phone landscape (844x390) layout: ScanCard/miss stays within viewport and never overlaps Comms
+    // Verify phone landscape (844x390) layout
     await page.setViewportSize({ width: 844, height: 390 });
-    await page.getByRole('button', { name: 'Open Teleport Map' }).click();
-    await expect(page.getByRole('button', { name: /Reproductive Tract/ })).toBeVisible();
-    await page.getByRole('button', { name: 'Esophagus' }).click();
+    await atlasBtn.click();
+    await expect(page.getByText(/Anatomical Parts/)).toBeVisible();
+    await page.getByRole('button', { name: 'Instant Teleport' }).click();
+    await expect(page.getByRole('button', { name: 'Esophagus', exact: true })).toBeDisabled();
+    await page.getByRole('button', { name: 'Close Body Atlas' }).click();
+
+    // Enable Debug Unlock in Settings via the "Are you sure?" confirmation modal
+    await page.getByRole('button', { name: 'Pause menu' }).click();
+    await page.getByRole('button', { name: 'Settings' }).click();
+    await page.getByRole('switch', { name: /Unlock All Teleports/ }).click();
+    await expect(page.getByText('Are you sure?')).toBeVisible();
+    await page.getByRole('button', { name: 'Yes, Enable Debug' }).click();
+    await page.getByRole('button', { name: 'Done' }).click();
+
+    // Now Instant Teleport to Esophagus succeeds inside Unified Atlas
+    await atlasBtn.click();
+    await page.getByRole('button', { name: 'Instant Teleport' }).click();
+    await expect(page.getByRole('button', { name: 'Esophagus', exact: true })).toBeEnabled();
+    await expect(page.getByRole('button', { name: 'Reproductive Tract (Oocyte Route)', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Esophagus', exact: true }).click();
 
     await expect(page.getByText(/esophagus · cafeteria/i)).toBeVisible({ timeout: 10_000 });
     const speedSlider = page.getByRole('slider', { name: 'Flight speed' });
@@ -103,10 +128,10 @@ test.describe('Wanderpaw Omnibus phone smoke & PWA offline check', () => {
     if (await dismissBtn.isVisible().catch(() => false)) await dismissBtn.click();
     await page.setViewportSize({ width: 390, height: 844 });
 
-    // Autopilot check: launch Autopilot to Stomach, toggle 1st/3rd person + free-look drag + re-center + stop
-    await page.getByRole('button', { name: 'Open Teleport Map' }).click();
+    // Autopilot check: launch Autopilot to Stomach via Atlas, toggle 1st/3rd person + free-look drag + re-center + stop
+    await atlasBtn.click();
     await page.getByRole('button', { name: 'Autopilot Flight' }).click();
-    await page.getByRole('button', { name: 'Stomach' }).click();
+    await page.getByRole('button', { name: 'Stomach', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Cancel autopilot' })).toBeVisible({ timeout: 5000 });
 
     await camBtn.click(); // switch to 1st person while autopilot is active

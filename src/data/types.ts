@@ -49,6 +49,8 @@ export interface ClassmateListEntry {
   species: string;
   locked: boolean;
   cardImage?: string; // path under public/
+  /** Optional discovery threshold on another classmate required to unlock this classmate. */
+  unlockAfter?: { classmateId: string; percent: number };
 }
 export interface ClassmateList {
   classmates: ClassmateListEntry[];
@@ -65,6 +67,8 @@ export interface ScenarioConfig {
   ambientAnimation?: string;
   heartRateBpm?: number;
   breathsPerMinute?: number;
+  /** Optional minimum anatomy discovery percentage (0..100) on this classmate required to unlock this scenario. */
+  unlockAtPercent?: number;
   busSpawn?: { position: Vec3; lookAt?: Vec3 };
   /** Exterior entrances for this pose (mouth, nostrils...). Overrides the exterior zone's entrances. */
   entrances?: ZoneEntrance[];

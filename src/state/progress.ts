@@ -6,7 +6,11 @@ import { safeJSONStorage } from './storage';
 export interface ProgressState {
   introSeen: boolean;
   scanned: Record<string /* classmateId */, string[] /* anatomyIds */>;
+  /** Interior zones the player has entered/discovered per classmate. `'exterior'` is always discovered. */
+  discoveredZones: Record<string /* classmateId */, string[] /* zoneIds */>;
   markScanned(classmateId: string, anatomyId: string): void;
+  markZoneDiscovered(classmateId: string, zoneId: string): void;
+  isZoneDiscovered(classmateId: string, zoneId: string): boolean;
   /** 0..1 share of a classmate's parts (optionally of one system) scanned. */
   completion(classmateId: string, system?: BodySystem): number;
   setIntroSeen(seen: boolean): void;
@@ -18,18 +22,27 @@ export interface ProgressState {
   registerParts(classmateId: string, parts: Record<string, BodySystem>): void;
 }
 
+function sanitizeIdMap(raw: unknown): Record<string, string[]> | undefined {
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return undefined;
+  const out: Record<string, string[]> = {};
+  for (const [classmate, ids] of Object.entries(raw)) {
+    if (Array.isArray(ids)) out[classmate] = [...new Set(ids.filter((x): x is string => typeof x === 'string'))];
+  }
+  return out;
+}
+
 /** Well-formed parts of a saved progress blob; anything malformed is dropped. */
-export function sanitizeSaved(saved: unknown): Partial<Pick<ProgressState, 'introSeen' | 'scanned'>> {
+export function sanitizeSaved(
+  saved: unknown,
+): Partial<Pick<ProgressState, 'introSeen' | 'scanned' | 'discoveredZones'>> {
   if (typeof saved !== 'object' || saved === null) return {};
   const s = saved as Record<string, unknown>;
-  const out: Partial<Pick<ProgressState, 'introSeen' | 'scanned'>> = {};
+  const out: Partial<Pick<ProgressState, 'introSeen' | 'scanned' | 'discoveredZones'>> = {};
   if (typeof s.introSeen === 'boolean') out.introSeen = s.introSeen;
-  if (typeof s.scanned === 'object' && s.scanned !== null && !Array.isArray(s.scanned)) {
-    const scanned: Record<string, string[]> = {};
-    for (const [classmate, ids] of Object.entries(s.scanned))
-      if (Array.isArray(ids)) scanned[classmate] = [...new Set(ids.filter((x): x is string => typeof x === 'string'))];
-    out.scanned = scanned;
-  }
+  const scanned = sanitizeIdMap(s.scanned);
+  if (scanned) out.scanned = scanned;
+  const discoveredZones = sanitizeIdMap(s.discoveredZones);
+  if (discoveredZones) out.discoveredZones = discoveredZones;
   return out;
 }
 
@@ -38,6 +51,7 @@ export const useProgress = create<ProgressState>()(
     (set, get) => ({
       introSeen: false,
       scanned: {},
+      discoveredZones: {},
       partIndex: {},
       markScanned: (classmateId, anatomyId) =>
         set((s) => {
@@ -45,6 +59,17 @@ export const useProgress = create<ProgressState>()(
           if (list.includes(anatomyId)) return s;
           return { scanned: { ...s.scanned, [classmateId]: [...list, anatomyId] } };
         }),
+      markZoneDiscovered: (classmateId, zoneId) =>
+        set((s) => {
+          if (!zoneId || zoneId === 'exterior') return s;
+          const list = s.discoveredZones[classmateId] ?? [];
+          if (list.includes(zoneId)) return s;
+          return { discoveredZones: { ...s.discoveredZones, [classmateId]: [...list, zoneId] } };
+        }),
+      isZoneDiscovered: (classmateId, zoneId) => {
+        if (!zoneId || zoneId === 'exterior') return true;
+        return (get().discoveredZones[classmateId] ?? []).includes(zoneId);
+      },
       completion: (classmateId, system) => {
         const { scanned, partIndex } = get();
         const parts = partIndex[classmateId];
@@ -55,7 +80,7 @@ export const useProgress = create<ProgressState>()(
         return ids.filter((id) => done.has(id)).length / ids.length;
       },
       setIntroSeen: (introSeen) => set({ introSeen }),
-      reset: () => set({ introSeen: false, scanned: {} }),
+      reset: () => set({ introSeen: false, scanned: {}, discoveredZones: {} }),
       registerParts: (classmateId, parts) =>
         set((s) => ({ partIndex: { ...s.partIndex, [classmateId]: parts } })),
     }),
@@ -63,7 +88,7 @@ export const useProgress = create<ProgressState>()(
       name: 'wanderpaw.progress',
       version: 1,
       storage: safeJSONStorage,
-      partialize: (s) => ({ introSeen: s.introSeen, scanned: s.scanned }),
+      partialize: (s) => ({ introSeen: s.introSeen, scanned: s.scanned, discoveredZones: s.discoveredZones }),
       // Saved data is untrusted (old versions, hand edits, other tabs): keep only well-formed fields.
       merge: (persisted, current) => ({ ...current, ...sanitizeSaved(persisted) }),
     },

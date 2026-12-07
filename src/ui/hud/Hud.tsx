@@ -2,26 +2,27 @@ import { useEffect, useRef, useState } from 'react';
 import { loadClassmate } from '../../data/loader';
 import type { DialogueFile, ScenarioId } from '../../data/types';
 import { eventLines, LinePicker } from '../../game/systems/dialogue';
-import { useSession, useSettings, type TeleportResult } from '../../state';
-import { Button, Modal, Toggle, useColorBlindSafe } from '../kit';
+import { useSession, useSettings, useProgress, type TeleportResult } from '../../state';
+import { Button, Modal, Toggle } from '../kit';
 import { SettingsControls } from '../menus/SettingsControls';
+import { AtlasModal } from './AtlasModal';
 import { DialogueChat } from './DialogueChat';
 import { buildDialogueMessage } from './dialogueFeed';
-import { FieldJournal } from './FieldJournal';
 import { Minimap } from './Minimap';
 import { PitchYawPad } from './PitchYawPad';
 import { ScanCard } from './ScanCard';
-import { SystemLegendBadge, SystemOverlayPanel } from './SystemOverlayPanel';
-import { TeleportModal } from './TeleportModal';
 import { VirtualJoystick } from './VirtualJoystick';
 import { formatBusLength, getZoneDefaultSpeed, getZoneScaleRange } from './zoneSize';
 
 function formatTeleportMessage(res: TeleportResult): string {
-  if (res.unbuiltZone) {
+  if (res.unbuiltZone && res.ok) {
     const place = res.region ?? res.unbuiltZone.replace(/_/g, ' ');
     return `Interior not mapped yet. Parked outside the ${place}.`;
   }
   if (!res.ok) {
+    if (res.reason === 'undiscovered') {
+      return 'Discover that area via Manual flight or Autopilot first (or enable Debug Unlock in Settings).';
+    }
     if (res.reason === 'not-teleportable') return 'That landmark does not support direct teleport.';
     if (res.reason === 'no-region') return 'No minimap region found for that target.';
     return 'Unable to teleport to that target.';
@@ -43,7 +44,9 @@ export function Hud() {
   const autoLevel = useSession((s) => s.autoLevel);
   const holdingLevel = useSession((s) => s.holdingLevel);
   const uiHidden = useSession((s) => s.uiHidden);
+  const headlampOn = useSession((s) => s.headlampOn);
   const lastScan = useSession((s) => s.lastScan);
+  const completion = useProgress((p) => p.completion);
 
   const setCameraMode = useSession((s) => s.setCameraMode);
   const setSpeed = useSession((s) => s.setSpeed);
@@ -57,6 +60,7 @@ export function Hud() {
   const setHoldingLevel = useSession((s) => s.setHoldingLevel);
   const setUiHidden = useSession((s) => s.setUiHidden);
   const toggleUiHidden = useSession((s) => s.toggleUiHidden);
+  const toggleHeadlamp = useSession((s) => s.toggleHeadlamp);
   const pushDialogue = useSession((s) => s.pushDialogue);
   const goTo = useSession((s) => s.goTo);
 
@@ -65,11 +69,8 @@ export function Hud() {
   const showCrosshair = useSettings((s) => s.showCrosshair) ?? true;
   const hideBusInCleanView = useSettings((s) => s.hideBusInCleanView);
   const setSettings = useSettings((s) => s.set);
-  const [cbSafe] = useColorBlindSafe();
 
-  const [showJournal, setShowJournal] = useState(false);
-  const [showTeleport, setShowTeleport] = useState(false);
-  const [showXray, setShowXray] = useState(false);
+  const [showAtlas, setShowAtlas] = useState(false);
   const [showCleanViewSettings, setShowCleanViewSettings] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [teleportNotice, setTeleportNotice] = useState<string | null>(null);
@@ -118,12 +119,10 @@ export function Hud() {
         (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT');
 
       if (e.key === 'Escape') {
-        if (showJournal || showTeleport || showXray || showCleanViewSettings || showSettings) {
+        if (showAtlas || showCleanViewSettings || showSettings) {
           e.preventDefault();
           e.stopImmediatePropagation();
-          setShowJournal(false);
-          setShowTeleport(false);
-          setShowXray(false);
+          setShowAtlas(false);
           setShowCleanViewSettings(false);
           setShowSettings(false);
           return;
@@ -143,7 +142,7 @@ export function Hud() {
     };
     window.addEventListener('keydown', onKeyDown, true);
     return () => window.removeEventListener('keydown', onKeyDown, true);
-  }, [showJournal, showTeleport, showXray, showCleanViewSettings, showSettings, uiHidden, setUiHidden, toggleUiHidden]);
+  }, [showAtlas, showCleanViewSettings, showSettings, uiHidden, setUiHidden, toggleUiHidden]);
 
   useEffect(() => {
     let active = true;
@@ -253,7 +252,7 @@ export function Hud() {
         const ap = state.autopilot;
         const msg =
           ap.phase === 'arrived'
-            ? `Autopilot arrived at ${ap.label}.`
+            ? `Arrived & aimed at ${ap.label} — tap SCAN!`
             : ap.phase === 'cancelled'
               ? 'Autopilot disengaged — manual control active.'
               : 'Autopilot could not route to that target.';
@@ -289,7 +288,6 @@ export function Hud() {
   return (
     <div
       className={`wp-hud${uiHidden ? ' wp-hud--clean' : ''}`}
-      data-cb={cbSafe ? 'true' : undefined}
       style={{
         ['--wp-text-scale' as string]: String(textScale),
         ['--wp-ui-scale' as string]: String(uiScale),
@@ -353,14 +351,18 @@ export function Hud() {
         </div>
 
         <div className="wp-hud-top-actions wp-hud-interactive wp-hud-clean-hide">
-          <Button variant="secondary" ariaLabel="Open X-Ray overlay" onClick={() => setShowXray(true)}>
-            X-Ray
-          </Button>
-          <Button variant="secondary" ariaLabel="Open Field Journal" onClick={() => setShowJournal(true)}>
-            Journal
-          </Button>
-          <Button variant="secondary" ariaLabel="Open Teleport Map" onClick={() => setShowTeleport(true)}>
-            Map
+          <button
+            type="button"
+            className={`wp-btn wp-btn--secondary${headlampOn ? ' wp-btn--active' : ''}`}
+            aria-label="Toggle bus headlamp"
+            aria-pressed={headlampOn}
+            title="Toggle Omnibus headlamp (G)"
+            onClick={() => toggleHeadlamp()}
+          >
+            {headlampOn ? '☀ Lamp' : '☾ Lamp'}
+          </button>
+          <Button variant="secondary" ariaLabel="Open Body Atlas" onClick={() => setShowAtlas(true)}>
+            Atlas · {Math.round(completion(classmateId) * 100)}%
           </Button>
           <Button
             variant="secondary"
@@ -374,7 +376,7 @@ export function Hud() {
 
       {/* Top-right compact 2D body minimap */}
       <div className="wp-hud-minimap-wrap wp-hud-clean-hide">
-        <Minimap onExpand={() => setShowTeleport(true)} />
+        <Minimap onExpand={() => setShowAtlas(true)} />
       </div>
 
       {/* Left Compact Sliders (Size + Speed) */}
@@ -503,13 +505,8 @@ export function Hud() {
         </div>
       </div>
 
-      {/* Active X-Ray Legend Pill */}
-      <div className="wp-hud-clean-hide">
-        <SystemLegendBadge />
-      </div>
-
       {/* Active Autopilot Bar + Unlocked Free-Look Controls */}
-      {!uiHidden && autopilot?.phase === 'flying' && !showJournal && !showTeleport && !showXray && (
+      {!uiHidden && autopilot?.phase === 'flying' && !showAtlas && (
         <div className="wp-autopilot-bar wp-hud-interactive" role="status" aria-live="polite">
           <span className="wp-pill">Autopilot</span>
           <div style={{ flex: 1, minWidth: 0 }}>
@@ -534,9 +531,7 @@ export function Hud() {
         hidden={
           uiHidden ||
           Boolean(lastScan) ||
-          showJournal ||
-          showTeleport ||
-          showXray ||
+          showAtlas ||
           paused ||
           showCleanViewSettings ||
           showSettings
@@ -606,14 +601,8 @@ export function Hud() {
         </div>
       </Modal>
 
-      {/* G3.4 X-Ray System Overlay Modal */}
-      <SystemOverlayPanel open={showXray} onClose={() => setShowXray(false)} />
-
-      {/* G2.2 Field Journal Modal */}
-      <FieldJournal open={showJournal} onClose={() => setShowJournal(false)} />
-
-      {/* G2.4 Full-Screen Body Map & Teleport Modal */}
-      <TeleportModal open={showTeleport} onClose={() => setShowTeleport(false)} />
+      {/* Unified Field Atlas (Body Map, Area/Part Navigation, Field Journal, Tours, Quiz, Badges) */}
+      <AtlasModal open={showAtlas} onClose={() => setShowAtlas(false)} />
 
       {/* Pause Modal */}
       <Modal open={paused} title="Flight Paused" onClose={() => setPaused(false)}>

@@ -204,6 +204,13 @@ export function useFlight(
       steerQuaternionToward(s.quat, drive.direction, dt, AUTOPILOT_TURN_RATE);
       basisFromQuat(s.quat, fwd, right, shipUp);
       want.copy(drive.direction).normalize().multiplyScalar(speed * drive.throttle);
+    } else if (autoActive && drive?.aimDirection && drive.aimDirection.lengthSq() > 1e-6) {
+      steerQuaternionToward(s.quat, drive.aimDirection, dt, 7.5);
+      if (s.camOffsetQuat.angleTo(IDENTITY_QUAT) > 1e-4) {
+        s.camOffsetQuat.slerp(IDENTITY_QUAT, 1 - Math.exp(-dt * 10)).normalize();
+      }
+      basisFromQuat(s.quat, fwd, right, shipUp);
+      want.set(0, 0, 0);
     } else {
       basisFromQuat(s.quat, fwd, right, shipUp);
       want.copy(fwd).multiplyScalar(move.y).addScaledVector(right, move.x).addScaledVector(shipUp, altitude);
@@ -222,13 +229,18 @@ export function useFlight(
     if (e?.hold) {
       // stay put
     } else if (collision.ready) {
+      normal.set(0, 0, 0);
       if (collision.moveSphere(b.position, delta, radius, normal)) {
         // Slide: drop the velocity component going into the surface.
-        const into = s.vel.dot(normal);
-        if (into < 0) s.vel.addScaledVector(normal, -into);
+        if (normal.lengthSq() > 0.5) {
+          const into = s.vel.dot(normal);
+          if (into < 0) s.vel.addScaledVector(normal, -into);
+        }
         if (drive) {
-          if (!drive.lastWallNormal) drive.lastWallNormal = normal.clone();
-          else drive.lastWallNormal.copy(normal);
+          if (normal.lengthSq() > 0.5) {
+            if (!drive.lastWallNormal) drive.lastWallNormal = normal.clone();
+            else drive.lastWallNormal.copy(normal);
+          }
           drive.wallHitAge = 0;
         }
       }

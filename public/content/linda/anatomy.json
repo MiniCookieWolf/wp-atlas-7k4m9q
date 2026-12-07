@@ -319,6 +319,23 @@
     "teleport": false,
     "minimapRegion": "head"
   },
+  "uvula": {
+    "name": "Palatine uvula",
+    "latin": "Uvula palatina",
+    "system": "digestive",
+    "zone": "mouth",
+    "function": "Dynamic fibromuscular pendant suspended from the posterior free edge of the soft palate (velum). Driven by the musculus uvulae and pharyngeal airflow, it elevates to help seal the nasopharynx during deglutition and oscillates subtly during inspiration and vocalization.",
+    "funFact": "In comparative anatomy, humans possess a prominent pendulous uvula involved in speech articulation and velopharyngeal closure, whereas canids typically have a smooth velar margin; Wanderpaw's interactive training module renders a live airflow-coupled uvula pendulum to demonstrate velopharyngeal physics.",
+    "omniLines": [
+      "Musculus uvulae pendulum swaying with inspiratory airflow—helps seal the nasopharynx during swallowing.",
+      "Comparative anatomy landmark: reactive to airflow oscillations and light hull contact."
+    ],
+    "lindaLines": [
+      "Whoa—please don't bump into that in first gear! Even a gentle tap makes me want to cough!"
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
   "soft_palate": {
     "name": "Soft palate",
     "latin": "Palatum molle (Velum palatinum)",
@@ -2570,5 +2587,141 @@
     ],
     "teleport": false,
     "minimapRegion": "limbs"
+  },
+  "left_kidney": {
+    "name": "Left kidney",
+    "latin": "Ren sinister",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Retroperitoneal bean-shaped excretory organ filtering blood plasma across ~1 million nephrons to regulate extracellular fluid volume, osmolarity, acid-base balance, and arterial pressure via renin release.",
+    "funFact": "Unlike humans where the right kidney sits slightly lower due to the liver, in canids the left kidney is more pendulous and sits farther caudally.",
+    "omniLines": [
+      "Left retroperitoneal filtration unit—processes roughly twenty percent of resting cardiac output.",
+      "Houses cortical and juxtamedullary nephrons regulating electrolytes and blood pressure."
+    ],
+    "lindaLines": [
+      "Hydration telemetry looks good—that filtration station runs nonstop around the clock."
+    ],
+    "teleport": true,
+    "minimapRegion": "abdomen"
+  },
+  "right_kidney": {
+    "name": "Right kidney",
+    "latin": "Ren dexter",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Right retroperitoneal parenchymal organ nestled in the renal impression of the liver, receiving oxygenated blood via the right renal artery and draining filtrate continuously down the right ureter.",
+    "funFact": "The right kidney's cranial pole rests directly against the caudate process of the liver, anchoring it more firmly than the left kidney.",
+    "omniLines": [
+      "Right renal unit snugly tucked behind the hepatic caudate lobe.",
+      "High-pressure glomerular capillaries feed Bowman's capsules inside this bean-shaped cortex."
+    ],
+    "lindaLines": [
+      "Careful maneuvering near the renal arteries—that blood flow is brisk."
+    ],
+    "teleport": false,
+    "minimapRegion": "abdomen"
+  },
+  "renal_cortex": {
+    "name": "Renal cortex",
+    "latin": "Cortex renalis",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Outer reddish-brown renal shell packed with renal corpuscles (glomeruli and Bowman's capsules), proximal/distal convoluted tubules, and peritubular capillaries where ultrafiltration and active reabsorption begin.",
+    "funFact": "All glomeruli reside exclusively within the renal cortex, giving histological sections a speckled appearance around the radiant cortical labyrinths.",
+    "omniLines": [
+      "Home to every glomerulus and convoluted tubule—filtration and bulk solute salvage start right here.",
+      "Also secretes erythropoietin (EPO) when peritubular oxygen tension drops."
+    ],
+    "lindaLines": [
+      "Think of it as the active chemical sorting deck before water concentration begins deeper inside."
+    ],
+    "teleport": false,
+    "minimapRegion": "abdomen"
+  },
+  "renal_medulla": {
+    "name": "Renal medulla (pyramids)",
+    "latin": "Medulla renalis",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Inner striated cone-shaped pyramids containing the loops of Henle, vasa recta, and collecting ducts. Its steep cortico-medullary osmotic gradient enables concentrated urine formation under ADH control.",
+    "funFact": "Each medullary pyramid tapers to a papilla projecting into a minor calyx, driven by the countercurrent multiplier of the loop of Henle.",
+    "omniLines": [
+      "Striated medullary pyramids driving the countercurrent multiplier gradient.",
+      "Vasopressin (ADH) tunes aquaporin-2 channels in these collecting ducts to conserve water."
+    ],
+    "lindaLines": [
+      "Pretty neat that radial loops of tubules manage water balance down to the milliosmole."
+    ],
+    "teleport": false,
+    "minimapRegion": "abdomen"
+  },
+  "renal_pelvis": {
+    "name": "Renal pelvis & calyces",
+    "latin": "Pelvis renalis",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Funnel-shaped transitional-epithelium collecting chamber formed by converging major and minor calyces at the renal sinus, funneling urine smoothly into the proximal ureter.",
+    "funFact": "Smooth muscle pacemaker cells in the minor calyces initiate spontaneous peristaltic waves that propel filtrate distally regardless of gravity.",
+    "omniLines": [
+      "Transitional urothelium funnel collecting filtrate from the renal papillae into the ureter.",
+      "Caliceal pacemakers coordinate gentle peristalsis downward toward the pelvis."
+    ],
+    "lindaLines": [
+      "Smooth urothelial funnel keeping pressure low around the medullary pyramids."
+    ],
+    "teleport": false,
+    "minimapRegion": "abdomen"
+  },
+  "ureters": {
+    "name": "Ureters",
+    "latin": "Ureteres",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Paired muscular retroperitoneal conduits lined by distensible transitional epithelium that transport urine via smooth-muscle peristalsis from each renal pelvis obliquely into the bladder trigone.",
+    "funFact": "Because the ureters tunnel obliquely through the detrusor muscle wall, rising intravesical bladder pressure flattens the intramural segments into functional one-way check valves.",
+    "omniLines": [
+      "Oblique intramural entry forms a passive physiological flap valve preventing vesicoureteral reflux.",
+      "Peristaltic waves fire every 10 to 30 seconds along this muscular conduit."
+    ],
+    "lindaLines": [
+      "Built-in one-way valve geometry at the bladder wall—very tidy plumbing."
+    ],
+    "teleport": false,
+    "minimapRegion": "abdomen"
+  },
+  "urinary_bladder": {
+    "name": "Urinary bladder",
+    "latin": "Vesica urinaria",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Hollow distensible pelvic reservoir formed by woven smooth-muscle detrusor bundles and folded transitional urothelium (rugae + umbrella cells) capable of accommodating large volume changes at low internal pressure.",
+    "funFact": "Surface umbrella cells deploy fusiform vesicles into the apical membrane as the bladder expands, maintaining a watertight osmotic barrier across the urothelium.",
+    "omniLines": [
+      "Detrusor muscle wall and umbrella-cell urothelium maintain low storage pressure while stretching.",
+      "Parasympathetic pelvic splanchnic input coordinates voiding when stretch receptors signal readiness."
+    ],
+    "lindaLines": [
+      "Clinical urinary module logged—glad I stopped by the fountain only moderately before this tour."
+    ],
+    "teleport": true,
+    "minimapRegion": "pelvis"
+  },
+  "spleen": {
+    "name": "Spleen",
+    "latin": "Lien (Splen)",
+    "system": "lymphatic",
+    "zone": "urinary",
+    "function": "Largest secondary lymphoid organ situated in the left cranial abdomen; red pulp filters senescent erythrocytes and recycles iron while white pulp mounts adaptive immune responses to blood-borne antigens.",
+    "funFact": "In canids, the strap-like spleen contains a richly muscular capsule and trabeculae capable of contracting during sympathetic stress to inject stored red blood cells directly into systemic circulation.",
+    "omniLines": [
+      "Secondary lymphoid filter in the left hypochondrium: red pulp recycles senescent RBCs; white pulp primes lymphocytes.",
+      "Note the contractile trabecular architecture typical of cursorial canids."
+    ],
+    "lindaLines": [
+      "Wait, that elongated purple organ acts as both blood filter and immune headquarters? Neat!"
+    ],
+    "teleport": true,
+    "minimapRegion": "abdomen"
   }
 }

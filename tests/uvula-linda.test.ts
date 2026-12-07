@@ -1,6 +1,9 @@
 import * as THREE from 'three';
 import { beforeEach, describe, expect, it } from 'vitest';
+import lindaAnatomyJson from '../public/content/linda/anatomy.json';
+import type { AnatomyDatabase } from '../src/data/types';
 import { computeLindaProceduralOffsets } from '../src/game/systems/lindaAnimation';
+import { resolveAnatomyId } from '../src/game/systems/scanner';
 import { createUvulaState, stepUvulaPhysics } from '../src/game/systems/uvulaPhysics';
 import { useSession } from '../src/state';
 
@@ -107,5 +110,14 @@ describe('Session store flight stick & level horizon actions', () => {
     const before = useSession.getState().levelHorizonCount;
     s.levelHorizon();
     expect(useSession.getState().levelHorizonCount).toBe(before + 1);
+  });
+
+  it('registers uvula in anatomy catalog and resolves mesh name "uvula"', () => {
+    const db = lindaAnatomyJson as unknown as AnatomyDatabase;
+    expect(db.uvula).toBeDefined();
+    expect(db.uvula?.zone).toBe('mouth');
+    const mesh = new THREE.Mesh();
+    mesh.name = 'uvula';
+    expect(resolveAnatomyId(mesh, db)).toBe('uvula');
   });
 });

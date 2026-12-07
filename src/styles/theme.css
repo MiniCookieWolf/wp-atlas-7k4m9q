@@ -1,20 +1,20 @@
 /* Wanderpaw Omnibus — "Field Guide Brass & Glass" Theme (docs/art-bible.md §6) */
 
 :root {
-  /* Core Surfaces & Ink */
-  --wp-bg-deep: #141c2c;
-  --wp-bg-radial: #23304d;
-  --wp-hud-surface: rgba(24, 33, 48, 0.8);
-  --wp-hud-surface-strong: rgba(20, 28, 44, 0.92);
-  --wp-hud-border: rgba(196, 131, 62, 0.48);
-  --wp-hud-ink: #f4f1ea;
-  --wp-hud-muted: #b6c0d4;
+  /* Core Surfaces & Ink — Tactile Brass & Slate Field Instrument Palette */
+  --wp-bg-deep: #111827;
+  --wp-bg-radial: #1f2b42;
+  --wp-hud-surface: rgba(16, 23, 35, 0.84);
+  --wp-hud-surface-strong: rgba(13, 19, 30, 0.94);
+  --wp-hud-border: rgba(235, 186, 108, 0.34);
+  --wp-hud-ink: #f4efe6;
+  --wp-hud-muted: #b8c2d6;
 
-  --wp-card-surface: #faf5eb;
-  --wp-card-surface-alt: #f2ead9;
-  --wp-card-border: rgba(196, 131, 62, 0.42);
-  --wp-card-ink: #1f2937;
-  --wp-card-muted: #5b6575;
+  --wp-card-surface: #fbf5e9;
+  --wp-card-surface-alt: #f3ead8;
+  --wp-card-border: rgba(186, 128, 60, 0.44);
+  --wp-card-ink: #1e2736;
+  --wp-card-muted: #5a6475;
 
   /* Brand & Character Accents */
   --wp-accent-primary: #e89b2d;
@@ -469,15 +469,18 @@
 
 .wp-hud .wp-btn--secondary {
   background: var(--wp-hud-surface);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 4px 12px rgba(8, 12, 22, 0.28);
+  border: 1px solid var(--wp-hud-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 232, 0.1),
+    0 4px 12px rgba(8, 12, 22, 0.34);
 }
 
 .wp-hud .wp-btn--active {
-  background: rgba(86, 223, 207, 0.24);
-  border-color: var(--wp-accent-scanner);
-  color: var(--wp-accent-scanner);
+  background: rgba(232, 155, 45, 0.24);
+  border-color: var(--wp-accent-primary);
+  color: #ffd588;
 }
 
 .wp-hud-top {
@@ -525,7 +528,10 @@
   background: var(--wp-hud-surface);
   border: 1px solid var(--wp-hud-border);
   border-radius: 12px;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 232, 0.08),
+    0 4px 12px rgba(8, 12, 22, 0.28);
   padding: 6px 10px;
   display: flex;
   flex-direction: column;
@@ -1496,10 +1502,10 @@
     opacity: 0.92;
   }
   35% {
-    opacity: 0.72;
+    opacity: 0.65;
   }
   100% {
-    opacity: 0.05;
+    opacity: 0;
   }
 }
 
@@ -1545,11 +1551,117 @@
     animation: none !important;
   }
   .wp-hide-ui-btn--ghost {
-    opacity: 0.14;
+    opacity: 0;
   }
   .wp-btn,
   .wp-toggle__track,
   .wp-toggle__thumb {
     transition: none !important;
   }
+}
+
+/* Unified Field Atlas Styling */
+.wp-atlas-modal {
+  box-shadow:
+    0 20px 56px rgba(6, 10, 18, 0.52),
+    inset 0 1px 0 rgba(255, 252, 244, 0.75);
+}
+
+.wp-atlas-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(186, 128, 60, 0.24);
+}
+
+.wp-atlas-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: rgba(196, 131, 62, 0.14);
+  border: 1px solid rgba(196, 131, 62, 0.34);
+  font-size: 0.83em;
+}
+
+.wp-atlas-map-card {
+  position: relative;
+  background: var(--wp-bg-deep);
+  border-radius: 16px;
+  border: 1.5px solid rgba(235, 186, 108, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 20px rgba(8, 12, 22, 0.24);
+  padding: 10px;
+  aspect-ratio: 200 / 320;
+  width: 100%;
+  max-width: 240px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.wp-atlas-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--wp-card-surface-alt);
+  border: 1px solid rgba(186, 128, 60, 0.24);
+}
+
+.wp-atlas-row--active {
+  background: rgba(86, 223, 207, 0.14);
+  border-color: #36b5a6;
+}
+
+.wp-atlas-row__pick {
+  flex: 1;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.wp-atlas-part {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--wp-card-surface-alt);
+  border: 1px solid rgba(186, 128, 60, 0.22);
+}
+
+.wp-atlas-part--scanned {
+  background: rgba(47, 179, 128, 0.1);
+  border-color: rgba(47, 179, 128, 0.42);
+}
+
+.wp-atlas-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78em;
+  font-weight: 800;
+  flex-shrink: 0;
+  background: rgba(130, 140, 160, 0.18);
+  color: var(--wp-card-muted);
+}
+
+.wp-atlas-check--done {
+  background: #2fb380;
+  color: #ffffff;
 }

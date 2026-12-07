@@ -42,4 +42,46 @@ describe('CollisionWorld', () => {
     expect(w.resolveSphere(p, 0.2)).toBe(false);
     expect(p.toArray()).toEqual([0, 1, 0]);
   });
+
+  it('slides smoothly along angled and curved interior walls without stalling', () => {
+    const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 6, 32, 1, true));
+    cyl.geometry.scale(-1, 1, 1);
+    const w = new CollisionWorld();
+    w.build([cyl]);
+    const pos = new THREE.Vector3(0.48, 0, 0);
+    const vel = new THREE.Vector3(0.7, -0.7, 0).normalize().multiplyScalar(0.5);
+    const normal = new THREE.Vector3();
+    for (let i = 0; i < 45; i++) {
+      normal.set(0, 0, 0);
+      if (w.moveSphere(pos, vel.clone().multiplyScalar(1 / 60), 0.02, normal) && normal.lengthSq() > 0.5) {
+        const into = vel.dot(normal);
+        if (into < 0) vel.addScaledVector(normal, -into);
+      }
+    }
+    expect(pos.y).toBeLessThan(-0.2);
+  });
+
+  it('excludes intestinal_villi and translucent cutaway meshes from collision while keeping barriers solid', () => {
+    const villi = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1));
+    villi.name = 'intestinal_villi';
+    const cutaway = new THREE.Mesh(
+      new THREE.BoxGeometry(1, 1, 1),
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.5 }),
+    );
+    cutaway.name = 'left_ventricle';
+    cutaway.position.set(2, 0, 0);
+    const barrier = new THREE.Mesh(
+      new THREE.BoxGeometry(1, 1, 1),
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.18 }),
+    );
+    barrier.name = '_repro_cervical_stop_barrier';
+    barrier.position.set(-2, 0, 0);
+
+    const w = new CollisionWorld();
+    w.build([new THREE.Group().add(villi, cutaway, barrier)]);
+    // Touch each box face at z = 0.45 (face is at z = 0.5): villi & cutaway are excluded; barrier blocks.
+    expect(w.resolveSphere(new THREE.Vector3(0, 0, 0.45), 0.1)).toBe(false);
+    expect(w.resolveSphere(new THREE.Vector3(2, 0, 0.45), 0.1)).toBe(false);
+    expect(w.resolveSphere(new THREE.Vector3(-2, 0, 0.45), 0.1)).toBe(true);
+  });
 });

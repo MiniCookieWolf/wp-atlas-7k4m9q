@@ -25,6 +25,7 @@ const SYSTEM_TINT: Partial<Record<BodySystem, string>> = {
   respiratory: '#e7a0a6',
   circulatory: '#9c2a3a',
   nervous: '#b9a3d9',
+  urinary: '#d89b6e',
   reproductive: '#c48ea8',
 };
 export const zoneTint = (system?: BodySystem) => (system && SYSTEM_TINT[system]) ?? '#d98c86';
@@ -39,6 +40,7 @@ const SYSTEM_FOG: Partial<Record<BodySystem, string>> = {
   muscular: '#2e1616',
   endocrine: '#302010',
   lymphatic: '#16291c',
+  urinary: '#2d2016',
   reproductive: '#2d1924',
 };
 export const zoneFog = (system?: BodySystem) => (system && SYSTEM_FOG[system]) ?? '#2a0f14';
@@ -145,6 +147,7 @@ export function ZoneScene({
 }) {
   useSyncExternalStore(library.subscribe, library.getVersion);
   const activeSystem = useSession((s) => s.activeSystem) as BodySystem | null;
+  const headlampOn = useSession((s) => s.headlampOn);
   const status = library.status(zone.id);
   const loaded = library.scene(zone.id);
   const placeholder = useMemo(() => (status === 'missing' ? buildPlaceholderZone(zone) : null), [status, zone]);
@@ -179,7 +182,7 @@ export function ZoneScene({
   return (
     <>
       <ambientLight color={tint} intensity={0.75} />
-      <pointLight ref={headlight} color="#fff1dc" intensity={1.6} distance={10} decay={1.8} />
+      <pointLight ref={headlight} color="#fff1dc" intensity={headlampOn ? 1.6 : 0} distance={10} decay={1.8} />
       {scene && <primitive object={scene} />}
       {zone.id === 'mouth' && (
         <UvulaProp

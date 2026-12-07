@@ -30,12 +30,14 @@ export type AutopilotPlan =
       region?: string;
       anatomyId?: string;
     }
-  | { kind: 'fail'; reason: 'unknown-target' | 'not-teleportable' | 'no-region' };
+  | { kind: 'fail'; reason: 'unknown-target' | 'not-teleportable' | 'no-region' | 'undiscovered' };
 
 export interface AutopilotDrive {
   active: boolean;
   /** Unit direction in current world space to steer & fly toward, or null when holding at portal. */
   direction: THREE.Vector3 | null;
+  /** Optional unit direction to rotate nose/crosshair toward once arrived near the target landmark. */
+  aimDirection?: THREE.Vector3 | null;
   /** Throttle factor 0..1 applied on top of flightSpeed(session.speed, len, boost). */
   throttle: number;
   /** Set by flight collision when hitting a surface, so autopilot can glide around walls. */
@@ -58,6 +60,9 @@ const ZONE_CRUISE_SCALES: Record<string, number> = {
   hepatobiliary: 0.16,
   trachea: 0.16,
   lungs: 0.18,
+  heart: 0.16,
+  brain: 0.16,
+  urinary: 0.18,
   reproductive_tract: 0.18,
 };
 
@@ -92,19 +97,91 @@ const ZONE_RAILS: Record<string, Vec3[]> = {
     [0.95, -0.65, -1.1],
   ],
   small_intestine: [
-    [-1.4, 1.75, 0.35],
-    [0.28, 1.87, 0.18],
-    [0.05, 0.1, -0.55],
-    [1.4, -2.5, 3.8],
+    [-1.8, 1.8, 0.4],
+    [-1.3, 1.8, 0.4],
+    [-0.4, 1.9, 0.3],
+    [0.7, 1.75, 0.1],
+    [1.3, 0.9, 0.0],
+    [1.35, -0.2, 0.0],
+    [1.0, -1.35, 0.05],
+    [-0.1, -1.75, 0.2],
+    [-1.2, -1.3, 0.2],
+    [-1.6, -0.2, 0.3],
+    [-1.2, 0.6, 1.6],
+    [0.1, 0.9, 2.3],
+    [1.5, 0.3, 2.1],
+    [1.5, -0.9, 2.6],
+    [0.2, -1.4, 3.3],
+    [-1.3, -0.6, 3.6],
+    [-1.2, 0.8, 4.5],
+    [0.2, 1.0, 5.2],
+    [1.4, 0.0, 5.0],
+    [1.7, -1.3, 4.4],
+    [1.7, -2.4, 4.2],
+    [1.7, -2.9, 4.2],
   ],
   large_intestine: [
-    [-0.1, -1.4, 0.35],
-    [1.6, -0.55, 0.05],
-    [1.4, 2.4, 0.3],
+    [-0.2, -1.45, 0.35],
+    [1.6, -1.5, 0.0],
+    [1.6, 0.4, 0.1],
+    [1.6, 2.0, 0.2],
+    [1.0, 3.5, 0.6],
+    [0.0, 3.2, 1.4],
     [-1.2, 3.4, 1.0],
-    [-2.6, 0.8, -0.25],
-    [-1.2, -3.2, -0.8],
-    [-0.3, -4.9, -1.0],
+    [-2.4, 3.8, 0.1],
+    [-2.8, 2.2, -0.2],
+    [-2.6, -0.6, -0.3],
+    [-1.8, -2.4, -0.6],
+    [-0.8, -3.6, -0.9],
+    [-0.25, -5.2, -1.0],
+  ],
+  hepatobiliary: [
+    [0.3, -4.1, 0.9],
+    [0.3, -2.0, 0.9],
+    [0.35, 0.4, 0.85],
+    [0.3, 2.0, 2.4],
+  ],
+  trachea: [
+    [0, 2.5, 0.4],
+    [0, 1.2, 0.35],
+    [0, -0.4, 0.2],
+    [0, -1.7, 0.1],
+    [0, -2.5, 0.0],
+  ],
+  lungs: [
+    [0, 3.8, 0.8],
+    [0, 2.2, 2.8],
+    [0, 1.0, 3.5],
+    [0, 0.2, 2.2],
+    [-0.5, -0.5, 2.6],
+  ],
+  heart: [
+    [0, 2.6, 3.8],
+    [0, 1.2, 3.9],
+    [0, 0.5, 2.8],
+    [0, 0.0, 1.5],
+  ],
+  brain: [
+    [0, 1.6, -4.2],
+    [0, 0.6, -4.2],
+    [0, 0.4, -2.0],
+    [0, 0.3, 0.0],
+  ],
+  urinary: [
+    [0, 2.6, 4.4],
+    [0, 1.8, 3.4],
+    [0, 0.8, 1.8],
+    [0, 0.2, 0.6],
+  ],
+  reproductive_tract: [
+    [7.8, -0.5, -0.9],
+    [8.5, -0.2, -1.0],
+    [9.1, 1.5, -1.5],
+    [8.6, 4.2, -1.4],
+    [6.5, 4.5, -0.6],
+    [3.6, 0.4, -0.2],
+    [1.2, 0.1, 0.0],
+    [0.0, 1.8, 0.4],
   ],
 };
 
@@ -166,6 +243,81 @@ export function getZoneNavWaypoints(zoneId: string, fromPos: THREE.Vector3, goal
 }
 
 /**
+ * Sample a smooth centripetal Catmull-Rom invisible rail track along `zoneId`'s open lumen from
+ * `fromPos` to `goalPos`, eliminating sharp corners and wall-scraping transitions.
+ */
+export function buildSmoothZoneTrack(
+  zoneId: string,
+  fromPos: THREE.Vector3,
+  goalPos: THREE.Vector3,
+  stepDist = 0.38,
+): THREE.Vector3[] {
+  const raw = getZoneNavWaypoints(zoneId, fromPos, goalPos);
+  const ctrl: THREE.Vector3[] = [fromPos.clone()];
+  for (const p of raw) {
+    if (p.distanceTo(ctrl[ctrl.length - 1]!) > 0.08) ctrl.push(p.clone());
+  }
+  if (ctrl.length < 2) return [goalPos.clone()];
+  if (ctrl.length === 2) return [goalPos.clone()];
+  const curve = new THREE.CatmullRomCurve3(ctrl, false, 'centripetal', 0.5);
+  const len = curve.getLength();
+  const segments = Math.min(48, Math.max(4, Math.ceil(len / Math.max(stepDist, 0.15))));
+  const pts: THREE.Vector3[] = [];
+  for (let i = 1; i <= segments; i++) {
+    pts.push(curve.getPoint(i / segments));
+  }
+  return pts;
+}
+
+/**
+ * Build a smooth curved flight track in exterior space that arcs cleanly around `bodyCentre`
+ * whenever a direct flight chord from `fromPos` to `goalPos` would intersect Linda's body.
+ */
+export function buildExteriorSafeTrack(
+  fromPos: THREE.Vector3,
+  goalPos: THREE.Vector3,
+  bodyCentre: THREE.Vector3 | null,
+  clearance = 0.48,
+): THREE.Vector3[] {
+  if (!bodyCentre) return [goalPos.clone()];
+  const seg = goalPos.clone().sub(fromPos);
+  const segLenSq = seg.lengthSq();
+  if (segLenSq < 1e-6) return [goalPos.clone()];
+
+  const toBody = bodyCentre.clone().sub(fromPos);
+  const t = THREE.MathUtils.clamp(toBody.dot(seg) / segLenSq, 0, 1);
+  // Skip arc diversion only when practically adjacent to the portal itself
+  if (t > 0.92 && fromPos.distanceTo(goalPos) < clearance) {
+    return [goalPos.clone()];
+  }
+  const closest = fromPos.clone().addScaledVector(seg, t);
+  const segDir = seg.clone().normalize();
+  const radial = closest.clone().sub(bodyCentre);
+  // Force lateral component orthogonal to travel axis so head-on chords never fold back through bodyCentre.
+  radial.addScaledVector(segDir, -radial.dot(segDir));
+  const dist = closest.distanceTo(bodyCentre);
+  if (dist >= clearance) return [goalPos.clone()];
+
+  if (radial.lengthSq() < 1e-4) {
+    const up = new THREE.Vector3(0, 1, 0);
+    radial.crossVectors(segDir, Math.abs(segDir.y) < 0.9 ? up : new THREE.Vector3(0, 0, 1));
+    radial.y += 0.25;
+  }
+  radial.normalize();
+
+  const arcR = clearance + 0.18;
+  const p1 = bodyCentre.clone().addScaledVector(radial, arcR).addScaledVector(segDir, -clearance * 0.45);
+  const p2 = bodyCentre.clone().addScaledVector(radial, arcR).addScaledVector(segDir, clearance * 0.45);
+  if (p1.y < 0.25) p1.y = 0.35;
+  if (p2.y < 0.25) p2.y = 0.35;
+
+  const curve = new THREE.CatmullRomCurve3([fromPos.clone(), p1, p2, goalPos.clone()], false, 'centripetal', 0.5);
+  const out: THREE.Vector3[] = [];
+  for (let i = 1; i <= 12; i++) out.push(curve.getPoint(i / 12));
+  return out;
+}
+
+/**
  * Shortest portal chain from `fromZone` to `toZone` using BFS over `entrancesOf`.
  * Returns `[]` if already in `toZone`, or `null` if disconnected (e.g. teleport-only zone).
  */
@@ -214,7 +366,7 @@ export function resolveAutopilotPlan(
   },
 ): AutopilotPlan {
   const { config, anatomy, scenarioId, currentZone, builtZones } = ctx;
-  const tp = planTeleport(target, { config, anatomy, builtZones });
+  const tp = planTeleport(target, { config, anatomy, builtZones, allowAnyAnatomy: true });
   if (tp.kind === 'fail') return { kind: 'fail', reason: tp.reason };
 
   const destZone = tp.kind === 'zone' ? tp.zoneId : 'exterior';

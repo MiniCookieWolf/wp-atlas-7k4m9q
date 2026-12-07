@@ -17,6 +17,8 @@ export interface SettingsValues {
   uiScale: number; // 0.65..1.25 HUD control scaling
   showCrosshair: boolean;
   hideBusInCleanView: boolean;
+  /** Debug toggle: bypasses discovery lock on Instant Teleport, 10% Clinical Exam Table, and 50% classmate unlock. */
+  debugUnlockAll: boolean;
 }
 
 export interface SettingsState extends SettingsValues {
@@ -35,6 +37,7 @@ export const defaultSettings: SettingsValues = {
   uiScale: 1,
   showCrosshair: true,
   hideBusInCleanView: false,
+  debugUnlockAll: false,
 };
 
 export const useSettings = create<SettingsState>()(

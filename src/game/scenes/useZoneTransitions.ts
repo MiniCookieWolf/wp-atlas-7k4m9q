@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { audioEngine } from '../../audio';
 import { assetUrl } from '../../data/loader';
 import type { ClassmateConfig, ScenarioId, Vec3 } from '../../data/types';
-import { useSession } from '../../state';
+import { useSession, useProgress } from '../../state';
 import type { AutopilotDrive } from '../systems/autopilot';
 import { busLength, busRadius } from '../systems/busScale';
 import type { FlightBounds, FlightEnv } from '../systems/flight';
@@ -40,6 +40,7 @@ function formatLimitLength(slider: number): string {
 }
 
 export function useZoneTransitions(opts: {
+  classmateId: string;
   config: ClassmateConfig | null;
   scenarioId: ScenarioId;
   library: ZoneLibrary;
@@ -55,7 +56,7 @@ export function useZoneTransitions(opts: {
   /** Optional Autopilot drive ref to ignore wrong-way neighbors when steering out of a junction. */
   autopilotDrive?: RefObject<AutopilotDrive | null>;
 }) {
-  const { config, scenarioId, library, env, busRoot, place, exteriorSpawn, roomBounds, whoosh, meshBox, autopilotDrive } =
+  const { classmateId, config, scenarioId, library, env, busRoot, place, exteriorSpawn, roomBounds, whoosh, meshBox, autopilotDrive } =
     opts;
   const state = useRef<TransitionState>(IDLE);
   const disarmed = useRef<string | null>(null);
@@ -67,6 +68,7 @@ export function useZoneTransitions(opts: {
   // bus), keep the zone and its neighbours loaded, free the rest.
   useEffect(() => {
     const apply = (zoneId: string) => {
+      useProgress.getState().markZoneDiscovered(classmateId, zoneId);
       lastSafePos.current = null;
       last.current = null;
       const e = env.current;
@@ -84,7 +86,7 @@ export function useZoneTransitions(opts: {
     return useSession.subscribe((s, prev) => {
       if (s.zoneId !== prev.zoneId) apply(s.zoneId);
     });
-  }, [config, scenarioId, library, env, roomBounds]);
+  }, [classmateId, config, scenarioId, library, env, roomBounds]);
 
   useFrame((_, rawDt) => {
     const b = busRoot.current;

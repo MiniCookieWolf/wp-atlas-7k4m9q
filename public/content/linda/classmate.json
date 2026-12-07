@@ -48,6 +48,28 @@
           ],
           "radius": 0.048,
           "maxBusScale": 0.52
+        },
+        {
+          "id": "enter_urinary",
+          "to": "urinary",
+          "position": [
+            0.0,
+            0.62,
+            0.22
+          ],
+          "radius": 0.055,
+          "maxBusScale": 0.55
+        },
+        {
+          "id": "enter_pelvis",
+          "to": "reproductive_tract",
+          "position": [
+            0.0,
+            0.49,
+            0.22
+          ],
+          "radius": 0.055,
+          "maxBusScale": 0.55
         }
       ]
     },
@@ -94,6 +116,28 @@
           ],
           "radius": 0.048,
           "maxBusScale": 0.52
+        },
+        {
+          "id": "enter_urinary",
+          "to": "urinary",
+          "position": [
+            0.0,
+            0.63,
+            0.05
+          ],
+          "radius": 0.055,
+          "maxBusScale": 0.55
+        },
+        {
+          "id": "enter_pelvis",
+          "to": "reproductive_tract",
+          "position": [
+            0.0,
+            0.5,
+            0.07
+          ],
+          "radius": 0.055,
+          "maxBusScale": 0.55
         }
       ]
     },
@@ -140,18 +184,41 @@
           ],
           "radius": 0.048,
           "maxBusScale": 0.52
+        },
+        {
+          "id": "enter_urinary",
+          "to": "urinary",
+          "position": [
+            0.0,
+            0.89,
+            -0.5
+          ],
+          "radius": 0.055,
+          "maxBusScale": 0.55
+        },
+        {
+          "id": "enter_pelvis",
+          "to": "reproductive_tract",
+          "position": [
+            0.0,
+            0.89,
+            -0.37
+          ],
+          "radius": 0.055,
+          "maxBusScale": 0.55
         }
       ]
     },
     {
       "id": "clinic",
       "title": "Clinical Exam Table",
-      "description": "Linda is lying supine on the university anatomy lab examination table. Full 360° external access to oral, nasal, and bilateral auditory (Eustachian) entry routes with calm resting telemetry.",
+      "description": "Linda is lying supine on the university anatomy lab examination table. Full 360° external access to oral, nasal, auditory, cranial, thoracic, abdominal, and pelvic clinical access modules with calm resting telemetry.",
       "poseModel": "models/linda/exterior.glb",
       "roomModel": "models/rooms/clinic.glb",
       "ambientAnimation": "clinic_breathe",
       "heartRateBpm": 64,
       "breathsPerMinute": 12,
+      "unlockAtPercent": 10,
       "busSpawn": {
         "position": [
           0.75,
@@ -208,6 +275,72 @@
           ],
           "radius": 0.052,
           "maxBusScale": 0.45
+        },
+        {
+          "id": "enter_cranial",
+          "to": "brain",
+          "position": [
+            0.0,
+            1.07,
+            -0.7
+          ],
+          "radius": 0.052,
+          "maxBusScale": 0.55
+        },
+        {
+          "id": "enter_thorax_cardiac",
+          "to": "heart",
+          "position": [
+            -0.05,
+            1.08,
+            -0.51
+          ],
+          "radius": 0.052,
+          "maxBusScale": 0.55
+        },
+        {
+          "id": "enter_thorax_pulmonary",
+          "to": "lungs",
+          "position": [
+            0.06,
+            1.08,
+            -0.51
+          ],
+          "radius": 0.052,
+          "maxBusScale": 0.55
+        },
+        {
+          "id": "enter_abdomen_hepatic",
+          "to": "hepatobiliary",
+          "position": [
+            0.05,
+            1.07,
+            -0.43
+          ],
+          "radius": 0.052,
+          "maxBusScale": 0.55
+        },
+        {
+          "id": "enter_urinary",
+          "to": "urinary",
+          "position": [
+            -0.06,
+            1.07,
+            -0.4
+          ],
+          "radius": 0.052,
+          "maxBusScale": 0.55
+        },
+        {
+          "id": "enter_pelvis",
+          "to": "reproductive_tract",
+          "position": [
+            0.0,
+            1.07,
+            -0.28
+          ],
+          "radius": 0.052,
+          "maxBusScale": 0.55
         }
       ]
     }
@@ -252,6 +385,28 @@
           ],
           "radius": 0.048,
           "maxBusScale": 0.52
+        },
+        {
+          "id": "enter_urinary",
+          "to": "urinary",
+          "position": [
+            0.0,
+            0.62,
+            0.22
+          ],
+          "radius": 0.055,
+          "maxBusScale": 0.55
+        },
+        {
+          "id": "enter_pelvis",
+          "to": "reproductive_tract",
+          "position": [
+            0.0,
+            0.49,
+            0.22
+          ],
+          "radius": 0.055,
+          "maxBusScale": 0.55
         }
       ],
       "minimapRegion": "head"
@@ -617,6 +772,17 @@
             -2.0
           ],
           "radius": 0.42
+        },
+        {
+          "id": "nasal_to_brain",
+          "to": "brain",
+          "position": [
+            0.38,
+            0.35,
+            -0.2
+          ],
+          "radius": 0.35,
+          "maxBusScale": 0.25
         }
       ],
       "minimapRegion": "head"
@@ -626,16 +792,17 @@
       "title": "Trachea & Bronchi",
       "model": "models/linda/zones/trachea.glb",
       "system": "respiratory",
+      "unitScale": 0.016,
       "spawn": {
         "position": [
-          0,
-          2.2,
-          0
+          0.0,
+          2.1,
+          1.35
         ],
         "lookAt": [
-          0,
-          -1.0,
-          0
+          0.0,
+          -1.2,
+          -0.1
         ]
       },
       "entrances": [
@@ -643,22 +810,22 @@
           "id": "trachea_to_pharynx",
           "to": "pharynx",
           "position": [
-            0,
-            2.8,
-            0
+            0.0,
+            2.85,
+            0.1
           ],
-          "radius": 0.35
+          "radius": 0.38
         },
         {
           "id": "trachea_to_lungs",
           "to": "lungs",
           "position": [
-            0,
-            -2.5,
-            0
+            0.0,
+            -2.55,
+            0.0
           ],
-          "radius": 0.4,
-          "maxBusScale": 0.2
+          "radius": 0.42,
+          "maxBusScale": 0.22
         }
       ],
       "minimapRegion": "thorax"
@@ -668,16 +835,17 @@
       "title": "Lungs & Alveoli",
       "model": "models/linda/zones/lungs.glb",
       "system": "respiratory",
+      "unitScale": 0.02,
       "spawn": {
         "position": [
-          0,
-          1.1,
-          0.8
+          0.0,
+          1.0,
+          3.6
         ],
         "lookAt": [
-          0,
-          0,
-          -0.4
+          0.0,
+          0.1,
+          0.2
         ]
       },
       "entrances": [
@@ -685,11 +853,32 @@
           "id": "lungs_to_trachea",
           "to": "trachea",
           "position": [
-            0,
-            1.8,
-            0
+            0.0,
+            4.4,
+            0.4
           ],
-          "radius": 0.4
+          "radius": 0.45
+        },
+        {
+          "id": "lungs_to_heart",
+          "to": "heart",
+          "position": [
+            -0.6,
+            -0.6,
+            2.8
+          ],
+          "radius": 0.42,
+          "maxBusScale": 0.2
+        },
+        {
+          "id": "lungs_to_exterior",
+          "to": "exterior",
+          "position": [
+            0.0,
+            2.6,
+            4.4
+          ],
+          "radius": 0.45
         }
       ],
       "minimapRegion": "thorax"
@@ -699,18 +888,41 @@
       "title": "Heart",
       "model": "models/linda/zones/heart.glb",
       "system": "circulatory",
+      "unitScale": 0.015,
       "spawn": {
         "position": [
-          0,
+          0.0,
           0.8,
-          0.8
+          3.8
         ],
         "lookAt": [
-          0,
-          0,
-          0
+          0.0,
+          0.0,
+          0.0
         ]
       },
+      "entrances": [
+        {
+          "id": "heart_to_lungs",
+          "to": "lungs",
+          "position": [
+            0.0,
+            1.8,
+            4.6
+          ],
+          "radius": 0.45
+        },
+        {
+          "id": "heart_to_exterior",
+          "to": "exterior",
+          "position": [
+            0.0,
+            3.6,
+            3.2
+          ],
+          "radius": 0.45
+        }
+      ],
       "minimapRegion": "thorax"
     },
     {
@@ -718,19 +930,74 @@
       "title": "Brain & Cranial Cavity",
       "model": "models/linda/zones/brain.glb",
       "system": "nervous",
+      "unitScale": 0.015,
       "spawn": {
         "position": [
-          0,
-          0.3,
-          1.4
+          0.0,
+          0.6,
+          -4.2
         ],
         "lookAt": [
-          0,
-          0,
-          0
+          0.0,
+          0.4,
+          0.0
         ]
       },
+      "entrances": [
+        {
+          "id": "brain_to_nasal",
+          "to": "nasal_cavity",
+          "position": [
+            0.0,
+            -0.5,
+            -4.9
+          ],
+          "radius": 0.45
+        },
+        {
+          "id": "brain_to_exterior",
+          "to": "exterior",
+          "position": [
+            0.0,
+            3.2,
+            -3.8
+          ],
+          "radius": 0.45
+        }
+      ],
       "minimapRegion": "head"
+    },
+    {
+      "id": "urinary",
+      "title": "Kidneys, Bladder & Spleen",
+      "model": "models/linda/zones/urinary.glb",
+      "system": "urinary",
+      "unitScale": 0.018,
+      "spawn": {
+        "position": [
+          0.0,
+          2.2,
+          3.8
+        ],
+        "lookAt": [
+          0.0,
+          0.4,
+          0.0
+        ]
+      },
+      "entrances": [
+        {
+          "id": "urinary_to_exterior",
+          "to": "exterior",
+          "position": [
+            0.0,
+            2.8,
+            4.8
+          ],
+          "radius": 0.5
+        }
+      ],
+      "minimapRegion": "abdomen"
     },
     {
       "id": "reproductive_tract",
@@ -750,7 +1017,18 @@
           -1.5
         ]
       },
-      "entrances": [],
+      "entrances": [
+        {
+          "id": "reproductive_to_exterior",
+          "to": "exterior",
+          "position": [
+            7.8,
+            -0.5,
+            -0.9
+          ],
+          "radius": 0.45
+        }
+      ],
       "minimapRegion": "pelvis"
     }
   ],

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { assetUrl, loadClassmateList } from '../../data/loader';
-import type { ClassmateListEntry } from '../../data/types';
-import { useProgress, useSession } from '../../state';
+import { assetUrl, loadClassmate, loadClassmateList } from '../../data/loader';
+import type { BodySystem, ClassmateListEntry } from '../../data/types';
+import { useProgress, useSession, useSettings } from '../../state';
 import { Button, Card, LoadingSplash, Panel, ScreenShell } from '../kit';
 
 const FALLBACK_LIST: ClassmateListEntry[] = [
@@ -13,6 +13,8 @@ export function LevelSelectScreen() {
   const goTo = useSession((s) => s.goTo);
   const completion = useProgress((p) => p.completion);
   const scanned = useProgress((p) => p.scanned);
+  const registerParts = useProgress((p) => p.registerParts);
+  const debugUnlockAll = useSettings((s) => s.debugUnlockAll);
 
   const [classmates, setClassmates] = useState<ClassmateListEntry[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -21,7 +23,21 @@ export function LevelSelectScreen() {
     let active = true;
     loadClassmateList()
       .then((data) => {
-        if (active) setClassmates(data.classmates);
+        if (!active) return;
+        setClassmates(data.classmates);
+        const currentIndex = useProgress.getState().partIndex;
+        for (const entry of data.classmates) {
+          if (!entry.locked && !currentIndex[entry.id]) {
+            loadClassmate(entry.id)
+              .then((loaded) => {
+                if (!active) return;
+                const parts: Record<string, BodySystem> = {};
+                for (const [id, item] of Object.entries(loaded.anatomy)) parts[id] = item.system;
+                registerParts(entry.id, parts);
+              })
+              .catch(() => {});
+          }
+        }
       })
       .catch((err) => {
         if (active) {
@@ -32,7 +48,7 @@ export function LevelSelectScreen() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [registerParts]);
 
   return (
     <ScreenShell title="Select Classmate" subtitle="Choose a volunteer for your anatomical field tour">
@@ -51,18 +67,41 @@ export function LevelSelectScreen() {
             const count = (scanned[c.id] ?? []).length;
 
             if (c.locked) {
+              const req = c.unlockAfter;
+              const reqPct = req ? Math.round(completion(req.classmateId) * 100) : 0;
+              const unlockedSlot = req ? reqPct >= req.percent || debugUnlockAll : false;
               return (
                 <Panel key={c.id} className="wp-card--locked">
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 10, opacity: 0.72 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 10, opacity: unlockedSlot ? 0.95 : 0.78 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                       <strong style={{ fontFamily: 'var(--wp-font-display)', fontSize: '1.1em' }}>
                         {c.displayName}
                       </strong>
-                      <span className="wp-pill">Locked</span>
+                      <span className={`wp-pill ${unlockedSlot ? 'wp-pill--linda' : ''}`}>
+                        {unlockedSlot ? 'Unlocked ✓' : req ? `🔒 ${reqPct}% / ${req.percent}%` : 'Locked'}
+                      </span>
                     </div>
                     <p style={{ margin: 0, fontSize: '0.9em', color: 'var(--wp-hud-muted)' }}>{c.species}</p>
+                    {req && (
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+                        <div style={{ height: 6, borderRadius: 999, background: 'rgba(255,255,255,0.12)', overflow: 'hidden' }}>
+                          <div
+                            style={{
+                              width: `${Math.min(100, (reqPct / req.percent) * 100)}%`,
+                              height: '100%',
+                              background: unlockedSlot ? '#2fb380' : 'var(--wp-accent-primary)',
+                            }}
+                          />
+                        </div>
+                        <span style={{ fontSize: '0.8em', color: 'var(--wp-hud-muted)' }}>
+                          {unlockedSlot
+                            ? '50% discovery milestone reached — classmate slot unlocked!'
+                            : `Scan ${req.percent}% of ${req.classmateId}'s anatomy (${reqPct}% / ${req.percent}%)`}
+                        </span>
+                      </div>
+                    )}
                     <Button variant="ghost" disabled fullWidth>
-                      Coming Soon
+                      {unlockedSlot ? 'Unlocked (3D Model Pending Roster Pick)' : 'Locked'}
                     </Button>
                   </div>
                 </Panel>

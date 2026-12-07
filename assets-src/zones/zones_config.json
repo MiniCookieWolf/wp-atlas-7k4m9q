@@ -347,5 +347,192 @@
    }
   },
   "tris": 25786
+ },
+ "trachea": {
+  "spawn": {
+   "position": [
+    0.0,
+    2.1,
+    1.35
+   ],
+   "lookAt": [
+    0.0,
+    -1.2,
+    -0.1
+   ]
+  },
+  "entrances": [
+   {
+    "id": "trachea_to_pharynx",
+    "to": "pharynx",
+    "position": [
+     0.0,
+     2.85,
+     0.1
+    ],
+    "radius": 0.38
+   },
+   {
+    "id": "trachea_to_lungs",
+    "to": "lungs",
+    "position": [
+     0.0,
+     -2.55,
+     0.0
+    ],
+    "radius": 0.42,
+    "maxBusScale": 0.22
+   }
+  ],
+  "unitScale": 0.016
+ },
+ "lungs": {
+  "spawn": {
+   "position": [
+    0.0,
+    1.0,
+    3.6
+   ],
+   "lookAt": [
+    0.0,
+    0.1,
+    0.2
+   ]
+  },
+  "entrances": [
+   {
+    "id": "lungs_to_trachea",
+    "to": "trachea",
+    "position": [
+     0.0,
+     4.4,
+     0.4
+    ],
+    "radius": 0.45
+   },
+   {
+    "id": "lungs_to_heart",
+    "to": "heart",
+    "position": [
+     -0.6,
+     -0.6,
+     2.8
+    ],
+    "radius": 0.42,
+    "maxBusScale": 0.2
+   },
+   {
+    "id": "lungs_to_exterior",
+    "to": "exterior",
+    "position": [
+     0.0,
+     2.6,
+     4.4
+    ],
+    "radius": 0.45
+   }
+  ],
+  "unitScale": 0.02
+ },
+ "heart": {
+  "spawn": {
+   "position": [
+    0.0,
+    0.8,
+    3.8
+   ],
+   "lookAt": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "entrances": [
+   {
+    "id": "heart_to_lungs",
+    "to": "lungs",
+    "position": [
+     0.0,
+     1.8,
+     4.6
+    ],
+    "radius": 0.45
+   },
+   {
+    "id": "heart_to_exterior",
+    "to": "exterior",
+    "position": [
+     0.0,
+     3.6,
+     3.2
+    ],
+    "radius": 0.45
+   }
+  ],
+  "unitScale": 0.015
+ },
+ "brain": {
+  "spawn": {
+   "position": [
+    0.0,
+    0.6,
+    -4.2
+   ],
+   "lookAt": [
+    0.0,
+    0.4,
+    0.0
+   ]
+  },
+  "entrances": [
+   {
+    "id": "brain_to_nasal",
+    "to": "nasal_cavity",
+    "position": [
+     0.0,
+     -0.5,
+     -4.9
+    ],
+    "radius": 0.45
+   },
+   {
+    "id": "brain_to_exterior",
+    "to": "exterior",
+    "position": [
+     0.0,
+     3.2,
+     -3.8
+    ],
+    "radius": 0.45
+   }
+  ],
+  "unitScale": 0.015
+ },
+ "urinary": {
+  "spawn": {
+   "position": [
+    0.0,
+    2.2,
+    3.8
+   ],
+   "lookAt": [
+    0.0,
+    0.4,
+    0.0
+   ]
+  },
+  "entrances": [
+   {
+    "id": "urinary_to_exterior",
+    "to": "exterior",
+    "position": [
+     0.0,
+     2.8,
+     4.8
+    ],
+    "radius": 0.5
+   }
+  ],
+  "unitScale": 0.018
  }
 }

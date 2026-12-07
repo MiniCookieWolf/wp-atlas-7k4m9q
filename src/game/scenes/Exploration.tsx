@@ -153,7 +153,7 @@ function World({
     env,
     autopilotDrive,
   );
-  useTeleport({ config, anatomy, anchors, collision, spawn, place });
+  useTeleport({ classmateId, config, anatomy, anchors, collision, colliders, spawn, place });
   useAutopilot({
     config,
     anatomy,
@@ -174,6 +174,7 @@ function World({
     breathsPerMinute: scenario.breathsPerMinute,
   });
   useZoneTransitions({
+    classmateId,
     config,
     scenarioId: scenario.id,
     library,
