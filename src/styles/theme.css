@@ -936,7 +936,7 @@
     min-width: 0;
   }
   .wp-hud-zone-pill {
-    max-width: 108px;
+    max-width: 78px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1403,6 +1403,45 @@
   }
 }
 
+@keyframes wp-hide-ui-fade {
+  0% {
+    opacity: 0.92;
+  }
+  35% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0.05;
+  }
+}
+
+.wp-hide-ui-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 10px;
+}
+
+.wp-hide-ui-btn--ghost {
+  animation: wp-hide-ui-fade 3.6s ease-out forwards;
+  transition: opacity 0.2s ease;
+}
+
+.wp-hide-ui-btn--ghost:hover,
+.wp-hide-ui-btn--ghost:focus-visible {
+  opacity: 0.65 !important;
+}
+
+.wp-hud-clean-hide {
+  transition: opacity 0.22s ease;
+}
+
+.wp-hud--clean .wp-hud-clean-hide,
+.wp-hud--clean .wp-hud-clean-hide * {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wp-modal-backdrop,
   .wp-modal,
@@ -1413,8 +1452,12 @@
   .wp-hero-bus__img,
   .wp-dialogue-chat,
   .wp-dialogue-peek,
+  .wp-hide-ui-btn--ghost,
   .wp-autopilot-bar {
     animation: none !important;
+  }
+  .wp-hide-ui-btn--ghost {
+    opacity: 0.14;
   }
   .wp-btn,
   .wp-toggle__track,

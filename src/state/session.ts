@@ -86,6 +86,7 @@ export interface SessionState {
   portalHint: string | null;
   autoLevel: boolean;
   holdingLevel: boolean;
+  uiHidden: boolean;
   activeSystem: string | null;
   lastScan: ScanResult | null;
   dialogueLog: DialogueMessage[];
@@ -111,6 +112,8 @@ export interface SessionState {
   toggleAutoLevel(): void;
   setHoldingLevel(holding: boolean): void;
   setPortalHint(hint: string | null): void;
+  setUiHidden(hidden: boolean): void;
+  toggleUiHidden(): void;
   setActiveSystem(system: string | null): void;
   setPaused(paused: boolean): void;
 
@@ -178,6 +181,7 @@ export const useSession = create<SessionState>()((set, get) => ({
   portalHint: null,
   autoLevel: false,
   holdingLevel: false,
+  uiHidden: false,
   activeSystem: null,
   lastScan: null,
   dialogueLog: [],
@@ -210,9 +214,10 @@ export const useSession = create<SessionState>()((set, get) => ({
           autopilot: null,
           portalHint: null,
           holdingLevel: false,
+          uiHidden: false,
         };
       }
-      return { screen, input: neutralInput, autopilotTarget: null, autopilot: null, portalHint: null, holdingLevel: false };
+      return { screen, input: neutralInput, autopilotTarget: null, autopilot: null, portalHint: null, holdingLevel: false, uiHidden: false };
     }),
   setPlayerName: (name) => {
     const playerName = name.trim().slice(0, 24);
@@ -265,6 +270,8 @@ export const useSession = create<SessionState>()((set, get) => ({
   toggleAutoLevel: () => set((s) => ({ autoLevel: !s.autoLevel })),
   setHoldingLevel: (holdingLevel) => set({ holdingLevel }),
   setPortalHint: (portalHint) => set({ portalHint }),
+  setUiHidden: (uiHidden) => set({ uiHidden }),
+  toggleUiHidden: () => set((s) => ({ uiHidden: !s.uiHidden })),
   setActiveSystem: (activeSystem) => set({ activeSystem }),
   setPaused: (paused) => set({ paused, input: neutralInput }),
 

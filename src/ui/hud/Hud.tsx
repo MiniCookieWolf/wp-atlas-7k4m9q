@@ -3,7 +3,7 @@ import { loadClassmate } from '../../data/loader';
 import type { DialogueFile, ScenarioId } from '../../data/types';
 import { eventLines, LinePicker } from '../../game/systems/dialogue';
 import { useSession, useSettings, type TeleportResult } from '../../state';
-import { Button, Modal, useColorBlindSafe } from '../kit';
+import { Button, Modal, Toggle, useColorBlindSafe } from '../kit';
 import { DialogueChat } from './DialogueChat';
 import { buildDialogueMessage } from './dialogueFeed';
 import { FieldJournal } from './FieldJournal';
@@ -41,6 +41,7 @@ export function Hud() {
   const portalHint = useSession((s) => s.portalHint);
   const autoLevel = useSession((s) => s.autoLevel);
   const holdingLevel = useSession((s) => s.holdingLevel);
+  const uiHidden = useSession((s) => s.uiHidden);
 
   const setCameraMode = useSession((s) => s.setCameraMode);
   const setSpeed = useSession((s) => s.setSpeed);
@@ -52,21 +53,28 @@ export function Hud() {
   const resetFreeLook = useSession((s) => s.resetFreeLook);
   const toggleAutoLevel = useSession((s) => s.toggleAutoLevel);
   const setHoldingLevel = useSession((s) => s.setHoldingLevel);
+  const setUiHidden = useSession((s) => s.setUiHidden);
+  const toggleUiHidden = useSession((s) => s.toggleUiHidden);
   const pushDialogue = useSession((s) => s.pushDialogue);
   const goTo = useSession((s) => s.goTo);
 
   const textScale = useSettings((s) => s.textScale);
+  const hideBusInCleanView = useSettings((s) => s.hideBusInCleanView);
+  const setSettings = useSettings((s) => s.set);
   const [cbSafe] = useColorBlindSafe();
 
   const [showJournal, setShowJournal] = useState(false);
   const [showTeleport, setShowTeleport] = useState(false);
   const [showXray, setShowXray] = useState(false);
+  const [showCleanViewSettings, setShowCleanViewSettings] = useState(false);
   const [teleportNotice, setTeleportNotice] = useState<string | null>(null);
   const [dialogue, setDialogue] = useState<DialogueFile | null>(null);
   const [classmateName, setClassmateName] = useState('Linda');
   const prevZoneRef = useRef(zoneId);
   const pickerRef = useRef(new LinePicker());
   const lvlPressRef = useRef(0);
+  const hideHoldTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hideLongPressRef = useRef(false);
 
   const sizeRange = getZoneScaleRange(zoneId);
   const clampedBusScale = Math.min(sizeRange.max, Math.max(sizeRange.min, busScale));
@@ -93,22 +101,43 @@ export function Hud() {
     return () => {
       setInput({ altitude: 0, boost: false });
       setHoldingLevel(false);
+      if (hideHoldTimerRef.current) clearTimeout(hideHoldTimerRef.current);
     };
   }, [setInput, setHoldingLevel]);
 
   useEffect(() => {
-    if (!showJournal && !showTeleport && !showXray) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      setShowJournal(false);
-      setShowTeleport(false);
-      setShowXray(false);
+      const target = e.target as HTMLElement | null;
+      const editing =
+        target !== null &&
+        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT');
+
+      if (e.key === 'Escape') {
+        if (showJournal || showTeleport || showXray || showCleanViewSettings) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          setShowJournal(false);
+          setShowTeleport(false);
+          setShowXray(false);
+          setShowCleanViewSettings(false);
+          return;
+        }
+        if (uiHidden) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          setUiHidden(false);
+        }
+        return;
+      }
+
+      if (!editing && !e.metaKey && !e.ctrlKey && !e.altKey && e.code === 'KeyH') {
+        e.preventDefault();
+        toggleUiHidden();
+      }
     };
     window.addEventListener('keydown', onKeyDown, true);
     return () => window.removeEventListener('keydown', onKeyDown, true);
-  }, [showJournal, showTeleport, showXray]);
+  }, [showJournal, showTeleport, showXray, showCleanViewSettings, uiHidden, setUiHidden, toggleUiHidden]);
 
   useEffect(() => {
     let active = true;
@@ -244,23 +273,65 @@ export function Hud() {
     };
   }, [classmateName, pushDialogue]);
 
+  const cancelHideHold = () => {
+    if (hideHoldTimerRef.current) {
+      clearTimeout(hideHoldTimerRef.current);
+      hideHoldTimerRef.current = null;
+    }
+  };
+
   return (
     <div
-      className="wp-hud"
+      className={`wp-hud${uiHidden ? ' wp-hud--clean' : ''}`}
       data-cb={cbSafe ? 'true' : undefined}
       style={{ ['--wp-text-scale' as string]: String(textScale) }}
     >
       {/* Non-interactive center reticle */}
-      <div className="wp-hud-crosshair" aria-hidden="true" />
+      <div className="wp-hud-crosshair wp-hud-clean-hide" aria-hidden="true" />
 
       {/* Top Bar */}
       <div className="wp-hud-top">
         <div className="wp-hud-top-left wp-hud-interactive">
-          <Button variant="secondary" ariaLabel="Pause menu" onClick={() => setPaused(true)}>
-            ☰
-          </Button>
+          <span className="wp-hud-clean-hide">
+            <Button variant="secondary" ariaLabel="Pause menu" onClick={() => setPaused(true)}>
+              ☰
+            </Button>
+          </span>
+          <button
+            type="button"
+            className={`wp-btn wp-btn--secondary wp-hide-ui-btn${uiHidden ? ' wp-hide-ui-btn--ghost' : ''}`}
+            aria-label={uiHidden ? 'Show UI (hold for options)' : 'Hide UI (hold for options)'}
+            aria-pressed={uiHidden}
+            title="Tap to hide/show UI · Hold for Clean View options (H)"
+            onPointerDown={() => {
+              hideLongPressRef.current = false;
+              cancelHideHold();
+              hideHoldTimerRef.current = setTimeout(() => {
+                hideLongPressRef.current = true;
+                setShowCleanViewSettings(true);
+              }, 420);
+            }}
+            onPointerUp={cancelHideHold}
+            onPointerCancel={cancelHideHold}
+            onPointerLeave={cancelHideHold}
+            onContextMenu={(e) => {
+              e.preventDefault();
+              cancelHideHold();
+              setShowCleanViewSettings(true);
+            }}
+            onClick={() => {
+              cancelHideHold();
+              if (hideLongPressRef.current) {
+                hideLongPressRef.current = false;
+                return;
+              }
+              toggleUiHidden();
+            }}
+          >
+            {uiHidden ? 'UI' : 'Hide'}
+          </button>
           <span
-            className="wp-pill wp-hud-zone-pill"
+            className="wp-pill wp-hud-zone-pill wp-hud-clean-hide"
             style={{
               background: 'var(--wp-hud-surface)',
               borderColor: 'var(--wp-hud-border)',
@@ -272,7 +343,7 @@ export function Hud() {
           </span>
         </div>
 
-        <div className="wp-hud-top-actions wp-hud-interactive">
+        <div className="wp-hud-top-actions wp-hud-interactive wp-hud-clean-hide">
           <Button variant="secondary" ariaLabel="Open X-Ray overlay" onClick={() => setShowXray(true)}>
             X-Ray
           </Button>
@@ -293,12 +364,12 @@ export function Hud() {
       </div>
 
       {/* Top-right compact 2D body minimap */}
-      <div className="wp-hud-minimap-wrap">
+      <div className="wp-hud-minimap-wrap wp-hud-clean-hide">
         <Minimap onExpand={() => setShowTeleport(true)} />
       </div>
 
       {/* Left Compact Sliders (Size + Speed) */}
-      <div className="wp-hud-left-rail wp-hud-interactive">
+      <div className="wp-hud-left-rail wp-hud-interactive wp-hud-clean-hide">
         <label className="wp-hud-slider-card">
           <span className="wp-hud-slider-head">
             <span>Size</span>
@@ -340,10 +411,12 @@ export function Hud() {
       </div>
 
       {/* Bottom-left Virtual Joystick */}
-      <VirtualJoystick />
+      <div className="wp-hud-clean-hide">
+        <VirtualJoystick />
+      </div>
 
       {/* Bottom-right compact flight action cluster (keeps center canvas clear for look-drag) */}
-      <div className="wp-hud-right-controls">
+      <div className="wp-hud-right-controls wp-hud-clean-hide">
         <div className="wp-hud-attitude-pill wp-tabular" aria-label="Omnibus pitch and yaw attitude">
           <span>P {busAttitude.pitchDeg >= 0 ? `+${busAttitude.pitchDeg}` : busAttitude.pitchDeg}°</span>
           <span>·</span>
@@ -422,10 +495,12 @@ export function Hud() {
       </div>
 
       {/* Active X-Ray Legend Pill */}
-      <SystemLegendBadge />
+      <div className="wp-hud-clean-hide">
+        <SystemLegendBadge />
+      </div>
 
       {/* Active Autopilot Bar + Unlocked Free-Look Controls */}
-      {autopilot?.phase === 'flying' && !showJournal && !showTeleport && !showXray && (
+      {!uiHidden && autopilot?.phase === 'flying' && !showJournal && !showTeleport && !showXray && (
         <div className="wp-autopilot-bar wp-hud-interactive" role="status" aria-live="polite">
           <span className="wp-pill">Autopilot</span>
           <div style={{ flex: 1, minWidth: 0 }}>
@@ -446,17 +521,48 @@ export function Hud() {
       )}
 
       {/* Side-Chat Comms Feed with Speaker Portraits & Expressions */}
-      <DialogueChat hidden={showJournal || showTeleport || showXray || paused} />
+      <DialogueChat hidden={uiHidden || showJournal || showTeleport || showXray || paused || showCleanViewSettings} />
 
       {/* Teleport Outcome / Portal Size Hint Toast */}
-      {(teleportNotice ?? portalHint) && (
+      {!uiHidden && (teleportNotice ?? portalHint) && (
         <div className="wp-teleport-toast" role="status" aria-live="polite">
           {teleportNotice ?? portalHint}
         </div>
       )}
 
       {/* G2.1 Full Scan Card + Miss Feedback */}
-      <ScanCard />
+      {!uiHidden && <ScanCard />}
+
+      {/* Clean View Settings Modal (Hold Hide UI button) */}
+      <Modal
+        open={showCleanViewSettings}
+        title="Clean View Options"
+        onClose={() => setShowCleanViewSettings(false)}
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <Toggle
+            label="Hide Omnibus in Hide UI mode"
+            hint="Also hide the Omnibus exterior and cockpit while UI is hidden for a clear unobstructed picture."
+            checked={hideBusInCleanView}
+            onChange={(v) => setSettings({ hideBusInCleanView: v })}
+          />
+          <div style={{ display: 'flex', gap: 10 }}>
+            <Button
+              variant="onCard"
+              fullWidth
+              onClick={() => {
+                toggleUiHidden();
+                setShowCleanViewSettings(false);
+              }}
+            >
+              {uiHidden ? 'Show UI' : 'Hide UI Now'}
+            </Button>
+            <Button variant="primary" fullWidth onClick={() => setShowCleanViewSettings(false)}>
+              Done
+            </Button>
+          </div>
+        </div>
+      </Modal>
 
       {/* G3.4 X-Ray System Overlay Modal */}
       <SystemOverlayPanel open={showXray} onClose={() => setShowXray(false)} />

@@ -14,6 +14,7 @@ export interface SettingsValues {
   defaultCamera: CameraMode;
   subtitles: boolean;
   textScale: number; // 1 = 100%
+  hideBusInCleanView: boolean;
 }
 
 export interface SettingsState extends SettingsValues {
@@ -29,6 +30,7 @@ export const defaultSettings: SettingsValues = {
   defaultCamera: 'third',
   subtitles: true,
   textScale: 1,
+  hideBusInCleanView: false,
 };
 
 export const useSettings = create<SettingsState>()(

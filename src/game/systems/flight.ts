@@ -255,8 +255,9 @@ export function useFlight(
       s.mode = session.cameraMode;
       s.snapCamera = true;
     }
-    if (rig.exterior.current) rig.exterior.current.visible = !first;
-    if (rig.cockpit.current) rig.cockpit.current.visible = first;
+    const hideBus = session.uiHidden && settings.hideBusInCleanView;
+    if (rig.exterior.current) rig.exterior.current.visible = !first && !hideBus;
+    if (rig.cockpit.current) rig.cockpit.current.visible = first && !hideBus;
     camera.near = Math.max(1e-4, (first ? 0.04 : 0.1) * len);
     camera.far = Math.max(35, 300 * len);
     camera.fov = (first ? FIRST.fov : THIRD.fov) + 28 * (e?.fovKick ?? 0);

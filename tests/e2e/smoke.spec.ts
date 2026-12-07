@@ -41,10 +41,19 @@ test.describe('Wanderpaw Omnibus phone smoke & PWA offline check', () => {
       expect(xrayBox.y + xrayBox.height).toBeLessThanOrEqual(sizeBox.y);
     }
 
-    // Brief flight + exterior scan
+    // Brief flight + Hide UI toggle/restore + exterior scan
     await page.keyboard.down('KeyW');
     await page.waitForTimeout(300);
     await page.keyboard.up('KeyW');
+
+    const hideBtn = page.getByRole('button', { name: /Hide UI/ });
+    await expect(hideBtn).toBeVisible();
+    await hideBtn.click();
+    await expect(page.getByRole('button', { name: /Show UI/ })).toBeVisible();
+    await expect(scanBtn).toBeHidden();
+    await page.getByRole('button', { name: /Show UI/ }).click();
+    await expect(scanBtn).toBeVisible();
+
     await scanBtn.click();
 
     // Open Teleport Map → verify H9 reproductive_tract is listed → teleport to Esophagus

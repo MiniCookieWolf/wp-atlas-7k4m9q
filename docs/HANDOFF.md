@@ -2,6 +2,21 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-07 21:44 · gemini (Project Leader) · Hide UI Button (Slow Fade + Hold for Omnibus Visibility Settings)
+- Status: done (all checks pass, committed & pushed to `origin/main`).
+- Changed:
+  - `src/state/session.ts`: added `uiHidden`, `setUiHidden`, `toggleUiHidden`, and reset to `false` on screen transitions (`goTo`).
+  - `src/state/settings.ts`: added persisted `hideBusInCleanView` option (`false` by default).
+  - `src/game/systems/flight.ts`: hides both `rig.exterior` and `rig.cockpit` while `uiHidden && hideBusInCleanView` is active so users get a completely clear view/picture.
+  - `src/ui/hud/Hud.tsx` & `src/styles/theme.css`: added `Hide` / `UI` toggle button next to `☰` (and `KeyH` / `Escape` shortcuts); hides all HUD controls/panels/crosshair/comms while `uiHidden` is active, slowly fades the toggle button down to `opacity: 0.05` over `3.6s` (stays clickable & restores partial opacity on hover/focus), and opens a **Clean View Options** modal on hold (`>= 420ms`) or right-click to toggle **Hide Omnibus in Hide UI mode**.
+  - `tests/state.test.ts` & `tests/e2e/smoke.spec.ts`: added unit tests for `uiHidden` / `hideBusInCleanView` and Playwright phone E2E coverage toggling Hide UI cleanly.
+- How to test:
+  - `npm.cmd run typecheck` & `npm.cmd run lint` → exit `0`
+  - `npm.cmd test` → 20 files, 90/90 passed
+  - `npm.cmd run build` → exit `0` (`59` precache entries, `5059.80 KiB`)
+  - `npm.cmd run e2e` → 2/2 Playwright tests passed (`22.1s`)
+- Notes / next: Regarding Tripo MCP OAuth — plugin and `https://msapi.tripo3d.ai/mcp` are configured; Antigravity's own Customizations/MCP UI handles the OAuth PKCE browser sign-in flow when clicked by the user.
+
 ## 2026-12-07 21:38 · gemini (Project Leader) · Chrome Mobile Installable PWA (PNG Icons, Manifest & Install App Button)
 - Status: done (all checks pass, committed & pushed to `origin/main` for GitHub Pages auto-deploy).
 - Changed:

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { useProgress, useSession } from '../src/state';
+import { useProgress, useSession, useSettings } from '../src/state';
 import { MIN_WORLD_SCALE, worldScale } from '../src/game/systems/busScale';
 
 describe('progress store', () => {
@@ -36,9 +36,25 @@ describe('session store', () => {
   it('resets exploration state when entering exploration', () => {
     const s = useSession.getState();
     s.setBusScale(0.2);
+    s.setUiHidden(true);
     s.goTo('exploration');
     expect(useSession.getState().busScale).toBe(1);
     expect(useSession.getState().zoneId).toBe('exterior');
+    expect(useSession.getState().uiHidden).toBe(false);
+  });
+
+  it('toggles Hide UI and Clean View Omnibus visibility setting', () => {
+    const s = useSession.getState();
+    expect(s.uiHidden).toBe(false);
+    s.toggleUiHidden();
+    expect(useSession.getState().uiHidden).toBe(true);
+    s.toggleUiHidden();
+    expect(useSession.getState().uiHidden).toBe(false);
+
+    expect(useSettings.getState().hideBusInCleanView).toBe(false);
+    useSettings.getState().set({ hideBusInCleanView: true });
+    expect(useSettings.getState().hideBusInCleanView).toBe(true);
+    useSettings.getState().set({ hideBusInCleanView: false });
   });
 });
 
