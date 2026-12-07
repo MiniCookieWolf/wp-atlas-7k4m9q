@@ -2,6 +2,20 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-07 21:38 · gemini (Project Leader) · Chrome Mobile Installable PWA (PNG Icons, Manifest & Install App Button)
+- Status: done (all checks pass, committed & pushed to `origin/main` for GitHub Pages auto-deploy).
+- Changed:
+  - `public/icons/{icon-192.png,icon-512.png,icon-512-maskable.png,apple-touch-icon.png}` (new): rasterized crisp PNG WebAPK/iOS icons from `public/icon.svg` (transparent `192x192` / `512x512`, 78%-safe-zone `#141C2C` `512x512` maskable, `180x180` apple-touch-icon).
+  - `vite.config.ts` & `index.html`: added explicit `id`, `start_url`, `scope`, `display: 'standalone'`, `display_override: ['fullscreen', 'standalone']`, `categories`, all PNG/SVG icons, and iOS meta tags.
+  - `src/ui/kit/usePwaInstall.ts` (new), `src/ui/kit/index.ts`, `src/ui/menus/MainMenu.tsx`: added global `beforeinstallprompt` listener and an `"Install App (PWA)"` button on `MainMenu` when eligible.
+  - `tests/e2e/smoke.spec.ts`: asserted `manifest.icons` includes both `192x192` and `512x512` `image/png` icons and verified HTTP 200 responses on every manifest icon.
+- How to test:
+  - `npm.cmd run typecheck` & `npm.cmd run lint` → exit `0`
+  - `npm.cmd test` → 20 files, 89/89 passed
+  - `npm.cmd run build` → exit `0` (`59` precache entries, `5057.08 KiB`)
+  - `npm.cmd run e2e` → 2/2 Playwright tests passed (`23.9s`)
+- Notes / next: Open the HTTPS GitHub Pages URL (`https://minicookiewolf.github.io/wp-atlas-7k4m9q/`) on Chrome Mobile to tap `Install App (PWA)` or Chrome `⋮ → Add to Home screen → Install`.
+
 ## 2026-12-07 20:13 · gemini (Project Leader) · Content Rule Update + Clinical Exam Table (`clinic`) Scenario + Tripo Studio MCP Install
 - Status: done (all 6 checks pass: `validate-content`, `typecheck`, `lint`, 89/89 unit tests, `build`, and 2/2 Playwright E2E tests; fresh Vite daemon running on `:5173`).
 - Changed:

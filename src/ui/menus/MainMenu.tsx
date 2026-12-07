@@ -1,11 +1,12 @@
 import { assetUrl } from '../../data/loader';
 import { useProgress, useSession } from '../../state';
-import { Button, Card, Panel, ScreenShell } from '../kit';
+import { Button, Card, Panel, ScreenShell, usePwaInstall } from '../kit';
 
 export function MainMenu() {
   const goTo = useSession((s) => s.goTo);
   const playerName = useSession((s) => s.playerName);
   const introSeen = useProgress((p) => p.introSeen);
+  const { canInstall, promptInstall } = usePwaInstall();
 
   return (
     <ScreenShell showBack={false} center>
@@ -59,6 +60,12 @@ export function MainMenu() {
             <Button variant="primary" size="lg" fullWidth onClick={() => goTo('levelSelect')}>
               {introSeen ? 'Board Omnibus' : 'Play'}
             </Button>
+
+            {canInstall && (
+              <Button variant="secondary" fullWidth onClick={() => void promptInstall()}>
+                Install App (PWA)
+              </Button>
+            )}
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
               <Button variant="secondary" fullWidth onClick={() => goTo('settings')}>

@@ -16,3 +16,4 @@ export {
   useColorBlindSafe,
   type ButtonProps,
 } from './ui';
+export { usePwaInstall } from './usePwaInstall';

@@ -83,8 +83,17 @@ test.describe('Wanderpaw Omnibus phone smoke & PWA offline check', () => {
     await page.goto('/');
     const manifestRes = await page.request.get('/manifest.webmanifest');
     expect(manifestRes.ok()).toBe(true);
-    const manifest = (await manifestRes.json()) as { name?: string };
+    const manifest = (await manifestRes.json()) as {
+      name?: string;
+      icons?: Array<{ src: string; sizes?: string; type?: string; purpose?: string }>;
+    };
     expect(manifest.name).toBe('Wanderpaw Omnibus');
+    expect(manifest.icons?.some((i) => i.sizes === '192x192' && i.type === 'image/png')).toBe(true);
+    expect(manifest.icons?.some((i) => i.sizes === '512x512' && i.type === 'image/png')).toBe(true);
+    for (const icon of manifest.icons ?? []) {
+      const iconRes = await page.request.get(`/${icon.src.replace(/^\.\//, '')}`);
+      expect(iconRes.ok()).toBe(true);
+    }
 
     // Wait for VitePWA service worker activation & precache before toggling offline.
     const swReady = await page.evaluate(async () => {
