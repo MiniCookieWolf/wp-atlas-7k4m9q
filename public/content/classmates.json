@@ -9,8 +9,8 @@
     },
     {
       "id": "coming_soon_1",
-      "displayName": "Classmate #2",
-      "species": "Unlocks at 50% Linda Anatomy Discovery",
+      "displayName": "Vixen",
+      "species": "Street Fox · Unlocks at 50% Linda Discovery (Phase 3)",
       "locked": true,
       "unlockAfter": {
         "classmateId": "linda",

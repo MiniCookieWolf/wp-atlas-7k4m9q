@@ -40,6 +40,8 @@ const builtZones = new Set([
   'heart',
   'brain',
   'urinary',
+  'musculoskeletal',
+  'integumentary',
   'reproductive_tract',
 ]);
 
@@ -170,8 +172,8 @@ describe('Autopilot multi-zone BFS, scaling & steering', () => {
       }
     }
 
-    // Any anatomical part (including teleport=false items & newly built BodyParts3D organs) resolves cleanly as a route.
-    for (const partId of ['uvula', 'gingiva', 'sinoatrial_node', 'hippocampus', 'left_kidney']) {
+    // Any anatomical part across all 11 systems resolves cleanly as a route.
+    for (const partId of ['uvula', 'gingiva', 'sinoatrial_node', 'hippocampus', 'left_kidney', 'thyroid_gland', 'thymus', 'cranium', 'epidermis', 'endometrium']) {
       const planPart = resolveAutopilotPlan(partId, {
         config,
         anatomy,
@@ -202,9 +204,16 @@ describe('Autopilot multi-zone BFS, scaling & steering', () => {
   });
 
   it('provides centerline rails around nasal_septum / soft_palate, dynamic passage sizing, and whisker avoidance', () => {
-    const nasalWps = getZoneNavWaypoints('nasal_cavity', new THREE.Vector3(0, 0.05, 1.9), new THREE.Vector3(0, -0.1, -2.0));
-    expect(nasalWps.length).toBeGreaterThan(1);
-    expect(Math.abs(nasalWps[0]!.x)).toBeGreaterThan(0.25); // steers along clear right meatus away from septum!
+    const nasalRight = getZoneNavWaypoints('nasal_cavity', new THREE.Vector3(0.42, 0.05, 1.9), new THREE.Vector3(0, -0.1, -2.0));
+    expect(nasalRight.length).toBeGreaterThan(1);
+    expect(nasalRight[0]!.x).toBeGreaterThan(0.25); // steers along right meatus clear of septum
+
+    const nasalLeft = getZoneNavWaypoints('nasal_cavity', new THREE.Vector3(-0.42, 0.05, 1.9), new THREE.Vector3(0, -0.1, -2.0));
+    expect(nasalLeft.length).toBeGreaterThan(1);
+    expect(nasalLeft[0]!.x).toBeLessThan(-0.25); // steers along left meatus clear of septum
+
+    const nasalCross = getZoneNavWaypoints('nasal_cavity', new THREE.Vector3(-0.42, 0.05, 1.5), new THREE.Vector3(0.42, 0.05, 1.5));
+    expect(nasalCross.some((p) => p.z < -1.2)).toBe(true); // crosses around open posterior choana instead of clipping septum
 
     const pharWps = getZoneNavWaypoints('pharynx', new THREE.Vector3(0, 2.0, 0.5), new THREE.Vector3(0, -1.9, -0.45));
     expect(pharWps.length).toBeGreaterThan(1);

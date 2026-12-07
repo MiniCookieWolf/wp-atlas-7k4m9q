@@ -2320,7 +2320,7 @@
     "name": "Cranium (neurocranium and viscerocranium)",
     "latin": "Cranium",
     "system": "skeletal",
-    "zone": "exterior",
+    "zone": "musculoskeletal",
     "function": "Fused bony skull encasing the brain and special sense organs (neurocranium) and supporting the nasal cavity, orbits, and upper dental arcade (viscerocranium). Sutures and cranial foramina transmit cranial nerves and major cerebral vessels.",
     "funFact": "Comparative anatomy note: unlike the short, vaulted human facial skeleton, red foxes (Vulpes vulpes) have an elongated rostrum housing expanded nasal turbinates and a prominent sagittal crest anchoring large temporalis muscles.",
     "omniLines": [
@@ -2337,7 +2337,7 @@
     "name": "Mandible",
     "latin": "Mandibula",
     "system": "skeletal",
-    "zone": "exterior",
+    "zone": "musculoskeletal",
     "function": "Mobile lower jawbone articulating with the temporal bone at the paired temporomandibular joints (TMJ) and housing the lower dental arcade in alveolar sockets. Its vertical ramus, coronoid process, and angular process provide leverage for the muscles of mastication.",
     "funFact": "Human vs. canid comparative note: the adult human mandible is a single fused bone at the midline, whereas in canids (Vulpes vulpes) the left and right dentaries remain joined anteriorly by a fibrocartilaginous mandibular symphysis that permits slight independent compliance during biting.",
     "omniLines": [
@@ -2354,7 +2354,7 @@
     "name": "Cervical vertebrae (C1–C7)",
     "latin": "Vertebrae cervicales",
     "system": "skeletal",
-    "zone": "exterior",
+    "zone": "musculoskeletal",
     "function": "Seven cranialmost vertebral segments bridging the occipital condyles to the thoracic spine while enclosing the cervical spinal cord and vertebral arteries (via transverse foramina in C1–C6). Atlas (C1) supports nodding, while axis (C2) pivots around its dens (odontoid process) for head rotation.",
     "funFact": "Nearly all mammals—from humans and red foxes to giraffes—share the conserved count of seven cervical vertebrae, regardless of neck length.",
     "omniLines": [
@@ -2371,7 +2371,7 @@
     "name": "Thoracic cage and ribs",
     "latin": "Cavea thoracis et costae",
     "system": "skeletal",
-    "zone": "exterior",
+    "zone": "musculoskeletal",
     "function": "Osteocartilaginous cage formed by thoracic vertebrae, paired ribs, costal cartilages, and the sternum protecting the heart, lungs, and great vessels. External rib elevation expands intrathoracic volume during inspiration.",
     "funFact": "Comparative anatomy note: generalized human anatomy features 12 pairs of ribs, whereas red foxes and most domestic canids possess 13 pairs of ribs arching around a laterally compressed thorax.",
     "omniLines": [
@@ -2388,7 +2388,7 @@
     "name": "Sternum",
     "latin": "Sternum",
     "system": "skeletal",
-    "zone": "exterior",
+    "zone": "musculoskeletal",
     "function": "Anterior midline flat bone composed of the manubrium, body, and xiphoid process anchoring the true costal cartilages and clavicular joints (in humans) to stabilize the anterior thoracic wall.",
     "funFact": "Comparative anatomy note: the adult human sternum fuses into three solid plates (manubrium, body, xiphoid), whereas in canids it remains a segmented chain of eight sternebrae joined by intersternebral cartilages—plus only vestigial clavicles in dogs and foxes.",
     "omniLines": [
@@ -2405,7 +2405,7 @@
     "name": "Caudal (tail) vertebrae",
     "latin": "Vertebrae caudales",
     "system": "skeletal",
-    "zone": "exterior",
+    "zone": "musculoskeletal",
     "function": "Distal axial series of vertebrae extending caudally from the sacrum to support the muscular tail (NAV: Vertebrae caudales). Proximal segments preserve vertebral arches and transverse processes, tapering distally into simple cylindrical centra with ventral hemal arches.",
     "funFact": "Canid comparative highlight: while humans carry 3–5 fused coccygeal remnants, red foxes (Vulpes vulpes) possess roughly 18–23 mobile caudal vertebrae enabling rapid counterbalance during sprints, sharp turns, and thermal wrapping while sleeping.",
     "omniLines": [
@@ -2422,7 +2422,7 @@
     "name": "Thoracic diaphragm",
     "latin": "Diaphragma",
     "system": "muscular",
-    "zone": "exterior",
+    "zone": "musculoskeletal",
     "function": "Dome-shaped musculotendinous partition separating the thoracic and abdominal cavities, inserting into a central trefoil tendon and innervated by the paired phrenic nerves (C3–C5). Contraction flattens the dome to lower intrapleural pressure, generating roughly two-thirds of quiet inspiratory tidal volume.",
     "funFact": "Three major structures cross the diaphragm at classic anatomical levels: the inferior vena cava at T8 (caval opening), the esophagus and vagal trunks at T10 (esophageal hiatus), and the descending aorta at T12 (aortic hiatus).",
     "omniLines": [
@@ -2439,7 +2439,7 @@
     "name": "Masseter muscle",
     "latin": "Musculus masseter",
     "system": "muscular",
-    "zone": "exterior",
+    "zone": "musculoskeletal",
     "function": "Broad, multipennate elevator muscle of mastication stretching from the zygomatic arch to the lateral mandibular ramus and angle, innervated by the mandibular nerve (CN V3). It generates high vertical closing force between the cheek teeth.",
     "funFact": "In carnivores like red foxes, a deep masseteric fossa carved into the lateral mandible expands the muscle's attachment area to stabilize the jaw against lateral torque during carnassial shearing.",
     "omniLines": [
@@ -2456,7 +2456,7 @@
     "name": "Temporalis muscle",
     "latin": "Musculus temporalis",
     "system": "muscular",
-    "zone": "exterior",
+    "zone": "musculoskeletal",
     "function": "Fan-shaped masticatory muscle filling the temporal fossa and converging beneath the zygomatic arch onto the mandibular coronoid process (CN V3). Anterior fibers elevate the mandible forcefully, while posterior horizontal fibers retract it.",
     "funFact": "Because canids rely heavily on rapid snapping and shearing bites rather than broad molar grinding, the temporalis is their largest muscle of mastication, rising up to meet a midline sagittal crest.",
     "omniLines": [
@@ -2473,7 +2473,7 @@
     "name": "Intercostal muscles",
     "latin": "Musculi intercostales",
     "system": "muscular",
-    "zone": "exterior",
+    "zone": "musculoskeletal",
     "function": "Layered skeletal sheets spanning each intercostal space, innervated segmentally by intercostal nerves (anterior rami of T1–T11). External intercostals run inferomedially ('hands in pockets') to elevate ribs during inspiration, while internal and innermost intercostals depress ribs during forced expiration and shelter the intercostal neurovascular bundle.",
     "funFact": "The intercostal vein, artery, and nerve (VAN from superior to inferior) run cleanly inside the costal groove along the inferior border of each rib, between the internal and innermost muscle layers.",
     "omniLines": [
@@ -2490,7 +2490,7 @@
     "name": "Rectus abdominis",
     "latin": "Musculus rectus abdominis",
     "system": "muscular",
-    "zone": "exterior",
+    "zone": "musculoskeletal",
     "function": "Paired midline strap muscles enclosed within the fibrous rectus sheath along either side of the linea alba, segmented by tendinous intersections. They flex the thoracolumbar trunk, stabilize pelvic tilt, and raise intra-abdominal pressure.",
     "funFact": "Above the arcuate line the internal oblique aponeurosis splits around the rectus abdominis, whereas below it all three lateral abdominal aponeuroses pass anteriorly—an arrangement conserved with minor variation across therian mammals.",
     "omniLines": [
@@ -2507,7 +2507,7 @@
     "name": "Biceps brachii",
     "latin": "Musculus biceps brachii",
     "system": "muscular",
-    "zone": "exterior",
+    "zone": "musculoskeletal",
     "function": "Anterior compartment flexor of the brachium crossing both shoulder and elbow joints (two heads in humans; single fused head from the supraglenoid tubercle in canids), innervated by the musculocutaneous nerve. It flexes the elbow and assists shoulder stabilization.",
     "funFact": "Human vs. canid comparative note: humans have short and long heads inserting on the radial tuberosity for powerful supination, whereas cursorial canids (Vulpes vulpes) have a single biceps origin coursing through the intertubercular groove that splits to anchor both radius and ulna.",
     "omniLines": [
@@ -2524,7 +2524,7 @@
     "name": "Quadriceps femoris",
     "latin": "Musculus quadriceps femoris",
     "system": "muscular",
-    "zone": "exterior",
+    "zone": "musculoskeletal",
     "function": "Four-headed anterior thigh complex (rectus femoris, vastus lateralis, vastus medialis, vastus intermedius) converging into the patellar tendon/ligament to insert on the tibial tuberosity, innervated by the femoral nerve (L2–L4). It serves as the primary extensor of the stifle/knee joint.",
     "funFact": "Only rectus femoris crosses both the hip and knee joints; the three vasti originate on the femur strictly to extend the knee and track the patella cleanly along the femoral trochlea.",
     "omniLines": [
@@ -2541,7 +2541,7 @@
     "name": "Mystacial vibrissae (whiskers)",
     "latin": "Pili tactiles (Vibrissae)",
     "system": "integumentary",
-    "zone": "exterior",
+    "zone": "integumentary",
     "function": "Specialized sinus-hair mechanoreceptors embedded in blood-filled follicle-sinus complexes on the vulpine muzzle (NAV: Pili tactiles). Deflection of the stiff tapered shaft triggers richly innervated trigeminal endings (CN V2 infraorbital branch) to gauge airflow, gap width, and nearby surfaces.",
     "funFact": "Unlike ordinary guard hairs, each mystacial vibrissa sits inside an endothelial-lined cavernous blood sinus surrounded by dense Merkel cells and lanceolate endings—giving red foxes crisp somatosensory spatial resolution right in front of the nose.",
     "omniLines": [
@@ -2558,7 +2558,7 @@
     "name": "External ear (pinna / auricle)",
     "latin": "Auricula",
     "system": "integumentary",
-    "zone": "exterior",
+    "zone": "integumentary",
     "function": "Funnel-shaped elastic cartilage framework covered by skin and fur (auricular muscles innervated by CN VII) that collects and localizes acoustic waves toward the external acoustic meatus while aiding directional sound filtering.",
     "funFact": "Canid comparative highlight: whereas human auricular muscles are largely vestigial, red foxes (Vulpes vulpes) control nearly twenty independent auricular muscles to swivel each tall triangular pinna independently across ~150 degrees to triangulate faint rustles.",
     "omniLines": [
@@ -2575,7 +2575,7 @@
     "name": "Metacarpal and digital footpads",
     "latin": "Tori digitales et metacarpei",
     "system": "integumentary",
-    "zone": "exterior",
+    "zone": "integumentary",
     "function": "Thickened, heavily keratinized epidermal cushions underlain by compartmentalized fibro-adipose shock absorbers (NAV: Tori) and eccrine sweat glands. They distribute weight, dampen impact forces, and provide high-friction traction.",
     "funFact": "Canids lack widespread thermal sweat glands over their furred torso; instead, merocrine (eccrine) sweat glands are concentrated inside the digital and metacarpal footpads—leaving subtle damp pawprints when warm or nervous.",
     "omniLines": [
@@ -2723,5 +2723,328 @@
     ],
     "teleport": true,
     "minimapRegion": "abdomen"
+  },
+  "thyroid_gland": {
+    "name": "Thyroid gland",
+    "latin": "Glandula thyroidea",
+    "system": "endocrine",
+    "zone": "trachea",
+    "function": "Bilobed butterfly-shaped endocrine gland straddling the upper tracheal rings, synthesizing thyroxine (T4) and triiodothyronine (T3) to set basal metabolic rate alongside calcitonin from parafollicular C-cells.",
+    "funFact": "Follicular epithelial cells store months of iodinated thyroglobulin inside extracellular colloid—making the thyroid unique among endocrine glands for its large extracellular hormone reserve.",
+    "omniLines": [
+      "Metabolic thermostat embracing the cranial trachea—T3 and T4 output directly tunes basal cellular respiration.",
+      "Parafollicular C-cells tuck in right beside the follicles to secrete calcium-lowering calcitonin."
+    ],
+    "lindaLines": [
+      "Small gland, huge say in how warm and caffeinated my metabolism feels all day."
+    ],
+    "teleport": true,
+    "minimapRegion": "neck"
+  },
+  "parathyroid_glands": {
+    "name": "Parathyroid glands",
+    "latin": "Glandulae parathyroideae",
+    "system": "endocrine",
+    "zone": "trachea",
+    "function": "Four lentiform endocrine glands embedded on the posterior surface of the thyroid lobes, secreting parathyroid hormone (PTH) in response to falling ionized serum calcium.",
+    "funFact": "Chief cells respond within seconds via calcium-sensing receptors to boost renal calcium reabsorption, osteoclast activation, and calcitriol synthesis.",
+    "omniLines": [
+      "Four golden-amber calcium sentinels mounted behind the thyroid lobes.",
+      "Without PTH, extracellular calcium homeostasis drops precipitously within hours."
+    ],
+    "lindaLines": [
+      "Four tiny rice-grain sensors guarding every nerve impulse and muscle twitch."
+    ],
+    "teleport": false,
+    "minimapRegion": "neck"
+  },
+  "thymus": {
+    "name": "Thymus",
+    "latin": "Thymus",
+    "system": "lymphatic",
+    "zone": "lungs",
+    "function": "Bilobed primary lymphoid organ in the cranial mediastinum where bone-marrow-derived thymocytes undergo positive and negative T-cell receptor selection before entering peripheral immunity.",
+    "funFact": "Nearly 95% of immature thymocytes undergo apoptosis during thymic selection, preventing self-reactive T-cells from triggering autoimmunity.",
+    "omniLines": [
+      "T-cell training academy in the anterior mediastinum—positive selection confirms MHC recognition; negative selection removes autoreactivity.",
+      "Also releases thymosin peptides that support peripheral T-lymphocyte maturation."
+    ],
+    "lindaLines": [
+      "Strict immunology boot camp right behind the manubrium—only self-tolerant T-cells graduate."
+    ],
+    "teleport": true,
+    "minimapRegion": "thorax"
+  },
+  "mediastinal_lymph_nodes": {
+    "name": "Mediastinal & tracheobronchial lymph nodes",
+    "latin": "Nodi lymphoidei mediastinales",
+    "system": "lymphatic",
+    "zone": "lungs",
+    "function": "Encapsulated secondary lymphoid filters clustered at the carina and pulmonary hilum, sampling lymph drained from the visceral pleura, bronchi, and alveolar parenchyma.",
+    "funFact": "Because inhaled dust and carbon particles cleared by alveolar macrophages settle in hilar nodes, anthracotic pigment often darkens tracheobronchial nodes over adulthood.",
+    "omniLines": [
+      "Thoracic immunological customs desks inspecting every microliter of pulmonary lymph.",
+      "Subcarinal and hilar node chains link directly with Waldeyer and systemic lymphatic trunks."
+    ],
+    "lindaLines": [
+      "Good to know the thoracic filtration hubs are keeping pulmonary traffic clean."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "thoracic_duct": {
+    "name": "Thoracic duct",
+    "latin": "Ductus thoracicus",
+    "system": "lymphatic",
+    "zone": "lungs",
+    "function": "Largest lymphatic vessel in the body, ascending through the posterior mediastinum from the cisterna chyli to return lipid-rich chyle and immune lymph into the left venous angle.",
+    "funFact": "Valved smooth-muscle segments inside the thoracic duct contract rhythmically alongside negative intrathoracic inspiratory pressure to pump up to 2–4 liters of lymph daily.",
+    "omniLines": [
+      "Main lymphatic interstate carrying dietary chylomicrons and systemic lymph back into the subclavian vein.",
+      "Rhythmic intrinsic smooth-muscle pumping teams up with every breath you take."
+    ],
+    "lindaLines": [
+      "One-way lymphatic highway tucked quietly behind the esophagus and aorta."
+    ],
+    "teleport": false,
+    "minimapRegion": "thorax"
+  },
+  "adrenal_glands": {
+    "name": "Adrenal (suprarenal) glands",
+    "latin": "Glandulae suprarenales",
+    "system": "endocrine",
+    "zone": "urinary",
+    "function": "Paired retroperitoneal caps resting atop each kidney, combining an outer steroidogenic cortex (mineralocorticoids, glucocorticoids, androgens) with a sympathetic chromaffin medulla releasing epinephrine and norepinephrine.",
+    "funFact": "Though perched on the superior renal pole, the adrenal gland sits in a separate compartment of renal fascia and receives its own triple arterial supply.",
+    "omniLines": [
+      "Dual endocrine powerhouse: cortical steroids on the outside, rapid catecholamine stress rockets in the medulla.",
+      "Aldosterone from the zona glomerulosa tunes sodium retention in the nephrons right next door."
+    ],
+    "lindaLines": [
+      "Notice how chill my adrenal medulla is right now—saving that fight-or-flight boost for exams."
+    ],
+    "teleport": true,
+    "minimapRegion": "abdomen"
+  },
+  "bladder_trigone": {
+    "name": "Bladder trigone",
+    "latin": "Trigonum vesicae",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Smooth-walled triangular mucosal region on the posterior bladder base bounded by the paired ureteral orifices superiorly and the internal urethral orifice inferiorly.",
+    "funFact": "Unlike the folded detrusor dome whose rugae flatten during filling, the trigone remains smooth regardless of bladder distension, funneling urine toward the urethra.",
+    "omniLines": [
+      "Smooth mesoderm-derived triangular floor connecting both ureters straight to the urethral outlet.",
+      "Notice the absence of mucosal rugae across this specialized triangular guide."
+    ],
+    "lindaLines": [
+      "Clean funnel geometry at the base of the bladder wall."
+    ],
+    "teleport": false,
+    "minimapRegion": "pelvis"
+  },
+  "urethra": {
+    "name": "Urethra",
+    "latin": "Urethra feminina",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Fibromuscular conduit leading from the internal urethral orifice through the pelvic floor to the external urethral meatus, controlled by involuntary smooth-muscle and voluntary striated external sphincter tone.",
+    "funFact": "During sympathetic storage phase, hypogastric adrenergic input maintains internal urethral sphincter tone while pudendal somatic motor neurons guard the external sphincter.",
+    "omniLines": [
+      "Final urinary outflow conduit guarded by sequential internal autonomic and external somatic sphincters.",
+      "Lined proximally by transitional urothelium transitioning to protective stratified squamous epithelium distally."
+    ],
+    "lindaLines": [
+      "Telemetry normal—both sphincter locks holding steady."
+    ],
+    "teleport": false,
+    "minimapRegion": "pelvis"
+  },
+  "endometrium": {
+    "name": "Endometrium",
+    "latin": "Tunica mucosa uteri (Endometrium)",
+    "system": "reproductive",
+    "zone": "reproductive_tract",
+    "function": "Hormone-responsive inner glandular lining of the uterine cavity composed of a functional superficial stratum and deep basal regenerative layer supplied by spiral arterioles.",
+    "funFact": "Ovarian estradiol and progesterone remodel endometrial gland tortuosity and glycogen secretion dynamically across every ovarian cycle.",
+    "omniLines": [
+      "Dynamic mucosal lining rich in coiled endometrial glands and spiral arterioles.",
+      "Responds directly to cyclic ovarian estrogen and progesterone telemetry."
+    ],
+    "lindaLines": [
+      "Textbook-grade endometrial cross-section—remarkable cellular turnover every cycle."
+    ],
+    "teleport": false,
+    "minimapRegion": "pelvis"
+  },
+  "myometrium": {
+    "name": "Myometrium",
+    "latin": "Tunica muscularis uteri (Myometrium)",
+    "system": "reproductive",
+    "zone": "reproductive_tract",
+    "function": "Thick middle uterine tunic built from three interwoven layers of smooth muscle fibers (longitudinal, interlacing figure-of-eight vascular meshwork, and circular) generating powerful coordinated contractions.",
+    "funFact": "Up-regulation of oxytocin receptors and gap junctions (connexin-43) transforms the myometrium into a synchronized electrical syncytium when required.",
+    "omniLines": [
+      "Interwoven smooth-muscle architecture capable of dramatic hypertrophy and synchronized peristalsis.",
+      "Notice how arcuate vessels weave directly between middle myometrial fibers."
+    ],
+    "lindaLines": [
+      "Pure biological engineering—dense smooth-muscle weave."
+    ],
+    "teleport": false,
+    "minimapRegion": "pelvis"
+  },
+  "ovarian_follicle": {
+    "name": "Developing ovarian follicle",
+    "latin": "Folliculus ovaricus",
+    "system": "reproductive",
+    "zone": "reproductive_tract",
+    "function": "Spherical ovarian cortical structure housing a maturing primary oocyte encircled by granulosa and theca endocrine cells synthesizing estrogens under FSH and LH control.",
+    "funFact": "As an antral follicle expands, granulosa cells pump follicular fluid into an expanding cavity before the LH surge triggers ovulation.",
+    "omniLines": [
+      "Two-cell, two-gonadotropin steroid factory—theca interna produces androgens that granulosa aromatase converts into estradiol.",
+      "A textbook Graafian antral dome perched inside the ovarian cortex."
+    ],
+    "lindaLines": [
+      "Cool seeing how hormonal feedback orchestrates follicular maturation at the microscopic level."
+    ],
+    "teleport": false,
+    "minimapRegion": "pelvis"
+  },
+  "corpus_luteum": {
+    "name": "Corpus luteum",
+    "latin": "Corpus luteum",
+    "system": "reproductive",
+    "zone": "reproductive_tract",
+    "function": "Temporary lipid-rich endocrine gland formed from luteinized granulosa and theca cells after follicular rupture, secreting progesterone and estradiol to support endometrial receptivity.",
+    "funFact": "Carotenoid lipids inside steroidogenic luteal cells give the fresh corpus luteum its characteristic golden-yellow clinical hue.",
+    "omniLines": [
+      "Temporary progesterone-synthesizing endocrine body fueled by rich cortical angiogenesis.",
+      "Notice the folded luteal architecture replacing the ruptured follicle."
+    ],
+    "lindaLines": [
+      "Progesterone output looking steady on the endocrine readout."
+    ],
+    "teleport": false,
+    "minimapRegion": "pelvis"
+  },
+  "pelvic_floor_muscles": {
+    "name": "Pelvic floor musculature (levator ani)",
+    "latin": "Diaphragma pelvis (Musculus levator ani)",
+    "system": "reproductive",
+    "zone": "reproductive_tract",
+    "function": "Funnel-shaped striated muscular sling formed by pubococcygeus, iliococcygeus, and coccygeus muscles supporting abdominal-pelvic viscera and maintaining urogenital and fecal continence.",
+    "funFact": "Slow-twitch type I fibers keep tonic baseline support active continuously, while fast-twitch type II fibers reflexively contract against sudden intra-abdominal pressure spikes.",
+    "omniLines": [
+      "Muscular hammock of the pelvic outlet counterbalancing diaphragm pressures above.",
+      "Essential structural floor supporting urinary bladder, uterus, and rectum alike."
+    ],
+    "lindaLines": [
+      "Quiet unsung stabilizer at the base of the pelvic cavity."
+    ],
+    "teleport": false,
+    "minimapRegion": "pelvis"
+  },
+  "bone_marrow": {
+    "name": "Red bone marrow",
+    "latin": "Medulla ossium rubra",
+    "system": "lymphatic",
+    "zone": "musculoskeletal",
+    "function": "Vascularized hematopoietic tissue residing inside trabecular bone (sternum, ribs, vertebrae, proximal femora), generating all erythrocytes, platelets, myeloid leukocytes, and B-cell/pre-T precursors.",
+    "funFact": "Adult red bone marrow produces roughly two million new red blood cells every single second from self-renewing hematopoietic stem cells.",
+    "omniLines": [
+      "Cellular origin point of every red blood cell, neutrophil, platelet, and B-lymphocyte on our tour.",
+      "Trabecular spongy bone struts cradle fenestrated venous sinusoids where mature blood cells enter circulation."
+    ],
+    "lindaLines": [
+      "Every erythrocyte we pass in the heart started right inside these marrow sinusoids."
+    ],
+    "teleport": true,
+    "minimapRegion": "thorax"
+  },
+  "epidermis": {
+    "name": "Epidermis",
+    "latin": "Epidermis",
+    "system": "integumentary",
+    "zone": "integumentary",
+    "function": "Avascular stratified squamous keratinized epithelium (stratum basale through stratum corneum) forming a watertight barrier against desiccation, UV radiation, and microbial invasion.",
+    "funFact": "Epidermal keratinocytes migrate upward from basal stem cells over ~28 days, flattening into lipid-sealed anucleate corneocytes that shed continuously.",
+    "omniLines": [
+      "Layered keratin armor—melanocytes distribute melanosomes while Langerhans cells patrol for pathogens.",
+      "Zero blood vessels penetrate above the basement membrane; nutrients diffuse cleanly from the dermis below."
+    ],
+    "lindaLines": [
+      "Outer shield doing heavy defensive work at the cellular scale."
+    ],
+    "teleport": true,
+    "minimapRegion": "limbs"
+  },
+  "dermis": {
+    "name": "Dermis",
+    "latin": "Dermis (Corium)",
+    "system": "integumentary",
+    "zone": "integumentary",
+    "function": "Vascular dense irregular connective tissue layer beneath the epidermis rich in type I collagen, elastin networks, thermoregulatory capillary loops, and mechanosensory nerve endings.",
+    "funFact": "Dermal papillae interlock like velcro with epidermal ridges, resisting shear stress while bringing capillary loops close to the basal epidermis.",
+    "omniLines": [
+      "Collagen and elastin tensile scaffold housing arteriovenous thermoregulatory plexuses and sensory corpuscles.",
+      "Notice the wavy dermal-epidermal junction multiplying surface contact area."
+    ],
+    "lindaLines": [
+      "Elastic support cushion right beneath the fur coat."
+    ],
+    "teleport": false,
+    "minimapRegion": "limbs"
+  },
+  "hair_follicle": {
+    "name": "Compound hair follicle & shaft",
+    "latin": "Folliculus pili",
+    "system": "integumentary",
+    "zone": "integumentary",
+    "function": "Epidermal invagination anchored in a vascular dermal papilla producing keratinized guard and insulating underfur shafts, paired with smooth arrector pili piloerection muscles.",
+    "funFact": "Unlike human single-hair follicles, canids (Vulpes vulpes) grow compound follicular bundles where one thick primary guard hair shares an orifice with multiple fine secondary underfur fibers.",
+    "omniLines": [
+      "Vulpine compound follicle: one primary guard shaft flanked by insulating underfur bundles and arrector pili smooth muscle.",
+      "Sympathetic arrector pili contraction traps air layers rapidly in cold weather."
+    ],
+    "lindaLines": [
+      "Compound follicles are the secret behind why fox winter coats stay so warm."
+    ],
+    "teleport": false,
+    "minimapRegion": "limbs"
+  },
+  "sebaceous_gland": {
+    "name": "Sebaceous gland",
+    "latin": "Glandula sebacea",
+    "system": "integumentary",
+    "zone": "integumentary",
+    "function": "Holocrine acinar gland discharging lipid-rich sebum into the upper hair follicle canal to waterproof pelage, maintain flexible keratin hydration, and inhibit bacterial colonization.",
+    "funFact": "As a true holocrine gland, entire sebocytes rupture to become the secretion itself, replenished by basal germinative cells.",
+    "omniLines": [
+      "Holocrine lipid factory coating hair shafts and stratum corneum in hydrophobic sebum.",
+      "Cells literally disintegrate into their own lipid droplets before basal stem cells replace them."
+    ],
+    "lindaLines": [
+      "Natural fur conditioner synthesized on site 24/7."
+    ],
+    "teleport": false,
+    "minimapRegion": "limbs"
+  },
+  "eccrine_sweat_gland": {
+    "name": "Eccrine (merocrine) sweat gland",
+    "latin": "Glandula sudorifera merocrina",
+    "system": "integumentary",
+    "zone": "integumentary",
+    "function": "Coiled simple tubular gland secreting hypotonic aqueous sweat via merocrine exocytosis onto non-haired digital pads (in canids) for traction moisture and sympathetic sweat responses.",
+    "funFact": "Whereas humans distribute millions of eccrine sweat glands across almost all skin for evaporative cooling, canids restrict functional eccrine glands mostly to footpads and cool primarily via panting.",
+    "omniLines": [
+      "Coiled secretory glomerulus and helical epidermal duct—active primarily inside fox pawpads.",
+      "Cholinergic sympathetic fibers trigger rapid sweat secretion on exertion or stress."
+    ],
+    "lindaLines": [
+      "Just enough moisture to keep pawpads supple and grippy on slick tile."
+    ],
+    "teleport": false,
+    "minimapRegion": "limbs"
   }
 }

@@ -31,12 +31,10 @@ def g(x, y, z):
 
 
 # ------------------------------------------------------------------------------------------------ Outer shell + sleeves
-# Outer nasal chamber spans z = +2.2 (nostrils) to z = -2.0 (choanae)
-# Cross section uses arched_ovoid(w, h)
+# Outer nasal chamber spans z = +1.85 (vestibule merge) to z = -2.45 (choanae)
+# Dual left & right nostril tunnels branch anteriorly (z = +2.65 -> +1.65) so players enter/exit either left or right!
 PROFILE = [
-    (2.55, 0.72, 0.62, 0.05),
-    (2.20, 0.76, 0.66, 0.05),   # nostril entrance sleeve
-    (1.75, 1.35, 1.05, 0.05),   # vestibule dilates
+    (1.85, 1.38, 1.02, 0.05),   # vestibule meets dual nostril bifurcation
     (1.15, 1.95, 1.40, 0.04),   # main nasal cavity
     (0.00, 2.10, 1.52, 0.04),
     (-0.90, 2.00, 1.48, 0.00),
@@ -54,7 +52,7 @@ def prof(z):
     return PROFILE[0][1:] if z > PROFILE[0][0] else PROFILE[-1][1:]
 
 
-zs = [2.55 - 5.0 * i / 110 for i in range(111)]
+zs = [1.85 - 4.30 * i / 96 for i in range(97)]
 path = [g(0, prof(z)[2], z) for z in zs]
 K = 48
 
@@ -68,7 +66,6 @@ bm = sweep(path, cav_sec, up=UP, caps=False, K=K)
 bmesh.ops.reverse_faces(bm, faces=bm.faces)
 cav = mesh_object('_cav', bm, None, col)
 cut_planes(cav, [
-    (g(0, 0, 2.12), g(0, 0, 1)),
     (g(0, 0, 1.38), g(0, 0, 1)),
     (g(0, 0.36, 0), g(0, 1, 0)),
     (g(0, 0, -0.35), g(0, 0, 1)),
@@ -78,8 +75,6 @@ cut_planes(cav, [
 
 def part_of(c, tag):
     gx, gy, gz = c.x, c.z, -c.y
-    if gz > 2.12:
-        return 'rhinarium'
     if gz > 1.38:
         return 'vestibule'
     if gz < -1.55:
@@ -90,28 +85,50 @@ def part_of(c, tag):
 
 
 split_parts(cav, col, part_of, {
-    'rhinarium': ('rhinarium', M['rhinarium']),
     'vestibule': ('nasal_vestibule', M['vestibule']),
     'olfactory': ('olfactory_epithelium', M['olfactory']),
     'sleeve_choana': ('_nasal_sleeve_choana', M['sleeve']),
     'shell': ('_nasal_outer_shell', M['mucosa']),
 })
 
+# Dual anterior nostril tubes (Left at x = -0.44, Right at x = +0.44) merging seamlessly into nasal_vestibule!
+nos_bm = bmesh.new()
+for sx in (-1.0, 1.0):
+    n_pts = [
+        g(sx * 0.44, 0.05, 2.62),
+        g(sx * 0.44, 0.05, 2.20),
+        g(sx * 0.42, 0.05, 1.80),
+        g(sx * 0.40, 0.04, 1.50),
+    ]
+    sub = sweep(n_pts, lambda i, t: circle(0.32 + 0.06 * smooth01(0.4, 1.0, t), 20), up=UP, caps=False, K=20)
+    bmesh.ops.reverse_faces(sub, faces=sub.faces)
+    me = bpy.data.meshes.new('_tmp_nos')
+    sub.to_mesh(me); sub.free()
+    nos_bm.from_mesh(me); bpy.data.meshes.remove(me)
+# Anterior rhinarium collar plate with subtle median column separating left/right nares visually from inside
+bridge_bm = bmesh.new()
+bmesh.ops.create_cube(bridge_bm, size=1.0)
+for v in bridge_bm.verts:
+    v.co = Vector((v.co.x * 0.24, -(1.78 + v.co.y * 0.14), 0.05 + v.co.z * 1.15))
+nos_bm.from_mesh(bridge_bm.to_mesh(bpy.data.meshes.new('_tmp_brg')) or bpy.data.meshes['_tmp_brg'])
+bridge_bm.free()
+mesh_object('rhinarium', nos_bm, M['rhinarium'], col)
+
 
 # ------------------------------------------------------------------------------------------------ Nasal Septum (X = 0)
-# Median smooth partition between nasal_vestibule confluence (z=+1.18) and posterior choana (z=-1.35)
-# Leaves open spawn at [0, 0.05, 1.5] and wide open choana behind z=-1.35
-s_zs = [1.18 - 2.53 * i / 36 for i in range(37)]
-s_path = [g(0, 0.02, z) for z in s_zs]
+# Median smooth rounded partition from the dual nostril bridge (z=+1.95) to the posterior choana (z=-1.35)
+# Both passages converge cleanly behind z=-1.35 into the unified nasopharynx!
+s_zs = [1.95 - 3.30 * i / 42 for i in range(43)]
+s_path = [g(0, 0.04, z) for z in s_zs]
 
 
 def sep_sec(i, t):
     z = s_zs[i]
     _, h, _ = prof(z)
-    # Tapered sleek rounded leading and trailing edges
-    edge_taper = math.sin(math.pi * min(1.0, max(0.05, t))) ** 0.45
-    hw = 0.055 * edge_taper
-    hh = h * 0.46
+    # Tapered sleek rounded leading and trailing edges (zero flat block silhouette)
+    edge_taper = math.sin(math.pi * min(1.0, max(0.05, t))) ** 0.55
+    hw = 0.065 * edge_taper
+    hh = h * 0.48
     pts = []
     for k in range(20):
         a = 2 * math.pi * k / 20
@@ -239,13 +256,15 @@ mesh_object('paranasal_sinuses', sin_bm, M['sinus'], col)
 
 
 # ------------------------------------------------------------------------------------------------ Config + Export
-spawn, look = g(0, 0.05, 1.5), g(0, 0.0, -1.5)
+spawn, look = g(0.42, 0.05, 1.5), g(0.36, 0.0, -1.5)
 save_config('nasal_cavity', {
     'unitScale': UNIT,
     'spawn': {'position': gltf(spawn), 'lookAt': gltf(look)},
     'entrances': {
-        'nasal_to_exterior': {'position': [0, 0.05, 2.2], 'radius': 0.35},
+        'nasal_to_exterior_left': {'position': [-0.42, 0.05, 2.2], 'radius': 0.34},
+        'nasal_to_exterior_right': {'position': [0.42, 0.05, 2.2], 'radius': 0.34},
         'nasal_to_pharynx': {'position': [0, -0.1, -2.0], 'radius': 0.42},
+        'nasal_to_brain': {'position': [0.38, 0.35, -0.2], 'radius': 0.35, 'maxBusScale': 0.25},
     },
     'tris': tris(col),
 })

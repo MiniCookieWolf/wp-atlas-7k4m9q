@@ -1,4 +1,4 @@
-export const APP_VERSION = '0.4.0';
+export const APP_VERSION = '0.5.0';
 
 export interface ChangelogEntry {
   version: string;
@@ -8,6 +8,17 @@ export interface ChangelogEntry {
 }
 
 export const CHANGELOG: ReadonlyArray<ChangelogEntry> = [
+  {
+    version: '0.5.0',
+    date: '2026-12-07',
+    title: 'Peristalsis, Dual-Nostril Nasal Map & All 11 Systems Explorable',
+    items: [
+      'Added subtle traveling peristaltic wave animations across esophagus, stomach, small intestine, and large intestine (synced to active scenario).',
+      'Rebuilt Nasal Cavity with two separate anterior nostrils (Left & Right Nares) converging cleanly through turbinate corridors into the nasopharynx.',
+      'Built Skeleton & Musculature and Skin/Fur/Sensory Integument zones plus endocrine (thyroid, parathyroids, adrenals) and lymphatic (thymus, mediastinal nodes, thoracic duct, bone marrow) structures so all 11/11 body systems are explorable.',
+      'Archived Vixen (Classmate #2, unlocked at 50%) lore and turnaround reference sheet for Phase 3.',
+    ],
+  },
   {
     version: '0.4.0',
     date: '2026-12-07',

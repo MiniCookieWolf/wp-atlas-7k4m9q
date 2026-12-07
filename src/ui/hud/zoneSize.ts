@@ -24,6 +24,8 @@ export const ZONE_SCALE_LIMITS: Record<string, ZoneScaleRange> = {
   hepatobiliary: { min: 0, max: 0.25 }, // 500 µm – 2.4 mm
   lungs: { min: 0, max: 0.25 }, // 500 µm – 2.4 mm
   urinary: { min: 0, max: 0.35 }, // 500 µm – 4.4 mm
+  musculoskeletal: { min: 0, max: 0.5 }, // 500 µm – 1.1 cm
+  integumentary: { min: 0, max: 0.3 }, // 500 µm – 3.2 mm
   reproductive_tract: { min: 0, max: 0.3 }, // 500 µm – 3.2 mm
 };
 

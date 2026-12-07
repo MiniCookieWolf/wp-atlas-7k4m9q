@@ -8,6 +8,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import type { AnatomyDatabase, BodySystem, ZoneConfig } from '../../data/types';
 import { useSession } from '../../state';
 import type { FlightBounds } from '../systems/flight';
+import { attachPeristalsis, getPeristalsisParams, type PeristalsisHandle } from '../systems/peristalsis';
 import { applyZoneXray } from '../systems/xray';
 import type { ZoneLibrary } from '../systems/zoneLibrary';
 import { UvulaProp } from './UvulaProp';
@@ -25,6 +26,9 @@ const SYSTEM_TINT: Partial<Record<BodySystem, string>> = {
   respiratory: '#e7a0a6',
   circulatory: '#9c2a3a',
   nervous: '#b9a3d9',
+  skeletal: '#d9d0bd',
+  muscular: '#b84c4c',
+  integumentary: '#d4845a',
   urinary: '#d89b6e',
   reproductive: '#c48ea8',
 };
@@ -40,6 +44,7 @@ const SYSTEM_FOG: Partial<Record<BodySystem, string>> = {
   muscular: '#2e1616',
   endocrine: '#302010',
   lymphatic: '#16291c',
+  integumentary: '#2a1c17',
   urinary: '#2d2016',
   reproductive: '#2d1924',
 };
@@ -131,6 +136,7 @@ const EMPTY_ANATOMY: AnatomyDatabase = {};
 
 export function ZoneScene({
   zone,
+  scenarioId = 'couch',
   library,
   busRoot,
   onReady,
@@ -138,6 +144,7 @@ export function ZoneScene({
   breathsPerMinute = 14,
 }: {
   zone: ZoneConfig;
+  scenarioId?: string;
   library: ZoneLibrary;
   busRoot: RefObject<THREE.Group | null>;
   /** Called once the zone's geometry is in the scene (collision rebuild, flight bounds). */
@@ -152,10 +159,20 @@ export function ZoneScene({
   const loaded = library.scene(zone.id);
   const placeholder = useMemo(() => (status === 'missing' ? buildPlaceholderZone(zone) : null), [status, zone]);
   const scene = loaded ?? placeholder;
+  const periRef = useRef<PeristalsisHandle | null>(null);
 
   useEffect(() => {
     if (scene) onReady(scene);
   }, [scene, onReady]);
+  useEffect(() => {
+    if (!scene) return;
+    const handle = attachPeristalsis(scene, getPeristalsisParams(zone.id, scenarioId));
+    periRef.current = handle;
+    return () => {
+      handle.dispose();
+      periRef.current = null;
+    };
+  }, [scene, zone.id, scenarioId]);
   useEffect(() => {
     if (!scene) return;
     applyZoneXray(scene, anatomy, activeSystem);
@@ -172,10 +189,11 @@ export function ZoneScene({
   );
 
   const headlight = useRef<THREE.PointLight>(null);
-  useFrame(() => {
+  useFrame(({ clock }) => {
     const b = busRoot.current;
     const l = headlight.current;
     if (b && l) l.position.copy(b.position);
+    periRef.current?.update(clock.elapsedTime);
   });
 
   const tint = zoneTint(zone.system);

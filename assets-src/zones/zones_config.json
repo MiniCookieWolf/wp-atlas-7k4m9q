@@ -312,30 +312,38 @@
    ]
   },
   "entrances": {},
-  "tris": 67438
+  "tris": 68878
  },
  "nasal_cavity": {
   "unitScale": 0.016,
   "spawn": {
    "position": [
-    0.0,
+    0.42,
     0.05,
     1.5
    ],
    "lookAt": [
-    0.0,
+    0.36,
     0.0,
     -1.5
    ]
   },
   "entrances": {
-   "nasal_to_exterior": {
+   "nasal_to_exterior_left": {
     "position": [
-     0,
+     -0.42,
      0.05,
      2.2
     ],
-    "radius": 0.35
+    "radius": 0.34
+   },
+   "nasal_to_exterior_right": {
+    "position": [
+     0.42,
+     0.05,
+     2.2
+    ],
+    "radius": 0.34
    },
    "nasal_to_pharynx": {
     "position": [
@@ -344,9 +352,18 @@
      -2.0
     ],
     "radius": 0.42
+   },
+   "nasal_to_brain": {
+    "position": [
+     0.38,
+     0.35,
+     -0.2
+    ],
+    "radius": 0.35,
+    "maxBusScale": 0.25
    }
   },
-  "tris": 25786
+  "tris": 24744
  },
  "trachea": {
   "spawn": {
@@ -534,5 +551,59 @@
    }
   ],
   "unitScale": 0.018
+ },
+ "musculoskeletal": {
+  "spawn": {
+   "position": [
+    0.0,
+    2.8,
+    7.6
+   ],
+   "lookAt": [
+    0.0,
+    1.8,
+    0.5
+   ]
+  },
+  "entrances": [
+   {
+    "id": "musculoskeletal_to_exterior",
+    "to": "exterior",
+    "position": [
+     0.0,
+     3.2,
+     8.6
+    ],
+    "radius": 0.75
+   }
+  ],
+  "unitScale": 0.045
+ },
+ "integumentary": {
+  "spawn": {
+   "position": [
+    0.0,
+    1.2,
+    4.4
+   ],
+   "lookAt": [
+    0.0,
+    0.2,
+    0.2
+   ]
+  },
+  "entrances": [
+   {
+    "id": "integumentary_to_exterior",
+    "to": "exterior",
+    "position": [
+     0.0,
+     1.8,
+     5.4
+    ],
+    "radius": 0.52
+   }
+  ],
+  "unitScale": 0.006
  }
 }

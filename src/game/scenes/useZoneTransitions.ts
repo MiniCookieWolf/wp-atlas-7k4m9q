@@ -63,6 +63,7 @@ export function useZoneTransitions(opts: {
   const last = useRef<THREE.Vector3 | null>(null);
   const lastSafePos = useRef<THREE.Vector3 | null>(null);
   const reversing = useRef(false);
+  const pendingEntranceId = useRef<string | null>(null);
 
   // Zone changes (walk-in, teleport, scenario reset): set scale + bounds synchronously (before the caller places the
   // bus), keep the zone and its neighbours loaded, free the rest.
@@ -150,6 +151,7 @@ export function useZoneTransitions(opts: {
       }
       if (candidate) {
         hit = candidate;
+        pendingEntranceId.current = candidate.id;
         if (phase === 'in') state.current = IDLE;
       }
     }
@@ -177,6 +179,7 @@ export function useZoneTransitions(opts: {
           session.setBusScale(Math.max(0.02, guard.entrance.maxBusScale * 0.92));
         }
         hit = guard.entrance;
+        pendingEntranceId.current = guard.entrance.id;
       } else {
         const safeV = lastSafePos.current ?? (zoneSpawn ? new THREE.Vector3(...zoneSpawn) : null);
         if (safeV) {
@@ -203,7 +206,8 @@ export function useZoneTransitions(opts: {
       const from = session.zoneId;
       const spawnOf = (id: string) =>
         id === 'exterior' ? exteriorSpawn : (config.zones.find((z) => z.id === id)?.spawn ?? exteriorSpawn);
-      const a = arrival(config, scenarioId, from, step.swap, spawnOf);
+      const a = arrival(config, scenarioId, from, step.swap, spawnOf, pendingEntranceId.current);
+      pendingEntranceId.current = null;
       // Entering an interior from exterior: smoothly cap busScale to fit the interior ceiling immediately on frame 1
       if (from === 'exterior' && step.swap !== 'exterior') {
         const cap = step.swap === 'nasal_cavity' ? 0.3 : 0.35;

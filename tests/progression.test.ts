@@ -3,7 +3,7 @@ import classmatesJson from '../public/content/classmates.json';
 import lindaAnatomyJson from '../public/content/linda/anatomy.json';
 import lindaConfigJson from '../public/content/linda/classmate.json';
 import { APP_VERSION, CHANGELOG } from '../src/data/changelog';
-import type { AnatomyDatabase, BodySystem, ClassmateConfig, ClassmateList } from '../src/data/types';
+import { BODY_SYSTEMS, type AnatomyDatabase, type BodySystem, type ClassmateConfig, type ClassmateList } from '../src/data/types';
 import { planTeleport } from '../src/game/systems/teleport';
 import { sanitizeSaved, useProgress, useSession, useSettings } from '../src/state';
 
@@ -82,5 +82,21 @@ describe('Discovery progression, debug override & milestone thresholds', () => {
     expect(APP_VERSION.length).toBeGreaterThan(0);
     expect(CHANGELOG.length).toBeGreaterThan(0);
     expect(CHANGELOG[0]?.version).toBe(APP_VERSION);
+  });
+
+  it('covers all 11 body systems inside built interior zones and has Vixen slotted at 50%', () => {
+    const config = lindaConfigJson as unknown as ClassmateConfig;
+    const anatomy = lindaAnatomyJson as unknown as AnatomyDatabase;
+    const roster = classmatesJson as unknown as ClassmateList;
+
+    const interiorZoneIds = new Set(config.zones.filter((z) => z.id !== 'exterior' && Boolean(z.model)).map((z) => z.id));
+    for (const sys of BODY_SYSTEMS) {
+      const partsInBuilt = Object.values(anatomy).filter((e) => e.system === sys && interiorZoneIds.has(e.zone));
+      expect(partsInBuilt.length, `system=${sys}`).toBeGreaterThan(0);
+    }
+
+    const vixen = roster.classmates.find((c) => c.id === 'coming_soon_1');
+    expect(vixen?.displayName).toBe('Vixen');
+    expect(vixen?.unlockAfter).toEqual({ classmateId: 'linda', percent: 50 });
   });
 });

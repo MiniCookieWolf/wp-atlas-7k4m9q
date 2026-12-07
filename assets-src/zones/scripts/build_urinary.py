@@ -25,6 +25,9 @@ M = {
     'ureter': material('ur_ureter', '#DEC4A2', 0.34),
     'bladder': material('ur_bladder', '#CE8E7A', 0.35),
     'spleen': material('ur_spleen', '#7B2E48', 0.38),
+    'adrenal': material('ur_adrenal', '#E2A654', 0.34),
+    'trigone': material('ur_trigone', '#DF9D8A', 0.3),
+    'urethra': material('ur_urethra', '#D18276', 0.32),
     'shell': material('ur_shell', '#2D2016', 0.68),
     'ring': material('ur_portal_ring', '#FFF0B8', 0.2, emit='#FFD27A', emit_strength=1.4),
 }
@@ -85,6 +88,23 @@ for kc in (lk_c, rk_c):
     me = bpy.data.meshes.new('_tmp_ur'); part.to_mesh(me); part.free()
     ur_bm.from_mesh(me); bpy.data.meshes.remove(me)
 mesh_object('ureters', ur_bm, M['ureter'], col, smooth=True)
+
+# Endocrine adrenal_glands (real BodyParts3D FJ3129 & FJ3130) seated cleanly on the superior renal poles
+adr_bm = bmesh.new()
+for kc in (lk_c, rk_c):
+    sub = bmesh.new()
+    bmesh.ops.create_cone(sub, cap_ends=True, cap_tris=False, segments=14, radius1=0.62, radius2=0.18, depth=0.65)
+    c = G(kc[0] * 0.94, kc[1] + 1.58, kc[2])
+    for v in sub.verts:
+        v.co = v.co + c
+    me = bpy.data.meshes.new('_tmp_ad'); sub.to_mesh(me); sub.free()
+    adr_bm.from_mesh(me); bpy.data.meshes.remove(me)
+mesh_object('adrenal_glands', adr_bm, M['adrenal'], col, smooth=True)
+
+# Lower urinary clinical detail: smooth trigone triangle + internal urethral orifice & proximal urethra
+add_sphere_part('bladder_trigone', (ub_c[0], ub_c[1] - 0.55, ub_c[2] + 0.52), (0.65, 0.42, 0.35), M['trigone'], col)
+ur_out = Tube([G(ub_c[0], ub_c[1] - 1.05, ub_c[2] + 0.45), G(ub_c[0], ub_c[1] - 2.3, ub_c[2] + 0.35)], step=0.08, K=14)
+mesh_object('urethra', ur_out.build(lambda s, a: 0.24, lambda s, a: 'ur', cap_start=True, cap_end=True)['ur'], M['urethra'], col, smooth=True)
 
 SPN = [0.0, 2.2, 3.8]
 LOK = [0.0, 0.4, 0.0]

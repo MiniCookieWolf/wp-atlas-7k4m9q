@@ -2,6 +2,24 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-07 23:29 · gemini (Project Leader) · Phase 2 (v0.5.0): Peristalsis, Dual-Nostril Nasal Cavity, All 11 Systems Explorable & Vixen Spec
+- Status: done (all 6 checks pass, committed & pushed to `origin/main`; awaiting user confirmation for Phase 3 Vixen 3D generation).
+- Changed:
+  - Peristaltic digestive animations (`src/game/systems/peristalsis.ts`, `src/game/scenes/ZoneScene.tsx`, `src/game/scenes/Exploration.tsx`): traveling vertex/normal surface waves on `esophagus`, `stomach`, `small_intestine`, and `large_intestine`, scaled by scenario (`cafeteria`, `couch`, `clinic`, `sleeping`) and disabled under `prefers-reduced-motion`.
+  - Dual-nostril `nasal_cavity` (`assets-src/zones/scripts/build_nasal_cavity.py`, `src/game/systems/zones.ts`, `src/game/scenes/useZoneTransitions.ts`, `src/game/systems/autopilot.ts`, `public/content/linda/classmate.json`): split exterior trigger into `enter_nostril_left` and `enter_nostril_right`, added dual interior passages divided by extended `nasal_septum` converging into posterior choanae (`nasal_to_exterior_left` / `nasal_to_exterior_right`), with matching autopilot rails.
+  - All 11/11 anatomical systems explorable on Linda (0 Tripo credits; BodyParts3D v4.0 OBJs via `assets-src/zones/scripts/bp3d_extract.py`): enriched `trachea`, `lungs`, `urinary`, and `reproductive_tract`; built two new interior zones `musculoskeletal.glb` (14 parts) and `integumentary.glb` (8 parts), moving the 16 former exterior parts into proper interiors. Updated `public/content/linda/anatomy.json` (166 parts) and `public/content/linda/classmate.json` (17 zones: exterior + 16 interiors), plus `useTeleport.ts`, `autopilot.ts`, and `zoneSize.ts`.
+  - Phase 3 Vixen archive & changelog (`assets-src/concept/vixen-turnaround.jpg`, `docs/classmate-vixen-spec.md`, `public/content/classmates.json`, `src/data/changelog.ts` bumped to `APP_VERSION = '0.5.0'`).
+  - Tests (`tests/peristalsis.test.ts`, `tests/zones.test.ts`, `tests/flight-autopilot.test.ts`, `tests/progression.test.ts`).
+- Verified:
+  - `npm.cmd run validate-content`: `0 error(s), 1 warning(s)` (only runtime `uvula` in `mouth.glb`).
+  - `npm.cmd run typecheck`: `tsc -b` exited 0.
+  - `npm.cmd run lint`: `eslint .` exited 0.
+  - `npm.cmd run test`: 22 test files, 100/100 passed.
+  - `npm.cmd run build`: `tsc -b && vite build` exited 0, PWA precache 66 entries (6087.94 KiB).
+  - `npm.cmd run e2e`: 2/2 Playwright phone smoke + offline PWA tests passed (22.7s).
+- Next:
+  - Confirm with user to begin Phase 3 (Vixen), including explicit approval for ~30 Tripo Studio MCP credits before generating Vixen's 3D model from `assets-src/concept/vixen-turnaround.jpg`.
+
 ## 2026-12-07 23:08 · gemini (Project Leader) · Phase 1 (Wave A): Unified Field Atlas, Smooth Autopilot Tracks, 5 BodyParts3D Zones, Progression Unlocks & Flight/HUD Polish
 - Status: done (all 6 checks pass, committed & pushed to `origin/main`; Phase 2 awaits user go-ahead).
 - Changed:

@@ -63,6 +63,8 @@ const ZONE_CRUISE_SCALES: Record<string, number> = {
   heart: 0.16,
   brain: 0.16,
   urinary: 0.18,
+  musculoskeletal: 0.28,
+  integumentary: 0.18,
   reproductive_tract: 0.18,
 };
 
@@ -72,10 +74,10 @@ const ZONE_RAILS: Record<string, Vec3[]> = {
     [0, 0.06, -1.6],
   ],
   nasal_cavity: [
-    [0, 0.05, 1.8],
-    [0.36, 0.02, 1.15],
-    [0.38, -0.02, 0.0],
-    [0.34, -0.08, -1.35],
+    [0.42, 0.05, 2.0],
+    [0.4, 0.02, 1.15],
+    [0.4, -0.02, 0.0],
+    [0.36, -0.08, -1.35],
     [0, -0.1, -1.85],
   ],
   pharynx: [
@@ -173,6 +175,16 @@ const ZONE_RAILS: Record<string, Vec3[]> = {
     [0, 0.8, 1.8],
     [0, 0.2, 0.6],
   ],
+  musculoskeletal: [
+    [0, 3.0, 8.2],
+    [0, 2.4, 5.2],
+    [0, 1.2, 2.0],
+  ],
+  integumentary: [
+    [0, 1.6, 4.8],
+    [0, 0.8, 2.4],
+    [0, 0.2, 0.4],
+  ],
   reproductive_tract: [
     [7.8, -0.5, -0.9],
     [8.5, -0.2, -1.0],
@@ -207,10 +219,41 @@ export function getAutopilotCruiseScale(
  * (handles both forward and reverse traversal so Autopilot routes around septa, palates, and curves).
  */
 export function getZoneNavWaypoints(zoneId: string, fromPos: THREE.Vector3, goalPos: THREE.Vector3): THREE.Vector3[] {
+  if (zoneId === 'nasal_cavity') {
+    const leftRail = [
+      new THREE.Vector3(-0.42, 0.05, 2.0),
+      new THREE.Vector3(-0.4, 0.02, 1.15),
+      new THREE.Vector3(-0.4, -0.02, 0.0),
+      new THREE.Vector3(-0.36, -0.08, -1.35),
+      new THREE.Vector3(0, -0.1, -1.85),
+    ];
+    const rightRail = [
+      new THREE.Vector3(0.42, 0.05, 2.0),
+      new THREE.Vector3(0.4, 0.02, 1.15),
+      new THREE.Vector3(0.4, -0.02, 0.0),
+      new THREE.Vector3(0.36, -0.08, -1.35),
+      new THREE.Vector3(0, -0.1, -1.85),
+    ];
+    // If crossing laterally across the nasal septum anteriorly, route cleanly through the open posterior choanae!
+    if (fromPos.x * goalPos.x < -0.02 && Math.max(fromPos.z, goalPos.z) > -1.3) {
+      const firstSide = fromPos.x < 0 ? leftRail : rightRail;
+      const secondSide = goalPos.x < 0 ? leftRail : rightRail;
+      const pA = getRailSlice(firstSide, fromPos, firstSide[4]!);
+      const pB = getRailSlice(secondSide, secondSide[4]!, goalPos);
+      return [...pA, ...pB, goalPos.clone()];
+    }
+    const chosen = fromPos.x < -0.05 || goalPos.x < -0.05 ? leftRail : rightRail;
+    return [...getRailSlice(chosen, fromPos, goalPos), goalPos.clone()];
+  }
+
   const rail = ZONE_RAILS[zoneId];
   if (!rail || rail.length === 0) return [goalPos.clone()];
 
   const pts = rail.map((p) => new THREE.Vector3(p[0], p[1], p[2]));
+  return [...getRailSlice(pts, fromPos, goalPos), goalPos.clone()];
+}
+
+function getRailSlice(pts: THREE.Vector3[], fromPos: THREE.Vector3, goalPos: THREE.Vector3): THREE.Vector3[] {
   let startIdx = 0;
   let endIdx = 0;
   let bestStart = Infinity;
@@ -238,7 +281,6 @@ export function getZoneNavWaypoints(zoneId: string, fromPos: THREE.Vector3, goal
     }
     if (i === endIdx) break;
   }
-  out.push(goalPos.clone());
   return out;
 }
 

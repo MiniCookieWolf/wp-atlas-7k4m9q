@@ -171,6 +171,19 @@ bmesh.ops.create_uvsphere(pbm, u_segments=48, v_segments=24, radius=1.0,
 bmesh.ops.reverse_faces(pbm, faces=pbm.faces)
 mesh_object('_repro_pelvic_backdrop', pbm, M['back'], col)
 
+# Additional clinical histological & pelvic structures inside the textbook chamber
+def add_el(name, cg, rg, mat):
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=1.0,
+                              matrix=Matrix.Translation(G(*cg)) @ Matrix.Diagonal((rg[0], rg[2], rg[1], 1.0)))
+    return mesh_object(name, bm, mat, col)
+
+add_el('endometrium', (0.0, 1.8, 0.55), (0.75, 0.95, 0.14), M['fold'])
+add_el('myometrium', (0.0, 2.0, -0.52), (1.35, 1.65, 0.34), M['endo'])
+add_el('ovarian_follicle', (7.7, 2.2, -0.55), (0.36, 0.36, 0.36), M['follicle'])
+add_el('corpus_luteum', (7.8, 0.95, -0.45), (0.34, 0.28, 0.28), M['ovary'])
+add_el('pelvic_floor_muscles', (0.0, -4.4, 0.2), (3.6, 0.45, 2.4), M['tube'])
+
 # ------------------------------------------------------------------------------------------------ config + export
 ep, et = info[1]
 sp = ep + et * 2.4 + G(0, 0.3, 0)

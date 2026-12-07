@@ -24,6 +24,8 @@ M = {
     'vocal': material('tr_vocal', '#F2E7DF', 0.24),
     'thyroid': material('tr_thyroid', '#DDD7CF', 0.3),
     'carina': material('tr_carina', '#E49096', 0.28),
+    'thyroid_gl': material('tr_thyroid_gland', '#B35364', 0.34),
+    'para_gl': material('tr_parathyroid', '#E5B85C', 0.28),
     'shell': material('tr_shell', '#4B1F28', 0.65),
     'ring': material('tr_portal_ring', '#FFF0B8', 0.2, emit='#FFD27A', emit_strength=1.4),
 }
@@ -71,6 +73,34 @@ mesh_object('trachealis_muscle', tm_bm, M['muscle'], col, smooth=True)
 
 # Carina ridge at the bronchial bifurcation (inferior end)
 add_sphere_part('carina_of_trachea', (0.0, -2.05, 0.0), (0.32, 0.22, 0.45), M['carina'], col)
+
+# Endocrine additions: bilobed butterfly thyroid_gland + 4 posterior parathyroid_glands embracing the upper trachea
+thy_bm = bmesh.new()
+for sx in (-1.0, 1.0):
+    sub = bmesh.new()
+    bmesh.ops.create_uvsphere(sub, u_segments=14, v_segments=10, radius=1.0)
+    c = G(sx * 0.98, 1.35, -0.58)
+    for v in sub.verts:
+        v.co = Vector((v.co.x * 0.32, v.co.y * 0.36, v.co.z * 0.68)) + c
+    me = bpy.data.meshes.new('_tmp_thl'); sub.to_mesh(me); sub.free()
+    thy_bm.from_mesh(me); bpy.data.meshes.remove(me)
+isth = Tube([G(-0.72, 1.25, -0.82), G(0.0, 1.25, -0.92), G(0.72, 1.25, -0.82)], step=0.08, K=12)
+i_bm = isth.build(lambda s, a: 0.16, lambda s, a: 'is', cap_start=True, cap_end=True)['is']
+me = bpy.data.meshes.new('_tmp_thi'); i_bm.to_mesh(me); i_bm.free()
+thy_bm.from_mesh(me); bpy.data.meshes.remove(me)
+mesh_object('thyroid_gland', thy_bm, M['thyroid_gl'], col, smooth=True)
+
+pg_bm = bmesh.new()
+for sx in (-1.0, 1.0):
+    for yy in (1.05, 1.65):
+        sub = bmesh.new()
+        bmesh.ops.create_uvsphere(sub, u_segments=10, v_segments=8, radius=0.11)
+        c = G(sx * 1.02, yy, -0.35)
+        for v in sub.verts:
+            v.co = v.co + c
+        me = bpy.data.meshes.new('_tmp_pg'); sub.to_mesh(me); sub.free()
+        pg_bm.from_mesh(me); bpy.data.meshes.remove(me)
+mesh_object('parathyroid_glands', pg_bm, M['para_gl'], col, smooth=True)
 
 # Clean airway flight portals
 SPN = [0.0, 2.1, 1.35]

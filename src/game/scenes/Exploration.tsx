@@ -238,6 +238,7 @@ function World({
           <ZoneScene
             key={zone.id}
             zone={zone}
+            scenarioId={scenario.id}
             library={library}
             busRoot={root}
             onReady={onZoneReady}

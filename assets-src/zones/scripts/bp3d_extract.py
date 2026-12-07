@@ -10,8 +10,48 @@ sys.path.insert(0, 'H:/AIGame/FurryMagicSchoolBus/assets-src/zones/scripts')
 from zone_lib import G, gltf, hexcol, material, mesh_object, decimate, tris, export, save_config, smooth01, Tube, UP
 
 BLEND_FIT = 'H:/AIGame/FurryMagicSchoolBus/assets-src/zones/linda_anatomy_fit.blend'
+BP3D_OBJ_DIRS = (
+    'H:/AIGame/FurryMagicSchoolBus/assets-src/reference/bodyparts3d/obj/isa_BP3D_4.0_obj_99/',
+    'H:/AIGame/FurryMagicSchoolBus/assets-src/reference/bodyparts3d/obj/partof_BP3D_4.0_obj_99/',
+)
 LICENSE_TEXT = 'Built from BodyParts3D (DBCLS, CC BY 4.0) organ shapes fitted to Linda; see docs/asset-licenses.md'
 ROT_Z_PI = Matrix.Rotation(math.pi, 4, 'Z')
+
+
+def import_bp3d_obj_ids(name, fj_ids, bp3d_anchor_mm, unit, mat, target_col, max_tris=2000, offset=Vector((0, 0, 0)), scale_mul=1.0):
+    """Import raw BodyParts3D 4.0 OBJs (in mm), map to zone coordinates around `bp3d_anchor_mm`, join & decimate."""
+    bm_all = bmesh.new()
+    imported_count = 0
+    for fj in fj_ids:
+        path = None
+        for d in BP3D_OBJ_DIRS:
+            cand = f'{d}{fj}.obj'
+            if os.path.exists(cand):
+                path = cand
+                break
+        if not path:
+            continue
+        bpy.ops.wm.obj_import(filepath=path)
+        for obj in list(bpy.context.selected_objects):
+            if obj.type == 'MESH':
+                bm = bmesh.new()
+                bm.from_mesh(obj.data)
+                for v in bm.verts:
+                    p_m = (obj.matrix_world @ v.co - bp3d_anchor_mm) * 0.001 * scale_mul
+                    v.co = (ROT_Z_PI @ p_m) / unit + offset
+                tmp_me = bpy.data.meshes.new('_tmp_obj')
+                bm.to_mesh(tmp_me)
+                bm.free()
+                bm_all.from_mesh(tmp_me)
+                bpy.data.meshes.remove(tmp_me)
+                imported_count += 1
+            bpy.data.objects.remove(obj, do_unlink=True)
+    if imported_count == 0:
+        bm_all.free()
+        return None
+    obj = mesh_object(name, bm_all, mat, target_col, smooth=True)
+    decimate(obj, max_tris)
+    return obj
 
 
 def load_fit_collections(collection_names):

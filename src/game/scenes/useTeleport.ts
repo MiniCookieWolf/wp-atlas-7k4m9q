@@ -29,6 +29,8 @@ export const BUILT_ZONES: ReadonlySet<string> = new Set([
   'heart',
   'brain',
   'urinary',
+  'musculoskeletal',
+  'integumentary',
   'reproductive_tract',
 ]);
 

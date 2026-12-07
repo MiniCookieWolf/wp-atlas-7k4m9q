@@ -209,12 +209,21 @@ export function arrival(
   from: string,
   to: string,
   spawnOf: (zoneId: string) => { position: Vec3; lookAt?: Vec3 },
+  fromEntranceId?: string | null,
 ): { position: Vec3; lookAt: Vec3; entranceId: string | null } {
   if (from === 'large_intestine' && to === 'exterior') {
     return rearExteriorArrival(scenarioId);
   }
   const spawn = spawnOf(to);
-  const back = entrancesOf(config, scenarioId, to).find((e) => e.to === from);
+  const candidates = entrancesOf(config, scenarioId, to).filter((e) => e.to === from);
+  let back = candidates[0];
+  if (candidates.length > 1 && fromEntranceId) {
+    if (fromEntranceId.endsWith('_left')) {
+      back = candidates.find((e) => e.id.endsWith('_left')) ?? back;
+    } else if (fromEntranceId.endsWith('_right')) {
+      back = candidates.find((e) => e.id.endsWith('_right')) ?? back;
+    }
+  }
   if (!back) {
     const p = new THREE.Vector3(...spawn.position);
     const look = spawn.lookAt ? new THREE.Vector3(...spawn.lookAt) : p.clone().add(new THREE.Vector3(0, 0, -1));

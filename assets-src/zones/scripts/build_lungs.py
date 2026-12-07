@@ -29,6 +29,9 @@ M = {
     'lobes': material('lg_lobes', '#D97C86', 0.35),
     'pleura': material('lg_pleura', '#EBCFD6', 0.14, alpha=0.35),
     'diaphragm': material('lg_diaphragm', '#B84A44', 0.38),
+    'thymus': material('lg_thymus', '#D8B48A', 0.36),
+    'lymph': material('lg_lymph', '#74B87E', 0.34),
+    'duct': material('lg_thoracic_duct', '#8CD196', 0.3),
     'shell': material('lg_shell', '#3A1C24', 0.65),
     'ring': material('lg_portal_ring', '#FFF0B8', 0.2, emit='#FFD27A', emit_strength=1.4),
 }
@@ -97,6 +100,25 @@ for hub in (G(3.2, -0.65, 1.2), G(3.1, 1.3, 0.3)):
         alv_bm.from_mesh(me); bpy.data.meshes.remove(me)
 alv_obj = mesh_object('alveolar_sac', alv_bm, M['alveoli'], col, smooth=True)
 decimate(alv_obj, 2200)
+
+# Endocrine & Lymphatic mediastinal structures (real BodyParts3D FJ3150/FJ3151 thymus + lymph nodes + thoracic duct)
+import_bp3d_obj_ids('thymus', ('FJ3150', 'FJ3151'), Vector((0.0, -135.0, 1270.0)), UNIT, M['thymus'], col,
+                    max_tris=1200, offset=Vector((0.0, 2.1, -1.6)), scale_mul=0.82)
+
+ln_bm = bmesh.new()
+for pos in ((-0.75, 1.4, 0.7), (0.85, 1.25, 0.5), (-0.45, 0.2, 0.85), (0.55, -0.35, 0.75)):
+    sub = bmesh.new()
+    bmesh.ops.create_uvsphere(sub, u_segments=12, v_segments=8, radius=1.0)
+    c = G(*pos)
+    for v in sub.verts:
+        v.co = Vector((v.co.x * 0.24, v.co.y * 0.16, v.co.z * 0.18)) + c
+    me = bpy.data.meshes.new('_tmp_ln'); sub.to_mesh(me); sub.free()
+    ln_bm.from_mesh(me); bpy.data.meshes.remove(me)
+mesh_object('mediastinal_lymph_nodes', ln_bm, M['lymph'], col, smooth=True)
+
+td = Tube([G(0.32, -2.4, 1.4), G(0.28, 0.0, 1.3), G(0.18, 2.2, 1.0), G(-0.35, 3.3, 0.5)], step=0.1, K=12)
+td_bm = td.build(lambda s, a: 0.11, lambda s, a: 'td', cap_start=True, cap_end=True)['td']
+mesh_object('thoracic_duct', td_bm, M['duct'], col, smooth=True)
 
 SPN = [0.0, 1.0, 3.6]
 LOK = [0.0, 0.1, 0.2]
