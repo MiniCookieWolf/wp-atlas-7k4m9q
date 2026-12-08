@@ -1,8 +1,7 @@
-// C2.1 Scanner: ray from the crosshair (screen centre) or a tap → first surface hit → anatomyId.
-// GLB mesh names are anatomyIds (PLAN.md §6.2). Names starting with "_" are never scannable, and the first surface
-// hit blocks the ray, so you can't scan through a wall.
+// C2.1 Scanner: ray from crosshair, bus forward vector (3rd person), or tap -> first surface hit -> anatomyId.
+// Also resolves aimed entrance portals so a quick scan tap can announce where an entrance leads.
 import * as THREE from 'three';
-import type { AnatomyDatabase } from '../../data/types';
+import type { AnatomyDatabase, ClassmateConfig, ZoneEntrance } from '../../data/types';
 
 /** glTF loaders make duplicate names unique with a suffix ("lips_1", "lips.001"); strip it when looking up. */
 const DUP_SUFFIX = /(?:_\d+|\.\d{3})$/;
@@ -27,6 +26,29 @@ export interface ScanHit {
 
 const raycaster = new THREE.Raycaster();
 const ndc = new THREE.Vector2();
+const entranceSphere = new THREE.Sphere();
+const entranceHitPt = new THREE.Vector3();
+const entranceRay = new THREE.Ray();
+
+/**
+ * Cast from `origin` along unit `direction` against `roots`.
+ * Used in 3rd-person view so outer walls blocking the trailing camera cannot hide landmarks directly ahead of the bus.
+ */
+export function castScanFromRay(
+  origin: THREE.Vector3,
+  direction: THREE.Vector3,
+  roots: THREE.Object3D[],
+  anatomy: AnatomyDatabase,
+  maxDistance: number,
+): ScanHit | null {
+  raycaster.set(origin, direction.clone().normalize());
+  raycaster.far = maxDistance;
+  for (const hit of raycaster.intersectObjects(roots, true)) {
+    if (!isVisible(hit.object)) continue;
+    return { anatomyId: resolveAnatomyId(hit.object, anatomy), distance: hit.distance, point: hit.point.clone() };
+  }
+  return null;
+}
 
 /**
  * Cast from `camera` through normalized device coords (0,0 = crosshair) against `roots`.
@@ -48,6 +70,52 @@ export function castScan(
     return { anatomyId: resolveAnatomyId(hit.object, anatomy), distance: hit.distance, point: hit.point.clone() };
   }
   return null;
+}
+
+/** Check whether a scan ray intersects any active zone entrance portal sphere within `maxDistance`. */
+export function castEntranceScan(
+  origin: THREE.Vector3,
+  direction: THREE.Vector3,
+  entrances: readonly ZoneEntrance[],
+  maxDistance: number,
+): { entrance: ZoneEntrance; distance: number } | null {
+  if (entrances.length === 0) return null;
+  entranceRay.origin.copy(origin);
+  entranceRay.direction.copy(direction).normalize();
+  let best: { entrance: ZoneEntrance; distance: number } | null = null;
+  for (const entrance of entrances) {
+    entranceSphere.center.set(entrance.position[0], entrance.position[1], entrance.position[2]);
+    entranceSphere.radius = Math.max(entrance.radius * 1.45, 0.045);
+    if (entranceRay.intersectSphere(entranceSphere, entranceHitPt)) {
+      const distance = origin.distanceTo(entranceHitPt);
+      if (distance <= maxDistance && (!best || distance < best.distance)) {
+        best = { entrance, distance };
+      }
+    }
+  }
+  return best;
+}
+
+/** Human-readable upper-HUD label showing where an aimed entrance leads. */
+export function formatEntranceDestination(entrance: ZoneEntrance, config: ClassmateConfig | null): string {
+  const destTitle =
+    entrance.to === 'exterior'
+      ? 'Exterior'
+      : (config?.zones.find((z) => z.id === entrance.to)?.title ?? entrance.to.replace(/_/g, ' '));
+  const id = entrance.id.toLowerCase();
+  let qualifier = '';
+  if (id.includes('villi')) qualifier = 'Intestinal Villus Capillary';
+  else if (id.includes('alveoli')) qualifier = 'Alveolar Capillary';
+  else if (id.includes('bbb') || (id.includes('brain') && id.includes('bloodstream'))) qualifier = 'Blood–Brain Barrier';
+  else if ((id.includes('nasal') && id.includes('brain')) || id.includes('cribriform')) qualifier = 'Cribriform Plate';
+  else if (id.includes('ear_left')) qualifier = 'Left Auditory Tube';
+  else if (id.includes('ear_right')) qualifier = 'Right Auditory Tube';
+  else if (id.includes('nostril_left')) qualifier = 'Left Nostril';
+  else if (id.includes('nostril_right')) qualifier = 'Right Nostril';
+  else if (id.includes('vagina') || id.includes('pelvis') || id.includes('reproductive_to_exterior')) qualifier = 'Vaginal Orifice';
+  else if (id.includes('left')) qualifier = 'Left';
+  else if (id.includes('right')) qualifier = 'Right';
+  return qualifier ? `Entrance → ${destTitle} (${qualifier})` : `Entrance → ${destTitle}`;
 }
 
 function isVisible(o: THREE.Object3D): boolean {

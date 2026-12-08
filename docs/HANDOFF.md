@@ -2,6 +2,26 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-08 16:08 · gemini (Project Leader) · v0.6.0: Bloodstream Highway, 3rd-Person Wolf Pilot, Fixed Bus Windows, Photo Mode & Realism Overhaul
+- Status: done (all 6 checks pass, committed & pushed to `origin/main`; Phase 3 Vixen — Street Wolf still awaits user confirmation on ~30 Tripo credits).
+- Changed:
+  - Guided Tours & arrival feedback (`src/ui/hud/AtlasModal.tsx`, `src/state/session.ts`, `src/game/systems/partHighlight.ts`, `src/game/scenes/useAutopilot.ts`, `src/game/systems/flight.ts`, `src/game/scenes/Exploration.tsx`): gated Guided Tours `Jump` button behind Settings Debug Teleport (`debugUnlockAll`); on Autopilot destination arrival, temporarily re-levels ship orientation (`levelHorizon`) and flashes all destination anatomical meshes with futuristic cyan-blue emissive glow (`#18d8ff`) 3 times before restoring original materials.
+  - Hold-SCAN beacons, entrance destination scan & 3rd-person bus ray (`src/game/scenes/EntranceBeacons.tsx`, `src/game/systems/scanner.ts`, `src/game/scenes/Scanner.tsx`, `src/ui/hud/Hud.tsx`, `src/game/systems/keyboardInput.ts`, `src/styles/theme.css`): entrance beacons remain invisible until holding `SCAN` or `F` (`>= 320 ms`), pulsing brightly then fading smoothly to 0; tapping `SCAN` uses a bus-nose ray origin in 3rd-person (`castScanFromRay`, bypassing occluders behind the camera) and displays a compact upper-HUD destination banner (`.wp-entrance-hint-pill`) when aimed at an entrance (`castEntranceScan`).
+  - Photo Mode (`src/game/scenes/Exploration.tsx`, `src/game/systems/flight.ts`, `src/ui/hud/Hud.tsx`, `src/game/systems/keyboardInput.ts`, `src/styles/theme.css`): added Photo Mode (`📷` / `P` / Pause menu) with `preserveDrawingBuffer: true`, frozen bus with 360° orbit camera, FOV slider (`28°–95°`), Bus On/Off toggle, hideable controls, shutter flash, and PNG download capture.
+  - Omnibus windows & 3rd-person Wolf Pilot (`assets-src/models/omnibus/fix_omnibus_windows.py`, `public/models/omnibus/exterior.glb`, `src/game/scenes/PilotWolf.tsx`, `src/game/scenes/Omnibus.tsx`): repaired broken body cracks, carved clean front/side/rear window cutouts, built opaque recessed cabin interior (`_omnibus_cabin`) + transparent side/rear glass (`_omnibus_windows`, 8,405 tris total), and mounted animated 3rd-person Wolf Pilot (`<PilotWolf />`) visible inside the cabin.
+  - Bloodstream vascular zone, vaginal-entry Reproductive Tract & realistic portals (`assets-src/zones/scripts/build_bloodstream.py`, `assets-src/zones/scripts/build_reproductive_tract.py`, `public/models/linda/zones/bloodstream.glb`, `public/models/linda/zones/reproductive_tract.glb`, `public/content/linda/classmate.json`, `public/content/linda/anatomy.json`, `public/content/linda/dialogue.json`, `src/game/scenes/useTeleport.ts`, `src/game/systems/autopilot.ts`, `src/ui/hud/zoneSize.ts`, `src/ui/hud/studyData.ts`): built 17-vessel organ-to-organ `bloodstream` zone (arterial trunks, venous return, cerebral BBB, pulmonary loop, hepatic portal vein linking small-intestine villi to liver, renal, uterine, marrow/muscle, and cutaneous plexus); rebuilt `reproductive_tract` to start cranially at the open inferior vaginal orifice through widened cervix/uterus; shrunk exterior nostril radii (`0.015`) so left/right nares never overlap; removed unrealistic direct exterior shortcuts to Heart, Brain, Lungs, Liver, Kidneys, and Muscle across scenarios including `clinic` (Brain via nasal cribriform or BBB; Heart via Bloodstream). Total Linda atlas: 181 parts across 18 zones.
+  - Vixen species correction (`public/content/classmates.json`, `docs/classmate-vixen-spec.md`, `src/audio/animalese.ts`): corrected Vixen from Street Fox to Street Wolf (`Canis lupus`).
+  - Changelog & tests (`src/data/changelog.ts` bumped to `APP_VERSION = '0.6.0'`, `tests/omnibus-model.test.ts`, `tests/zones.test.ts`, `tests/flight-autopilot.test.ts`, `tests/scanner.test.ts`, `tests/e2e/smoke.spec.ts`).
+- Verified:
+  - `npm.cmd run validate-content`: `0 error(s), 1 warning(s)` (only runtime `uvula` in `mouth.glb`).
+  - `npm.cmd run typecheck`: `tsc -b` exited 0.
+  - `npm.cmd run lint`: `eslint .` exited 0.
+  - `npm.cmd run test`: 22 test files, 105/105 passed.
+  - `npm.cmd run build`: `tsc -b && vite build` exited 0, PWA precache 68 entries (6235.04 KiB).
+  - `npm.cmd run e2e`: 2/2 Playwright phone smoke & offline PWA tests passed (21.5s).
+- Next:
+  - Proceed with Phase 3 (Vixen — Street Wolf) once the user confirms ~30 Tripo Studio MCP credits to generate Vixen's 3D classmate model from `assets-src/concept/vixen-turnaround.jpg`.
+
 ## 2026-12-08 15:50 · gemini (Project Leader) · v0.5.1: Centered AAA Subtitles, Animalese Voice Synth & Non-Clinic Unaware Sensation Dialogue
 - Status: done (all 6 checks pass, committed & pushed to `origin/main`; Phase 3 Vixen 3D generation still awaits user confirmation on ~30 Tripo credits).
 - Changed:

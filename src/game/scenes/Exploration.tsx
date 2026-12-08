@@ -11,6 +11,7 @@ import { useFlight, type FlightBounds, type FlightEnv } from '../systems/flight'
 import { evaluatePerfBudget, getQualityPreset } from '../systems/quality';
 import { anchorsFromSkeleton, mapPosition, type RegionAnchor } from '../systems/regions';
 import { useKeyboardAndMouseInput } from '../systems/keyboardInput';
+import { PartHighlighter } from '../systems/partHighlight';
 import { ZoneLibrary } from '../systems/zoneLibrary';
 import { EntranceBeacons } from './EntranceBeacons';
 import { FALLBACK_SCENARIOS } from './fallbackContent';
@@ -64,6 +65,37 @@ function PerfTelemetry({ quality }: { quality: Quality }) {
     }
     state.frames = 0;
     state.elapsed = 0;
+  });
+
+  return null;
+}
+
+function PartHighlightController({
+  root,
+  anatomy,
+}: {
+  root: React.RefObject<THREE.Group | null>;
+  anatomy: AnatomyDatabase;
+}) {
+  const highlightPart = useSession((s) => s.highlightPart);
+  const clearHighlightPart = useSession((s) => s.clearHighlightPart);
+  const highlighter = useMemo(() => new PartHighlighter(), []);
+
+  useEffect(() => {
+    if (!highlightPart) {
+      highlighter.restore();
+      return;
+    }
+    const ok = highlighter.start(root.current, anatomy, highlightPart.anatomyId);
+    if (!ok) clearHighlightPart();
+    return () => highlighter.restore();
+  }, [highlightPart, root, anatomy, highlighter, clearHighlightPart]);
+
+  useFrame((_, dt) => {
+    if (!useSession.getState().highlightPart) return;
+    if (highlighter.update(dt)) {
+      clearHighlightPart();
+    }
   });
 
   return null;
@@ -249,12 +281,15 @@ function World({
       </group>
       <Omnibus rootRef={root} exteriorRef={exterior} cockpitRef={cockpit} />
       <EntranceBeacons config={config} scenarioId={scenario.id} zoneId={zoneId} />
+      <PartHighlightController root={colliders} anatomy={anatomy} />
       <Scanner
         targets={colliders}
         anatomy={anatomy}
         dialogue={dialogue}
         classmateId={classmateId}
         scenarioId={scenario.id}
+        config={config}
+        busRoot={root}
         env={env}
       />
       <Whoosh amount={whoosh} />
@@ -290,6 +325,7 @@ export default function Exploration() {
         gl={{
           antialias: preset.antialias,
           powerPreference: 'high-performance',
+          preserveDrawingBuffer: true,
           logarithmicDepthBuffer: true,
           toneMapping: THREE.ACESFilmicToneMapping,
           toneMappingExposure: preset.toneMappingExposure,

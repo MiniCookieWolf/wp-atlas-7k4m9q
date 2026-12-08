@@ -1,18 +1,31 @@
-// C2.1 Scanner wiring: Scan button / F key (session.requestScan) scans at the crosshair; a quick tap on the canvas
-// scans at the tap point. A hit on a catalogued part logs it to the Field Journal and reports dialogue lines.
+// C2.1 Scanner wiring: Scan tap / F tap scans at the crosshair (from bus forward vector in 3rd-person, or
+// camera ray in 1st-person / canvas tap). Scanning an aimed entrance displays its destination in the upper HUD.
 import { useThree } from '@react-three/fiber';
 import { useEffect, useMemo, type RefObject } from 'react';
-import type * as THREE from 'three';
+import * as THREE from 'three';
 import { audioEngine } from '../../audio';
-import type { AnatomyDatabase, DialogueFile } from '../../data/types';
+import type { AnatomyDatabase, ClassmateConfig, DialogueFile } from '../../data/types';
 import { useProgress, useSession } from '../../state';
 import { busLength } from '../systems/busScale';
 import { LinePicker, scanLines } from '../systems/dialogue';
 import type { FlightEnv } from '../systems/flight';
-import { castScan, TAP_MAX_MS, TAP_MAX_PX } from '../systems/scanner';
+import {
+  castEntranceScan,
+  castScan,
+  castScanFromRay,
+  formatEntranceDestination,
+  TAP_MAX_MS,
+  TAP_MAX_PX,
+} from '../systems/scanner';
+import { entrancesOf } from '../systems/zones';
 
 /** Scanner reach, in bus lengths (scales with the size slider). */
 const SCAN_RANGE_BUS_LENGTHS = 45;
+const ndcTmp = new THREE.Vector2();
+const rayHelper = new THREE.Raycaster();
+const busFwdTmp = new THREE.Vector3();
+const camFwdTmp = new THREE.Vector3();
+const aimTmp = new THREE.Vector3();
 
 export function Scanner({
   targets,
@@ -20,6 +33,8 @@ export function Scanner({
   dialogue,
   classmateId,
   scenarioId,
+  config = null,
+  busRoot,
   env,
 }: {
   targets: RefObject<THREE.Object3D | null>;
@@ -27,6 +42,8 @@ export function Scanner({
   dialogue?: DialogueFile;
   classmateId: string;
   scenarioId: string;
+  config?: ClassmateConfig | null;
+  busRoot?: RefObject<THREE.Group | null>;
   env?: RefObject<FlightEnv>;
 }) {
   const camera = useThree((s) => s.camera);
@@ -36,16 +53,57 @@ export function Scanner({
   useEffect(() => {
     const scan = (ndcX: number, ndcY: number) => {
       const session = useSession.getState();
-      if (session.paused || !targets.current) return;
+      if (session.paused || session.photoMode || !targets.current) return;
       const unit = env?.current?.unit ?? 1;
-      const range = (busLength(session.busScale) / unit) * SCAN_RANGE_BUS_LENGTHS;
-      const hit = castScan(camera, ndcX, ndcY, [targets.current], anatomy, range);
+      const len = busLength(session.busScale) / unit;
+      const range = len * SCAN_RANGE_BUS_LENGTHS;
+
+      const isCrosshair = ndcX === 0 && ndcY === 0;
+      const useBusOrigin = Boolean(isCrosshair && session.cameraMode === 'third' && busRoot?.current);
+
+      let rayOrigin: THREE.Vector3;
+      let rayDir: THREE.Vector3;
+      if (useBusOrigin) {
+        const busObj = busRoot!.current!;
+        busFwdTmp.set(0, 0, -1).applyQuaternion(busObj.quaternion).normalize();
+        rayOrigin = busObj.position.clone().addScaledVector(busFwdTmp, 0.48 * len);
+        camFwdTmp.set(0, 0, -1).applyQuaternion(camera.quaternion).normalize();
+        aimTmp.copy(camera.position).addScaledVector(camFwdTmp, Math.max(range * 0.6, 6 * len));
+        const toAim = aimTmp.sub(rayOrigin);
+        rayDir = toAim.dot(busFwdTmp) > 0.25 * len ? toAim.normalize() : busFwdTmp.clone();
+      } else {
+        ndcTmp.set(ndcX, ndcY);
+        rayHelper.setFromCamera(ndcTmp, camera);
+        rayOrigin = rayHelper.ray.origin.clone();
+        rayDir = rayHelper.ray.direction.clone();
+      }
+
+      const hit = useBusOrigin
+        ? castScanFromRay(rayOrigin, rayDir, [targets.current], anatomy, range)
+        : castScan(camera, ndcX, ndcY, [targets.current], anatomy, range);
+
+      const activeEntrances = config
+        ? entrancesOf(config, scenarioId, session.zoneId).filter(
+            (en) => en.to === 'exterior' || config.zones.some((z) => z.id === en.to),
+          )
+        : [];
+      const entranceHit = castEntranceScan(rayOrigin, rayDir, activeEntrances, range);
+
+      // If pointing at an entrance closer than any scannable mesh (or no catalogued landmark there), reveal where it leads!
+      if (entranceHit && (!hit || !hit.anatomyId || entranceHit.distance <= hit.distance + 0.25 * len)) {
+        audioEngine.playScan(true);
+        session.setEntranceHint(formatEntranceDestination(entranceHit.entrance, config));
+        return;
+      }
+
       const anatomyId = hit?.anatomyId;
       const entry = anatomyId ? anatomy[anatomyId] : undefined;
       if (!anatomyId || !entry) {
         audioEngine.playScan(false);
         return session.reportScan(null);
       }
+
+      session.setEntranceHint(null);
       audioEngine.playScan(true);
       const progress = useProgress.getState();
       const prevPct = Math.round(progress.completion(classmateId) * 100);
@@ -73,12 +131,12 @@ export function Scanner({
       session.reportScan({ anatomyId, ...scanLines(picker, anatomyId, entry, { scenarioId, firstScan, dialogue }) });
     };
 
-    // Scan button / F key → crosshair.
+    // Scan button / F tap -> crosshair.
     const unsub = useSession.subscribe((s, prev) => {
       if (s.scanRequest !== prev.scanRequest) scan(0, 0);
     });
 
-    // Quick tap on the canvas → scan where tapped. Drags stay look-drags.
+    // Quick tap on the canvas -> scan where tapped. Drags stay look-drags.
     const downs = new Map<number, { x: number; y: number; t: number }>();
     const down = (e: PointerEvent) => downs.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now() });
     const up = (e: PointerEvent) => {
@@ -99,7 +157,7 @@ export function Scanner({
       canvas.removeEventListener('pointerup', up);
       canvas.removeEventListener('pointercancel', cancel);
     };
-  }, [camera, canvas, targets, anatomy, dialogue, classmateId, scenarioId, picker, env]);
+  }, [camera, canvas, targets, anatomy, dialogue, classmateId, scenarioId, picker, env, busRoot, config]);
 
   return null;
 }

@@ -92,6 +92,16 @@ export interface SessionState {
   lastScan: ScanResult | null;
   dialogueLog: DialogueMessage[];
   paused: boolean;
+  /** Temporary futuristic-blue emissive highlight pulse triggered when Autopilot arrives at a landmark. */
+  highlightPart: { anatomyId: string; startedAt: number } | null;
+  /** Increments only when the user holds SCAN / F to reveal nearby entrance beacons. */
+  entrancePulseCount: number;
+  /** Upper-HUD pill describing where an aimed-at entrance leads after a quick SCAN tap. */
+  entranceHint: string | null;
+  photoMode: boolean;
+  photoFov: number;
+  photoHideBus: boolean;
+  photoUiHidden: boolean;
 
   goTo(screen: Screen): void;
   setPlayerName(name: string): void;
@@ -118,6 +128,14 @@ export interface SessionState {
   toggleHeadlamp(): void;
   setActiveSystem(system: string | null): void;
   setPaused(paused: boolean): void;
+  flashAnatomyPart(anatomyId: string): void;
+  clearHighlightPart(): void;
+  triggerEntrancePulse(): void;
+  setEntranceHint(hint: string | null): void;
+  setPhotoMode(on: boolean): void;
+  setPhotoFov(fov: number): void;
+  setPhotoHideBus(hide: boolean): void;
+  setPhotoUiHidden(hide: boolean): void;
 
   // ---- game-side (UI may read but should not call) ----
   /** Increments on every requestScan(); the scanner system reacts to changes. */
@@ -189,6 +207,13 @@ export const useSession = create<SessionState>()((set, get) => ({
   lastScan: null,
   dialogueLog: [],
   paused: false,
+  highlightPart: null,
+  entrancePulseCount: 0,
+  entranceHint: null,
+  photoMode: false,
+  photoFov: 58,
+  photoHideBus: false,
+  photoUiHidden: false,
   scanRequest: 0,
   scanMisses: 0,
   teleportTarget: null,
@@ -216,11 +241,27 @@ export const useSession = create<SessionState>()((set, get) => ({
           autopilotTarget: null,
           autopilot: null,
           portalHint: null,
+          entranceHint: null,
+          highlightPart: null,
+          photoMode: false,
+          photoUiHidden: false,
           holdingLevel: false,
           uiHidden: false,
         };
       }
-      return { screen, input: neutralInput, autopilotTarget: null, autopilot: null, portalHint: null, holdingLevel: false, uiHidden: false };
+      return {
+        screen,
+        input: neutralInput,
+        autopilotTarget: null,
+        autopilot: null,
+        portalHint: null,
+        entranceHint: null,
+        highlightPart: null,
+        photoMode: false,
+        photoUiHidden: false,
+        holdingLevel: false,
+        uiHidden: false,
+      };
     }),
   setPlayerName: (name) => {
     const playerName = name.trim().slice(0, 24);
@@ -278,9 +319,23 @@ export const useSession = create<SessionState>()((set, get) => ({
   toggleHeadlamp: () => set((s) => ({ headlampOn: !s.headlampOn })),
   setActiveSystem: (activeSystem) => set({ activeSystem }),
   setPaused: (paused) => set({ paused, input: neutralInput }),
+  flashAnatomyPart: (anatomyId) => set({ highlightPart: { anatomyId, startedAt: Date.now() } }),
+  clearHighlightPart: () => set({ highlightPart: null }),
+  triggerEntrancePulse: () => set((s) => ({ entrancePulseCount: s.entrancePulseCount + 1 })),
+  setEntranceHint: (entranceHint) => set({ entranceHint }),
+  setPhotoMode: (photoMode) =>
+    set((s) => ({
+      photoMode,
+      input: neutralInput,
+      photoUiHidden: false,
+      ...(photoMode ? { uiHidden: false, activeSystem: s.activeSystem } : { photoHideBus: false }),
+    })),
+  setPhotoFov: (photoFov) => set({ photoFov: Math.min(95, Math.max(28, Math.round(photoFov))) }),
+  setPhotoHideBus: (photoHideBus) => set({ photoHideBus }),
+  setPhotoUiHidden: (photoUiHidden) => set({ photoUiHidden }),
 
   reportScan: (lastScan) => set((s) => (lastScan ? { lastScan } : { lastScan: null, scanMisses: s.scanMisses + 1 })),
-  setZone: (zoneId) => set({ zoneId }),
+  setZone: (zoneId) => set({ zoneId, entranceHint: null }),
   reportTeleport: (lastTeleport) => set({ lastTeleport }),
   reportAutopilot: (autopilot) => set({ autopilot }),
   setBusPosition: (busPosition) => set({ busPosition }),

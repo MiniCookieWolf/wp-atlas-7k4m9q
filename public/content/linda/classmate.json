@@ -46,7 +46,7 @@
             0.925,
             0.292
           ],
-          "radius": 0.048,
+          "radius": 0.015,
           "maxBusScale": 0.52
         },
         {
@@ -57,41 +57,8 @@
             0.925,
             0.292
           ],
-          "radius": 0.048,
+          "radius": 0.015,
           "maxBusScale": 0.52
-        },
-        {
-          "id": "enter_urinary",
-          "to": "urinary",
-          "position": [
-            0,
-            0.62,
-            0.22
-          ],
-          "radius": 0.055,
-          "maxBusScale": 0.55
-        },
-        {
-          "id": "enter_pelvis",
-          "to": "reproductive_tract",
-          "position": [
-            0,
-            0.49,
-            0.22
-          ],
-          "radius": 0.055,
-          "maxBusScale": 0.55
-        },
-        {
-          "id": "enter_musculoskeletal",
-          "to": "musculoskeletal",
-          "position": [
-            0.14,
-            0.72,
-            0.14
-          ],
-          "radius": 0.055,
-          "maxBusScale": 0.55
         },
         {
           "id": "enter_integumentary",
@@ -102,7 +69,7 @@
             0.14
           ],
           "radius": 0.055,
-          "maxBusScale": 0.55
+          "maxBusScale": 0.42
         }
       ]
     },
@@ -147,7 +114,7 @@
             1.002,
             0.038
           ],
-          "radius": 0.048,
+          "radius": 0.015,
           "maxBusScale": 0.52
         },
         {
@@ -158,41 +125,8 @@
             1.002,
             0.038
           ],
-          "radius": 0.048,
+          "radius": 0.015,
           "maxBusScale": 0.52
-        },
-        {
-          "id": "enter_urinary",
-          "to": "urinary",
-          "position": [
-            0,
-            0.63,
-            0.05
-          ],
-          "radius": 0.055,
-          "maxBusScale": 0.55
-        },
-        {
-          "id": "enter_pelvis",
-          "to": "reproductive_tract",
-          "position": [
-            0,
-            0.5,
-            0.07
-          ],
-          "radius": 0.055,
-          "maxBusScale": 0.55
-        },
-        {
-          "id": "enter_musculoskeletal",
-          "to": "musculoskeletal",
-          "position": [
-            0.14,
-            0.73,
-            -0.04
-          ],
-          "radius": 0.055,
-          "maxBusScale": 0.55
         },
         {
           "id": "enter_integumentary",
@@ -203,7 +137,7 @@
             -0.04
           ],
           "radius": 0.055,
-          "maxBusScale": 0.55
+          "maxBusScale": 0.42
         }
       ]
     },
@@ -248,7 +182,7 @@
             0.768,
             -0.736
           ],
-          "radius": 0.048,
+          "radius": 0.015,
           "maxBusScale": 0.52
         },
         {
@@ -259,41 +193,8 @@
             0.736,
             -0.768
           ],
-          "radius": 0.048,
+          "radius": 0.015,
           "maxBusScale": 0.52
-        },
-        {
-          "id": "enter_urinary",
-          "to": "urinary",
-          "position": [
-            0,
-            0.89,
-            -0.5
-          ],
-          "radius": 0.055,
-          "maxBusScale": 0.55
-        },
-        {
-          "id": "enter_pelvis",
-          "to": "reproductive_tract",
-          "position": [
-            0,
-            0.89,
-            -0.37
-          ],
-          "radius": 0.055,
-          "maxBusScale": 0.55
-        },
-        {
-          "id": "enter_musculoskeletal",
-          "to": "musculoskeletal",
-          "position": [
-            0.08,
-            0.85,
-            -0.58
-          ],
-          "radius": 0.055,
-          "maxBusScale": 0.55
         },
         {
           "id": "enter_integumentary",
@@ -304,7 +205,7 @@
             -0.58
           ],
           "radius": 0.055,
-          "maxBusScale": 0.55
+          "maxBusScale": 0.42
         }
       ]
     },
@@ -350,7 +251,7 @@
             1.103,
             -0.79
           ],
-          "radius": 0.045,
+          "radius": 0.015,
           "maxBusScale": 0.52
         },
         {
@@ -361,7 +262,7 @@
             1.103,
             -0.79
           ],
-          "radius": 0.045,
+          "radius": 0.015,
           "maxBusScale": 0.52
         },
         {
@@ -387,61 +288,6 @@
           "maxBusScale": 0.45
         },
         {
-          "id": "enter_cranial",
-          "to": "brain",
-          "position": [
-            0,
-            1.07,
-            -0.7
-          ],
-          "radius": 0.052,
-          "maxBusScale": 0.55
-        },
-        {
-          "id": "enter_thorax_cardiac",
-          "to": "heart",
-          "position": [
-            -0.05,
-            1.08,
-            -0.51
-          ],
-          "radius": 0.052,
-          "maxBusScale": 0.55
-        },
-        {
-          "id": "enter_thorax_pulmonary",
-          "to": "lungs",
-          "position": [
-            0.06,
-            1.08,
-            -0.51
-          ],
-          "radius": 0.052,
-          "maxBusScale": 0.55
-        },
-        {
-          "id": "enter_abdomen_hepatic",
-          "to": "hepatobiliary",
-          "position": [
-            0.05,
-            1.07,
-            -0.43
-          ],
-          "radius": 0.052,
-          "maxBusScale": 0.55
-        },
-        {
-          "id": "enter_urinary",
-          "to": "urinary",
-          "position": [
-            -0.06,
-            1.07,
-            -0.4
-          ],
-          "radius": 0.052,
-          "maxBusScale": 0.55
-        },
-        {
           "id": "enter_pelvis",
           "to": "reproductive_tract",
           "position": [
@@ -453,17 +299,6 @@
           "maxBusScale": 0.55
         },
         {
-          "id": "enter_musculoskeletal",
-          "to": "musculoskeletal",
-          "position": [
-            -0.16,
-            1.06,
-            -0.52
-          ],
-          "radius": 0.055,
-          "maxBusScale": 0.55
-        },
-        {
           "id": "enter_integumentary",
           "to": "integumentary",
           "position": [
@@ -472,7 +307,7 @@
             -0.52
           ],
           "radius": 0.055,
-          "maxBusScale": 0.55
+          "maxBusScale": 0.42
         }
       ]
     }
@@ -515,7 +350,7 @@
             0.925,
             0.292
           ],
-          "radius": 0.048,
+          "radius": 0.015,
           "maxBusScale": 0.52
         },
         {
@@ -526,41 +361,8 @@
             0.925,
             0.292
           ],
-          "radius": 0.048,
+          "radius": 0.015,
           "maxBusScale": 0.52
-        },
-        {
-          "id": "enter_urinary",
-          "to": "urinary",
-          "position": [
-            0,
-            0.62,
-            0.22
-          ],
-          "radius": 0.055,
-          "maxBusScale": 0.55
-        },
-        {
-          "id": "enter_pelvis",
-          "to": "reproductive_tract",
-          "position": [
-            0,
-            0.49,
-            0.22
-          ],
-          "radius": 0.055,
-          "maxBusScale": 0.55
-        },
-        {
-          "id": "enter_musculoskeletal",
-          "to": "musculoskeletal",
-          "position": [
-            0.14,
-            0.72,
-            0.14
-          ],
-          "radius": 0.055,
-          "maxBusScale": 0.55
         },
         {
           "id": "enter_integumentary",
@@ -571,7 +373,7 @@
             0.14
           ],
           "radius": 0.055,
-          "maxBusScale": 0.55
+          "maxBusScale": 0.42
         }
       ],
       "minimapRegion": "head"
@@ -819,6 +621,17 @@
           ],
           "radius": 0.32,
           "maxBusScale": 0.22
+        },
+        {
+          "id": "small_intestine_villi_to_bloodstream",
+          "to": "bloodstream",
+          "position": [
+            -0.2,
+            0.3,
+            1.2
+          ],
+          "radius": 0.34,
+          "maxBusScale": 0.16
         }
       ],
       "minimapRegion": "abdomen",
@@ -894,6 +707,17 @@
             0.902
           ],
           "radius": 0.25
+        },
+        {
+          "id": "hepatobiliary_to_bloodstream",
+          "to": "bloodstream",
+          "position": [
+            0.3,
+            2.4,
+            2.2
+          ],
+          "radius": 0.38,
+          "maxBusScale": 0.2
         }
       ],
       "minimapRegion": "abdomen",
@@ -1035,8 +859,8 @@
           "radius": 0.45
         },
         {
-          "id": "lungs_to_heart",
-          "to": "heart",
+          "id": "lungs_alveoli_to_bloodstream",
+          "to": "bloodstream",
           "position": [
             -0.6,
             -0.6,
@@ -1044,16 +868,6 @@
           ],
           "radius": 0.42,
           "maxBusScale": 0.2
-        },
-        {
-          "id": "lungs_to_exterior",
-          "to": "exterior",
-          "position": [
-            0,
-            2.6,
-            4.4
-          ],
-          "radius": 0.45
         }
       ],
       "minimapRegion": "thorax"
@@ -1078,24 +892,15 @@
       },
       "entrances": [
         {
-          "id": "heart_to_lungs",
-          "to": "lungs",
+          "id": "heart_to_bloodstream",
+          "to": "bloodstream",
           "position": [
             0,
             1.8,
             4.6
           ],
-          "radius": 0.45
-        },
-        {
-          "id": "heart_to_exterior",
-          "to": "exterior",
-          "position": [
-            0,
-            3.6,
-            3.2
-          ],
-          "radius": 0.45
+          "radius": 0.45,
+          "maxBusScale": 0.25
         }
       ],
       "minimapRegion": "thorax"
@@ -1130,14 +935,15 @@
           "radius": 0.45
         },
         {
-          "id": "brain_to_exterior",
-          "to": "exterior",
+          "id": "brain_bbb_to_bloodstream",
+          "to": "bloodstream",
           "position": [
             0,
-            3.2,
-            -3.8
+            -1.6,
+            -1.8
           ],
-          "radius": 0.45
+          "radius": 0.45,
+          "maxBusScale": 0.22
         }
       ],
       "minimapRegion": "head"
@@ -1162,34 +968,35 @@
       },
       "entrances": [
         {
-          "id": "urinary_to_exterior",
-          "to": "exterior",
+          "id": "urinary_to_bloodstream",
+          "to": "bloodstream",
           "position": [
             0,
-            2.8,
-            4.8
+            1.2,
+            3.2
           ],
-          "radius": 0.5
+          "radius": 0.45,
+          "maxBusScale": 0.22
         }
       ],
       "minimapRegion": "abdomen"
     },
     {
       "id": "reproductive_tract",
-      "title": "Reproductive Tract (Oocyte Route)",
+      "title": "Reproductive Tract",
       "model": "models/linda/zones/reproductive_tract.glb",
       "system": "reproductive",
       "unitScale": 0.01,
       "spawn": {
         "position": [
-          8.467,
-          -0.421,
-          -0.962
+          0,
+          -8.8,
+          1.3
         ],
         "lookAt": [
-          9.2,
-          1.5,
-          -1.5
+          0,
+          -4.5,
+          0.5
         ]
       },
       "entrances": [
@@ -1197,11 +1004,22 @@
           "id": "reproductive_to_exterior",
           "to": "exterior",
           "position": [
-            7.8,
-            -0.5,
-            -0.9
+            0,
+            -10.1,
+            1.55
           ],
-          "radius": 0.45
+          "radius": 0.65
+        },
+        {
+          "id": "reproductive_to_bloodstream",
+          "to": "bloodstream",
+          "position": [
+            1.6,
+            1.6,
+            0.3
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.2
         }
       ],
       "minimapRegion": "pelvis"
@@ -1226,14 +1044,26 @@
       },
       "entrances": [
         {
-          "id": "musculoskeletal_to_exterior",
-          "to": "exterior",
+          "id": "musculoskeletal_to_bloodstream",
+          "to": "bloodstream",
           "position": [
             0,
-            3.2,
-            8.6
+            3,
+            8.2
           ],
-          "radius": 0.75
+          "radius": 0.65,
+          "maxBusScale": 0.25
+        },
+        {
+          "id": "musculoskeletal_to_integumentary",
+          "to": "integumentary",
+          "position": [
+            -0.8,
+            2.2,
+            6.2
+          ],
+          "radius": 0.55,
+          "maxBusScale": 0.25
         }
       ],
       "minimapRegion": "thorax"
@@ -1266,9 +1096,152 @@
             5.4
           ],
           "radius": 0.52
+        },
+        {
+          "id": "integumentary_to_bloodstream",
+          "to": "bloodstream",
+          "position": [
+            0.6,
+            0.5,
+            2.6
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.22
+        },
+        {
+          "id": "integumentary_to_musculoskeletal",
+          "to": "musculoskeletal",
+          "position": [
+            -0.8,
+            0.4,
+            2.4
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.25
         }
       ],
       "minimapRegion": "limbs"
+    },
+    {
+      "id": "bloodstream",
+      "title": "Bloodstream (Vascular System)",
+      "model": "models/linda/zones/bloodstream.glb",
+      "system": "circulatory",
+      "unitScale": 0.025,
+      "spawn": {
+        "position": [
+          0,
+          1.2,
+          1.65
+        ],
+        "lookAt": [
+          0,
+          1.8,
+          0
+        ]
+      },
+      "entrances": [
+        {
+          "id": "bloodstream_to_heart",
+          "to": "heart",
+          "position": [
+            0,
+            3,
+            0.32
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.25
+        },
+        {
+          "id": "bloodstream_to_lungs",
+          "to": "lungs",
+          "position": [
+            2.4,
+            1.9,
+            0.2
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.22
+        },
+        {
+          "id": "bloodstream_to_brain",
+          "to": "brain",
+          "position": [
+            0,
+            5.8,
+            -0.1
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.2
+        },
+        {
+          "id": "bloodstream_to_hepatobiliary",
+          "to": "hepatobiliary",
+          "position": [
+            -2.3,
+            -0.6,
+            0.1
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.2
+        },
+        {
+          "id": "bloodstream_to_small_intestine",
+          "to": "small_intestine",
+          "position": [
+            -2.4,
+            -1.9,
+            0.2
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.18
+        },
+        {
+          "id": "bloodstream_to_urinary",
+          "to": "urinary",
+          "position": [
+            2.3,
+            -1.9,
+            0.1
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.22
+        },
+        {
+          "id": "bloodstream_to_reproductive_tract",
+          "to": "reproductive_tract",
+          "position": [
+            -1.6,
+            -4.1,
+            0.2
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.2
+        },
+        {
+          "id": "bloodstream_to_musculoskeletal",
+          "to": "musculoskeletal",
+          "position": [
+            1.9,
+            -4.2,
+            0.15
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.25
+        },
+        {
+          "id": "bloodstream_to_integumentary",
+          "to": "integumentary",
+          "position": [
+            -2.5,
+            0.8,
+            0.3
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.22
+        }
+      ],
+      "minimapRegion": "thorax"
     }
   ],
   "minimap": {

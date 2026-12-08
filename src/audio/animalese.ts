@@ -31,6 +31,7 @@ export const VOICE_PROFILES: Record<VoiceId, VoiceProfile> = {
     pitchVariance: 0.06,
   },
   vixen: {
+    // dry, lower-pitched street wolf
     baseHz: 295,
     minHz: 240,
     maxHz: 380,

@@ -1897,38 +1897,38 @@
     "minimapRegion": "thorax"
   },
   "superior_vena_cava": {
-    "name": "Superior (cranial) vena cava",
-    "latin": "Vena cava superior",
+    "name": "Superior (cranial) vena cava (trunk)",
+    "latin": "Vena cava superior (Vena cava cranialis)",
     "system": "circulatory",
-    "zone": "heart",
-    "function": "Large valveless systemic vein formed by the confluence of the left and right brachiocephalic veins, draining venous return from the head, neck, forelimbs, and thoracic wall (via the azygos vein) directly into the superior right atrium.",
-    "funFact": "In Veterinary Anatomy (NAV), this vessel is termed the cranial vena cava because quadruped posture places it cranial rather than superior to the heart.",
+    "zone": "bloodstream",
+    "function": "Large valveless venous trunk draining deoxygenated blood from the head, neck, forelimbs, and thoracic wall directly back into the right atrium of the heart.",
+    "funFact": "In quadrupeds and foxes it is formally termed the cranial vena cava (Vena cava cranialis) in Nomina Anatomica Veterinaria.",
     "omniLines": [
-      "Returning venous blood from cranium, neck, and forelimbs—plus azygos drainage from the chest wall.",
-      "No valves required; negative intrathoracic inspiratory pressure assists venous return."
+      "Cranial vena cava collecting jugular and subclavian return—next stop, the right atrium.",
+      "Low-pressure venous current governed by intrathoracic suction rather than arterial pump head."
     ],
     "lindaLines": [
-      "Deep cobalt river pouring straight down into the right atrium."
+      "Quiet gravity-assisted return lane straight back down toward my heart."
     ],
-    "teleport": false,
+    "teleport": true,
     "minimapRegion": "thorax"
   },
   "inferior_vena_cava": {
-    "name": "Inferior (caudal) vena cava",
-    "latin": "Vena cava inferior",
+    "name": "Inferior (caudal) vena cava (trunk)",
+    "latin": "Vena cava inferior (Vena cava caudalis)",
     "system": "circulatory",
-    "zone": "heart",
-    "function": "Massive systemic vein ascending through the caval opening of the diaphragm (T8) after receiving hepatic, renal, and lower-body venous return, entering the posteroinferior right atrium near the Eustachian valve ridge.",
-    "funFact": "The hepatic veins drain straight into the inferior vena cava immediately beneath the diaphragm, completing the post-hepatic leg of portal nutrient delivery.",
+    "zone": "bloodstream",
+    "function": "Largest venous return vessel in the torso, ascending alongside the abdominal aorta to deliver venous drainage from pelvic limbs, kidneys, and hepatic veins into the right atrium.",
+    "funFact": "Receives the hepatic veins just caudal to the diaphragm after gut blood has been screened through liver sinusoids.",
     "omniLines": [
-      "Ascending through the T8 caval opening with hepatic, renal, and pelvic venous return.",
-      "Notice the crescentic Eustachian ridge—in fetal life it aimed oxygenated blood straight toward the fossa ovalis."
+      "Caudal vena cava cruising cranially past renal and hepatic confluences toward the heart.",
+      "Observe the calm laminar venous return carrying post-hepatic metabolites upward."
     ],
     "lindaLines": [
-      "Main return route from the abdomen and hind legs."
+      "Funny thinking of that steady return current climbing smoothly up toward my thorax."
     ],
-    "teleport": false,
-    "minimapRegion": "thorax"
+    "teleport": true,
+    "minimapRegion": "abdomen"
   },
   "systemic_arteriole": {
     "name": "Systemic resistance arteriole",
@@ -3327,6 +3327,276 @@
       "Just enough moisture to keep pawpads supple and grippy on slick tile."
     ],
     "teleport": false,
+    "minimapRegion": "limbs"
+  },
+  "thoracic_aorta": {
+    "name": "Thoracic aorta",
+    "latin": "Aorta thoracica (Pars descendens aortae)",
+    "system": "circulatory",
+    "zone": "bloodstream",
+    "function": "Major oxygenated systemic arterial trunk descending through the posterior mediastinum from the aortic arch to the aortic hiatus of the diaphragm, giving off bronchial, esophageal, and posterior intercostal branches.",
+    "funFact": "High-pressure elastic tunica media recoil dampens systolic pressure spikes and maintains steady diastolic perfusion down the body.",
+    "omniLines": [
+      "Aortic arch down into the thoracic aorta—pressurized oxygenated highway courtesy of the left ventricle.",
+      "Elastic lamina doing quiet mechanical engineering so downstream capillaries receive steady flow instead of hammering pulses."
+    ],
+    "lindaLines": [
+      "Solid pulse riding right down my dorsal chest wall—glad my elastic arteries absorb the shock."
+    ],
+    "sensationLines": [
+      "*places a light hand over her chest* Steady warm pulse deep behind my sternum—nothing out of rhythm."
+    ],
+    "teleport": true,
+    "minimapRegion": "thorax"
+  },
+  "abdominal_aorta": {
+    "name": "Abdominal aorta",
+    "latin": "Aorta abdominalis",
+    "system": "circulatory",
+    "zone": "bloodstream",
+    "function": "Continuation of the descending aorta caudal to the diaphragm, distributing oxygenated blood to the celiac trunk, superior mesenteric, renal, gonadal/uterine, and iliac/femoral branches.",
+    "funFact": "Divides sequentially to serve unpaired midline digestive viscera (celiac, SMA, IMA) and paired retroperitoneal organs (kidneys, adrenals).",
+    "omniLines": [
+      "Abdominal aorta: central arterial spine feeding gut, kidneys, pelvis, and hindlimbs in strict branching order.",
+      "Notice how midline trunks feed visceral gut loops while paired lateral branches peel off straight for the kidneys."
+    ],
+    "lindaLines": [
+      "Everything from my liver to my toes checks into this main trunk first."
+    ],
+    "sensationLines": [
+      "*blinks down at her abdomen* Weird tiny flutter right behind my ribs, like a deep heartbeat echo."
+    ],
+    "teleport": true,
+    "minimapRegion": "abdomen"
+  },
+  "internal_carotid_artery": {
+    "name": "Internal carotid artery & blood–brain barrier route",
+    "latin": "Arteria carotis interna",
+    "system": "circulatory",
+    "zone": "bloodstream",
+    "function": "Primary cerebral arterial conduit ascending from the thorax/neck into the cranial vault, feeding the cerebral arterial circle and tightly sealed astrocytic endothelial blood–brain barrier.",
+    "funFact": "Carotid sinus baroreceptors continuously sample arterial stretch to prevent fainting during rapid posture shifts.",
+    "omniLines": [
+      "Internal carotid ascent—gatekeeper of the cerebral circulation and the blood–brain barrier.",
+      "Tight endothelial junctions ahead filter every solute bound for the brain parenchyma."
+    ],
+    "lindaLines": [
+      "Only clean oxygenated blood and selective passengers get past my blood–brain barrier."
+    ],
+    "sensationLines": [
+      "*touches two fingers softly to the side of her neck* Steady warm carotid pulse—glad cerebral flow is clockwork."
+    ],
+    "teleport": true,
+    "minimapRegion": "neck"
+  },
+  "internal_jugular_vein": {
+    "name": "Internal jugular vein",
+    "latin": "Vena jugularis interna",
+    "system": "circulatory",
+    "zone": "bloodstream",
+    "function": "Paired deep cervical vein draining dural venous sinuses and cerebral venous blood back down to the brachiocephalic junction and superior vena cava.",
+    "funFact": "In foxes, external jugular drainage also plays a prominent role alongside internal jugular return from the cranial vault.",
+    "omniLines": [
+      "Internal jugular return carrying warmed cerebral venous outflow back toward the chest.",
+      "Venous sinuses inside the skull empty cleanly down this deep cervical channel."
+    ],
+    "lindaLines": [
+      "Straight expressway draining heat and CO₂ out of a hard-working cranial vault."
+    ],
+    "teleport": true,
+    "minimapRegion": "neck"
+  },
+  "pulmonary_artery_branch": {
+    "name": "Pulmonary artery (deoxygenated outflow)",
+    "latin": "Arteria pulmonalis",
+    "system": "circulatory",
+    "zone": "bloodstream",
+    "function": "Carries venous, low-oxygen, CO₂-rich blood from the right ventricle across to the alveolar capillary beds of the lungs for gas exchange.",
+    "funFact": "One of the rare arteries in post-natal physiology carrying deoxygenated blood rather than oxygenated blood.",
+    "omniLines": [
+      "Pulmonary arterial branch heading into the lungs—artery by wall flow direction, venous by oxygen saturation.",
+      "Right ventricular pressure here runs roughly one-fifth of systemic aortic pressure to spare delicate alveolar capillaries."
+    ],
+    "lindaLines": [
+      "Classic exam trap question: an artery carrying deoxygenated blood straight to the alveoli."
+    ],
+    "teleport": true,
+    "minimapRegion": "thorax"
+  },
+  "pulmonary_vein_branch": {
+    "name": "Pulmonary vein (oxygenated return)",
+    "latin": "Vena pulmonalis",
+    "system": "circulatory",
+    "zone": "bloodstream",
+    "function": "Returns freshly oxygenated blood from the pulmonary alveolar capillaries back into the left atrium for systemic distribution.",
+    "funFact": "Pulmonary veins lack classical venous valves and instead rely on rhythmic atrial pressure gradients and gentle smooth muscle cuffs.",
+    "omniLines": [
+      "Freshly oxygenated crimson returning from alveolar capillaries straight to the left atrium.",
+      "Turn around and you are back in the lungs; ride forward and the left heart launches you anywhere."
+    ],
+    "lindaLines": [
+      "Fresh oxygen pick-up complete—always feels like taking a good deep breath."
+    ],
+    "teleport": true,
+    "minimapRegion": "thorax"
+  },
+  "celiac_hepatic_artery": {
+    "name": "Hepatic artery (celiac branch)",
+    "latin": "Arteria hepatica propria",
+    "system": "circulatory",
+    "zone": "bloodstream",
+    "function": "Supplies well-oxygenated systemic arterial blood from the abdominal aorta (via celiac trunk) directly into liver sinusoids alongside portal venous blood.",
+    "funFact": "Provides roughly 25% of hepatic blood volume while supplying about half of the liver’s oxygen demand.",
+    "omniLines": [
+      "Hepatic artery proper branching from the celiac trunk—delivering high-oxygen perfusion directly into liver lobules.",
+      "Mixed smoothly with portal venous blood inside every hexagonal hepatic sinusoid."
+    ],
+    "lindaLines": [
+      "Dual blood supply means my liver gets both arterial oxygen and nutrient triage at once."
+    ],
+    "teleport": true,
+    "minimapRegion": "abdomen"
+  },
+  "superior_mesenteric_artery": {
+    "name": "Superior mesenteric artery (villus supply)",
+    "latin": "Arteria mesenterica superior",
+    "system": "circulatory",
+    "zone": "bloodstream",
+    "function": "Arises from the abdominal aorta to perfuse the duodenum, jejunum, ileum, and proximal colon, terminating in absorptive intestinal villus capillary networks.",
+    "funFact": "Postprandial hyperemia boosts superior mesenteric arterial flow markedly during cafeteria lunch digestion.",
+    "omniLines": [
+      "Superior mesenteric artery diving straight toward the jejunal villi—follow this branch to dock with the small intestine.",
+      "Digestion ramps flow along this arcade right after a warm meal."
+    ],
+    "lindaLines": [
+      "Lunch definitely kicks extra blood flow down through my mesenteric vessels."
+    ],
+    "teleport": true,
+    "minimapRegion": "abdomen"
+  },
+  "hepatic_portal_vein": {
+    "name": "Hepatic portal vein",
+    "latin": "Vena portae hepatis",
+    "system": "circulatory",
+    "zone": "bloodstream",
+    "function": "Specialized portal venous trunk transporting absorbed nutrients, drugs, and splenic venous return directly from intestinal villus capillaries into hepatic sinusoids for first-pass processing.",
+    "funFact": "Unlike systemic veins, a portal vein runs from one capillary bed (intestinal mucosa) directly into a second capillary bed (liver sinusoids) without visiting the heart first.",
+    "omniLines": [
+      "Hepatic portal vein: the direct vascular bridge connecting small-intestinal villi to liver sinusoids.",
+      "Two capillary beds in series—absorptive villi on one end, metabolic triage hepatocytes on the other."
+    ],
+    "lindaLines": [
+      "First-pass triage tunnel from my lunch straight to my liver before anything reaches general circulation."
+    ],
+    "sensationLines": [
+      "*pats her mid-upper abdomen* Cozy warm post-meal settling—everything absorbed is quietly getting sorted."
+    ],
+    "teleport": true,
+    "minimapRegion": "abdomen"
+  },
+  "hepatic_vein": {
+    "name": "Hepatic veins",
+    "latin": "Venae hepaticae",
+    "system": "circulatory",
+    "zone": "bloodstream",
+    "function": "Short wide venous trunks draining filtered blood from hepatic lobular central veins directly into the subdiaphragmatic inferior vena cava.",
+    "funFact": "Post-hepatic drainage has already cleared absorbed monosaccharides, amino acids, and xenobiotics through hepatocytes and Kupffer cells.",
+    "omniLines": [
+      "Hepatic veins emptying filtered liver outflow right into the caudal vena cava.",
+      "Metabolically detoxified blood rejoining main systemic return."
+    ],
+    "lindaLines": [
+      "Checked, detoxed, and cleared to rejoin the main bloodstream."
+    ],
+    "teleport": true,
+    "minimapRegion": "abdomen"
+  },
+  "renal_artery": {
+    "name": "Renal artery",
+    "latin": "Arteria renalis",
+    "system": "circulatory",
+    "zone": "bloodstream",
+    "function": "Short high-flow arterial branch off the abdominal aorta delivering roughly 20–25% of cardiac output straight into renal glomeruli for continuous blood filtration.",
+    "funFact": "High glomerular capillary pressure driven by wide afferent arterioles forces ~180 liters of filtrate daily across human-equivalent kidneys.",
+    "omniLines": [
+      "Renal artery peeling straight off the abdominal aorta—quarter of cardiac output diverted purely for filtration.",
+      "Short, steep-pressure arterial expressway directly into the urinary tract cortex."
+    ],
+    "lindaLines": [
+      "That’s why staying hydrated matters—my kidneys sample a huge share of every single heartbeat."
+    ],
+    "teleport": true,
+    "minimapRegion": "abdomen"
+  },
+  "renal_vein": {
+    "name": "Renal vein",
+    "latin": "Vena renalis",
+    "system": "circulatory",
+    "zone": "bloodstream",
+    "function": "Returns filtered, osmotically balanced blood from peritubular capillaries and vasa recta of the kidney directly to the inferior vena cava.",
+    "funFact": "Blood inside the renal vein is ironically among the lowest-urea, cleanest venous streams in the body.",
+    "omniLines": [
+      "Renal vein merging into the vena cava: filtered, pH-balanced, and slightly concentrated.",
+      "Cleanest venous return in the abdomen—urea dropped, electrolytes balanced."
+    ],
+    "lindaLines": [
+      "Water reclaimed, electrolytes tuned—quiet kidney maintenance nonstop."
+    ],
+    "teleport": true,
+    "minimapRegion": "abdomen"
+  },
+  "internal_iliac_uterine_artery": {
+    "name": "Internal iliac & uterine artery",
+    "latin": "Arteria iliaca interna / Arteria uterina",
+    "system": "circulatory",
+    "zone": "bloodstream",
+    "function": "Pelvic arterial bifurcation supplying the uterus, uterine tubes, vagina, and pelvic floor musculature through tortuous arcuate and spiral branches.",
+    "funFact": "Helical coiling of uterine arterial branches allows dramatic physiological lengthening without vessel tension.",
+    "omniLines": [
+      "Pelvic internal iliac branch routing directly into uterine arcades—textbook vascular gateway to the reproductive tract.",
+      "Tortuous arterial coils engineered to accommodate cyclic pelvic remodeling cleanly."
+    ],
+    "lindaLines": [
+      "Textbook pelvic vascular branch—loops neatly straight toward the uterus."
+    ],
+    "teleport": true,
+    "minimapRegion": "pelvis"
+  },
+  "femoral_nutrient_artery": {
+    "name": "Femoral & bone-marrow nutrient artery",
+    "latin": "Arteria femoralis / Arteria nutricia ossis",
+    "system": "circulatory",
+    "zone": "bloodstream",
+    "function": "Distributes oxygenated arterial blood into active skeletal musculature and penetrates cortical bone foramina to nourish hematopoietic red bone marrow.",
+    "funFact": "Newly matured erythrocytes and leukocytes cross fenestrated marrow sinusoids right into systemic venous outflow.",
+    "omniLines": [
+      "Femoral and nutrient marrow vessels—feeding active limb muscles and hematopoietic red marrow.",
+      "Every red blood cell drifting past you originally graduated through marrow sinusoids down this corridor."
+    ],
+    "lindaLines": [
+      "Direct supply line to running muscles and fresh red blood cell production."
+    ],
+    "teleport": true,
+    "minimapRegion": "limbs"
+  },
+  "cutaneous_vascular_plexus": {
+    "name": "Dermal & cutaneous vascular plexus",
+    "latin": "Rete arteriosum dermale (Plexus cutaneus)",
+    "system": "circulatory",
+    "zone": "bloodstream",
+    "function": "Arteriovenous capillary arcade bridging deeper systemic trunks with the dermal papillae, regulating heat dissipation and nourishing hair follicles.",
+    "funFact": "Dense capillary loops around the nasal planum and pinnae let red foxes thermoregulate cleanly without heavy sweating.",
+    "omniLines": [
+      "Cutaneous vascular plexus tying systemic circulation straight into dermal follicles and skin strata.",
+      "Note how peripheral vasodilation routes heat here—follow it outward to inspect the integument."
+    ],
+    "lindaLines": [
+      "Those capillary loops warm up my ears and nose right when the room cools down."
+    ],
+    "sensationLines": [
+      "*touches the tip of one ear lightly* Warm little blush right across the tips of my ears—funny how circulation shifts."
+    ],
+    "teleport": true,
     "minimapRegion": "limbs"
   }
 }

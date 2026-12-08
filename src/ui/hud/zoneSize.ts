@@ -14,6 +14,7 @@ export const ZONE_SCALE_LIMITS: Record<string, ZoneScaleRange> = {
   stomach: { min: 0, max: 0.55 }, // 500 µm – 1.5 cm
   large_intestine: { min: 0, max: 0.45 }, // 500 µm – 8.2 mm
   heart: { min: 0, max: 0.5 }, // 500 µm – 1.1 cm
+  bloodstream: { min: 0, max: 0.3 }, // 500 µm – 3.2 mm
   mouth: { min: 0, max: 0.35 }, // 500 µm – 4.4 mm
   small_intestine: { min: 0, max: 0.25 }, // 500 µm – 2.4 mm
   brain: { min: 0, max: 0.4 }, // 500 µm – 6.0 mm

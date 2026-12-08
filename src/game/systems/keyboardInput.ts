@@ -21,9 +21,18 @@ export function useKeyboardAndMouseInput(target: HTMLElement | null) {
       });
     };
     let keyRDownAt = 0;
+    let keyFTimer: ReturnType<typeof setTimeout> | null = null;
+    let keyFLongPress = false;
+    const cancelKeyF = () => {
+      if (keyFTimer) {
+        clearTimeout(keyFTimer);
+        keyFTimer = null;
+      }
+    };
     const down = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement) return;
       if (e.code === 'KeyC' && !e.repeat) s().setCameraMode(s().cameraMode === 'third' ? 'first' : 'third');
+      else if (e.code === 'KeyP' && !e.repeat && s().screen === 'exploration') s().setPhotoMode(!s().photoMode);
       else if (e.code === 'KeyR' && !e.repeat) {
         keyRDownAt = performance.now();
         s().setHoldingLevel(true);
@@ -31,11 +40,17 @@ export function useKeyboardAndMouseInput(target: HTMLElement | null) {
       else if (e.code === 'BracketRight') s().setBusScale(s().busScale + 0.05);
       else if (e.code === 'Minus') s().setSpeed(s().speed - 0.1);
       else if (e.code === 'Equal') s().setSpeed(s().speed + 0.1);
-      else if (e.code === 'KeyF' && !e.repeat) s().requestScan();
-      else if (e.code === 'KeyG' && !e.repeat) s().toggleHeadlamp();
+      else if (e.code === 'KeyF' && !e.repeat) {
+        keyFLongPress = false;
+        cancelKeyF();
+        keyFTimer = setTimeout(() => {
+          keyFLongPress = true;
+          s().triggerEntrancePulse();
+        }, 320);
+      } else if (e.code === 'KeyG' && !e.repeat) s().toggleHeadlamp();
       else if (e.code === 'Escape') {
-        // In flight, Esc toggles the pause menu; elsewhere it goes back a screen.
-        if (s().screen === 'exploration') s().setPaused(!s().paused);
+        if (s().photoMode) s().setPhotoMode(false);
+        else if (s().screen === 'exploration') s().setPaused(!s().paused);
         else goBack();
       }
       keys.add(e.code);
@@ -48,6 +63,12 @@ export function useKeyboardAndMouseInput(target: HTMLElement | null) {
           s().toggleAutoLevel();
         }
         keyRDownAt = 0;
+      } else if (e.code === 'KeyF') {
+        cancelKeyF();
+        if (!keyFLongPress) {
+          s().requestScan();
+        }
+        keyFLongPress = false;
       }
       keys.delete(e.code);
       sync();
@@ -56,6 +77,8 @@ export function useKeyboardAndMouseInput(target: HTMLElement | null) {
       keys.clear();
       s().setHoldingLevel(false);
       keyRDownAt = 0;
+      cancelKeyF();
+      keyFLongPress = false;
       sync();
     };
 
@@ -84,6 +107,7 @@ export function useKeyboardAndMouseInput(target: HTMLElement | null) {
     window.addEventListener('pointercancel', pup);
     window.addEventListener('pointermove', pmove);
     return () => {
+      cancelKeyF();
       window.removeEventListener('keydown', down);
       window.removeEventListener('keyup', up);
       window.removeEventListener('blur', blur);

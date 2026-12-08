@@ -58,10 +58,10 @@ export const GUIDED_TOURS: GuidedTour[] = [
   },
   {
     id: 'oocyte_route',
-    title: 'Oocyte Route · Pelvic Module',
-    subtitle: 'Right fimbriae and uterine tube to internal cervical os',
+    title: 'Pelvic Reproductive Tour',
+    subtitle: 'Vaginal canal through cervix and uterus to uterine tube & ovary',
     system: 'reproductive',
-    stops: ['ovary_right', 'uterine_tube_right', 'uterus', 'cervix_uteri'],
+    stops: ['vagina', 'cervix_uteri', 'uterus', 'uterine_tube_right', 'ovary_right'],
   },
 ];
 

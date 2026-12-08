@@ -82,6 +82,12 @@ test.describe('Wanderpaw Omnibus phone smoke & PWA offline check', () => {
     await expect(page.getByRole('button', { name: 'Esophagus', exact: true })).toBeDisabled();
     await page.getByRole('button', { name: 'Close Body Atlas' }).click();
 
+    // Verify Guided Tours Jump button stays hidden until Debug Unlock is enabled
+    await atlasBtn.click();
+    await page.getByRole('button', { name: 'Guided Tours' }).click();
+    await expect(page.getByRole('button', { name: 'Jump', exact: true })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Close Body Atlas' }).click();
+
     // Enable Debug Unlock in Settings via the "Are you sure?" confirmation modal
     await page.getByRole('button', { name: 'Pause menu' }).click();
     await page.getByRole('button', { name: 'Settings' }).click();
@@ -90,11 +96,14 @@ test.describe('Wanderpaw Omnibus phone smoke & PWA offline check', () => {
     await page.getByRole('button', { name: 'Yes, Enable Debug' }).click();
     await page.getByRole('button', { name: 'Done' }).click();
 
-    // Now Instant Teleport to Esophagus succeeds inside Unified Atlas
+    // Now Guided Tours Jump is unlocked, and Instant Teleport to Esophagus succeeds inside Map & Parts
     await atlasBtn.click();
+    await expect(page.getByRole('button', { name: 'Jump', exact: true }).first()).toBeVisible();
+    await page.getByRole('button', { name: 'Map & Parts' }).click();
     await page.getByRole('button', { name: 'Instant Teleport' }).click();
     await expect(page.getByRole('button', { name: 'Esophagus', exact: true })).toBeEnabled();
-    await expect(page.getByRole('button', { name: 'Reproductive Tract (Oocyte Route)', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Reproductive Tract', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Bloodstream (Vascular System)', exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Esophagus', exact: true }).click();
 
     await expect(page.getByText(/esophagus · cafeteria/i)).toBeVisible({ timeout: 10_000 });
@@ -153,6 +162,12 @@ test.describe('Wanderpaw Omnibus phone smoke & PWA offline check', () => {
     await page.getByRole('button', { name: 'Re-center camera' }).click();
     await page.getByRole('button', { name: 'Cancel autopilot' }).click();
     await expect(page.getByRole('button', { name: 'Cancel autopilot' })).toBeHidden({ timeout: 5000 });
+
+    // Verify Photo Mode opens cleanly, exposes FOV/Snap controls, and exits back to flight HUD
+    await page.getByRole('button', { name: 'Open Photo Mode' }).click();
+    await expect(page.getByRole('region', { name: 'Photo Mode controls' })).toBeVisible();
+    await page.getByRole('button', { name: 'Exit Photo Mode' }).click();
+    await expect(page.getByRole('button', { name: 'Scan target' })).toBeVisible();
 
     expect(errors).toEqual([]);
   });

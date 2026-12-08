@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import { assetUrl } from '../../data/loader';
 import { useSession } from '../../state';
 import { OmnibusPlaceholderCockpit, OmnibusPlaceholderExterior } from './placeholders';
+import { PilotWolf } from './PilotWolf';
 
 export const OMNIBUS_COCKPIT_GLB = assetUrl('models/omnibus/cockpit.glb');
 /** Tripo exterior: `_omnibus_body` (textured hull), `_omnibus_glow` (thruster rings, scanner lens, headlamps),
@@ -46,7 +47,12 @@ function CockpitModel() {
 
 function ExteriorModel({ url }: { url: string }) {
   const model = useBusModel(url, { shadows: true });
-  return <primitive object={model} />;
+  return (
+    <>
+      <primitive object={model} />
+      <PilotWolf />
+    </>
+  );
 }
 
 export function Omnibus({

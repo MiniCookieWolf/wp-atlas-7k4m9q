@@ -1,4 +1,4 @@
-// Renders sparkly highlight beacons at active zone entrances (pulsing brightly for 10s whenever SCAN is pressed).
+// Renders entrance beacons ONLY when the user holds SCAN / F, flashing brightly then smoothly fading to invisible.
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
@@ -7,7 +7,8 @@ import { useSession } from '../../state';
 import { entrancesOf } from '../systems/zones';
 
 const SPARKLE_COUNT = 12;
-const HIGHLIGHT_DURATION_S = 10;
+const HIGHLIGHT_DURATION_S = 6.5;
+const FADE_OUT_S = 2.8;
 
 interface BeaconProps {
   entrance: ZoneEntrance;
@@ -30,7 +31,7 @@ function PortalBeacon({ entrance, pulseStart }: BeaconProps) {
       new THREE.MeshBasicMaterial({
         color: '#56dfcf',
         transparent: true,
-        opacity: 0.16,
+        opacity: 0,
         side: THREE.DoubleSide,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
@@ -58,7 +59,7 @@ function PortalBeacon({ entrance, pulseStart }: BeaconProps) {
       new THREE.MeshBasicMaterial({
         color: '#ffe28a',
         transparent: true,
-        opacity: 0.35,
+        opacity: 0,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
         toneMapped: false,
@@ -94,26 +95,38 @@ function PortalBeacon({ entrance, pulseStart }: BeaconProps) {
   }, [ringGeo, pingGeo, moteGeo, ringMat, pingMat, moteMat]);
 
   useFrame(({ clock }) => {
+    const g = groupRef.current;
+    if (!g) return;
     const t = clock.elapsedTime;
-    const sinceScan = pulseStart.current >= 0 ? t - pulseStart.current : Infinity;
-    const active = sinceScan >= 0 && sinceScan < HIGHLIGHT_DURATION_S;
-    const fade = active ? Math.min(1, (HIGHLIGHT_DURATION_S - sinceScan) / 1.8) : 0;
+    const sincePulse = pulseStart.current >= 0 ? t - pulseStart.current : Infinity;
+    const active = sincePulse >= 0 && sincePulse < HIGHLIGHT_DURATION_S;
+
+    if (!active) {
+      g.visible = false;
+      ringMat.opacity = 0;
+      pingMat.opacity = 0;
+      moteMat.opacity = 0;
+      return;
+    }
+
+    g.visible = true;
+    const fadeIn = Math.min(1, sincePulse / 0.18);
+    const fadeOut = Math.min(1, Math.max(0, (HIGHLIGHT_DURATION_S - sincePulse) / FADE_OUT_S));
+    const envelope = fadeIn * fadeOut * fadeOut;
 
     if (ringRef.current) {
       ringRef.current.quaternion.copy(camera.quaternion);
-      const pulse = active ? 1 + 0.14 * Math.sin(t * 5.2) : 1 + 0.04 * Math.sin(t * 2.0);
-      ringRef.current.scale.setScalar(pulse);
-      ringMat.opacity = active ? 0.28 + 0.56 * fade : 0.14;
-      ringMat.color.set(active ? '#56dfcf' : '#7ae7db');
+      ringRef.current.scale.setScalar(1 + 0.14 * Math.sin(t * 5.2));
+      ringMat.opacity = 0.85 * envelope;
     }
 
     if (pingRef.current) {
       pingRef.current.quaternion.copy(camera.quaternion);
-      if (active && sinceScan < 1.35) {
-        const p = sinceScan / 1.35;
+      if (sincePulse < 1.35) {
+        const p = sincePulse / 1.35;
         pingRef.current.visible = true;
         pingRef.current.scale.setScalar(0.7 + p * 1.9);
-        pingMat.opacity = (1 - p) * 0.9;
+        pingMat.opacity = (1 - p) * 0.9 * fadeOut;
       } else {
         pingRef.current.visible = false;
         pingMat.opacity = 0;
@@ -122,13 +135,13 @@ function PortalBeacon({ entrance, pulseStart }: BeaconProps) {
 
     if (sparklesRef.current) {
       const m = sparklesRef.current;
-      moteMat.opacity = active ? 0.35 + 0.65 * fade : 0.22;
+      moteMat.opacity = 0.92 * envelope;
       for (let i = 0; i < SPARKLE_COUNT; i += 1) {
         const s = moteSeeds[i]!;
-        const ang = s.angle + t * s.speed * (active ? 1.45 : 0.55);
-        const r = s.radial * (active ? 0.95 + 0.18 * Math.sin(t * 4.5 + s.phase) : 0.85);
-        const twinkle = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * (active ? 8.5 : 3.2) + s.phase));
-        const baseScale = active ? 1.25 * (0.65 + 0.35 * fade) : 0.48;
+        const ang = s.angle + t * s.speed * 1.45;
+        const r = s.radial * (0.95 + 0.18 * Math.sin(t * 4.5 + s.phase));
+        const twinkle = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * 8.5 + s.phase));
+        const baseScale = 1.25 * (0.4 + 0.6 * fadeOut);
         dummy.position.set(
           Math.cos(ang) * r,
           Math.sin(t * 2.4 + s.phase) * s.bobAmp,
@@ -144,7 +157,7 @@ function PortalBeacon({ entrance, pulseStart }: BeaconProps) {
   });
 
   return (
-    <group ref={groupRef} position={entrance.position} scale={entrance.radius}>
+    <group ref={groupRef} position={entrance.position} scale={entrance.radius} visible={false}>
       <mesh ref={ringRef} geometry={ringGeo} material={ringMat} renderOrder={4} />
       <mesh ref={pingRef} geometry={pingGeo} material={pingMat} renderOrder={4} visible={false} />
       <instancedMesh
@@ -167,12 +180,13 @@ export function EntranceBeacons({
   zoneId: string;
 }) {
   const uiHidden = useSession((s) => s.uiHidden);
+  const photoMode = useSession((s) => s.photoMode);
   const pulseStart = useRef<number>(-100);
   const triggerQueued = useRef(false);
 
   useEffect(() => {
     return useSession.subscribe((s, prev) => {
-      if (s.scanRequest !== prev.scanRequest) {
+      if (s.entrancePulseCount !== prev.entrancePulseCount) {
         triggerQueued.current = true;
       }
     });
@@ -192,7 +206,7 @@ export function EntranceBeacons({
     );
   }, [config, scenarioId, zoneId]);
 
-  if (uiHidden || entrances.length === 0) return null;
+  if (uiHidden || photoMode || entrances.length === 0) return null;
 
   return (
     <group name="entrance_beacons">

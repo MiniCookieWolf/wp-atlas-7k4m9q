@@ -39,6 +39,7 @@ const builtZones = new Set([
   'lungs',
   'heart',
   'brain',
+  'bloodstream',
   'urinary',
   'musculoskeletal',
   'integumentary',
@@ -163,6 +164,21 @@ describe('Autopilot multi-zone BFS, scaling & steering', () => {
       expect(planRepro.destZone).toBe('reproductive_tract');
     }
 
+    // Realistic anatomical routing: Brain via nasal cribriform or bloodstream (even in clinic), Heart via bloodstream, Small Intestine villi -> bloodstream!
+    const clinicBrain = findZonePath(config, 'clinic', 'exterior', 'brain', builtZones);
+    expect(clinicBrain?.map((h) => h.toZone)).toEqual(['nasal_cavity', 'brain']);
+
+    const clinicHeart = findZonePath(config, 'clinic', 'exterior', 'heart', builtZones);
+    expect(clinicHeart).not.toBeNull();
+    expect(clinicHeart!.length).toBeGreaterThanOrEqual(3);
+    expect(clinicHeart!.slice(-2).map((h) => h.toZone)).toEqual(['bloodstream', 'heart']);
+
+    const cafeHeart = findZonePath(config, 'cafeteria', 'exterior', 'heart', builtZones);
+    expect(cafeHeart?.map((h) => h.toZone)).toEqual(['integumentary', 'bloodstream', 'heart']);
+
+    const villiToHeart = findZonePath(config, 'cafeteria', 'small_intestine', 'heart', builtZones);
+    expect(villiToHeart?.map((h) => h.toZone)).toEqual(['bloodstream', 'heart']);
+
     // Every single built interior zone must be reachable from exterior across ALL 4 scenarios without Instant Teleport.
     for (const sc of config.scenarios) {
       for (const zId of builtZones) {
@@ -173,7 +189,7 @@ describe('Autopilot multi-zone BFS, scaling & steering', () => {
     }
 
     // Any anatomical part across all 11 systems resolves cleanly as a route.
-    for (const partId of ['uvula', 'gingiva', 'sinoatrial_node', 'hippocampus', 'left_kidney', 'thyroid_gland', 'thymus', 'cranium', 'epidermis', 'endometrium']) {
+    for (const partId of ['uvula', 'gingiva', 'sinoatrial_node', 'thoracic_aorta', 'hepatic_portal_vein', 'hippocampus', 'left_kidney', 'thyroid_gland', 'thymus', 'cranium', 'epidermis', 'vagina', 'endometrium']) {
       const planPart = resolveAutopilotPlan(partId, {
         config,
         anatomy,

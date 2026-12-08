@@ -398,6 +398,8 @@ export function useAutopilot(opts: {
       drive.current.direction = null;
       drive.current.aimDirection = null;
       drive.current.targetNextZone = null;
+      session.levelHorizon();
+      if (plan.anatomyId) session.flashAnatomyPart(plan.anatomyId);
       session.reportAutopilot({
         target: plan.target,
         label: plan.label,

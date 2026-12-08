@@ -12,7 +12,7 @@ import { Minimap } from './Minimap';
 import { PitchYawPad } from './PitchYawPad';
 import { ScanCard } from './ScanCard';
 import { VirtualJoystick } from './VirtualJoystick';
-import { formatBusLength, getZoneDefaultSpeed, getZoneScaleRange } from './zoneSize';
+import { getZoneDefaultSpeed, getZoneScaleRange, formatBusLength } from './zoneSize';
 
 function formatTeleportMessage(res: TeleportResult): string {
   if (res.unbuiltZone && res.ok) {
@@ -46,6 +46,11 @@ export function Hud() {
   const uiHidden = useSession((s) => s.uiHidden);
   const headlampOn = useSession((s) => s.headlampOn);
   const lastScan = useSession((s) => s.lastScan);
+  const entranceHint = useSession((s) => s.entranceHint);
+  const photoMode = useSession((s) => s.photoMode);
+  const photoFov = useSession((s) => s.photoFov);
+  const photoHideBus = useSession((s) => s.photoHideBus);
+  const photoUiHidden = useSession((s) => s.photoUiHidden);
   const completion = useProgress((p) => p.completion);
 
   const setCameraMode = useSession((s) => s.setCameraMode);
@@ -53,6 +58,8 @@ export function Hud() {
   const setBusScale = useSession((s) => s.setBusScale);
   const setInput = useSession((s) => s.setInput);
   const requestScan = useSession((s) => s.requestScan);
+  const triggerEntrancePulse = useSession((s) => s.triggerEntrancePulse);
+  const setEntranceHint = useSession((s) => s.setEntranceHint);
   const setPaused = useSession((s) => s.setPaused);
   const cancelAutopilot = useSession((s) => s.cancelAutopilot);
   const resetFreeLook = useSession((s) => s.resetFreeLook);
@@ -61,6 +68,10 @@ export function Hud() {
   const setUiHidden = useSession((s) => s.setUiHidden);
   const toggleUiHidden = useSession((s) => s.toggleUiHidden);
   const toggleHeadlamp = useSession((s) => s.toggleHeadlamp);
+  const setPhotoMode = useSession((s) => s.setPhotoMode);
+  const setPhotoFov = useSession((s) => s.setPhotoFov);
+  const setPhotoHideBus = useSession((s) => s.setPhotoHideBus);
+  const setPhotoUiHidden = useSession((s) => s.setPhotoUiHidden);
   const pushDialogue = useSession((s) => s.pushDialogue);
   const goTo = useSession((s) => s.goTo);
 
@@ -82,6 +93,9 @@ export function Hud() {
   const lvlPressRef = useRef(0);
   const hideHoldTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hideLongPressRef = useRef(false);
+  const scanHoldTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const scanLongPressRef = useRef(false);
+  const [photoFlash, setPhotoFlash] = useState(false);
 
   const sizeRange = getZoneScaleRange(zoneId);
   const clampedBusScale = Math.min(sizeRange.max, Math.max(sizeRange.min, busScale));
@@ -105,10 +119,17 @@ export function Hud() {
   }, [zoneId, setSpeed]);
 
   useEffect(() => {
+    if (!entranceHint) return;
+    const t = setTimeout(() => setEntranceHint(null), 3200);
+    return () => clearTimeout(t);
+  }, [entranceHint, setEntranceHint]);
+
+  useEffect(() => {
     return () => {
       setInput({ altitude: 0, boost: false });
       setHoldingLevel(false);
       if (hideHoldTimerRef.current) clearTimeout(hideHoldTimerRef.current);
+      if (scanHoldTimerRef.current) clearTimeout(scanHoldTimerRef.current);
     };
   }, [setInput, setHoldingLevel]);
 
@@ -128,6 +149,12 @@ export function Hud() {
           setShowSettings(false);
           return;
         }
+        if (photoMode) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          setPhotoMode(false);
+          return;
+        }
         if (uiHidden) {
           e.preventDefault();
           e.stopImmediatePropagation();
@@ -143,7 +170,7 @@ export function Hud() {
     };
     window.addEventListener('keydown', onKeyDown, true);
     return () => window.removeEventListener('keydown', onKeyDown, true);
-  }, [showAtlas, showCleanViewSettings, showSettings, uiHidden, setUiHidden, toggleUiHidden]);
+  }, [showAtlas, showCleanViewSettings, showSettings, photoMode, uiHidden, setPhotoMode, setUiHidden, toggleUiHidden]);
 
   useEffect(() => {
     let active = true;
@@ -296,6 +323,87 @@ export function Hud() {
     }
   };
 
+  const cancelScanHold = () => {
+    if (scanHoldTimerRef.current) {
+      clearTimeout(scanHoldTimerRef.current);
+      scanHoldTimerRef.current = null;
+    }
+  };
+
+  const capturePhoto = () => {
+    const canvas = document.querySelector('canvas');
+    if (canvas) {
+      try {
+        const dataUrl = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = `wanderpaw-${zoneId}-${Date.now()}.png`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      } catch {
+        /* ignore screenshot restriction errors */
+      }
+    }
+    setPhotoFlash(true);
+    setTimeout(() => setPhotoFlash(false), 260);
+  };
+
+  if (photoMode) {
+    return (
+      <div
+        className="wp-hud"
+        style={{
+          ['--wp-text-scale' as string]: String(textScale),
+          ['--wp-ui-scale' as string]: String(uiScale),
+        }}
+      >
+        {photoFlash && <div className="wp-photo-flash" aria-hidden="true" />}
+        {photoUiHidden ? (
+          <div className="wp-hud-top">
+            <div className="wp-hud-top-left wp-hud-interactive">
+              <Button variant="secondary" ariaLabel="Show Photo Mode controls" onClick={() => setPhotoUiHidden(false)}>
+                📷 UI
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <div className="wp-photo-bar wp-hud-interactive" role="region" aria-label="Photo Mode controls">
+            <label className="wp-photo-fov">
+              <span>FOV {photoFov}°</span>
+              <input
+                type="range"
+                className="wp-slider"
+                aria-label="Photo FOV"
+                min={28}
+                max={95}
+                step={1}
+                value={photoFov}
+                onChange={(e) => setPhotoFov(Number(e.target.value))}
+              />
+            </label>
+            <Button
+              variant="secondary"
+              ariaLabel="Toggle bus visibility in photo"
+              onClick={() => setPhotoHideBus(!photoHideBus)}
+            >
+              {photoHideBus ? 'Show Bus' : 'Hide Bus'}
+            </Button>
+            <Button variant="secondary" ariaLabel="Hide Photo Mode controls" onClick={() => setPhotoUiHidden(true)}>
+              Hide
+            </Button>
+            <Button variant="primary" ariaLabel="Capture screenshot" onClick={capturePhoto}>
+              Snap
+            </Button>
+            <Button variant="secondary" ariaLabel="Exit Photo Mode" onClick={() => setPhotoMode(false)}>
+              Exit
+            </Button>
+          </div>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div
       className={`wp-hud${uiHidden ? ' wp-hud--clean' : ''}`}
@@ -374,6 +482,9 @@ export function Hud() {
           </button>
           <Button variant="secondary" ariaLabel="Open Body Atlas" onClick={() => setShowAtlas(true)}>
             Atlas · {Math.round(completion(classmateId) * 100)}%
+          </Button>
+          <Button variant="secondary" ariaLabel="Open Photo Mode" onClick={() => setPhotoMode(true)}>
+            📷
           </Button>
           <Button
             variant="secondary"
@@ -510,7 +621,31 @@ export function Hud() {
           >
             Boost
           </button>
-          <button type="button" className="wp-hud-scan-btn" aria-label="Scan target" onClick={() => requestScan()}>
+          <button
+            type="button"
+            className="wp-hud-scan-btn"
+            aria-label="Scan target"
+            title="Tap to scan anatomy or entrance destination · Hold to highlight all nearby entrances (F)"
+            onPointerDown={() => {
+              scanLongPressRef.current = false;
+              cancelScanHold();
+              scanHoldTimerRef.current = setTimeout(() => {
+                scanLongPressRef.current = true;
+                triggerEntrancePulse();
+              }, 320);
+            }}
+            onPointerUp={cancelScanHold}
+            onPointerCancel={cancelScanHold}
+            onPointerLeave={cancelScanHold}
+            onClick={() => {
+              cancelScanHold();
+              if (scanLongPressRef.current) {
+                scanLongPressRef.current = false;
+                return;
+              }
+              requestScan();
+            }}
+          >
             SCAN
           </button>
         </div>
@@ -548,6 +683,13 @@ export function Hud() {
           showSettings
         }
       />
+
+      {/* Upper-HUD Entrance Destination Banner (tap SCAN on a portal) */}
+      {!uiHidden && entranceHint && (
+        <div className="wp-entrance-hint-pill" role="status" aria-live="polite">
+          {entranceHint}
+        </div>
+      )}
 
       {/* Teleport Outcome / Portal Size Hint Toast */}
       {!uiHidden && (teleportNotice ?? portalHint) && (
@@ -620,6 +762,16 @@ export function Hud() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <Button variant="primary" fullWidth onClick={() => setPaused(false)}>
             Resume Exploration
+          </Button>
+          <Button
+            variant="onCard"
+            fullWidth
+            onClick={() => {
+              setPaused(false);
+              setPhotoMode(true);
+            }}
+          >
+            Photo Mode (P)
           </Button>
           <Button
             variant="onCard"

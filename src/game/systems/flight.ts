@@ -139,15 +139,16 @@ export function useFlight(
     }
     if (session.levelHorizonCount !== s.lastLevelCount) {
       s.lastLevelCount = session.levelHorizonCount;
-      s.levelTimer = 0.35;
+      s.levelTimer = 0.55;
       s.camOffsetQuat.identity();
     }
 
     const drive = autopilotDrive?.current ?? null;
-    const autoActive = Boolean(drive?.active);
+    const autoActive = Boolean(drive?.active) && !session.photoMode;
+    const lookFreeActive = autoActive || session.photoMode;
 
     // ---- Look & Pitch/Yaw Flight Stick ----
-    // During Autopilot, camera rotation is completely unlocked without steering the ship (both 1st & 3rd person).
+    // During Autopilot or Photo Mode, camera rotation orbits freely without moving the ship (both 1st & 3rd person).
     // During manual flight, pitch & yaw rotate the ship freely 360° with zero gimbal lock.
     const { look, turn, move, altitude, boost } = session.input;
     const invY = settings.invertY ? -1 : 1;
@@ -168,7 +169,7 @@ export function useFlight(
     }
 
     if (totalYawDelta !== 0 || totalPitchDelta !== 0) {
-      if (autoActive) {
+      if (lookFreeActive) {
         applyLocalLook(s.camOffsetQuat, totalYawDelta, totalPitchDelta);
       } else {
         yawRate = totalYawDelta / Math.max(dt, 1e-3);
@@ -177,7 +178,7 @@ export function useFlight(
       }
     }
 
-    if ((s.levelTimer > 0 || session.holdingLevel || session.autoLevel) && !autoActive) {
+    if ((s.levelTimer > 0 || session.holdingLevel || session.autoLevel) && !lookFreeActive) {
       if (s.levelTimer > 0) s.levelTimer = Math.max(0, s.levelTimer - dt);
       basisFromQuat(s.quat, fwd, right, shipUp);
       if (Math.abs(fwd.y) < 0.96) {
@@ -187,7 +188,7 @@ export function useFlight(
       }
     }
 
-    if (!autoActive && s.camOffsetQuat.angleTo(IDENTITY_QUAT) > 1e-4) {
+    if (!lookFreeActive && s.camOffsetQuat.angleTo(IDENTITY_QUAT) > 1e-4) {
       s.camOffsetQuat.slerp(IDENTITY_QUAT, 1 - Math.exp(-dt * 8)).normalize();
     }
 
@@ -200,7 +201,10 @@ export function useFlight(
     s.len = len;
     const speed = flightSpeed(session.speed, len, boost);
 
-    if (autoActive && drive?.direction && drive.direction.lengthSq() > 1e-6) {
+    if (session.photoMode) {
+      basisFromQuat(s.quat, fwd, right, shipUp);
+      want.set(0, 0, 0);
+    } else if (autoActive && drive?.direction && drive.direction.lengthSq() > 1e-6) {
       steerQuaternionToward(s.quat, drive.direction, dt, AUTOPILOT_TURN_RATE);
       basisFromQuat(s.quat, fwd, right, shipUp);
       want.copy(drive.direction).normalize().multiplyScalar(speed * drive.throttle);
@@ -222,11 +226,11 @@ export function useFlight(
     // Cap to the current size's speed, so momentum from a big bus can't fling a tiny one.
     if (s.vel.length() > speed * 1.05) s.vel.setLength(speed);
 
-    if (e?.hold) s.vel.set(0, 0, 0); // waiting in the tunnel for the next zone
+    if (e?.hold || session.photoMode) s.vel.set(0, 0, 0); // waiting in tunnel or paused in photo mode
     if (drive) drive.wallHitAge += dt;
     const damp = e?.transitionDamp !== undefined && e.transitionDamp < 1 ? e.transitionDamp : 1;
     delta.copy(s.vel).multiplyScalar(dt * damp);
-    if (e?.hold) {
+    if (e?.hold || session.photoMode) {
       // stay put
     } else if (collision.ready) {
       normal.set(0, 0, 0);
@@ -267,12 +271,13 @@ export function useFlight(
       s.mode = session.cameraMode;
       s.snapCamera = true;
     }
-    const hideBus = session.uiHidden && settings.hideBusInCleanView;
+    const hideBus =
+      (session.uiHidden && settings.hideBusInCleanView) || (session.photoMode && session.photoHideBus);
     if (rig.exterior.current) rig.exterior.current.visible = !first && !hideBus;
     if (rig.cockpit.current) rig.cockpit.current.visible = first && !hideBus;
     camera.near = Math.max(1e-4, (first ? 0.04 : 0.1) * len);
     camera.far = Math.max(35, 300 * len);
-    camera.fov = (first ? FIRST.fov : THIRD.fov) + 28 * (e?.fovKick ?? 0);
+    camera.fov = (session.photoMode ? session.photoFov : first ? FIRST.fov : THIRD.fov) + 28 * (e?.fovKick ?? 0);
     camera.updateProjectionMatrix();
 
     if (first) {
@@ -298,7 +303,7 @@ export function useFlight(
       if (s.snapCamera) camera.position.copy(camWant);
       else camera.position.lerp(camWant, 1 - Math.exp(-dt * followRate));
 
-      const freeOrbit = autoActive && s.camOffsetQuat.angleTo(IDENTITY_QUAT) > 0.02;
+      const freeOrbit = lookFreeActive && s.camOffsetQuat.angleTo(IDENTITY_QUAT) > 0.02;
       if (freeOrbit) {
         camTarget.copy(b.position).addScaledVector(camUp, 0.25 * len);
       } else {

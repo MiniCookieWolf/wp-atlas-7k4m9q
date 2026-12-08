@@ -7,8 +7,8 @@
 
 ## Identity & Character Notes
 - **Display Name:** Vixen
-- **Species:** Gray/Charcoal Street Fox (*Vulpes vulpes* dark-morph urban variant) with purple undercut hair.
-- **Personality:** Snarky, observant back-alley survivor running on chronic mild sleep debt and street-noodle reflexes; uses dry wit as armor while turning out to be surprisingly sharpest on gut physiology.
+- **Species:** Gray/Charcoal Street Wolf (*Canis lupus* dark-morph urban variant) with purple undercut hair.
+- **Personality:** Snarky, observant back-alley wolf running on chronic mild sleep debt and street-noodle reflexes; uses dry wit as armor while turning out to be surprisingly sharpest on gut physiology.
 
 ## Planned Phase 3 Scenarios (4)
 1. **Back-Alley Fire Escape (`alley`, unlocked):** Sitting against fire-escape bricks post-shift; fasted **Migrating Motor Complex (MMC) Phase III borborygmi** waves, elevated basal ghrelin & sympathetic tone (`74 BPM`, `15 breaths/min`).
@@ -22,7 +22,7 @@
 - **All 11/11 Body Systems:** Shares clinical organ zone coverage + species/scenario-tailored dialogue across OMNI and Vixen.
 
 ## Dialogue Personality & Unaware Sensation Voice (Phase 3)
-- **Two-Mode Rule:** Outside `clinic`, Vixen has **zero awareness** of OMNI or the pilot. Every reaction is a snarky, dryly observant street fox misattributing subtle internal sensations to late-night alley drafts, cheap street noodles, burnt diner coffee, chronic sleep debt, or her notorious **Rumbler** stomach. In `clinic`, she drops into reluctant, sharpest-person-in-the-room clinical banter with OMNI.
+- **Two-Mode Rule:** Outside `clinic`, Vixen has **zero awareness** of OMNI or the pilot. Every reaction is a snarky, dryly observant street wolf misattributing subtle internal sensations to late-night alley drafts, cheap street noodles, burnt diner coffee, chronic sleep debt, or her notorious **Rumbler** stomach. In `clinic`, she drops into reluctant, sharpest-person-in-the-room clinical banter with OMNI.
 - **Signature Personality Beats:**
   - **`alley` (Back-Alley Fire Escape, unaware):** Blames weird internal twitches or loud Phase III MMC stomach growls on skipping dinner, cold fire-escape steel, and stray city alley drafts.
     - *Sample sensation (`stomach` / MMC):* `"*slaps a paw over her midriff with a deadpan glare* Oh, real subtle. Sounded like a subway train rolling through my ribs—need real food before my stomach tries to eat my spine."`

@@ -1,7 +1,14 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import type { AnatomyDatabase, AnatomyEntry } from '../src/data/types';
-import { castScan, resolveAnatomyId } from '../src/game/systems/scanner';
+import type { ClassmateConfig, ZoneEntrance } from '../src/data/types';
+import {
+  castEntranceScan,
+  castScan,
+  castScanFromRay,
+  formatEntranceDestination,
+  resolveAnatomyId,
+} from '../src/game/systems/scanner';
 import { useSession } from '../src/state';
 
 const part = (name: string): AnatomyEntry => ({ name, system: 'digestive', zone: 'mouth', function: 'f', omniLines: ['o'] });
@@ -50,6 +57,28 @@ describe('scanner', () => {
     const hit = castScan(camera, 0, 0, [scene], anatomy, 50);
     expect(hit?.anatomyId).toBeNull();
     expect(hit?.distance).toBeCloseTo(2.95, 2);
+  });
+
+  it('supports 3rd-person bus-origin scan rays and entrance destination labels', () => {
+    scene.clear();
+    box('tongue_apex', 0); // target ahead of bus
+    box('_outer_cheek_wall', 3); // wall sitting between trailing camera (z=5) and bus (z=1)
+    scene.updateMatrixWorld(true);
+
+    // Camera ray hits outer wall behind bus
+    expect(castScan(camera, 0, 0, [scene], anatomy, 50)?.anatomyId).toBeNull();
+    // Bus-origin ray starts at bus nose (z=1) pointing -Z -> bypasses outer wall and hits tongue_apex cleanly
+    const busHit = castScanFromRay(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0, -1), [scene], anatomy, 50);
+    expect(busHit?.anatomyId).toBe('tongue_apex');
+
+    const entrances: ZoneEntrance[] = [
+      { id: 'small_intestine_villi_to_bloodstream', to: 'bloodstream', position: [0, 0, 0.2], radius: 0.25 },
+      { id: 'enter_nostril_left', to: 'nasal_cavity', position: [3, 0, 0], radius: 0.02 },
+    ];
+    const hit = castEntranceScan(new THREE.Vector3(0, 0, 1.5), new THREE.Vector3(0, 0, -1), entrances, 10);
+    expect(hit?.entrance.id).toBe('small_intestine_villi_to_bloodstream');
+    const cfg = { zones: [{ id: 'bloodstream', title: 'Bloodstream (Vascular System)' }] } as unknown as ClassmateConfig;
+    expect(formatEntranceDestination(hit!.entrance, cfg)).toBe('Entrance → Bloodstream (Vascular System) (Intestinal Villus Capillary)');
   });
 
   it('a miss counts in scanMisses and clears the last scan', () => {

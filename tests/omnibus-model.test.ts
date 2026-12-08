@@ -49,10 +49,12 @@ describe('Omnibus GLBs', async () => {
     expect(worldZ).toBeLessThan(-0.3);
   });
 
-  it('exterior: separate glow + transparent windshield, non-scannable names, mobile budget', () => {
+  it('exterior: separate glow + transparent windshield/windows + cabin, non-scannable names, mobile budget', () => {
     const names = meshNames(exterior);
     for (const n of names) expect(n.startsWith('_')).toBe(true);
-    expect(names).toEqual(expect.arrayContaining(['_omnibus_body', '_omnibus_glow', '_omnibus_windshield']));
+    expect(names).toEqual(
+      expect.arrayContaining(['_omnibus_body', '_omnibus_cabin', '_omnibus_glow', '_omnibus_windows', '_omnibus_windshield']),
+    );
     const glass = exterior
       .getRoot()
       .listMaterials()

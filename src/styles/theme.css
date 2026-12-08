@@ -972,21 +972,21 @@
     min-width: 0;
   }
   .wp-hud-zone-pill {
-    max-width: 78px;
+    max-width: 62px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: 0.72em;
-    padding: 3px 8px;
+    font-size: 0.7em;
+    padding: 3px 7px;
   }
   .wp-hud-top-actions {
     gap: 4px;
   }
   .wp-hud-top .wp-btn {
-    min-width: 44px;
-    min-height: 44px;
-    padding: 6px 8px;
-    font-size: 0.8em;
+    min-width: 36px;
+    min-height: 40px;
+    padding: 4px 7px;
+    font-size: 0.76em;
   }
   .wp-hud-left-rail {
     top: calc(114px + var(--safe-top));
@@ -1565,6 +1565,72 @@
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
+}
+
+.wp-entrance-hint-pill {
+  position: absolute;
+  left: 50%;
+  top: calc(56px + var(--safe-top));
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(12, 18, 32, 0.9);
+  border: 1px solid rgba(86, 223, 207, 0.65);
+  color: #dffcf8;
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: var(--wp-shadow-soft);
+  max-width: min(360px, calc(100vw - 24px));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 12;
+  animation: wp-toast-in 0.16s ease-out;
+}
+
+.wp-photo-flash {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+  z-index: 30;
+  animation: wp-fade-in 0.24s ease-out reverse forwards;
+}
+
+.wp-photo-bar {
+  position: absolute;
+  left: 50%;
+  bottom: calc(16px + var(--safe-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 16px;
+  background: var(--wp-hud-surface-strong);
+  border: 1px solid var(--wp-hud-border);
+  box-shadow: var(--wp-shadow-soft);
+  max-width: calc(100vw - 24px);
+  z-index: 14;
+}
+
+.wp-photo-bar .wp-btn {
+  min-height: 36px;
+  padding: 5px 11px;
+  font-size: 0.8em;
+}
+
+.wp-photo-fov {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78em;
+  font-weight: 700;
+  color: var(--wp-hud-ink);
+  min-width: 150px;
 }
 
 @media (prefers-reduced-motion: reduce) {

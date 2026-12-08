@@ -63,32 +63,27 @@ CL = cx.L
 
 def cx_r(s, a):
     f = s / CL
-    base = 0.15 + 0.3 * math.sin(math.pi * f) ** 0.8 + 0.05 * f
+    base = 0.28 + 0.26 * math.sin(math.pi * f) ** 0.8 + 0.05 * f
     # plicae palmatae: anterior + posterior longitudinal columns with oblique side branches
     col_ = max(0.0, math.cos(2 * (a - math.pi / 2))) ** 10
     branch = max(0.0, math.cos(9 * a + 7 * s * (1 if math.sin(a) > 0 else -1))) ** 6
-    return base - 0.07 * col_ - 0.04 * branch * math.sin(math.pi * f)
+    return base - 0.05 * col_ - 0.03 * branch * math.sin(math.pi * f)
 
 
 cparts = cx.build(cx_r, lambda s, a: 'cx')
 objects_from(cparts, {'cx': ('cervix_uteri', M['cervix'])}, col)
-# clear barrier just inside the external os (tour ends here)
-bbm = bmesh.new()
-bmesh.ops.create_circle(bbm, cap_ends=True, segments=32, radius=0.32,
-                        matrix=Matrix.Translation(cx.at(CL - 0.08)[0]) @ cx.at(CL - 0.08)[1].to_track_quat('Z', 'Y').to_matrix().to_4x4())
-mesh_object('_repro_cervical_stop_barrier', bbm, M['barrier'], col, smooth=False)
 
-# vagina beyond the barrier: fibromuscular canal, collapsed front-to-back (H-shaped), closed (not flyable)
-vg = Tube([EO + G(0, -0.25, 0.05), G(0, -5.5, 0.6), G(0, -10.2, 1.6)], step=0.08, K=32, up=G(1, 0, 0))
+# vagina: fibromuscular canal opening inferiorly for true anatomical entry (open at external orifice)
+vg = Tube([EO + G(0, -0.2, 0.04), G(0, -5.5, 0.6), G(0, -10.2, 1.6)], step=0.08, K=32, up=G(1, 0, 0))
 
 
 def vg_r(s, a):
-    w, d = 2.6, 0.9 + 0.5 * smooth01(0, 1.2, s)
+    w, d = 2.6, 1.15 + 0.45 * smooth01(0, 1.2, s)
     rugae = 0.05 * max(0.0, math.cos(s * 14)) ** 4
     return 1.0 / math.sqrt((math.cos(a) / (w / 2)) ** 2 + (math.sin(a) / (d / 2)) ** 2) - rugae
 
 
-vparts = vg.build(vg_r, lambda s, a: 'vg', cap_end=True)
+vparts = vg.build(vg_r, lambda s, a: 'vg', cap_end=False)
 # vaginal vault: bridge the cervical canal's outer ring to the top of the vagina (fornices)
 vb = vparts['vg']
 ring_c = [cx.point(CL, 2 * math.pi * k / 32, cx_r(CL, 2 * math.pi * k / 32)) for k in range(32)]
@@ -185,9 +180,9 @@ add_el('corpus_luteum', (7.8, 0.95, -0.45), (0.34, 0.28, 0.28), M['ovary'])
 add_el('pelvic_floor_muscles', (0.0, -4.4, 0.2), (3.6, 0.45, 2.4), M['tube'])
 
 # ------------------------------------------------------------------------------------------------ config + export
-ep, et = info[1]
-sp = ep + et * 2.4 + G(0, 0.3, 0)
+sp = G(0, -8.8, 1.3)
+look_pt = G(0, -4.5, 0.5)
 save_config('reproductive_tract', {
-    'unitScale': UNIT, 'spawn': {'position': gltf(sp), 'lookAt': gltf(ep)}, 'entrances': {}, 'tris': tris(col),
+    'unitScale': UNIT, 'spawn': {'position': gltf(sp), 'lookAt': gltf(look_pt)}, 'entrances': {}, 'tris': tris(col),
 })
 export('reproductive_tract', col, UNIT, 'Original geometry (Wanderpaw Omnibus) built to textbook female reproductive tract dimensions')

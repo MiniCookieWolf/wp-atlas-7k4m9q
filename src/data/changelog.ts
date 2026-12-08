@@ -1,4 +1,4 @@
-export const APP_VERSION = '0.5.1';
+export const APP_VERSION = '0.6.0';
 
 export interface ChangelogEntry {
   version: string;
@@ -8,6 +8,20 @@ export interface ChangelogEntry {
 }
 
 export const CHANGELOG: ReadonlyArray<ChangelogEntry> = [
+  {
+    version: '0.6.0',
+    date: '2026-12-08',
+    title: 'Bloodstream Highway, 3rd-Person Wolf Pilot, Photo Mode & Realism Overhaul',
+    items: [
+      'Added the organ-to-organ Bloodstream (Vascular System) zone connecting Heart, Lungs (alveolar capillaries), Brain (Blood–Brain Barrier), Small Intestine (villi & hepatic portal vein), Liver, Kidneys, Pelvis, Bone Marrow, and Dermis.',
+      'Rebuilt Reproductive Tract traversal cranially from the true vaginal canal upward through cervix, uterus, and uterine tubes, and removed unrealistic exterior shortcuts to deep organs (Brain now requires Nasal Cribriform Plate or Blood–Brain Barrier even on Clinical Exam Table).',
+      'Fixed Omnibus side and rear windows with modeled interior cabin + added 3rd-person animated Wolf Pilot at the controls.',
+      'Added Photo Mode (P / 📷) with adjustable FOV, Bus On/Off toggle, hideable controls, and PNG snapshot capture.',
+      'Guided Tours now gate Jump behind Debug Teleport, re-level bus rotation on arrival, and flash destination anatomy meshes futuristic blue 3×.',
+      'Entrances stay hidden until holding SCAN (or F), tapping SCAN on an aimed entrance shows where it leads in the upper HUD, nostrils no longer overlap, and 3rd-person scanning fires from the Omnibus nose.',
+      'Corrected Classmate #2 (Vixen) species profile from fox to wolf (Canis lupus).',
+    ],
+  },
   {
     version: '0.5.1',
     date: '2026-12-08',

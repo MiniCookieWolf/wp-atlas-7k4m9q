@@ -500,7 +500,6 @@ export function AtlasModal({ open, onClose }: { open: boolean; onClose: () => vo
                         const entry = anatomy[stopId];
                         if (!entry) return null;
                         const found = scannedSet.has(stopId);
-                        const unlocked = isZoneUnlocked(entry.zone);
                         return (
                           <div key={stopId} className={`wp-atlas-part${found ? ' wp-atlas-part--scanned' : ''}`}>
                             <span style={{ fontSize: '0.88em' }}>
@@ -510,7 +509,7 @@ export function AtlasModal({ open, onClose }: { open: boolean; onClose: () => vo
                               <Button variant="onCard" onClick={() => navigateTo(stopId, 'autopilot')}>
                                 Fly
                               </Button>
-                              {unlocked && (
+                              {debugUnlockAll && (
                                 <Button variant={found ? 'onCard' : 'primary'} onClick={() => navigateTo(stopId, 'teleport')}>
                                   Jump
                                 </Button>

@@ -181,7 +181,7 @@ describe('zone graph', () => {
     expect(tooBigMouth.tooBig?.id).toBe('enter_mouth');
   });
 
-  it('matches real classmate.json exterior entrances across all 4 scenarios and supports rear colon exit & dual nares', () => {
+  it('matches real classmate.json exterior entrances across all 4 scenarios without nostril overlap, plus bloodstream & vaginal repro routes', () => {
     const linda = lindaConfigJson as unknown as ClassmateConfig;
     for (const sc of ['cafeteria', 'couch', 'sleeping', 'clinic'] as ScenarioId[]) {
       const list = exteriorEntrances(linda, sc);
@@ -189,8 +189,15 @@ describe('zone graph', () => {
       const nostrilL = list.find((e) => e.id === 'enter_nostril_left')!;
       const nostrilR = list.find((e) => e.id === 'enter_nostril_right')!;
       expect(findEntrance(v(...mouth.position), 0.62, list, null).hit?.to).toBe('mouth');
-      expect(findEntrance(v(...nostrilL.position), 0.45, list, null).hit?.to).toBe('nasal_cavity');
-      expect(findEntrance(v(...nostrilR.position), 0.45, list, null).hit?.to).toBe('nasal_cavity');
+      expect(findEntrance(v(...nostrilL.position), 0.45, list, null).hit?.id).toBe('enter_nostril_left');
+      expect(findEntrance(v(...nostrilR.position), 0.45, list, null).hit?.id).toBe('enter_nostril_right');
+
+      // Left & right nostrils must be strictly separated (no overlapping portal spheres)
+      const dist = v(...nostrilL.position).distanceTo(v(...nostrilR.position));
+      expect(dist).toBeGreaterThan(nostrilL.radius + nostrilR.radius);
+
+      // No unrealistic direct exterior shortcuts to heart or brain
+      expect(list.some((e) => e.to === 'heart' || e.to === 'brain')).toBe(false);
     }
 
     const leftArrive = arrival(linda, 'clinic', 'exterior', 'nasal_cavity', () => ({ position: [0.42, 0.05, 1.5] }), 'enter_nostril_left');
@@ -199,6 +206,11 @@ describe('zone graph', () => {
     expect(rightArrive.entranceId).toBe('nasal_to_exterior_right');
     expect(leftArrive.position[0]).toBeLessThan(0);
     expect(rightArrive.position[0]).toBeGreaterThan(0);
+
+    // Reproductive tract arrives cranially at the inferior vaginal orifice (not fallopian tube)
+    const reproArrive = arrival(linda, 'clinic', 'exterior', 'reproductive_tract', () => ({ position: [0, -8.8, 1.3] }), 'enter_pelvis');
+    expect(reproArrive.entranceId).toBe('reproductive_to_exterior');
+    expect(reproArrive.position[1]).toBeLessThan(-8);
 
     const clinicList = exteriorEntrances(linda, 'clinic');
     const earL = clinicList.find((e) => e.id === 'enter_ear_left')!;

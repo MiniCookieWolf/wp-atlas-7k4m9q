@@ -301,18 +301,18 @@
   "unitScale": 0.01,
   "spawn": {
    "position": [
-    8.467,
-    -0.421,
-    -0.962
+    0.0,
+    -8.8,
+    1.3
    ],
    "lookAt": [
-    9.2,
-    1.5,
-    -1.5
+    0.0,
+    -4.5,
+    0.5
    ]
   },
   "entrances": {},
-  "tris": 68878
+  "tris": 68880
  },
  "nasal_cavity": {
   "unitScale": 0.016,
@@ -605,5 +605,68 @@
    }
   ],
   "unitScale": 0.006
+ },
+ "bloodstream": {
+  "unitScale": 0.025,
+  "spawn": {
+   "position": [
+    0.0,
+    1.2,
+    1.65
+   ],
+   "lookAt": [
+    0.0,
+    1.8,
+    0.0
+   ]
+  },
+  "entrances": {
+   "bloodstream_to_heart": [
+    0.0,
+    3.0,
+    0.32
+   ],
+   "bloodstream_to_lungs": [
+    2.4,
+    1.9,
+    0.2
+   ],
+   "bloodstream_to_brain": [
+    0.0,
+    5.8,
+    -0.1
+   ],
+   "bloodstream_to_hepatobiliary": [
+    -2.3,
+    -0.6,
+    0.1
+   ],
+   "bloodstream_to_small_intestine": [
+    -2.4,
+    -1.9,
+    0.2
+   ],
+   "bloodstream_to_urinary": [
+    2.3,
+    -1.9,
+    0.1
+   ],
+   "bloodstream_to_reproductive_tract": [
+    -1.6,
+    -4.1,
+    0.2
+   ],
+   "bloodstream_to_musculoskeletal": [
+    1.9,
+    -4.2,
+    0.15
+   ],
+   "bloodstream_to_integumentary": [
+    -2.5,
+    0.8,
+    0.3
+   ]
+  },
+  "tris": 12368
  }
 }

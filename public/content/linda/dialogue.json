@@ -81,8 +81,8 @@
       "Dermal cross-section online. Observe how sensory whiskers, pelage follicles, and footpads share one layered frontier."
     ],
     "enterZone:reproductive_tract": [
-      "Entering the reproductive tract along the oocyte's route: right fimbriae, infundibulum, ampulla, isthmus, uterine cavity, and internal os.",
-      "Teleport-only clinical module active. Follow the uterine tube medially toward the uterus; use Teleport to exit beyond the cervical canal."
+      "Entering the reproductive tract cranially via the vaginal canal through the cervix into the uterine cavity and uterine tubes.",
+      "Pelvic module active. Ascend past rugae, cervical plicae palmatae, and uterine horn toward the fimbriae and ovaries."
     ],
     "scale:shrink": [
       "Reducing hull scale. Collision envelope and camera near-plane adjusted accordingly.",
@@ -112,6 +112,10 @@
     "idle": [
       "Scanner is standing by whenever you find a structure worth interrogating.",
       "Take your time. Anatomy rewards unhurried observation."
+    ],
+    "enterZone:bloodstream": [
+      "Entering the bloodstream vascular highway. Oxygenated arterial trunks, caval venous returns, and the hepatic portal bridge radiate straight to their target organs.",
+      "Vascular lumen cleared. Follow the pulmonary loop between lungs and heart, the hepatic portal vein between villi and liver, or carotid ascent toward the blood–brain barrier."
     ]
   },
   "classmate": {
@@ -187,8 +191,8 @@
       "Follow the ureters down cleanly—watch the trigone landmark at the base."
     ],
     "enterZone:reproductive_tract": [
-      "All textbook clinical landmarks in here—steady and precise as always.",
-      "Keep clear of the fimbriae and follow the lumen medially."
+      "Entering cleanly along the vaginal and cervical route—follow the textbook landmarks cranially to the uterine horns.",
+      "Steady clinical pass past the cervix into the uterine cavity—keep it methodical as always."
     ],
     "enterZone:musculoskeletal": [
       "Bone marrow to jaw muscles—let's see how sturdy that fox frame actually looks.",
@@ -205,6 +209,10 @@
     "bump": [
       "Heh, felt a tiny tickle—nice soft bumpers on that thing.",
       "No worries, barely felt it!"
+    ],
+    "enterZone:bloodstream": [
+      "Riding along the main arteries and veins now—watch how every organ connects straight to the vascular highway.",
+      "Check out the hepatic portal branch between the small intestine and liver—one of my favorite anatomy diagrams live in 3D."
     ]
   },
   "classmateUnaware": {
@@ -463,6 +471,14 @@
     "bump": [
       "*twitches an ear* Oop—tiny nudge from somewhere inside! Feels almost like a hiccup without the sound.",
       "*blinks in surprise* Wait, what was that little poke? Must be a muscle spasm."
+    ],
+    "enterZone:bloodstream": [
+      "*touches two fingers to her pulse* Huh... felt a brief warm rush through my chest, then totally steady again.",
+      "*blinks calmly* Weird subtle pulse shimmer across my fingertips—maybe I stood up slightly too fast earlier."
+    ],
+    "scanZone:bloodstream": [
+      "*tilts her head* Funny warm pulse flicker—my heartbeat feels weirdly crisp right now.",
+      "*takes an unhurried breath* Quiet afternoon circulation doing its non-stop thing."
     ]
   }
 }
