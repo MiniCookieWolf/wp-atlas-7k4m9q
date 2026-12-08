@@ -2,6 +2,16 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-08 · gemini · Concept Art Reorganization + Vixen Concept Sheet Suite
+
+- Status: done (`assets-src/concept/` organized per character + full Vixen clothed concept art pack generated and verified)
+- Changed:
+  - Reorganized `assets-src/concept/` into per-character subfolders (`linda/`, `vixen/`, `omnibus/`, `pilot/`), keeping `portraits/`, `rooms/`, `zones/`, and `loading-screen.md` in place; renamed `vixen-turnaround.jpg` → `vixen/vixen-reference.jpg`.
+  - Updated path references in `assets-src/concept/linda/*.md`, `assets-src/concept/omnibus/*.md`, `assets-src/concept/pilot/*.md`, `assets-src/concept/loading-screen.md`, `assets-src/concept/portraits/build_portraits.py`, and `docs/classmate-vixen-spec.md`.
+  - Generated and visually inspected 8 Vixen (`Canis lupus`) concept sheets + matching `.md` prompt sidecars in `assets-src/concept/vixen/`: `vixen-turnaround.png`, `vixen-front.png`, `vixen-left.png`, `vixen-right.png`, `vixen-back.png`, `vixen-expressions.png`, `vixen-paws-ref.png` (forepaw/hindpaw pawpads modeling sheet), and `vixen-bar-night.png` (tipsy/happily-miserable bar scene at night).
+  - Kept all sheets strictly clothed/non-sexual per `AGENTS.md #6` (no unclothed/nude variants of Vixen or Linda were generated); spent 0 Tripo credits.
+- How to test: `npm.cmd run validate-content` and `npm.cmd run test`.
+
 ## 2026-12-08 16:13 · gemini (Project Leader) · v0.6.1: Bone-Attached External Entrances
 - Status: done (all 6 checks pass, committed & pushed to `origin/main`).
 - Changed:

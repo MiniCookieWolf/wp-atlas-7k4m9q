@@ -1,10 +1,10 @@
 # Concept Sheet: omnibus-front
 
 - **Status:** DRAFT — awaiting user approval (`PLAN.md §9 G0.3`)
-- **File:** `assets-src/concept/omnibus-front.png`
+- **File:** `assets-src/concept/omnibus/omnibus-front.png`
 - **Tool / Model:** Gemini API (`gemini-nano-banana-2.1`)
 - **Aspect Ratio:** `1:1`
-- **Reference Image:** `assets-src/concept/omnibus-exterior.png`
+- **Reference Image:** `assets-src/concept/omnibus/omnibus-exterior.png`
 - **Generated:** 2026-12-06
 
 ## Prompt

@@ -1,10 +1,10 @@
 # Concept Sheet: linda-left
 
 - **Status:** DRAFT — awaiting user approval (`PLAN.md §9 G0.3`)
-- **File:** `assets-src/concept/linda-left.png`
+- **File:** `assets-src/concept/linda/linda-left.png`
 - **Tool / Model:** Gemini API (`gemini-nano-banana-2.1`)
 - **Aspect Ratio:** `3:4`
-- **Reference Image:** `assets-src/concept/linda-turnaround.png`
+- **Reference Image:** `assets-src/concept/linda/linda-turnaround.png`
 - **Generated:** 2026-12-06
 
 ## Prompt

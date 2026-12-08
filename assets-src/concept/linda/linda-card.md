@@ -4,7 +4,7 @@
 - **File:** `public/ui/cards/linda.webp` (`960×717`, WebP q82, ~60 KB)
 - **Tool / Model:** Gemini API (`gemini-nano-banana-2.1`)
 - **Aspect Ratio:** `4:3`
-- **Reference Image:** `assets-src/concept/linda-expressions.png`
+- **Reference Image:** `assets-src/concept/linda/linda-expressions.png`
 - **Generated:** 2026-12-06
 
 ## Prompt

@@ -1,7 +1,7 @@
 # Concept Sheet: player-wolf
 
 - **Status:** DRAFT — awaiting user approval (`PLAN.md §9 G0.3`)
-- **File:** `assets-src/concept/player-wolf.png`
+- **File:** `assets-src/concept/pilot/player-wolf.png`
 - **Tool / Model:** Gemini API (`gemini-nano-banana-2.1`)
 - **Aspect Ratio:** `16:9`
 - **Reference Image:** None (anchor sheet)

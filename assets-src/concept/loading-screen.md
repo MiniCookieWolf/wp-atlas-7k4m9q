@@ -4,7 +4,7 @@
 - **File:** `public/ui/loading.webp` (`1280×714`, WebP q82, ~61 KB; converted from 1376×768 source)
 - **Tool / Model:** Gemini API (`gemini-nano-banana-2.1`)
 - **Aspect Ratio:** `16:9`
-- **Reference Image:** `assets-src/concept/omnibus-exterior.png`
+- **Reference Image:** `assets-src/concept/omnibus/omnibus-exterior.png`
 - **Generated:** 2026-12-06
 
 ## Prompt

@@ -14,7 +14,7 @@ OUT_PNG = REPO / "assets-src" / "concept" / "portraits"
 OUT_WEBP = REPO / "public" / "ui" / "portraits"
 
 LINDA_WARM_SRC = BRAIN / "linda_warm_1796642557609.jpg"
-LINDA_EXPR_SRC = REPO / "assets-src" / "concept" / "linda-expressions.png"
+LINDA_EXPR_SRC = REPO / "assets-src" / "concept" / "linda" / "linda-expressions.png"
 OMNI_DEADPAN_SRC = BRAIN / "omni_deadpan_1796642535877.jpg"
 OMNI_ALERT_SRC = BRAIN / "omni_alert_1796642555702.jpg"
 
