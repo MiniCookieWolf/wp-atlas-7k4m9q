@@ -2,20 +2,48 @@
 // Rules (PLAN.md §4.3, docs/writing-style.md §3–4):
 // - A part's scenarioLines[scenarioId] (OMNI voice) replace its omniLines in that scenario.
 // - Random pick, but never the same line twice in a row for the same pool.
-// - Linda only reacts sometimes. While she is asleep only *stage directions* (lines wrapped in asterisks) are used.
+// - Aware vs Unaware classmate mode:
+//   * Aware (`clinic` exam table): classmate knows OMNI & the pilot are inside and discusses anatomy directly.
+//   * Unaware (all non-clinic scenarios): classmate is unaware anyone is inside and only reacts to physical sensations.
+//   * Silent (`sleeping`, `nap_bench`): only *stage directions* (wrapped in asterisks) are allowed on events; silent on scans.
 import type { AnatomyEntry, DialogueFile, ScenarioId } from '../../data/types';
 
 export type Rng = () => number;
 
-/** Scenarios where the classmate is unconscious and must not talk. */
-const SILENT_SCENARIOS = new Set<ScenarioId>(['sleeping']);
-/** Chance Linda adds a reaction to a part scan. */
+/** Scenarios where the classmate is consciously aware that the Omnibus is inside them. */
+export const AWARE_SCENARIOS = new Set<ScenarioId>(['clinic']);
+/** Scenarios where the classmate is unconscious/asleep and must not speak aloud. */
+export const SILENT_SCENARIOS = new Set<ScenarioId>(['sleeping', 'nap_bench']);
+/** Chance the classmate reacts to a part scan. */
 export const LINDA_REACTION_CHANCE = 0.5;
 
+export function isAwareScenario(scenarioId: ScenarioId | null): boolean {
+  return scenarioId !== null && AWARE_SCENARIOS.has(scenarioId);
+}
+
 const isStageDirection = (l: string) => /^\*.*\*$/.test(l.trim());
-/** Classmate lines allowed in this scenario. */
+/** Classmate lines allowed in this scenario (stage directions only when sleeping). */
 function classmatePool(lines: readonly string[] | undefined, scenarioId: ScenarioId | null) {
   return scenarioId !== null && SILENT_SCENARIOS.has(scenarioId) ? lines?.filter(isStageDirection) : lines;
+}
+
+function pickUnaware(
+  picker: LinePicker,
+  map: Record<string, string[]> | undefined,
+  keys: readonly string[],
+  scenarioId: ScenarioId | null,
+): string | undefined {
+  if (!map) return undefined;
+  for (const k of keys) {
+    if (scenarioId) {
+      const scKey = `${k}@${scenarioId}`;
+      const picked = picker.pick(`unaware:${scKey}`, classmatePool(map[scKey], scenarioId));
+      if (picked) return picked;
+    }
+    const picked = picker.pick(`unaware:${k}`, classmatePool(map[k], scenarioId));
+    if (picked) return picked;
+  }
+  return undefined;
 }
 
 export class LinePicker {
@@ -64,11 +92,19 @@ export function scanLines(
 
   let lindaLine: string | undefined;
   if (picker.chance(LINDA_REACTION_CHANCE)) {
-    lindaLine =
-      picker.pick(`linda:${anatomyId}`, classmatePool(entry.lindaLines, scenarioId)) ??
-      (firstScan
-        ? picker.pick('classmate:scan:first', classmatePool(dialogue?.classmate?.['scan:first'], scenarioId))
-        : undefined);
+    if (isAwareScenario(scenarioId)) {
+      lindaLine =
+        picker.pick(`linda:${anatomyId}`, entry.lindaLines) ??
+        (firstScan ? picker.pick('classmate:scan:first', dialogue?.classmate?.['scan:first']) : undefined);
+    } else if (scenarioId !== null && SILENT_SCENARIOS.has(scenarioId)) {
+      lindaLine = picker.pick(`sensation:${anatomyId}`, classmatePool(entry.sensationLines, scenarioId));
+    } else {
+      const fallbackKeys = [`scanZone:${entry.zone}`, `scanSystem:${entry.system}`];
+      if (firstScan) fallbackKeys.push('scan:first');
+      lindaLine =
+        picker.pick(`sensation:${anatomyId}`, entry.sensationLines) ??
+        pickUnaware(picker, dialogue?.classmateUnaware, fallbackKeys, scenarioId);
+    }
   }
   return lindaLine ? { omniLine, lindaLine } : { omniLine };
 }
@@ -81,9 +117,17 @@ export function eventLines(
   opts: { scenarioId: ScenarioId | null; withClassmate?: boolean } = { scenarioId: null },
 ): { omniLine?: string; classmateLine?: string } {
   const omniLine = picker.pick(`omni:${key}`, dialogue?.omni?.[key]);
-  const classmateLine =
-    opts.withClassmate === false
-      ? undefined
-      : picker.pick(`classmate:${key}`, classmatePool(dialogue?.classmate?.[key], opts.scenarioId));
+  let classmateLine: string | undefined;
+  if (opts.withClassmate !== false) {
+    if (isAwareScenario(opts.scenarioId)) {
+      classmateLine = picker.pick(`classmate:${key}`, dialogue?.classmate?.[key]);
+    } else if (opts.scenarioId !== null && SILENT_SCENARIOS.has(opts.scenarioId)) {
+      classmateLine =
+        pickUnaware(picker, dialogue?.classmateUnaware, [key], opts.scenarioId) ??
+        picker.pick(`classmate:${key}`, classmatePool(dialogue?.classmate?.[key], opts.scenarioId));
+    } else {
+      classmateLine = pickUnaware(picker, dialogue?.classmateUnaware, [key], opts.scenarioId);
+    }
+  }
   return { omniLine, classmateLine };
 }

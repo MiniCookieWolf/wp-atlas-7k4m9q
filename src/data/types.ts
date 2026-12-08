@@ -29,6 +29,8 @@ export interface AnatomyEntry {
   funFact?: string;
   omniLines: string[];
   lindaLines?: string[];
+  /** Non-clinic physical-sensation lines when the classmate is unaware of the Omnibus. */
+  sensationLines?: string[];
   scenarioLines?: Record<ScenarioId, string[]>;
   teleport?: boolean;
   minimapRegion?: string;
@@ -40,6 +42,8 @@ export type AnatomyDatabase = Record<string, AnatomyEntry>;
 export interface DialogueFile {
   omni?: Record<string, string[]>; // e.g. { "enterZone:stomach": [...], "idle": [...] }
   classmate?: Record<string, string[]>;
+  /** Non-clinic unaware sensation/personality lines keyed by event/zone/system (with optional `@scenarioId`). */
+  classmateUnaware?: Record<string, string[]>;
 }
 
 /** classmates.json: the level-select list. */

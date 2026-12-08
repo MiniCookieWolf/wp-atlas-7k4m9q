@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useSession, useSettings, type SettingsValues } from '../state';
+import type { AnimaleseSyllable } from './animalese';
 
 export interface AudioParams {
   bpm: number;
@@ -265,6 +266,53 @@ export class WanderpawAudioEngine {
     } else {
       tone(now, 240, 0.09, 0.12, 'sine');
     }
+  }
+
+  /** Synthesize one short formant-filtered Animalese speech syllable without throwing if AudioContext is unready. */
+  playSpeechSyllable(syllable: AnimaleseSyllable): void {
+    const ctx = this.ctx;
+    const dest = this.sfxGain;
+    if (!ctx || !dest || ctx.state !== 'running') return;
+
+    const session = useSession.getState();
+    const gains = effectiveGains(useSettings.getState().volume, session.paused);
+    if (session.paused || gains.sfx <= 0.001) return;
+
+    const now = ctx.currentTime;
+    dest.gain.setTargetAtTime(gains.sfx, now, 0.02);
+
+    const dur = Math.max(0.02, syllable.durationSec);
+    const osc = ctx.createOscillator();
+    const overtone = ctx.createOscillator();
+    const overtoneGain = ctx.createGain();
+    const filter = ctx.createBiquadFilter();
+    const env = ctx.createGain();
+
+    osc.type = syllable.wave;
+    osc.frequency.setValueAtTime(syllable.freqStart, now);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(40, syllable.freqEnd), now + dur);
+
+    overtone.type = syllable.overtoneWave;
+    overtone.frequency.setValueAtTime(syllable.freqStart * syllable.overtoneRatio, now);
+    overtone.frequency.exponentialRampToValueAtTime(Math.max(60, syllable.freqEnd * syllable.overtoneRatio), now + dur);
+    overtoneGain.gain.value = syllable.overtoneGain;
+
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(syllable.formantHz, now);
+    filter.Q.value = syllable.q;
+
+    env.gain.setValueAtTime(0.0001, now);
+    env.gain.linearRampToValueAtTime(syllable.gain, now + 0.006);
+    env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+    osc.connect(filter);
+    overtone.connect(overtoneGain).connect(filter);
+    filter.connect(env).connect(dest);
+
+    osc.start(now);
+    overtone.start(now);
+    osc.stop(now + dur + 0.012);
+    overtone.stop(now + dur + 0.012);
   }
 
   dispose(): void {

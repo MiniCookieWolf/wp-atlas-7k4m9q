@@ -50,7 +50,8 @@ const ALERT_EVENTS = new Set([
 ]);
 
 const TEASING_RE = /\b(tickl|bite|teas|careful|chew|coffee|smirk|grin|haha|heh|don't|dare|funny|sandwich)\b/i;
-const CURIOUS_RE = /\b(whoa|wait|really|cool|wild|fascinat|amazing|see|look|ooh|good eye)\b/i;
+const CURIOUS_RE =
+  /\b(whoa|wait|really|cool|wild|fascinat\w*|amazing|see|look|ooh|good eye|huh|weird|odd|tingl\w*|flutter\w*|swear|twitch\w*|deja vu)\b/i;
 const ALERT_RE =
   /\b(acid|pH|caution|warning|narrow|shrink|too large|bump|disengaged|could not|unable|turbulence|empty space)\b/i;
 

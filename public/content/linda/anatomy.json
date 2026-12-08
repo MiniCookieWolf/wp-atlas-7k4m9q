@@ -13,6 +13,9 @@
     "lindaLines": [
       "Give me a second to open wide before you fly in—no need to bounce off my snout."
     ],
+    "sensationLines": [
+      "*presses her lips together lightly* Huh, sudden tiny pinprick right on my upper lip—chapped air maybe?"
+    ],
     "scenarioLines": {
       "cafeteria": [
         "Active labial seal maintaining bolus containment during mastication."
@@ -38,6 +41,9 @@
     "lindaLines": [
       "A little cramped between my cheek and teeth, isn't it? Watch the mirrors."
     ],
+    "sensationLines": [
+      "*puffs her cheek out once* Weird little tickle tucked right between my cheek and gum."
+    ],
     "teleport": false,
     "minimapRegion": "head"
   },
@@ -55,6 +61,9 @@
     "lindaLines": [
       "I brush twice a day, so your scanner shouldn't find any gingivitis in there."
     ],
+    "sensationLines": [
+      "*runs her tongue lightly across her gums* Huh... sudden minty tingle right along the gumline."
+    ],
     "teleport": false,
     "minimapRegion": "head"
   },
@@ -71,6 +80,9 @@
     ],
     "lindaLines": [
       "Smell of lunch already has my parotid glands working overtime. Good timing for a salivary tour."
+    ],
+    "sensationLines": [
+      "*swallows sharply* Whoa, my mouth just watered out of nowhere from that one spot inside my cheek."
     ],
     "scenarioLines": {
       "cafeteria": [
@@ -114,6 +126,9 @@
     "lindaLines": [
       "Watch the fangs, pilot—they're polished, not padded."
     ],
+    "sensationLines": [
+      "*lightly taps one upper fang with her tongue* Funny cold vibration through my canine tooth—maybe that coffee was hotter than it felt."
+    ],
     "scenarioLines": {
       "cafeteria": [
         "Interlocking canine occlusion—best observed from a respectful hovering distance during chewing."
@@ -152,6 +167,9 @@
     ],
     "lindaLines": [
       "Every time a classmate scans my carnassials, they forget humans don't have a shearing pair. Perks of being a fox."
+    ],
+    "sensationLines": [
+      "*clenches lightly on one side* Odd deep pressure along my big shearing back teeth for a second."
     ],
     "scenarioLines": {
       "cafeteria": [
@@ -209,6 +227,9 @@
     "lindaLines": [
       "Easy on the anterior tongue—I'm actually trying to taste my lunch while you're taking notes."
     ],
+    "sensationLines": [
+      "*blinks* Did a single spicy pepper flake touch the very tip of my tongue?"
+    ],
     "scenarioLines": {
       "cafeteria": [
         "Rapid anterior tongue sweeps gathering dispersed food fragments into a cohesive bolus."
@@ -230,6 +251,9 @@
     ],
     "lindaLines": [
       "Trying not to talk while you're hovering over my tongue—just wave if you need me to hold still."
+    ],
+    "sensationLines": [
+      "*swallows once* Funny little warm prickle right across the middle of my tongue."
     ],
     "teleport": true,
     "minimapRegion": "head"
@@ -265,6 +289,9 @@
     "lindaLines": [
       "Back there's where I'm most sensitive to bitter—definitely prefer sweet and savory."
     ],
+    "sensationLines": [
+      "*pulls a quick face* Huh—weird sudden bitter trace way at the back of my tongue from nothing."
+    ],
     "teleport": false,
     "minimapRegion": "head"
   },
@@ -281,6 +308,9 @@
     ],
     "lindaLines": [
       "Careful under the tongue—there isn't much headroom down there."
+    ],
+    "sensationLines": [
+      "*lifts her tongue slightly* Weird tiny tug right underneath my tongue for half a beat."
     ],
     "teleport": false,
     "minimapRegion": "head"
@@ -299,6 +329,9 @@
     "lindaLines": [
       "Solid roof overhead—at least you won't accidentally drift into my nasal cavity from here."
     ],
+    "sensationLines": [
+      "*presses her tongue against the roof of her mouth* Funny—could swear something faint brushed the roof of my mouth."
+    ],
     "teleport": true,
     "minimapRegion": "head"
   },
@@ -315,6 +348,9 @@
     ],
     "lindaLines": [
       "Okay, that definitely tickles the roof of my mouth. Those ridges do a lot of work, though, don't they?"
+    ],
+    "sensationLines": [
+      "*runs her tongue over the ridges behind her front teeth* Okay, definite tickle right across my palatal ridges."
     ],
     "teleport": false,
     "minimapRegion": "head"
@@ -350,6 +386,9 @@
     "lindaLines": [
       "Careful drifting near the soft palate—trigger my gag reflex and this field trip gets cut short."
     ],
+    "sensationLines": [
+      "*suppresses a tiny cough* Whoa—easy, soft palate, don't randomly set off a gag reflex while I'm just sitting here."
+    ],
     "scenarioLines": {
       "cafeteria": [
         "Watch the soft palate elevate rhythmically with each swallow to keep lunch out of the nasopharynx."
@@ -375,6 +414,9 @@
     "lindaLines": [
       "So that's where my ears pop from on steep drives. Good to put a landmark to the feeling."
     ],
+    "sensationLines": [
+      "*swallows hard to pop her ears* Wait, why did one ear just pop with a tiny tickle behind my nose?"
+    ],
     "teleport": true,
     "minimapRegion": "neck"
   },
@@ -391,6 +433,9 @@
     ],
     "lindaLines": [
       "Gentle through the oropharynx, please—CN IX is very opinionated about uninvited visitors."
+    ],
+    "sensationLines": [
+      "*clears her throat gently* Ahem—dry spot right in the back of my throat came out of nowhere."
     ],
     "scenarioLines": {
       "cafeteria": [
@@ -413,6 +458,9 @@
     ],
     "lindaLines": [
       "Glad they're calm today—nobody misses a sore throat."
+    ],
+    "sensationLines": [
+      "*touches under one jaw hinge* Huh, weird brief prickly sensation over my left tonsil, then gone."
     ],
     "teleport": false,
     "minimapRegion": "neck"
@@ -448,6 +496,9 @@
     "lindaLines": [
       "Definitely don't park on that flap—I'd rather not test my cough reflex mid-tour."
     ],
+    "sensationLines": [
+      "*swallows cleanly* Whoa, almost inhaled my own breath sideways for a millisecond—throat sorted it out fast."
+    ],
     "scenarioLines": {
       "cafeteria": [
         "Active swallowing cycles in progress: watch the epiglottis retroflex as each bolus clears the oropharynx."
@@ -473,6 +524,9 @@
     "lindaLines": [
       "Blink and you'll miss it opening—time your entry with a swallow."
     ],
+    "sensationLines": [
+      "*rubs the base of her throat* Funny tight flutter right behind my collarbone like a phantom swallow."
+    ],
     "scenarioLines": {
       "cafeteria": [
         "Brief vagally mediated relaxation detected—bolus clearing the pharyngoesophageal junction."
@@ -494,6 +548,9 @@
     ],
     "lindaLines": [
       "Feel that wave passing by? That's peristalsis doing the heavy lifting so I don't have to think about it."
+    ],
+    "sensationLines": [
+      "*pats her sternum slowly* Wait—why did I just feel a whole peristalsis wave roll down when I haven't swallowed anything?"
     ],
     "scenarioLines": {
       "cafeteria": [
@@ -520,6 +577,9 @@
     "lindaLines": [
       "That's the doorstep to my stomach—hope your hull coating is acid-rated."
     ],
+    "sensationLines": [
+      "*presses softly below her ribs* Tiny warm blip right where my ribs meet—no heartburn, just an odd flutter."
+    ],
     "scenarioLines": {
       "cafeteria": [
         "Receptive relaxation triggered by oncoming peristalsis—the esophagogastric junction is opening."
@@ -542,6 +602,9 @@
     "lindaLines": [
       "Right past the threshold—let me know if lunch actually made it down safely."
     ],
+    "sensationLines": [
+      "*blinks down at her upper stomach* Huh, quiet little bubble popped right at the top of my stomach."
+    ],
     "teleport": false,
     "minimapRegion": "abdomen"
   },
@@ -558,6 +621,9 @@
     ],
     "lindaLines": [
       "Plenty of headroom up in the dome—good place to park before the mixing starts."
+    ],
+    "sensationLines": [
+      "*lets out a tiny suppressed burp behind one paw* Oop—excuse me. Weird trapped air pocket just shifted up top."
     ],
     "scenarioLines": {
       "cafeteria": [
@@ -580,6 +646,9 @@
     ],
     "lindaLines": [
       "Hope that enamel coating on the Omnibus is genuinely acid-proof."
+    ],
+    "sensationLines": [
+      "*rests a paw warmly over her belly* And cue the polite afternoon stomach rumble right on schedule."
     ],
     "scenarioLines": {
       "cafeteria": [
@@ -606,6 +675,9 @@
     "lindaLines": [
       "Looks like canyon ridges in there until I actually finish a meal."
     ],
+    "sensationLines": [
+      "*tilts her head* Funny—swear I felt the wall of my stomach squeeze and unfold like stretching after a nap."
+    ],
     "teleport": false,
     "minimapRegion": "abdomen"
   },
@@ -623,6 +695,9 @@
     "lindaLines": [
       "Feels like the industrial mixer section of the tour."
     ],
+    "sensationLines": [
+      "*laughs quietly* Okay, stomach, stop churning so enthusiastically—it's just regular food down there."
+    ],
     "teleport": false,
     "minimapRegion": "abdomen"
   },
@@ -639,6 +714,9 @@
     ],
     "lindaLines": [
       "Wait for the gate to pulse open—next stop is the small intestine."
+    ],
+    "sensationLines": [
+      "*feels a gentle rhythmic release* Huh, tidy little pulse down low under my ribs as my stomach emptied a wave onward."
     ],
     "scenarioLines": {
       "cafeteria": [
@@ -662,6 +740,9 @@
     "lindaLines": [
       "First bend of the small intestine—hope you brought a good chemical sensor."
     ],
+    "sensationLines": [
+      "*touches just above her navel* Warm little swirl tucked right into the upper curve of my belly."
+    ],
     "teleport": true,
     "minimapRegion": "abdomen"
   },
@@ -679,6 +760,9 @@
     "lindaLines": [
       "Busy intersection—definitely check both ways before hovering past that duct."
     ],
+    "sensationLines": [
+      "*blinks curiously* Huh, brief tingling trickle right in the middle—digestive juices firing on cue, I guess."
+    ],
     "teleport": false,
     "minimapRegion": "abdomen"
   },
@@ -695,6 +779,9 @@
     ],
     "lindaLines": [
       "This is where my lunch actually starts paying the bills."
+    ],
+    "sensationLines": [
+      "*smiles faintly* Quiet little gurgle rolling side to side around my middle. Afternoon biology at work."
     ],
     "teleport": true,
     "minimapRegion": "abdomen"
@@ -730,6 +817,9 @@
     "lindaLines": [
       "Try shrinking way down—the lacteals carry milky-white chyle down through each villus."
     ],
+    "sensationLines": [
+      "*shifts comfortably* Odd velvety warmth deep across my midsection—like a long exhale from the inside."
+    ],
     "teleport": true,
     "minimapRegion": "abdomen"
   },
@@ -746,6 +836,9 @@
     ],
     "lindaLines": [
       "Recycling bile salts in the terminal ileum—the body really hates wasting good chemistry."
+    ],
+    "sensationLines": [
+      "*breathes out calmly* Soft settling ripple low on my right side."
     ],
     "teleport": false,
     "minimapRegion": "abdomen"
@@ -764,6 +857,9 @@
     "lindaLines": [
       "Pass through the valve carefully—the microbiome gets a lot livelier on the far side."
     ],
+    "sensationLines": [
+      "*presses lightly on her lower right hip* Bloop! Heard that little gurgle clear across the room."
+    ],
     "teleport": true,
     "minimapRegion": "abdomen"
   },
@@ -780,6 +876,9 @@
     ],
     "lindaLines": [
       "Real foxes don't have a vermiform appendix—one less vestigial organ to worry about getting inflamed."
+    ],
+    "sensationLines": [
+      "*chuckles awkwardly* Lower-right rumble right when the room gets quiet. Never fails."
     ],
     "teleport": false,
     "minimapRegion": "abdomen"
@@ -798,6 +897,9 @@
     "lindaLines": [
       "Good reminders to keep hydrated—this whole corridor is reclaiming water."
     ],
+    "sensationLines": [
+      "*shifts weight* Calm slow movement creeping up my right side—guess hydration is doing its job."
+    ],
     "teleport": false,
     "minimapRegion": "abdomen"
   },
@@ -814,6 +916,9 @@
     ],
     "lindaLines": [
       "Cruising straight across the abdomen—watch the turn at the splenic flexure."
+    ],
+    "sensationLines": [
+      "*yawns softly* Faint sluggish rumble tracking straight across my lower belly."
     ],
     "teleport": true,
     "minimapRegion": "abdomen"
@@ -849,6 +954,9 @@
     "lindaLines": [
       "End of the digestive line! Time to flip the Omnibus around or teleport back up."
     ],
+    "sensationLines": [
+      "*adjusts posture casually* Brief dull lower pressure that settled right back down in two seconds."
+    ],
     "teleport": true,
     "minimapRegion": "pelvis"
   },
@@ -865,6 +973,9 @@
     ],
     "lindaLines": [
       "A real fox liver has six flexible lobes—comes in handy when sprinting."
+    ],
+    "sensationLines": [
+      "*presses gently below her right ribcage* Funny cozy warmth tucked under my right ribs today."
     ],
     "teleport": true,
     "minimapRegion": "abdomen"
@@ -917,6 +1028,9 @@
     "lindaLines": [
       "Don't bump the emerald sac—it's packed full of concentrated bile."
     ],
+    "sensationLines": [
+      "*winces slightly for half a second then smiles* Brief crisp squeeze right under my right rib edge—must've kicked into gear post-meal."
+    ],
     "scenarioLines": {
       "cafeteria": [
         "Dietary lipids arriving in the duodenum trigger CCK release, prompting brisk gallbladder contraction."
@@ -942,6 +1056,9 @@
     "lindaLines": [
       "Careful in the duct—it's a narrow flight lane back out to the duodenum."
     ],
+    "sensationLines": [
+      "*blinks* Huh, funny warm trickle right along my upper right middle."
+    ],
     "teleport": false,
     "minimapRegion": "abdomen"
   },
@@ -959,6 +1076,9 @@
     "lindaLines": [
       "Good thing those enzymes stay locked until they actually reach the small intestine."
     ],
+    "sensationLines": [
+      "*touches her mid-upper abdomen* Deep quiet buzz right behind my stomach—digestive enzymes earning overtime."
+    ],
     "teleport": true,
     "minimapRegion": "abdomen"
   },
@@ -975,6 +1095,9 @@
     ],
     "lindaLines": [
       "Wait until after lunch—my beta cells are about to earn their keep."
+    ],
+    "sensationLines": [
+      "*lets out a satisfied sigh* Steady energy coming back online after eating—always appreciate normal blood sugar."
     ],
     "scenarioLines": {
       "cafeteria": [
@@ -1001,6 +1124,9 @@
     "lindaLines": [
       "Cold and slightly damp means everything's working properly—just don't park right across a nostril."
     ],
+    "sensationLines": [
+      "*touches the cool damp tip of her nose* Nose is cold and damp—wait, why did the tip just tingle like static?"
+    ],
     "scenarioLines": {
       "sleeping": [
         "Reduced sniffing frequency during sleep, though basal lateral nasal gland moisture keeps the planum supple."
@@ -1023,6 +1149,9 @@
     "lindaLines": [
       "Careful through the nostril—it's narrower than the oral entrance, so check your size slider."
     ],
+    "sensationLines": [
+      "*wrinkles her muzzle* Ticklish breeze right inside my nostril! Nobody opened a window though..."
+    ],
     "teleport": false,
     "minimapRegion": "head"
   },
@@ -1040,6 +1169,9 @@
     "lindaLines": [
       "Pick left or right fossa—either lane meets back up at the nasopharynx."
     ],
+    "sensationLines": [
+      "*scrunches her nose bridge* Odd tight prickle right down the center line of my nose."
+    ],
     "teleport": false,
     "minimapRegion": "head"
   },
@@ -1056,6 +1188,9 @@
     ],
     "lindaLines": [
       "Easy around those delicate scrolls—it's like flying through paper-thin coral."
+    ],
+    "sensationLines": [
+      "*sniffs softly twice* One side of my nose suddenly feels weirdly open and breezy—nasal cycle switching shifts?"
     ],
     "scenarioLines": {
       "cafeteria": [
@@ -1079,6 +1214,9 @@
     "lindaLines": [
       "Don't linger up here with heavy engine exhaust—my olfactory bulbs notice everything."
     ],
+    "sensationLines": [
+      "*lifts her chin and sniffs the air* Wait... swear I just got a phantom whiff of rain and cedar from nowhere."
+    ],
     "teleport": true,
     "minimapRegion": "head"
   },
@@ -1095,6 +1233,9 @@
     ],
     "lindaLines": [
       "One of the fox-specific upgrades—gives a whole second channel of chemical context."
+    ],
+    "sensationLines": [
+      "*curls her upper lip for half a second, blinking* Huh—weird crisp little sensory spark behind my front teeth?"
     ],
     "teleport": false,
     "minimapRegion": "head"
@@ -1113,6 +1254,9 @@
     "lindaLines": [
       "Quiet, echoey air pockets up there—definitely glad they're clear today."
     ],
+    "sensationLines": [
+      "*taps above her eyebrows* Sudden light pressure between my eyes that popped right back clear."
+    ],
     "teleport": false,
     "minimapRegion": "head"
   },
@@ -1130,6 +1274,9 @@
     "lindaLines": [
       "Right past the epiglottis and into the voice box—mind the vocal folds just inside."
     ],
+    "sensationLines": [
+      "*rests two fingers on the front of her throat* Weird light buzz right over my Adam's apple."
+    ],
     "teleport": true,
     "minimapRegion": "neck"
   },
@@ -1146,6 +1293,9 @@
     ],
     "lindaLines": [
       "Try not to fly through mid-sentence—those folds vibrate faster than they look!"
+    ],
+    "sensationLines": [
+      "*hums softly: 'mm-hmm?'* Thought my voice was about to crack from a random dry tickle on my vocal cords."
     ],
     "scenarioLines": {
       "sleeping": [
@@ -1171,6 +1321,9 @@
     ],
     "lindaLines": [
       "Self-cleaning airway escalator—just don't try flying against a cough."
+    ],
+    "sensationLines": [
+      "*clears her throat once* Funny feathery itch straight down my windpipe—nope, false alarm, no cough."
     ],
     "teleport": false,
     "minimapRegion": "neck"
@@ -1228,6 +1381,9 @@
     "lindaLines": [
       "Definitely don't tap the keel at the fork—that's the fastest way to earn a cough."
     ],
+    "sensationLines": [
+      "*lets out one sharp cough into her elbow* Ack—okay! Sharpest little tickle deep behind my sternum, gone already."
+    ],
     "teleport": true,
     "minimapRegion": "thorax"
   },
@@ -1261,6 +1417,9 @@
     ],
     "lindaLines": [
       "Branches keep splitting like an inverted tree—watch your clearance as we descend."
+    ],
+    "sensationLines": [
+      "*inhales deeply* Cool airy tingle branching out on one side of my chest."
     ],
     "teleport": false,
     "minimapRegion": "thorax"
@@ -1312,6 +1471,9 @@
     ],
     "lindaLines": [
       "Look at the capillary mesh wrapping every sac—feels like floating inside glowing pink soap bubbles."
+    ],
+    "sensationLines": [
+      "*lets out an unhurried sigh* Deep light feeling across my chest—that breath felt oddly refreshing."
     ],
     "scenarioLines": {
       "sleeping": [
@@ -1372,6 +1534,9 @@
     "lindaLines": [
       "Like two wet glass panes sliding smoothly—kept sealed so my lungs inflate effortlessly."
     ],
+    "sensationLines": [
+      "*places a hand on her side ribs* Crisp sliding tickle right inside my ribcage as I breathed in."
+    ],
     "teleport": false,
     "minimapRegion": "thorax"
   },
@@ -1388,6 +1553,9 @@
     ],
     "lindaLines": [
       "Look up—you can watch the whole dome flatten out every time I inhale."
+    ],
+    "sensationLines": [
+      "*hiccups once sharply!* Hic! Whoa—where did one random hiccup come from?!"
     ],
     "scenarioLines": {
       "sleeping": [
@@ -1413,6 +1581,9 @@
     ],
     "lindaLines": [
       "Welcome to the right atrium—just drift gently with the venous inflow."
+    ],
+    "sensationLines": [
+      "*feels her pulse calmly* Huh—felt a tiny swoop on the right edge of my chest for one beat."
     ],
     "scenarioLines": {
       "sleeping": [
@@ -1541,6 +1712,9 @@
     "lindaLines": [
       "That's the powerhouse of the whole chest—feel the floor pulse every beat."
     ],
+    "sensationLines": [
+      "*touches the left side of her chest* Solid steady thump against my ribs—glad my heart isn't slacking."
+    ],
     "scenarioLines": {
       "sleeping": [
         "Calm ~54 BPM ventricular rhythm with longer diastolic filling intervals."
@@ -1600,6 +1774,9 @@
     "lindaLines": [
       "Through that three-pocket gate lies the main systemic highway."
     ],
+    "sensationLines": [
+      "*tilts her head* Funny crisp little click sensation right behind my sternum? Must just be caffeine wearing in."
+    ],
     "teleport": false,
     "minimapRegion": "thorax"
   },
@@ -1651,6 +1828,9 @@
     "lindaLines": [
       "The heart takes first dibs right off the aortic root—pretty sensible priority."
     ],
+    "sensationLines": [
+      "*takes an easy breath* Brief warm throb across my chest, smooth and steady."
+    ],
     "teleport": false,
     "minimapRegion": "thorax"
   },
@@ -1667,6 +1847,9 @@
     ],
     "lindaLines": [
       "That glowing amber spark by the upper atrium is what keeps my pulse steady."
+    ],
+    "sensationLines": [
+      "*blinks* Quick sudden flip-flop beat like forgetting a step on the stairs, then right back to clockwork."
     ],
     "scenarioLines": {
       "sleeping": [
@@ -1812,6 +1995,9 @@
     "lindaLines": [
       "Front office of the brain—also where I'm currently deciding how much to tease you on this tour."
     ],
+    "sensationLines": [
+      "*rubs the bridge of her forehead* Huh—my focus flickered into daydreaming for two seconds mid-thought."
+    ],
     "scenarioLines": {
       "sleeping": [
         "Prefrontal metabolic activity and slow-wave synchrony quiet executive networks during NREM sleep."
@@ -1834,6 +2020,9 @@
     "lindaLines": [
       "So that's the region mapping every little bump from the Omnibus!"
     ],
+    "sensationLines": [
+      "*touches her shoulder* Weirdest ghost-tickle! My brain just swore something poked my arm when nothing is there."
+    ],
     "teleport": false,
     "minimapRegion": "head"
   },
@@ -1851,6 +2040,9 @@
     "lindaLines": [
       "Keep engine volume reasonable near the auditory cortex—fox ears pick up high frequencies easily."
     ],
+    "sensationLines": [
+      "*rotates both ears toward the ceiling* Did someone whisper my name or was that just ringing in my ears?"
+    ],
     "teleport": false,
     "minimapRegion": "head"
   },
@@ -1867,6 +2059,9 @@
     ],
     "lindaLines": [
       "Back of the skull—explains why a bump on the back of the head makes you see stars."
+    ],
+    "sensationLines": [
+      "*blinks fast twice* Whoa—tiny bright sparkle across the corner of my vision, gone already."
     ],
     "teleport": false,
     "minimapRegion": "head"
@@ -1902,6 +2097,9 @@
     "lindaLines": [
       "Memorize your anatomy before bedtime—the hippocampus does its best filing while I sleep."
     ],
+    "sensationLines": [
+      "*stares blankly for one beat* Huh... sudden sharp flash of last week's lab quiz for no reason whatsoever."
+    ],
     "scenarioLines": {
       "sleeping": [
         "Sharp-wave ripples active during NREM sleep, replaying daytime spatial and factual traces to the neocortex."
@@ -1923,6 +2121,9 @@
     ],
     "lindaLines": [
       "Calm and steady today—no threats on the radar, just a tiny glowing bus."
+    ],
+    "sensationLines": [
+      "*startles slightly then laughs at herself* Jumping at shadows when literally nothing moved in the hallway."
     ],
     "teleport": false,
     "minimapRegion": "head"
@@ -2010,6 +2211,9 @@
     "lindaLines": [
       "Dim the bedroom lights and my pineal gland starts punching the night-shift clock."
     ],
+    "sensationLines": [
+      "*yawns softly* Sudden wave of cozy drowsiness—brain clearly thinks it's bedtime."
+    ],
     "scenarioLines": {
       "sleeping": [
         "Peak nocturnal melatonin synthesis and secretion, reinforcing circadian sleep consolidation."
@@ -2035,6 +2239,9 @@
     "lindaLines": [
       "Definitely oversized compared with a human brain—comes with the fox territory."
     ],
+    "sensationLines": [
+      "*twitches her nose twice* Why do I smell roasted chestnuts when there isn't an oven nearby?"
+    ],
     "teleport": true,
     "minimapRegion": "head"
   },
@@ -2051,6 +2258,9 @@
     ],
     "lindaLines": [
       "Thank the cerebellum for keeping a big fluffy tail balanced when turning sharp corners."
+    ],
+    "sensationLines": [
+      "*balances her pen across two fingers* Quick dizzy tilt for half a second—inner balance snapped straight back."
     ],
     "teleport": true,
     "minimapRegion": "head"
@@ -2211,6 +2421,9 @@
     "lindaLines": [
       "Right between the bladder and rectum—classic pelvic anatomy textbook landmarks."
     ],
+    "sensationLines": [
+      "*breathes slowly* Mild dull pelvic awareness for a beat—completely neutral, gone right away."
+    ],
     "teleport": true,
     "minimapRegion": "pelvis"
   },
@@ -2296,6 +2509,9 @@
     "lindaLines": [
       "In a wild red fox this sits tucked inside a peritoneal ovarian bursa—here it matches the human pelvic layout."
     ],
+    "sensationLines": [
+      "*shifts slightly on the chair* Tiny passing twinge on my lower left side—barely noticed it."
+    ],
     "teleport": false,
     "minimapRegion": "pelvis"
   },
@@ -2312,6 +2528,9 @@
     ],
     "lindaLines": [
       "Right beside the fimbriae is where the oocyte's journey begins."
+    ],
+    "sensationLines": [
+      "*stretches calmly* Faint passing pinpoint tug on my lower right side, over in a breath."
     ],
     "teleport": true,
     "minimapRegion": "pelvis"
@@ -2330,6 +2549,9 @@
     "lindaLines": [
       "Hard bony helmet keeping my braincase and oversized olfactory bulbs safe."
     ],
+    "sensationLines": [
+      "*taps one temple lightly* Faint tension buzz right along the side of my skull—note to drink water."
+    ],
     "teleport": true,
     "minimapRegion": "head"
   },
@@ -2346,6 +2568,9 @@
     ],
     "lindaLines": [
       "Keep clear of my lower jaw during lunch—those hinge mechanics pack real leverage."
+    ],
+    "sensationLines": [
+      "*pops her jaw gently side to side* Jaw feels a tiny bit tight; been clenching while reading notes again."
     ],
     "teleport": false,
     "minimapRegion": "head"
@@ -2364,6 +2589,9 @@
     "lindaLines": [
       "Flexible neck column letting me pivot my ears toward every hallway sound."
     ],
+    "sensationLines": [
+      "*rolls her neck until it gives one soft click* Oh, good—my neck definitely needed that little crack."
+    ],
     "teleport": false,
     "minimapRegion": "neck"
   },
@@ -2380,6 +2608,9 @@
     ],
     "lindaLines": [
       "Watch the ribs rise slightly on every inhale—great shield around my lungs and heart."
+    ],
+    "sensationLines": [
+      "*takes a wide rib-expanding breath* Feels like one intercostal spot right between my ribs wanted a stretch."
     ],
     "teleport": true,
     "minimapRegion": "thorax"
@@ -2415,6 +2646,9 @@
     "lindaLines": [
       "Helps me steer tight turns—and doubles as a built-in pillow when I curl up to sleep."
     ],
+    "sensationLines": [
+      "*flicks her fluffy tail behind her* Tail just twitched on reflex—feels like it caught a phantom tap near the base!"
+    ],
     "teleport": true,
     "minimapRegion": "tail"
   },
@@ -2448,6 +2682,9 @@
     ],
     "lindaLines": [
       "You can see it flexing whenever I crunch through lunch."
+    ],
+    "sensationLines": [
+      "*rubs her cheek* Cheek muscles are tingling slightly—did I chew harder than usual today?"
     ],
     "teleport": false,
     "minimapRegion": "head"
@@ -2517,6 +2754,9 @@
     "lindaLines": [
       "Handy for holding lunch trays, textbooks, and tiny shrinking explorers' rescue lines."
     ],
+    "sensationLines": [
+      "*looks down at her arm in surprise* Huh, my bicep just did a little popcorn twitch all by itself."
+    ],
     "teleport": false,
     "minimapRegion": "limbs"
   },
@@ -2533,6 +2773,9 @@
     ],
     "lindaLines": [
       "Built for bounding—can't beat four heads working in unison across the kneecap."
+    ],
+    "sensationLines": [
+      "*stretches her leg out* Quick twitch right across the front of my thigh—too long without walking around."
     ],
     "teleport": false,
     "minimapRegion": "limbs"
@@ -2551,6 +2794,9 @@
     "lindaLines": [
       "Do not yank on those—they're wired straight into high-gain trigeminal touch sensors."
     ],
+    "sensationLines": [
+      "*touches her cheek whiskers carefully* Hey—who blew air across my left whiskers? Wait, nobody's sitting there."
+    ],
     "teleport": false,
     "minimapRegion": "head"
   },
@@ -2567,6 +2813,9 @@
     ],
     "lindaLines": [
       "Wait until you hear the cafeteria from up here—tall triangular ears catch everything."
+    ],
+    "sensationLines": [
+      "*flattens then perks one tall fox ear* Ear tip twitched like a moth brushed it—nothing on it, though."
     ],
     "teleport": false,
     "minimapRegion": "head"
@@ -2585,6 +2834,9 @@
     "lindaLines": [
       "Thick padded soles—tough outside, cushioned fat compartments underneath."
     ],
+    "sensationLines": [
+      "*wiggles her toes inside her boots* Funny warm tingle right across the pads of my feet."
+    ],
     "teleport": false,
     "minimapRegion": "limbs"
   },
@@ -2602,6 +2854,9 @@
     "lindaLines": [
       "Hydration telemetry looks good—that filtration station runs nonstop around the clock."
     ],
+    "sensationLines": [
+      "*places a paw against her left lower back* Mild dull warmth under my left back ribs—reminding me to hydrate."
+    ],
     "teleport": true,
     "minimapRegion": "abdomen"
   },
@@ -2618,6 +2873,9 @@
     ],
     "lindaLines": [
       "Careful maneuvering near the renal arteries—that blood flow is brisk."
+    ],
+    "sensationLines": [
+      "*stretches her back* Subtle nudge along my right flank—note to finish my water bottle."
     ],
     "teleport": false,
     "minimapRegion": "abdomen"
@@ -2704,6 +2962,9 @@
     "lindaLines": [
       "Clinical urinary module logged—glad I stopped by the fountain only moderately before this tour."
     ],
+    "sensationLines": [
+      "*glances casually down the hall* Slight full awareness—good thing the restroom is right around the corner."
+    ],
     "teleport": true,
     "minimapRegion": "pelvis"
   },
@@ -2721,6 +2982,9 @@
     "lindaLines": [
       "Wait, that elongated purple organ acts as both blood filter and immune headquarters? Neat!"
     ],
+    "sensationLines": [
+      "*touches high on her left side* Brief tiny stitch tucked right under my left ribs, like I walked briskly."
+    ],
     "teleport": true,
     "minimapRegion": "abdomen"
   },
@@ -2737,6 +3001,9 @@
     ],
     "lindaLines": [
       "Small gland, huge say in how warm and caffeinated my metabolism feels all day."
+    ],
+    "sensationLines": [
+      "*touches the lower front of her neck* Faint warm pulse right across the base of my throat."
     ],
     "teleport": true,
     "minimapRegion": "neck"
@@ -2771,6 +3038,9 @@
     ],
     "lindaLines": [
       "Strict immunology boot camp right behind the manubrium—only self-tolerant T-cells graduate."
+    ],
+    "sensationLines": [
+      "*taps her upper breastbone* Weird mild tingle right behind the top of my sternum."
     ],
     "teleport": true,
     "minimapRegion": "thorax"
@@ -2822,6 +3092,9 @@
     ],
     "lindaLines": [
       "Notice how chill my adrenal medulla is right now—saving that fight-or-flight boost for exams."
+    ],
+    "sensationLines": [
+      "*blinks with a quick intake of breath* Whoa—random two-second adrenaline spark right out of thin air!"
     ],
     "teleport": true,
     "minimapRegion": "abdomen"
@@ -2942,6 +3215,9 @@
     "lindaLines": [
       "Quiet unsung stabilizer at the base of the pelvic cavity."
     ],
+    "sensationLines": [
+      "*sits up a bit straighter* Oops—realized I was slouching until my pelvic floor tensed up on instinct."
+    ],
     "teleport": false,
     "minimapRegion": "pelvis"
   },
@@ -2976,6 +3252,9 @@
     "lindaLines": [
       "Outer shield doing heavy defensive work at the cellular scale."
     ],
+    "sensationLines": [
+      "*rubs her forearm* Sudden shiver of goosebumps straight up my arm for zero reason."
+    ],
     "teleport": true,
     "minimapRegion": "limbs"
   },
@@ -3009,6 +3288,9 @@
     ],
     "lindaLines": [
       "Compound follicles are the secret behind why fox winter coats stay so warm."
+    ],
+    "sensationLines": [
+      "*smooths down the fur along her sleeve* Why did that tiny patch of fur just bristle out of nowhere?"
     ],
     "teleport": false,
     "minimapRegion": "limbs"

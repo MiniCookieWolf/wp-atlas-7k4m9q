@@ -71,8 +71,10 @@ if (!(await exists(listPath))) {
     } else warning(`${base}/anatomy.json`, 'not found yet');
 
     const dlgPath = path.join(root, base, 'dialogue.json');
-    if (await exists(dlgPath))
-      await readJson(dlgPath).catch((e) => error(`${base}/dialogue.json`, `invalid JSON: ${e.message}`));
+    if (await exists(dlgPath)) {
+      const dlg = await readJson(dlgPath).catch((e) => error(`${base}/dialogue.json`, `invalid JSON: ${e.message}`));
+      if (dlg) add(v.validateDialogue(dlg, `${base}/dialogue.json`));
+    }
 
     if (cfg.minimap?.image && !(await exists(path.join(pub, cfg.minimap.image))))
       warning(`${base}/classmate.json`, `minimap image "${cfg.minimap.image}" not found yet`);

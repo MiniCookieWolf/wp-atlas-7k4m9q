@@ -77,6 +77,7 @@ export function Hud() {
   const [dialogue, setDialogue] = useState<DialogueFile | null>(null);
   const [classmateName, setClassmateName] = useState('Linda');
   const prevZoneRef = useRef(zoneId);
+  const prevContextRef = useRef<{ zoneId: string; scenarioId: string } | null>(null);
   const pickerRef = useRef(new LinePicker());
   const lvlPressRef = useRef(0);
   const hideHoldTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -163,8 +164,18 @@ export function Hud() {
   useEffect(() => {
     if (!dialogue) return;
     const typedScenario = scenarioId as ScenarioId;
-    const primaryKey = zoneId === 'exterior' ? `scenario:${scenarioId}` : `enterZone:${zoneId}`;
-    const key = dialogue.omni?.[primaryKey] || dialogue.classmate?.[primaryKey] ? primaryKey : `enterZone:${zoneId}`;
+    const prevCtx = prevContextRef.current;
+    const returningToExterior = Boolean(prevCtx && prevCtx.scenarioId === scenarioId && prevCtx.zoneId !== 'exterior');
+    prevContextRef.current = { zoneId, scenarioId };
+    const primaryKey =
+      zoneId === 'exterior' ? (returningToExterior ? 'enterZone:exterior' : `scenario:${scenarioId}`) : `enterZone:${zoneId}`;
+    const hasPrimary = Boolean(
+      dialogue.omni?.[primaryKey] ||
+        dialogue.classmate?.[primaryKey] ||
+        dialogue.classmateUnaware?.[primaryKey] ||
+        dialogue.classmateUnaware?.[`${primaryKey}@${scenarioId}`],
+    );
+    const key = hasPrimary ? primaryKey : `enterZone:${zoneId}`;
     const { omniLine, classmateLine } = eventLines(pickerRef.current, dialogue, key, { scenarioId: typedScenario });
 
     if (omniLine) {

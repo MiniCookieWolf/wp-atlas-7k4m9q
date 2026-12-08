@@ -21,5 +21,16 @@
 - **Autonomic Street Stress & Recovery:** Adrenal chromaffin catecholamine burst vs parasympathetic vagal recovery, corneal dark adaptation & rod-dominant tapetum lucidum vision during late-night shifts.
 - **All 11/11 Body Systems:** Shares clinical organ zone coverage + species/scenario-tailored dialogue across OMNI and Vixen.
 
+## Dialogue Personality & Unaware Sensation Voice (Phase 3)
+- **Two-Mode Rule:** Outside `clinic`, Vixen has **zero awareness** of OMNI or the pilot. Every reaction is a snarky, dryly observant street fox misattributing subtle internal sensations to late-night alley drafts, cheap street noodles, burnt diner coffee, chronic sleep debt, or her notorious **Rumbler** stomach. In `clinic`, she drops into reluctant, sharpest-person-in-the-room clinical banter with OMNI.
+- **Signature Personality Beats:**
+  - **`alley` (Back-Alley Fire Escape, unaware):** Blames weird internal twitches or loud Phase III MMC stomach growls on skipping dinner, cold fire-escape steel, and stray city alley drafts.
+    - *Sample sensation (`stomach` / MMC):* `"*slaps a paw over her midriff with a deadpan glare* Oh, real subtle. Sounded like a subway train rolling through my ribs—need real food before my stomach tries to eat my spine."`
+    - *Sample sensation (`nasal_cavity`):* `"*sniffs sharply and rubs her snout* Alley dust or weird static up my nose? Wait till I stop twitching."`
+  - **`noodle_stall` (Midnight Street Cart, unaware):** Half-convinced the street vendor over-seasoned the broth or slipped extra chili oil in while her gut gets louder digesting lukewarm noodles.
+    - *Sample sensation (`esophagus` / `stomach`):* `"*raises one eyebrow at her takeout cup* Okay, did that garlic broth come with tiny sparks, or is my stomach just dramatically grateful for actual calories?"`
+  - **`nap_bench` (Alley Bench Nap, silent):** Strict `*stage directions*` only (e.g., `"*snorts faintly, ear flicking away a stray draft while hunched in her hoodie*"`).
+  - **`clinic` (Clinical Exam Table, aware):** Knows OMNI and the pilot are inside on the clothed exam table; dry, unflappable, surprisingly precise about physiology (`"Alright, tin can—mind the mucosa and don't park on my vagus nerve while I'm lying under fluorescent lights."`).
+
 ## Phase 3 Tripo Credit Estimate (Requires User Confirmation Before Generation)
 - **Tripo Studio MCP (`vixen` exterior textured GLB + portrait card crop):** ~30 Tripo credits (matching `C1.5` Linda exterior budget; rigged into Blender for `pose_alley`, `pose_noodle`, `pose_nap`, `pose_clinic`).

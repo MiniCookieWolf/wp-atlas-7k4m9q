@@ -1,4 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import {
+  audioEngine,
+  buildStageMask,
+  computeCharDelayMs,
+  computeSyllablePlan,
+  resolveVoiceId,
+  shouldTriggerSyllable,
+} from '../../audio';
 import { assetUrl } from '../../data/loader';
 import { useSession, useSettings, type DialogueMessage } from '../../state';
 import { EXPRESSION_LABELS } from './dialogueFeed';
@@ -7,11 +15,51 @@ interface DialogueChatProps {
   hidden?: boolean;
 }
 
-const isStageDirection = (text: string) => /^\*.*\*$/.test(text.trim());
+const MAX_PENDING_QUEUE = 2;
 
-function DialogueRow({ msg }: { msg: DialogueMessage }) {
-  const stage = isStageDirection(msg.text);
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
+/** Render dialogue text with paired `*...*` stage-direction spans formatted in italics without raw `*` marks. */
+function renderFormattedText(text: string, limit = text.length): ReactNode {
+  const mask = buildStageMask(text);
+  const clamped = Math.max(0, Math.min(text.length, limit));
+  const nodes: ReactNode[] = [];
+
+  let i = 0;
+  let chunkKey = 0;
+  while (i < clamped) {
+    const inStage = mask[i] ?? false;
+    let buf = '';
+    while (i < clamped && (mask[i] ?? false) === inStage) {
+      const ch = text[i]!;
+      if (!(inStage && ch === '*')) {
+        buf += ch;
+      }
+      i += 1;
+    }
+    if (!buf) continue;
+    if (inStage) {
+      nodes.push(
+        <em key={chunkKey++} className="wp-dialogue-stage-inline">
+          {buf}
+        </em>,
+      );
+    } else {
+      nodes.push(<span key={chunkKey++}>{buf}</span>);
+    }
+  }
+  return nodes;
+}
+
+function DialogueLogRow({ msg }: { msg: DialogueMessage }) {
   const expLabel = EXPRESSION_LABELS[msg.expression] ?? msg.expression;
+  const fullStage = /^\*.*\*$/.test(msg.text.trim());
   return (
     <div className={`wp-dialogue-msg wp-dialogue-msg--${msg.speaker}`}>
       <div className={`wp-dialogue-avatar-ring wp-dialogue-avatar-ring--${msg.expression}`}>
@@ -28,8 +76,8 @@ function DialogueRow({ msg }: { msg: DialogueMessage }) {
           </span>
           <span className="wp-dialogue-msg__exp">{expLabel}</span>
         </div>
-        <p className={`wp-dialogue-msg__text${stage ? ' wp-dialogue-msg__text--stage' : ''}`}>
-          {msg.text}
+        <p className={`wp-dialogue-msg__text${fullStage ? ' wp-dialogue-msg__text--stage' : ''}`}>
+          {renderFormattedText(msg.text)}
         </p>
       </div>
     </div>
@@ -40,120 +88,235 @@ export function DialogueChat({ hidden = false }: DialogueChatProps) {
   const dialogueLog = useSession((s) => s.dialogueLog);
   const subtitles = useSettings((s) => s.subtitles);
 
-  const [collapsed, setCollapsed] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? window.innerWidth <= 640 || window.innerHeight <= 520 : false,
-  );
-  const [peekMsg, setPeekMsg] = useState<DialogueMessage | null>(null);
+  const [activeMsg, setActiveMsg] = useState<DialogueMessage | null>(null);
+  const [revealedChars, setRevealedChars] = useState(0);
+  const [logsOpen, setLogsOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
 
+  const queueRef = useRef<DialogueMessage[]>([]);
+  const activeMsgRef = useRef<DialogueMessage | null>(null);
+  const logsOpenRef = useRef(false);
+  const lastSeenIdRef = useRef(0);
+  const lastChirpAtRef = useRef(0);
   const listRef = useRef<HTMLDivElement>(null);
-  const lastSeenIdRef = useRef<number>(0);
 
   useEffect(() => {
-    const latest = dialogueLog[dialogueLog.length - 1];
-    if (!latest) {
+    activeMsgRef.current = activeMsg;
+  }, [activeMsg]);
+
+  useEffect(() => {
+    logsOpenRef.current = logsOpen;
+  }, [logsOpen]);
+
+  // Queue incoming dialogue lines cleanly and clear on reset.
+  useEffect(() => {
+    if (dialogueLog.length === 0) {
+      queueRef.current = [];
       lastSeenIdRef.current = 0;
       const t = setTimeout(() => {
-        setPeekMsg(null);
+        setActiveMsg(null);
+        setRevealedChars(0);
         setUnreadCount(0);
       }, 0);
       return () => clearTimeout(t);
     }
 
-    if (latest.id === lastSeenIdRef.current) return;
-    lastSeenIdRef.current = latest.id;
+    const incoming = dialogueLog.filter((m) => m.id > lastSeenIdRef.current);
+    if (incoming.length === 0) return;
+    lastSeenIdRef.current = incoming[incoming.length - 1]!.id;
 
-    if (!collapsed) {
-      const el = listRef.current;
-      if (el) {
-        const nearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 64;
-        if (nearBottom) {
-          requestAnimationFrame(() => {
-            el.scrollTop = el.scrollHeight;
-          });
-        }
-      }
-      return;
+    const reduced = prefersReducedMotion();
+    const shouldStartNow = activeMsgRef.current === null;
+    const toQueue = shouldStartNow ? incoming.slice(1) : incoming;
+
+    if (toQueue.length > 0) {
+      queueRef.current = [...queueRef.current, ...toQueue].slice(-MAX_PENDING_QUEUE);
     }
 
-    const showTimer = setTimeout(() => {
-      setUnreadCount((n) => n + 1);
-      setPeekMsg(latest);
+    const t = setTimeout(() => {
+      if (!logsOpenRef.current) {
+        setUnreadCount((n) => n + incoming.length);
+      }
+      if (shouldStartNow) {
+        const first = incoming[0]!;
+        activeMsgRef.current = first;
+        setActiveMsg(first);
+        setRevealedChars(reduced ? first.text.length : 0);
+      }
     }, 0);
-    const hideTimer = setTimeout(() => {
-      setPeekMsg((cur) => (cur?.id === latest.id ? null : cur));
-    }, 6200);
-    return () => {
-      clearTimeout(showTimer);
-      clearTimeout(hideTimer);
-    };
-  }, [dialogueLog, collapsed]);
+    return () => clearTimeout(t);
+  }, [dialogueLog]);
 
-  const openChat = () => {
-    setCollapsed(false);
-    setUnreadCount(0);
-    setPeekMsg(null);
-    requestAnimationFrame(() => {
+  const activeMask = useMemo(() => (activeMsg ? buildStageMask(activeMsg.text) : []), [activeMsg]);
+
+  // Typewriter reveal with punctuation pauses, Animalese gibberish chirps, and auto-collapse into compact Comms pill.
+  useEffect(() => {
+    if (!activeMsg) return;
+
+    const totalLen = activeMsg.text.length;
+    const reduced = prefersReducedMotion();
+
+    if (reduced && revealedChars < totalLen) {
+      const t = setTimeout(() => setRevealedChars(totalLen), 0);
+      return () => clearTimeout(t);
+    }
+
+    if (revealedChars < totalLen) {
+      const voiceId = resolveVoiceId(activeMsg.speaker, activeMsg.speakerName);
+      const inStage = activeMask[revealedChars] ?? false;
+      const delay = computeCharDelayMs(activeMsg.text, revealedChars, voiceId, inStage);
+      const idx = revealedChars;
+
+      const t = setTimeout(() => {
+        if (!hidden && subtitles && !logsOpenRef.current) {
+          const nowMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+          if (shouldTriggerSyllable(activeMsg.text[idx] ?? '', idx, nowMs - lastChirpAtRef.current)) {
+            const plan = computeSyllablePlan({
+              text: activeMsg.text,
+              index: idx,
+              voiceId,
+              expression: activeMsg.expression,
+              inStage,
+            });
+            if (plan) {
+              audioEngine.playSpeechSyllable(plan);
+              lastChirpAtRef.current = nowMs;
+            }
+          }
+        }
+        setRevealedChars(idx + 1);
+      }, delay);
+      return () => clearTimeout(t);
+    }
+
+    const holdMs = queueRef.current.length > 0 ? 1800 : 3800;
+    const holdTimer = setTimeout(() => {
+      const next = queueRef.current.shift() ?? null;
+      activeMsgRef.current = next;
+      setActiveMsg(next);
+      setRevealedChars(next && reduced ? next.text.length : 0);
+    }, holdMs);
+    return () => clearTimeout(holdTimer);
+  }, [activeMsg, activeMask, revealedChars, hidden, subtitles]);
+
+  // Close Comms Logs modal on Escape.
+  useEffect(() => {
+    if (!logsOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        setLogsOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => window.removeEventListener('keydown', onKeyDown, true);
+  }, [logsOpen]);
+
+  // Scroll logs to newest entry when opened or appended.
+  useEffect(() => {
+    if (!logsOpen) return;
+    const raf = requestAnimationFrame(() => {
       const el = listRef.current;
       if (el) el.scrollTop = el.scrollHeight;
     });
+    return () => cancelAnimationFrame(raf);
+  }, [logsOpen, dialogueLog.length]);
+
+  const openLogs = () => {
+    setLogsOpen(true);
+    setUnreadCount(0);
   };
 
   if (hidden || !subtitles) return null;
 
+  const isTyping = activeMsg !== null && revealedChars < activeMsg.text.length;
+  const activeExpLabel = activeMsg ? (EXPRESSION_LABELS[activeMsg.expression] ?? activeMsg.expression) : '';
+
   return (
-    <aside className="wp-dialogue-wrap" aria-label="Comms dialogue feed">
-      {collapsed ? (
-        <div className="wp-dialogue-dock wp-hud-interactive">
+    <>
+      <aside className="wp-dialogue-wrap" aria-label="Comms dialogue feed">
+        {activeMsg ? (
           <button
             type="button"
-            className="wp-btn wp-btn--secondary wp-dialogue-toggle"
-            aria-label="Open dialogue chat"
-            onClick={openChat}
+            className="wp-subtitle-bar wp-hud-interactive"
+            aria-label={isTyping ? 'Finish subtitle text' : 'Open comms log'}
+            onClick={() => {
+              if (isTyping) {
+                setRevealedChars(activeMsg.text.length);
+              } else {
+                openLogs();
+              }
+            }}
+          >
+            <div className={`wp-dialogue-avatar-ring wp-dialogue-avatar-ring--${activeMsg.expression}`}>
+              <img
+                src={assetUrl(activeMsg.portrait)}
+                alt={`${activeMsg.speakerName} (${activeExpLabel})`}
+                className="wp-dialogue-msg__avatar"
+              />
+            </div>
+            <div className="wp-subtitle-bar__body">
+              <div className="wp-dialogue-msg__meta">
+                <span className={`wp-dialogue-msg__name wp-dialogue-msg__name--${activeMsg.speaker}`}>
+                  {activeMsg.speakerName}
+                </span>
+                <span className="wp-dialogue-msg__exp">{activeExpLabel}</span>
+              </div>
+              <p className="wp-subtitle-bar__text">
+                {renderFormattedText(activeMsg.text, revealedChars)}
+                {isTyping && <span className="wp-subtitle-caret" aria-hidden="true" />}
+              </p>
+            </div>
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="wp-btn wp-btn--secondary wp-comms-mini-btn wp-hud-interactive"
+            aria-label="Open comms log"
+            onClick={openLogs}
           >
             <span className="wp-dialogue-live-dot" aria-hidden="true" />
             <span>Comms</span>
             {unreadCount > 0 && <span className="wp-dialogue-badge">{unreadCount}</span>}
           </button>
+        )}
+      </aside>
 
-          {peekMsg && (
-            <button
-              type="button"
-              className="wp-dialogue-peek"
-              aria-label="Open full dialogue chat"
-              onClick={openChat}
-            >
-              <DialogueRow msg={peekMsg} />
-            </button>
-          )}
-        </div>
-      ) : (
-        <section className="wp-dialogue-chat wp-hud-interactive" aria-live="polite">
-          <header className="wp-dialogue-chat__head">
-            <div className="wp-dialogue-chat__title">
-              <span className="wp-dialogue-live-dot" aria-hidden="true" />
-              <span>Comms</span>
-              <span className="wp-dialogue-count wp-tabular">{dialogueLog.length}</span>
+      {logsOpen && (
+        <div
+          className="wp-modal-backdrop"
+          role="presentation"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setLogsOpen(false);
+          }}
+        >
+          <section className="wp-modal wp-comms-modal wp-hud-interactive" role="dialog" aria-label="Comms log">
+            <header className="wp-comms-modal__head">
+              <div className="wp-dialogue-chat__title">
+                <span className="wp-dialogue-live-dot" aria-hidden="true" />
+                <span>Comms Log</span>
+                <span className="wp-dialogue-count wp-tabular">{dialogueLog.length}</span>
+              </div>
+              <button
+                type="button"
+                className="wp-btn wp-btn--secondary wp-comms-modal__close"
+                aria-label="Close comms log"
+                onClick={() => setLogsOpen(false)}
+              >
+                Close
+              </button>
+            </header>
+
+            <div ref={listRef} className="wp-dialogue-chat__list">
+              {dialogueLog.length === 0 ? (
+                <p className="wp-dialogue-empty">Telemetry link ready. Explore or scan to begin comms.</p>
+              ) : (
+                dialogueLog.map((msg) => <DialogueLogRow key={msg.id} msg={msg} />)
+              )}
             </div>
-            <button
-              type="button"
-              className="wp-dialogue-collapse-btn"
-              aria-label="Collapse dialogue chat"
-              onClick={() => setCollapsed(true)}
-            >
-              _
-            </button>
-          </header>
-
-          <div ref={listRef} className="wp-dialogue-chat__list">
-            {dialogueLog.length === 0 ? (
-              <p className="wp-dialogue-empty">Telemetry link ready. Explore or scan to begin comms.</p>
-            ) : (
-              dialogueLog.map((msg) => <DialogueRow key={msg.id} msg={msg} />)
-            )}
-          </div>
-        </section>
+          </section>
+        </div>
       )}
-    </aside>
+    </>
   );
 }

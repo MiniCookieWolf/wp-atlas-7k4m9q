@@ -1,4 +1,4 @@
-export const APP_VERSION = '0.5.0';
+export const APP_VERSION = '0.5.1';
 
 export interface ChangelogEntry {
   version: string;
@@ -8,6 +8,16 @@ export interface ChangelogEntry {
 }
 
 export const CHANGELOG: ReadonlyArray<ChangelogEntry> = [
+  {
+    version: '0.5.1',
+    date: '2026-12-08',
+    title: 'AAA Center Subtitles, Animalese Voice & Unaware Sensation Dialogue',
+    items: [
+      'Replaced the side Comms dropdown with a centered AAA-style subtitle bar featuring character expression portraits, natural typing pauses, procedural Animalese voice chirps with intonation curves, auto-collapse into a small Comms pill, and a Comms Log modal.',
+      'Outside the Clinical Exam Table scenario, classmates are now unaware the Omnibus is inside and react naturally to physical sensations (sneezes, flutters, ear pops, stomach rumbles, muscle twitches) tailored to their personality.',
+      'Clinical Exam Table (`clinic`) retains full conscious anatomy banter between the classmate and OMNI.',
+    ],
+  },
   {
     version: '0.5.0',
     date: '2026-12-07',

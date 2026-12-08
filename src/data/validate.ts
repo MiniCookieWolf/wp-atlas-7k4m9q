@@ -12,6 +12,8 @@ const isStr = (v: unknown): v is string => typeof v === 'string' && v.trim().len
 const isStrArr = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string');
 const isVec3 = (v: unknown) => Array.isArray(v) && v.length === 3 && v.every((n) => typeof n === 'number');
 export const ANATOMY_ID = /^[a-z][a-z0-9_]*$/;
+export const UNAWARE_FORBIDDEN_RE =
+  /\b(omnibus|pilot|scanner|field journal|headlights?|hull|tour|miniature|shrink|size slider|teleport)\b/i;
 
 export function validateClassmateList(data: unknown, where = 'classmates.json'): Issue[] {
   const issues: Issue[] = [];
@@ -98,12 +100,45 @@ export function validateAnatomy(
     if (!isStrArr(e.omniLines) || e.omniLines.length === 0) err(id, 'omniLines needs at least one line');
     else if (e.omniLines.length < 2) warn(id, 'fewer than 2 omniLines');
     if (e.lindaLines !== undefined && !isStrArr(e.lindaLines)) err(id, 'lindaLines must be a string array');
+    if (e.sensationLines !== undefined) {
+      if (!isStrArr(e.sensationLines)) err(id, 'sensationLines must be a string array');
+      else {
+        const leak = e.sensationLines.find((line) => UNAWARE_FORBIDDEN_RE.test(line));
+        if (leak) err(id, `sensationLines must remain unaware of the Omnibus/pilot: "${leak}"`);
+      }
+    }
     if (e.scenarioLines !== undefined && (!isObj(e.scenarioLines) || !Object.values(e.scenarioLines).every(isStrArr)))
       err(id, 'scenarioLines must map scenarioId → string[]');
     if (e.funFact === undefined) warn(id, 'no funFact');
     if (e.minimapRegion !== undefined && opts.regionIds && !opts.regionIds.has(String(e.minimapRegion)))
       err(id, `minimapRegion "${String(e.minimapRegion)}" is not a region in classmate.json`);
     if (e.needsReview === true) warn(id, 'marked needsReview');
+  }
+  return issues;
+}
+
+export function validateDialogue(data: unknown, where = 'dialogue.json'): Issue[] {
+  const issues: Issue[] = [];
+  const err = (key: string, message: string) => issues.push({ level: 'error', where: `${where} › ${key}`, message });
+  if (!isObj(data)) return [{ level: 'error', where, message: 'must be an object' }];
+
+  for (const section of ['omni', 'classmate', 'classmateUnaware'] as const) {
+    const bag = data[section];
+    if (bag === undefined) continue;
+    if (!isObj(bag)) {
+      err(section, 'must be an object mapping event keys to string[]');
+      continue;
+    }
+    for (const [key, val] of Object.entries(bag)) {
+      if (!isStrArr(val)) {
+        err(`${section}.${key}`, 'must be a string array');
+        continue;
+      }
+      if (section === 'classmateUnaware') {
+        const leak = val.find((line) => UNAWARE_FORBIDDEN_RE.test(line));
+        if (leak) err(`${section}.${key}`, `unaware line leaks Omnibus/pilot terms: "${leak}"`);
+      }
+    }
   }
   return issues;
 }

@@ -14,7 +14,7 @@
     ],
     "scenario:clinic": [
       "Clinical exam table scenario active. Unobstructed 360-degree exterior access to oral, nasal, and bilateral auditory (Eustachian) routes is online.",
-      "Anatomy lab checkup ready. Baseline supine vitals are steady—clear clearance around every cranial portal and full X-Ray visibility."
+      "Anatomy lab checkup ready. Baseline supine vitals are steady—clear clearance around every cranial portal."
     ],
     "enterZone:exterior": [
       "Returning to exterior room scale. Full visual context restored.",
@@ -68,6 +68,18 @@
       "Entering the hepatobiliary complex: liver sinusoids, gallbladder, biliary ducts, and dual-role pancreas.",
       "Metabolic headquarters ahead. Portal blood, concentrated bile, and endocrine islets share this neighborhood."
     ],
+    "enterZone:urinary": [
+      "Entering the urinary tract: bilateral renal cortices, medullary pyramids, ureters, and bladder trigone.",
+      "Renal filtration route cleared. Watch the osmotic gradient sharpen from cortex to collecting papilla."
+    ],
+    "enterZone:musculoskeletal": [
+      "Entering the musculoskeletal compartment: cranial sutures, thoracic rib cage, and layered skeletal muscle.",
+      "Structural frame module active. Follow the osteons and muscle fascicles from jaw leverage down to the quadriceps."
+    ],
+    "enterZone:integumentary": [
+      "Entering the integumentary strata: epidermis, vascular dermis, sebaceous units, and vibrissal follicles.",
+      "Dermal cross-section online. Observe how sensory whiskers, pelage follicles, and footpads share one layered frontier."
+    ],
     "enterZone:reproductive_tract": [
       "Entering the reproductive tract along the oocyte's route: right fimbriae, infundibulum, ampulla, isthmus, uterine cavity, and internal os.",
       "Teleport-only clinical module active. Follow the uterine tube medially toward the uterus; use Teleport to exit beyond the cervical canal."
@@ -116,7 +128,7 @@
     ],
     "scenario:clinic": [
       "Ready on the exam table! Oral, nasal, and both ear-canal approaches are wide open—keep it clinical and steady up there.",
-      "Supine checkup mode engaged. Fly all the way around to inspect landmarks, or toggle X-Ray to check organ alignment inside."
+      "Supine checkup mode engaged. Fly all the way around to inspect landmarks, or check the Field Atlas whenever you want a route."
     ],
     "enterZone:exterior": [
       "Welcome back out! Learn anything good in there?",
@@ -170,6 +182,22 @@
       "Visiting the liver and pancreas next? Keep clear of the gallbladder!",
       "Busy biochemical corner in there—don't get lost in the bile ducts."
     ],
+    "enterZone:urinary": [
+      "Checking out the kidneys and bladder next? Good thing I stayed hydrated today.",
+      "Follow the ureters down cleanly—watch the trigone landmark at the base."
+    ],
+    "enterZone:reproductive_tract": [
+      "All textbook clinical landmarks in here—steady and precise as always.",
+      "Keep clear of the fimbriae and follow the lumen medially."
+    ],
+    "enterZone:musculoskeletal": [
+      "Bone marrow to jaw muscles—let's see how sturdy that fox frame actually looks.",
+      "Mind the masseter leverage if I start talking while you're near the mandible."
+    ],
+    "enterZone:integumentary": [
+      "Careful around the mystacial whiskers—their follicles are practically wired straight to my brain.",
+      "Welcome to the fur-and-epidermis layer! Keep the spotlight off my eyelids though."
+    ],
     "scan:first": [
       "Nice find! You're filling out that Field Journal faster than I expected.",
       "Ooh, good eye—I like seeing how all these pieces fit together."
@@ -177,6 +205,264 @@
     "bump": [
       "Heh, felt a tiny tickle—nice soft bumpers on that thing.",
       "No worries, barely felt it!"
+    ]
+  },
+  "classmateUnaware": {
+    "scenario:cafeteria": [
+      "Finally got a proper lunch break—this warm sandwich beats cold coffee any day.",
+      "Cafeteria air smells incredible right now. *flicks an ear* Just trying to eat before afternoon lab starts."
+    ],
+    "scenario:couch": [
+      "Ugh, thank goodness for sofa cushions after three hours of anatomy lecture.",
+      "Kicking back with some flashcards for a minute—quiet afternoon, nowhere to rush."
+    ],
+    "scenario:sleeping": [
+      "*breathes slowly and evenly, fast asleep*",
+      "*ears twitch once against the pillow while sleeping peacefully*"
+    ],
+    "enterZone:exterior": [
+      "*blinks once, glancing around the room* Huh, weirdly quiet all of a sudden. Must just be afternoon fog.",
+      "*rubs her neck* Feels like whatever faint itch I had just went away on its own."
+    ],
+    "enterZone:exterior@cafeteria": [
+      "*takes a slow sip of water* There, throat feels totally clear again. Back to lunch.",
+      "*ears perk up briefly* Thought I felt a draft—guess it was just the cafeteria vent."
+    ],
+    "enterZone:mouth": [
+      "*swallows lightly and taps her cheek* Huh... weird little tingle right behind my incisors.",
+      "*moves her jaw side to side* Funny—feels almost like a stray breadcrumb vanished before I even bit down."
+    ],
+    "enterZone:mouth@cafeteria": [
+      "*pauses mid-bite* Wait, did a sesame seed just tickle my palate and disappear? Strange.",
+      "*blinks* My tongue just felt a tiny static snap—guess this toasted bun is drier than I thought."
+    ],
+    "enterZone:mouth@couch": [
+      "*licks her lips thoughtfully* Huh, sudden minty tingle across my gums out of nowhere.",
+      "*yawns behind one paw* Weird—felt like cold air brushed right past my molars with my mouth shut."
+    ],
+    "enterZone:pharynx": [
+      "*clears her throat softly* Ahem—that faint tickle at the back of my throat came out of nowhere.",
+      "*swallows once* Thought I was about to cough for half a second, then it smoothed right out."
+    ],
+    "enterZone:pharynx@cafeteria": [
+      "*puts her sandwich down for a beat* Whoa, almost swallowed wrong—my soft palate just twitched weirdly.",
+      "*drinks some water* Huh, slight flutter back by my tonsils. Must've eaten too fast."
+    ],
+    "enterZone:nasal_cavity": [
+      "*wrinkles her nose* Huh... sudden phantom sneeze itch high up in my snout.",
+      "*sniffs lightly and touches the bridge of her nose* Wait—cold breeze inside my nose? And there's not even a fan on."
+    ],
+    "enterZone:nasal_cavity@cafeteria": [
+      "*twitches her whiskers* Pepper in the soup or something? My nasal bridge just tingled like crazy.",
+      "*sniffs softly* Funny, almost felt like warm steam curled right past my turbinates."
+    ],
+    "enterZone:trachea": [
+      "*gives a small, polite cough* Excuse me—felt like one rogue speck of chalk dust went down my windpipe.",
+      "*touches her throat* Odd little buzz right over my vocal cords. Good thing I'm not giving a presentation."
+    ],
+    "enterZone:lungs": [
+      "*takes a deep, slow breath* Huh, chest feels weirdly airy for a second—almost a flutter deep in my ribs.",
+      "*lets out a slow exhale* Funny little tickle underneath my sternum, right as I breathed in."
+    ],
+    "enterZone:heart": [
+      "*places a paw lightly over her chest* Whoa, felt one tiny extra thump just now. Too much iced coffee today?",
+      "*frowns curiously* Huh... swear I felt my heartbeat flutter for half a beat, then settle right back down."
+    ],
+    "enterZone:heart@couch": [
+      "*leans back against the cushions* Wait—did my pulse just skip once while I'm literally lying here doing nothing?",
+      "*takes a calm breath* Okay, weird little thud in my chest, and now I feel completely steady again."
+    ],
+    "enterZone:brain": [
+      "*blinks hard* Whoa... sudden tiny wave of deja vu and a warm prickle behind my forehead.",
+      "*tilts her head, ears rotating* Huh. Almost felt like an idea lit up in my head and vanished before I caught it."
+    ],
+    "enterZone:esophagus": [
+      "*pats her upper chest* Wait—felt a phantom swallow wave go all the way down without taking a sip.",
+      "*tilts her head* Funny little squeeze mid-chest. Guess my esophagus is rehearsing on its own."
+    ],
+    "enterZone:esophagus@cafeteria": [
+      "*swallows a bite slowly* Felt that whole bite glide down with an extra little flutter behind my ribs.",
+      "*laughs under her breath* Note to self: smaller bites when you're hungry."
+    ],
+    "enterZone:stomach": [
+      "*rests a paw over her stomach* Oh, great—cue the quiet little stomach gurgle right when the room goes silent.",
+      "*smirks wryly* Huh, warm churning sensation right under my ribs. Guess my stomach has opinions today."
+    ],
+    "enterZone:stomach@cafeteria": [
+      "*rubs her midsection* Already rumbling halfway through lunch—pretty enthusiastic digestion today.",
+      "*chuckles softly* Whoa, strong wave down there! Smelling food must have kicked my gastric juices into gear."
+    ],
+    "enterZone:stomach@couch": [
+      "*hears a faint gurgle* Okay, stomach, relax—dinner isn't for another two hours.",
+      "*shifts on the couch* Funny hollow flutter under my ribs. Maybe I should grab a cracker later."
+    ],
+    "enterZone:small_intestine": [
+      "*blinks down at her abdomen* Huh, quiet little gurgle winding right around my midsection.",
+      "*leans back* Funny—could actually feel peristalsis nudging things along down there for a second."
+    ],
+    "enterZone:small_intestine@cafeteria": [
+      "*pats her stomach lightly* Digestion is definitely clocking overtime shifts after that lunch.",
+      "*smiles* Soft little ripple across my belly—nice to know the cafeteria carbs are getting absorbed."
+    ],
+    "enterZone:large_intestine": [
+      "*shifts posture slightly* Low little rumble way down on my side—silent afternoon rooms amplify everything.",
+      "*exhales softly* Quiet colonic shift down there. Nothing glamorous, just biology keeping schedule."
+    ],
+    "enterZone:hepatobiliary": [
+      "*presses lightly below her right ribs* Huh—faint warm tug just under my right rib margin. Post-lunch liver shift, I guess.",
+      "*stretches upward* Always feels weirdly cozy around my upper abdomen after eating."
+    ],
+    "enterZone:urinary": [
+      "*glances toward the hallway* Huh—faint tug around my lower back and bladder. Probably drank enough tea for one afternoon.",
+      "*stretches her lower back* Weird mild warmth along my flanks, like I've been sitting too long."
+    ],
+    "enterZone:reproductive_tract": [
+      "*adjusts how she's sitting* Just a faint, dull pelvic awareness for a second—standard low-belly baseline, nothing bothersome.",
+      "*shifts gently* Huh, brief deep muscle twinge down low in the pelvic floor, then right back to normal."
+    ],
+    "enterZone:musculoskeletal": [
+      "*rolls both shoulders back* Snap, crackle—felt a tiny twitch clear from my jaw hinge down my ribs.",
+      "*flexes her fingers* Huh, funny shiver along my spine. Guess sitting through three hours of lecture catches up."
+    ],
+    "enterZone:integumentary": [
+      "*brushes a cheek whisker* Whoa, my whiskers and fur just stood up like static electricity from a sweater!",
+      "*twitches one tall ear* Weird little prickle across my skin—swear the humidity in this building changed."
+    ],
+    "scanZone:mouth": [
+      "*runs her tongue behind her teeth* Funny little tingle along my gumline—did a sesame seed get stuck?",
+      "*twitches her muzzle* Odd warm prickle inside my mouth. Almost like static from dry air."
+    ],
+    "scanZone:mouth@cafeteria": [
+      "*chews carefully* Wait, why did that bite suddenly taste extra metallic for half a second?",
+      "*pauses with her lunch* Strange little tickle on my palate—must be toasted crust flakes."
+    ],
+    "scanZone:pharynx": [
+      "*swallows dryly* Huh—another tiny feather-tickle right at the back of my throat.",
+      "*clears throat lightly* Feels like I need a sip of water; my soft palate just buzzed weirdly."
+    ],
+    "scanZone:pharynx@cafeteria": [
+      "*sips her drink* Swear I felt something brush my throat right between swallows.",
+      "*blinks* Okay, slight gag-reflex twitch—note to chew slower."
+    ],
+    "scanZone:nasal_cavity": [
+      "*rubs the tip of her nose* Wait... am I about to sneeze or not? Make up your mind, snout.",
+      "*sniffs curiously* Weird pins-and-needles tingle deep inside my nasal passage."
+    ],
+    "scanZone:trachea": [
+      "*hums a single test note* Voice feels normal, so why did my windpipe just give a tiny tickle?",
+      "*clears throat* Funny vibrating warmth right behind my thyroid cartilage."
+    ],
+    "scanZone:lungs": [
+      "*inhales smoothly* Feels extra crisp deep in my chest on that breath—no idea why.",
+      "*lets out a puzzled breath* Gentle flutter somewhere in my lungs, like laughing before you actually laugh."
+    ],
+    "scanZone:heart": [
+      "*touches two fingers to her neck pulse* Heartbeat feels steady... wait, there's that weird little flutter again.",
+      "*blinks* Funny warm thump right behind my sternum. Definitely switching to decaf tomorrow."
+    ],
+    "scanZone:brain": [
+      "*squints lightly* Huh—why did I suddenly picture textbook diagrams out of nowhere? Odd brain zap.",
+      "*taps her temple* Weird calm buzzing behind my eyes—maybe I actually stared at flashcard fonts too long."
+    ],
+    "scanZone:esophagus": [
+      "*touches her collarbones* Funny traveling tickle straight down behind my sternum—like swallowing an ice cube slowly.",
+      "*swallows* Wait, mild peristaltic wave just rolled down out of nowhere!"
+    ],
+    "scanZone:esophagus@cafeteria": [
+      "*waits a second after swallowing* Yep, felt that whole wave work down to my stomach. Smooth enough.",
+      "*rubs her chest* Odd little warm spot halfway down after that last bite."
+    ],
+    "scanZone:stomach": [
+      "*glances down wryly* Oh sure, gurgle loudly now—very dignified, stomach.",
+      "*presses a paw softly below her sternum* Weird churning tickle right in the middle of my stomach."
+    ],
+    "scanZone:stomach@cafeteria": [
+      "*lets out a quiet laugh* My stomach is treating that sandwich like a major holiday event.",
+      "*tilts her head* Huh, strange little bubble pop deep in my gastric curve."
+    ],
+    "scanZone:small_intestine": [
+      "*smiles slightly* Soft little gurgle zig-zagging under my ribs—busier down there than I expected.",
+      "*rests her elbow on her knee* Funny warm ripple across my belly. Biology never takes a break."
+    ],
+    "scanZone:small_intestine@cafeteria": [
+      "*sighs contentedly* Post-lunch digestive symphony is officially underway.",
+      "*blinks* Mild flutter right near my navel—lunch is definitely on the move."
+    ],
+    "scanZone:large_intestine": [
+      "*shifts casually* Low quiet rumble along my lower flank—good grief, quiet rooms are unforgiving.",
+      "*takes a steady breath* Faint deep shift down there, calm and rhythmic."
+    ],
+    "scanZone:hepatobiliary": [
+      "*touches her right rib margin* Huh, faint warm pulse right beneath my ribs. Funny what you notice when sitting still.",
+      "*stretches one arm* Odd tiny tug on my right side—guess my gallbladder is earning its keep."
+    ],
+    "scanZone:urinary": [
+      "*rolls her lower back gently* Huh, subtle deep awareness around my kidneys—definitely time to refill my water bottle soon.",
+      "*shifts* Faint low pressure for half a heartbeat, then completely quiet again."
+    ],
+    "scanZone:reproductive_tract": [
+      "*breathes steadily* Just a quiet, completely neutral tug deep in my pelvis—passed in a second.",
+      "*adjusts her knees* Faint brief muscle flutter down low, nothing out of the ordinary."
+    ],
+    "scanZone:musculoskeletal": [
+      "*rotates a shoulder* Weird little muscle fasciculation—did my triceps just twitch on its own?",
+      "*stretches her back* Subtle deep ache-and-release right along my ribs. Study posture strikes again."
+    ],
+    "scanZone:integumentary": [
+      "*shakes out her ear fur* Static electricity again? My guard hairs just tingled in a straight line.",
+      "*touches her cheek* Swear a stray breeze just traced right past my whiskers."
+    ],
+    "scanSystem:skeletal": [
+      "*taps her collarbone absentmindedly* Funny deep vibration right along the bone—must be sitting at an odd angle.",
+      "*shifts shoulders* Felt a tiny joint-pop echo down my ribs."
+    ],
+    "scanSystem:muscular": [
+      "*flexes once* Huh—little involuntary muscle twitch out of nowhere. Need more electrolytes, maybe?",
+      "*rolls her neck* Felt a warm fiber ripple tighten and relax on its own."
+    ],
+    "scanSystem:nervous": [
+      "*blinks twice* Whoa—brief electric prickle like deja vu behind my eyes.",
+      "*ear flicks sharply* Strange tiny sensory ping! Must've zoned out for a second."
+    ],
+    "scanSystem:circulatory": [
+      "*checks her wrist lightly* Steady pulse, just a weird warm rush for one beat.",
+      "*raises an eyebrow* Huh, felt my pulse throb in one tiny spot and vanish."
+    ],
+    "scanSystem:respiratory": [
+      "*takes an easy breath* Tiny tickle riding right along the airflow—thought a sneeze was loading.",
+      "*exhales* Funny cool-air feeling deep inside my chest."
+    ],
+    "scanSystem:digestive": [
+      "*pats her stomach wryly* Soft gurgle right on cue. Living textbooks never stay quiet.",
+      "*smiles faintly* Weird warm ripple down my digestive tract—apparently lunch was exciting."
+    ],
+    "scanSystem:endocrine": [
+      "*stretches slowly* Odd little warm flush for two seconds—afternoon adrenaline dip or caffeine wearing off?",
+      "*blinks* Funny calm wave—guess hormones do their quiet choreography nonstop."
+    ],
+    "scanSystem:lymphatic": [
+      "*touches below her jaw* Nothing swollen, just a sudden tiny tingle right over a lymph node.",
+      "*tilts her head* Huh, brief warm prickle under my collarbone—immune cells doing routine patrol, I suppose."
+    ],
+    "scanSystem:urinary": [
+      "*checks her water bottle* Subtle nudge around my flanks—note to drink more water between classes.",
+      "*stretches* Quiet deep sensation along my lower back, gone in a heartbeat."
+    ],
+    "scanSystem:integumentary": [
+      "*brushes her fur down* Why does my coat keep catching random spots of static today?",
+      "*twitches one whisker* Tiny phantom touch across my skin with nobody around."
+    ],
+    "scanSystem:reproductive": [
+      "*shifts calmly* Brief neutral pelvic twinge, gone before I could even blink.",
+      "*lets out a calm breath* Just a tiny deep flutter down low—completely routine."
+    ],
+    "scan:first": [
+      "*tilts her head* Huh—odd little localized tingle that wasn't there a second ago.",
+      "*blinks curiously* Funny how suddenly you notice a spot inside yourself when a tiny sensation hits it."
+    ],
+    "bump": [
+      "*twitches an ear* Oop—tiny nudge from somewhere inside! Feels almost like a hiccup without the sound.",
+      "*blinks in surprise* Wait, what was that little poke? Must be a muscle spasm."
     ]
   }
 }

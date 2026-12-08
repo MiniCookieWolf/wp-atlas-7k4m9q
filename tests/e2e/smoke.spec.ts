@@ -101,8 +101,19 @@ test.describe('Wanderpaw Omnibus phone smoke & PWA offline check', () => {
     const speedSlider = page.getByRole('slider', { name: 'Flight speed' });
     await expect.poll(async () => Number(await speedSlider.inputValue())).toBeGreaterThanOrEqual(0.95);
 
-    // Scan inside Esophagus (wait briefly so GLB loads and collider BVH builds)
+    // Verify centered AAA subtitle / Comms pill never overlaps the movement joystick on phone landscape
     await page.waitForTimeout(1000);
+    const joyBox = await page.locator('.wp-hud-joystick').boundingBox();
+    const dlgBox = await page.locator('.wp-dialogue-wrap').boundingBox();
+    expect(joyBox).not.toBeNull();
+    expect(dlgBox).not.toBeNull();
+    if (joyBox && dlgBox) {
+      const overlapsJoyX = dlgBox.x < joyBox.x + joyBox.width && dlgBox.x + dlgBox.width > joyBox.x;
+      const overlapsJoyY = dlgBox.y < joyBox.y + joyBox.height && dlgBox.y + dlgBox.height > joyBox.y;
+      expect(overlapsJoyX && overlapsJoyY).toBe(false);
+    }
+
+    // Scan inside Esophagus (collider BVH built)
     await scanBtn.click();
     const scanOrMiss = page.locator('.wp-scan-card-wrap, .wp-scan-miss-pill');
     await expect(scanOrMiss).toBeVisible({ timeout: 5000 });

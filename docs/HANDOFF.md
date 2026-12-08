@@ -2,6 +2,24 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-08 15:50 · gemini (Project Leader) · v0.5.1: Centered AAA Subtitles, Animalese Voice Synth & Non-Clinic Unaware Sensation Dialogue
+- Status: done (all 6 checks pass, committed & pushed to `origin/main`; Phase 3 Vixen 3D generation still awaits user confirmation on ~30 Tripo credits).
+- Changed:
+  - Centered AAA subtitle overlay & Comms Log modal (`src/ui/hud/DialogueChat.tsx`, `src/styles/theme.css`): replaced the top-left dropdown that overlapped the movement joystick with a bottom-center cinematic subtitle bar keeping speaker expression portraits, sequential back-to-back queuing, click-to-complete typing, auto-collapse into an unobtrusive centered `Comms` button, and a full `Comms Log` overlay modal (`role="dialog"`). Portrait and landscape HUD spacing adjusted so subtitles, joystick, teleport toasts, and scan-miss pills never collide.
+  - Procedural Animalese voice & speech timing (`src/audio/animalese.ts`, `src/audio/engine.ts`, `src/audio/index.ts`): added `computeCharDelayMs`, `buildStageMask`, `computeSyllablePlan`, `shouldTriggerSyllable`, and Web Audio bandpass formant synthesis (`playSpeechSyllable`) with character registers (`linda`, `vixen`, `omni`), punctuation pauses (`,` / `—` / `.` / `?` / `!` / ellipsis), stage-direction silence, and rising/falling clause intonation curves.
+  - Two-mode classmate dialogue (`src/data/types.ts`, `src/data/validate.ts`, `tools/validate-content.mjs`, `src/game/systems/dialogue.ts`, `src/ui/hud/dialogueFeed.ts`, `src/ui/hud/Hud.tsx`): added `sensationLines` on `AnatomyEntry` and `classmateUnaware` on `DialogueFile` with `UNAWARE_FORBIDDEN_RE` leak enforcement; restricted conscious Omnibus-aware banter to `clinic` (`isAwareScenario`), routed all non-clinic awake scenarios (`cafeteria`, `couch`, etc.) exclusively through unaware sensation pools (`sensationLines` -> `scanZone@scenario` -> `scanZone` -> `scanSystem` -> `scan:first`), and restricted `sleeping`/`nap_bench` to `*stage directions*`.
+  - Linda content & docs (`public/content/linda/dialogue.json`, `public/content/linda/anatomy.json`, `docs/writing-style.md`, `docs/classmate-vixen-spec.md`, `src/data/changelog.ts` bumped to `APP_VERSION = '0.5.1'`): authored personality-tailored unaware sensation responses across all 17 zones, 11 systems, and 94 signature parts on Linda, and documented Vixen's Phase 3 unaware "Constant Rumbler" sensation voice.
+  - Tests (`tests/dialogue.test.ts`, `tests/dialogue-chat.test.ts`, `tests/audio.test.ts`, `tests/e2e/smoke.spec.ts`): verified aware vs unaware routing, zero `UNAWARE_FORBIDDEN_RE` leaks across live Linda JSONs, Animalese timing/intonation rules, and landscape HUD non-overlap between `.wp-dialogue-wrap` and `.wp-hud-joystick`.
+- Verified:
+  - `npm.cmd run validate-content`: `0 error(s), 1 warning(s)` (only runtime `uvula` in `mouth.glb`).
+  - `npm.cmd run typecheck`: `tsc -b` exited 0.
+  - `npm.cmd run lint`: `eslint .` exited 0.
+  - `npm.cmd run test`: 22 test files, 104/104 passed.
+  - `npm.cmd run build`: `tsc -b && vite build` exited 0, PWA precache 67 entries (6127.54 KiB).
+  - `npm.cmd run e2e`: 2/2 Playwright phone smoke & offline PWA checks passed (21.0s).
+- Next:
+  - Proceed with Phase 3 (Vixen) once the user confirms ~30 Tripo Studio MCP credits for generating Vixen's 3D classmate model from `assets-src/concept/vixen-turnaround.jpg`.
+
 ## 2026-12-07 23:29 · gemini (Project Leader) · Phase 2 (v0.5.0): Peristalsis, Dual-Nostril Nasal Cavity, All 11 Systems Explorable & Vixen Spec
 - Status: done (all 6 checks pass, committed & pushed to `origin/main`; awaiting user confirmation for Phase 3 Vixen 3D generation).
 - Changed:

@@ -51,6 +51,24 @@ describe('Side-chat dialogue expression & portrait resolver', () => {
     expect(
       resolveExpression({
         speaker: 'classmate',
+        eventKey: 'enterZone:stomach',
+        scenarioId: 'couch',
+        text: 'Huh, weird little tingle under my ribs...',
+      }),
+    ).toBe('curious');
+
+    expect(
+      resolveExpression({
+        speaker: 'classmate',
+        eventKey: 'scan:hit',
+        scenarioId: 'couch',
+        text: '*twitches nose* Wait, why did my nose flutter?',
+      }),
+    ).toBe('curious');
+
+    expect(
+      resolveExpression({
+        speaker: 'classmate',
         eventKey: 'enterZone:brain',
         scenarioId: 'sleeping',
         text: '*breathes slowly and evenly, fast asleep*',

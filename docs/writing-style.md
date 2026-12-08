@@ -55,6 +55,13 @@
     - **`cafeteria`:** Active, upbeat, occasionally talking between bites or reminding the pilot not to get caught in the chewing cycle.
     - **`couch`:** Relaxed, conversational, leaning into clever banter and curiosity.
     - **`sleeping`:** Asleep! Linda does **not** deliver awake commentary in `sleeping`—either omit Linda's reaction in `sleeping` or use rare, brief unconscious cues (e.g., quiet sigh, steady breathing note) while OMNI carries the dialogue.
+    - **`clinic`:** The **only aware scenario**—Linda knows the Omnibus and pilot are inside for a guided exam and discusses landmarks directly.
+
+### 2.3 Two-Mode Classmate Dialogue Rule (Aware `clinic` vs. Unaware Non-Clinic)
+- **Clinic Mode (`clinic`):** The classmate is a willing clinical volunteer aware of OMNI and the pilot (`anatomy.json` `lindaLines` + `dialogue.json` `classmate`).
+- **Non-Clinic Mode (all other scenarios, e.g., `cafeteria`, `couch`, `alley`, `noodle_stall`):** The classmate is **100% unaware** that a miniature ship or scanner is inside them. Whenever the ship enters an area, bumps a wall, or scans a structure, the classmate **replies strictly to the physical sensation they feel**, filtered through their unique personality and everyday context (e.g., sneezing itch, phantom swallow wave, caffeine pulse flutter, muscle twitch, stomach rumble)—never mentioning the Omnibus, pilot, headlights, scanner, size slider, or field journal (`UNAWARE_FORBIDDEN_RE`).
+- **Silent Non-Clinic Mode (`sleeping`, `nap_bench`):** Unconscious; only `*stage directions*` enclosed in asterisks are permitted on major events, and scans remain quiet.
+- **Content Rule:** Both modes must maintain strictly non-sexual, clinical/everyday framing (`AGENTS.md #6`).
 
 #### Linda — 10 Example Lines
 1. **Scanning the tongue tip (`cafeteria`):** `"Easy on the anterior tongue—I'm actually trying to taste my lunch while you're taking notes."`
@@ -84,7 +91,8 @@ Every entry in `public/content/<classmate>/anatomy.json` follows `src/data/types
 | **`function`** | **1–3 concise, precise sentences for adult medical learners.** State structural identity, primary physiological function, and key clinical/neurovascular/histological anchor (e.g., cranial nerve innervation, epithelial type, muscle layer transition) alongside plain-English clarity. No fluff. |
 | **`funFact`** | One memorable clinical pearl, surgical/diagnostic relevance, or **fox-vs-human comparative distinction** (`PLAN.md §6.2, §7.5`). |
 | **`omniLines`** | **≥2 lines** (validator warns if `<2`), deadpan witty, ≤2 sentences each, factually exact. |
-| **`lindaLines`** | Optional **1–2 lines** of warm/teasing peer reactions (omit for deeply insensate internal structures where a conscious reaction would feel implausible, or keep it light and self-aware). |
+| **`lindaLines`** | Aware (`clinic`) peer reactions (`1–2` lines) knowing the Omnibus/pilot are touring inside. |
+| **`sensationLines`** | Non-clinic **unaware** physical-sensation reactions reflecting personality (`1–2` lines, zero Omnibus/pilot terms). |
 | **`scenarioLines`** | Optional overrides keyed by `cafeteria`, `couch`, and/or `sleeping` (`ScenarioId`) when the physiological state changes what's observable (chewing, resting tone, sleep physiology). |
 | **`needsReview`** | Set `true` whenever a specific number, canid anatomical detail, or physiological edge case needs verification during sync review. |
 
@@ -121,7 +129,7 @@ Every entry in `public/content/<classmate>/anatomy.json` follows `src/data/types
 
 ## 4. General Dialogue File Conventions (`dialogue.json`)
 
-`public/content/<classmate>/dialogue.json` conforms to `DialogueFile` (`{ omni?: Record<string, string[]>, classmate?: Record<string, string[]> }`). Use consistent event keys so Claude's Wave 2 dialogue engine (`C2.2`) can look them up predictably:
+`public/content/<classmate>/dialogue.json` conforms to `DialogueFile` (`{ omni?: Record<string, string[]>, classmate?: Record<string, string[]>, classmateUnaware?: Record<string, string[]> }`). Use consistent event keys so `dialogue.ts` can look them up predictably:
 
 | Key Pattern | Trigger |
 |---|---|
