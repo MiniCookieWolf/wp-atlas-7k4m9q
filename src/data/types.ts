@@ -83,7 +83,12 @@ export interface ZoneEntrance {
   /** Zone the entrance leads to. */
   to: string;
   /** Position in the source zone (exterior: relative to classmate root). */
+  /** Position in the source zone (exterior: fallback relative to classmate root). */
   position: Vec3;
+  /** Optional skeleton bone name to track dynamically across poses and animations. */
+  bone?: string;
+  /** Local-space [x, y, z] offset relative to `bone` (defaults to [0, 0, 0]). */
+  boneOffset?: Vec3;
   radius: number;
   /** Bus must be at or below this busScale (0..1) to enter. */
   maxBusScale?: number;

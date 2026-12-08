@@ -22,6 +22,7 @@ import type { CollisionWorld } from '../systems/collision';
 import type { FlightEnv } from '../systems/flight';
 import { computeZoneLandmarkGoal } from '../systems/landmarkGoal';
 import { bodyAxisAt, mapPosition, regionCentre, viewpointNear, type RegionAnchor } from '../systems/regions';
+import { resolveEntrancePosition, type BoneLookup } from '../systems/zones';
 import { BUILT_ZONES } from './useTeleport';
 
 const fwdTmp = new THREE.Vector3();
@@ -31,6 +32,7 @@ export function useAutopilot(opts: {
   anatomy: AnatomyDatabase;
   scenarioId: ScenarioId;
   anchors: RefObject<RegionAnchor[]>;
+  characterBones?: RefObject<BoneLookup>;
   collision: CollisionWorld;
   colliders: RefObject<THREE.Group | null>;
   busRoot: RefObject<THREE.Group | null>;
@@ -39,7 +41,7 @@ export function useAutopilot(opts: {
   env: RefObject<FlightEnv>;
   drive: RefObject<AutopilotDrive>;
 }) {
-  const { config, anatomy, scenarioId, anchors, collision, colliders, busRoot, spawn, place, env, drive } = opts;
+  const { config, anatomy, scenarioId, anchors, characterBones, collision, colliders, busRoot, spawn, place, env, drive } = opts;
   const activePlan = useRef<AutopilotPlan | null>(null);
   const cachedGoal = useRef<{
     zone: string;
@@ -198,7 +200,7 @@ export function useAutopilot(opts: {
       const nextHop = hops[0]!;
       drive.current.targetNextZone = nextHop.toZone;
 
-      const portalPos = new THREE.Vector3(...nextHop.entrance.position);
+      const portalPos = resolveEntrancePosition(nextHop.entrance, characterBones?.current);
       const distToPortal = b.position.distanceTo(portalPos);
 
       // Dynamic Autopilot sizing: shrink smoothly for tight interior passages, wall contact, or upcoming portal limit
@@ -232,6 +234,10 @@ export function useAutopilot(opts: {
           waypoints: wps,
           idx: 0,
         };
+      } else if (session.zoneId === 'exterior' && cachedGoal.current.finalPos.distanceTo(portalPos) > 0.015) {
+        cachedGoal.current.finalPos.copy(portalPos);
+        const wps = cachedGoal.current.waypoints;
+        if (wps.length > 0) wps[wps.length - 1]!.copy(portalPos);
       }
 
       const cg = cachedGoal.current;

@@ -2,6 +2,23 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-08 16:13 · gemini (Project Leader) · v0.6.1: Bone-Attached External Entrances
+- Status: done (all 6 checks pass, committed & pushed to `origin/main`).
+- Changed:
+  - Bone-attached entrance schema & validation (`src/data/types.ts`, `src/data/validate.ts`): added optional `bone?: string` and `boneOffset?: Vec3` to `ZoneEntrance` with runtime schema checks.
+  - Live skeleton resolver (`src/game/systems/zones.ts`): added `buildBoneLookup`, `resolveEntrancePosition`, and `resolveZoneEntrances` mapping normalized skeleton bone names and local offsets directly into live posed/animated world coordinates, plus `hips`-anchored rear exterior exit in `arrival`.
+  - Scene wiring (`src/game/scenes/Exploration.tsx`, `src/game/scenes/useZoneTransitions.ts`, `src/game/scenes/EntranceBeacons.tsx`, `src/game/scenes/Scanner.tsx`, `src/game/scenes/useAutopilot.ts`): bound every exterior portal trigger, hold-SCAN beacon, tap-SCAN portal ray, arrival placement, and Autopilot spline endpoint to live posed character bones (`head`, `chest`, `hips`).
+  - Data & tests (`public/content/linda/classmate.json`, `src/data/changelog.ts` bumped to `APP_VERSION = '0.6.1'`, `tests/zones.test.ts`): bound all 4 scenarios (`cafeteria`, `couch`, `sleeping`, `clinic`) and default `exterior` entrances with exact bone names, local offsets, and pose-evaluated fallback coords; verified rigid 90°-rotated bone transform tracking.
+- Verified:
+  - `npm.cmd run validate-content`: `0 error(s), 1 warning(s)` (only runtime `uvula` in `mouth.glb`).
+  - `npm.cmd run typecheck`: `tsc -b` exited 0.
+  - `npm.cmd run lint`: `eslint .` exited 0.
+  - `npm.cmd run test`: 22 test files, 106/106 passed.
+  - `npm.cmd run build`: `tsc -b && vite build` exited 0, PWA precache 68 entries (6239.51 KiB).
+  - `npm.cmd run e2e`: 2/2 Playwright phone smoke & offline PWA tests passed (20.5s).
+- Next:
+  - Proceed with Phase 3 (Vixen — Street Wolf) once the user confirms ~30 Tripo Studio MCP credits.
+
 ## 2026-12-08 16:08 · gemini (Project Leader) · v0.6.0: Bloodstream Highway, 3rd-Person Wolf Pilot, Fixed Bus Windows, Photo Mode & Realism Overhaul
 - Status: done (all 6 checks pass, committed & pushed to `origin/main`; Phase 3 Vixen — Street Wolf still awaits user confirmation on ~30 Tripo credits).
 - Changed:

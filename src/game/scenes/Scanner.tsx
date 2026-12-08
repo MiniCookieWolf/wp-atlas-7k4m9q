@@ -17,7 +17,7 @@ import {
   TAP_MAX_MS,
   TAP_MAX_PX,
 } from '../systems/scanner';
-import { entrancesOf } from '../systems/zones';
+import { resolveZoneEntrances, type BoneLookup } from '../systems/zones';
 
 /** Scanner reach, in bus lengths (scales with the size slider). */
 const SCAN_RANGE_BUS_LENGTHS = 45;
@@ -35,6 +35,7 @@ export function Scanner({
   scenarioId,
   config = null,
   busRoot,
+  characterBones,
   env,
 }: {
   targets: RefObject<THREE.Object3D | null>;
@@ -44,6 +45,7 @@ export function Scanner({
   scenarioId: string;
   config?: ClassmateConfig | null;
   busRoot?: RefObject<THREE.Group | null>;
+  characterBones?: RefObject<BoneLookup>;
   env?: RefObject<FlightEnv>;
 }) {
   const camera = useThree((s) => s.camera);
@@ -83,7 +85,7 @@ export function Scanner({
         : castScan(camera, ndcX, ndcY, [targets.current], anatomy, range);
 
       const activeEntrances = config
-        ? entrancesOf(config, scenarioId, session.zoneId).filter(
+        ? resolveZoneEntrances(config, scenarioId, session.zoneId, characterBones?.current).filter(
             (en) => en.to === 'exterior' || config.zones.some((z) => z.id === en.to),
           )
         : [];
@@ -157,7 +159,7 @@ export function Scanner({
       canvas.removeEventListener('pointerup', up);
       canvas.removeEventListener('pointercancel', cancel);
     };
-  }, [camera, canvas, targets, anatomy, dialogue, classmateId, scenarioId, picker, env, busRoot, config]);
+  }, [camera, canvas, targets, anatomy, dialogue, classmateId, scenarioId, picker, env, busRoot, characterBones, config]);
 
   return null;
 }

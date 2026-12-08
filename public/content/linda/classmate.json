@@ -32,44 +32,68 @@
           "to": "mouth",
           "position": [
             -0.029,
-            0.902,
-            0.215
+            0.903,
+            0.222
           ],
           "radius": 0.055,
-          "maxBusScale": 0.68
+          "maxBusScale": 0.68,
+          "bone": "head",
+          "boneOffset": [
+            0,
+            0.069,
+            -0.165
+          ]
         },
         {
           "id": "enter_nostril_left",
           "to": "nasal_cavity",
           "position": [
-            -0.059,
-            0.925,
-            0.292
+            -0.058,
+            0.92,
+            0.289
           ],
           "radius": 0.015,
-          "maxBusScale": 0.52
+          "maxBusScale": 0.52,
+          "bone": "head",
+          "boneOffset": [
+            0.018,
+            0.106,
+            -0.227
+          ]
         },
         {
           "id": "enter_nostril_right",
           "to": "nasal_cavity",
           "position": [
-            -0.023,
-            0.925,
-            0.292
+            -0.022,
+            0.916,
+            0.295
           ],
           "radius": 0.015,
-          "maxBusScale": 0.52
+          "maxBusScale": 0.52,
+          "bone": "head",
+          "boneOffset": [
+            -0.018,
+            0.106,
+            -0.227
+          ]
         },
         {
           "id": "enter_integumentary",
           "to": "integumentary",
           "position": [
-            -0.14,
-            0.76,
-            0.14
+            -0.096,
+            0.736,
+            0.115
           ],
           "radius": 0.055,
-          "maxBusScale": 0.42
+          "maxBusScale": 0.42,
+          "bone": "chest",
+          "boneOffset": [
+            0.09,
+            0.08,
+            -0.11
+          ]
         }
       ]
     },
@@ -99,45 +123,69 @@
           "id": "enter_mouth",
           "to": "mouth",
           "position": [
-            0.011,
+            0.01,
             0.962,
-            -0.028
+            -0.025
           ],
           "radius": 0.055,
-          "maxBusScale": 0.68
+          "maxBusScale": 0.68,
+          "bone": "head",
+          "boneOffset": [
+            0,
+            0.069,
+            -0.165
+          ]
         },
         {
           "id": "enter_nostril_left",
           "to": "nasal_cavity",
           "position": [
-            -0.008,
-            1.002,
-            0.038
+            -0.007,
+            1,
+            0.036
           ],
           "radius": 0.015,
-          "maxBusScale": 0.52
+          "maxBusScale": 0.52,
+          "bone": "head",
+          "boneOffset": [
+            0.018,
+            0.106,
+            -0.227
+          ]
         },
         {
           "id": "enter_nostril_right",
           "to": "nasal_cavity",
           "position": [
             0.028,
-            1.002,
-            0.038
+            0.994,
+            0.039
           ],
           "radius": 0.015,
-          "maxBusScale": 0.52
+          "maxBusScale": 0.52,
+          "bone": "head",
+          "boneOffset": [
+            -0.018,
+            0.106,
+            -0.227
+          ]
         },
         {
           "id": "enter_integumentary",
           "to": "integumentary",
           "position": [
-            -0.14,
-            0.78,
-            -0.04
+            -0.087,
+            0.775,
+            -0.082
           ],
           "radius": 0.055,
-          "maxBusScale": 0.42
+          "maxBusScale": 0.42,
+          "bone": "chest",
+          "boneOffset": [
+            0.09,
+            0.08,
+            -0.11
+          ]
         }
       ]
     },
@@ -167,45 +215,69 @@
           "id": "enter_mouth",
           "to": "mouth",
           "position": [
-            0.266,
-            0.728,
-            -0.753
+            0.263,
+            0.734,
+            -0.744
           ],
           "radius": 0.055,
-          "maxBusScale": 0.68
+          "maxBusScale": 0.68,
+          "bone": "head",
+          "boneOffset": [
+            0,
+            0.069,
+            -0.165
+          ]
         },
         {
           "id": "enter_nostril_left",
           "to": "nasal_cavity",
           "position": [
-            0.334,
-            0.768,
-            -0.736
+            0.331,
+            0.762,
+            -0.749
           ],
           "radius": 0.015,
-          "maxBusScale": 0.52
+          "maxBusScale": 0.52,
+          "bone": "head",
+          "boneOffset": [
+            0.018,
+            0.106,
+            -0.227
+          ]
         },
         {
           "id": "enter_nostril_right",
           "to": "nasal_cavity",
           "position": [
-            0.334,
-            0.736,
-            -0.768
+            0.336,
+            0.727,
+            -0.752
           ],
           "radius": 0.015,
-          "maxBusScale": 0.52
+          "maxBusScale": 0.52,
+          "bone": "head",
+          "boneOffset": [
+            -0.018,
+            0.106,
+            -0.227
+          ]
         },
         {
           "id": "enter_integumentary",
           "to": "integumentary",
           "position": [
-            -0.12,
-            0.84,
-            -0.58
+            0.142,
+            0.775,
+            -0.583
           ],
           "radius": 0.055,
-          "maxBusScale": 0.42
+          "maxBusScale": 0.42,
+          "bone": "chest",
+          "boneOffset": [
+            0.09,
+            0.08,
+            -0.11
+          ]
         }
       ]
     },
@@ -237,33 +309,51 @@
           "to": "mouth",
           "position": [
             0,
-            1.069,
-            -0.755
+            1.044,
+            -0.754
           ],
           "radius": 0.05,
-          "maxBusScale": 0.68
+          "maxBusScale": 0.68,
+          "bone": "head",
+          "boneOffset": [
+            0,
+            0.069,
+            -0.165
+          ]
         },
         {
           "id": "enter_nostril_left",
           "to": "nasal_cavity",
           "position": [
             -0.018,
-            1.103,
-            -0.79
+            1.105,
+            -0.794
           ],
           "radius": 0.015,
-          "maxBusScale": 0.52
+          "maxBusScale": 0.52,
+          "bone": "head",
+          "boneOffset": [
+            0.018,
+            0.106,
+            -0.227
+          ]
         },
         {
           "id": "enter_nostril_right",
           "to": "nasal_cavity",
           "position": [
             0.018,
-            1.103,
-            -0.79
+            1.105,
+            -0.794
           ],
           "radius": 0.015,
-          "maxBusScale": 0.52
+          "maxBusScale": 0.52,
+          "bone": "head",
+          "boneOffset": [
+            -0.018,
+            0.106,
+            -0.227
+          ]
         },
         {
           "id": "enter_ear_left",
@@ -271,21 +361,33 @@
           "position": [
             0.118,
             0.913,
-            -0.85
+            -0.848
           ],
           "radius": 0.052,
-          "maxBusScale": 0.45
+          "maxBusScale": 0.45,
+          "bone": "head",
+          "boneOffset": [
+            -0.118,
+            0.167,
+            -0.037
+          ]
         },
         {
           "id": "enter_ear_right",
           "to": "pharynx",
           "position": [
             -0.117,
-            0.914,
-            -0.846
+            0.913,
+            -0.848
           ],
           "radius": 0.052,
-          "maxBusScale": 0.45
+          "maxBusScale": 0.45,
+          "bone": "head",
+          "boneOffset": [
+            0.117,
+            0.167,
+            -0.037
+          ]
         },
         {
           "id": "enter_pelvis",
@@ -296,18 +398,30 @@
             -0.28
           ],
           "radius": 0.052,
-          "maxBusScale": 0.55
+          "maxBusScale": 0.55,
+          "bone": "hips",
+          "boneOffset": [
+            0,
+            0.04,
+            -0.18
+          ]
         },
         {
           "id": "enter_integumentary",
           "to": "integumentary",
           "position": [
-            0.16,
-            1.06,
-            -0.52
+            -0.09,
+            0.997,
+            -0.546
           ],
           "radius": 0.055,
-          "maxBusScale": 0.42
+          "maxBusScale": 0.42,
+          "bone": "chest",
+          "boneOffset": [
+            0.09,
+            0.08,
+            -0.11
+          ]
         }
       ]
     }
@@ -336,44 +450,68 @@
           "to": "mouth",
           "position": [
             -0.029,
-            0.902,
-            0.215
+            0.903,
+            0.222
           ],
           "radius": 0.055,
-          "maxBusScale": 0.68
+          "maxBusScale": 0.68,
+          "bone": "head",
+          "boneOffset": [
+            0,
+            0.069,
+            -0.165
+          ]
         },
         {
           "id": "enter_nostril_left",
           "to": "nasal_cavity",
           "position": [
-            -0.059,
-            0.925,
-            0.292
+            -0.058,
+            0.92,
+            0.289
           ],
           "radius": 0.015,
-          "maxBusScale": 0.52
+          "maxBusScale": 0.52,
+          "bone": "head",
+          "boneOffset": [
+            0.018,
+            0.106,
+            -0.227
+          ]
         },
         {
           "id": "enter_nostril_right",
           "to": "nasal_cavity",
           "position": [
-            -0.023,
-            0.925,
-            0.292
+            -0.022,
+            0.916,
+            0.295
           ],
           "radius": 0.015,
-          "maxBusScale": 0.52
+          "maxBusScale": 0.52,
+          "bone": "head",
+          "boneOffset": [
+            -0.018,
+            0.106,
+            -0.227
+          ]
         },
         {
           "id": "enter_integumentary",
           "to": "integumentary",
           "position": [
-            -0.14,
-            0.76,
-            0.14
+            -0.096,
+            0.736,
+            0.115
           ],
           "radius": 0.055,
-          "maxBusScale": 0.42
+          "maxBusScale": 0.42,
+          "bone": "chest",
+          "boneOffset": [
+            0.09,
+            0.08,
+            -0.11
+          ]
         }
       ],
       "minimapRegion": "head"

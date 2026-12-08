@@ -4,18 +4,20 @@ import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import type { ClassmateConfig, ScenarioId, ZoneEntrance } from '../../data/types';
 import { useSession } from '../../state';
-import { entrancesOf } from '../systems/zones';
+import { entrancesOf, resolveEntrancePosition, type BoneLookup } from '../systems/zones';
 
 const SPARKLE_COUNT = 12;
 const HIGHLIGHT_DURATION_S = 6.5;
 const FADE_OUT_S = 2.8;
+const posTmp = new THREE.Vector3();
 
 interface BeaconProps {
   entrance: ZoneEntrance;
   pulseStart: React.RefObject<number>;
+  characterBones?: React.RefObject<BoneLookup>;
 }
 
-function PortalBeacon({ entrance, pulseStart }: BeaconProps) {
+function PortalBeacon({ entrance, pulseStart, characterBones }: BeaconProps) {
   const groupRef = useRef<THREE.Group>(null);
   const ringRef = useRef<THREE.Mesh>(null);
   const pingRef = useRef<THREE.Mesh>(null);
@@ -110,6 +112,9 @@ function PortalBeacon({ entrance, pulseStart }: BeaconProps) {
     }
 
     g.visible = true;
+    if (entrance.bone && characterBones?.current) {
+      g.position.copy(resolveEntrancePosition(entrance, characterBones.current, posTmp));
+    }
     const fadeIn = Math.min(1, sincePulse / 0.18);
     const fadeOut = Math.min(1, Math.max(0, (HIGHLIGHT_DURATION_S - sincePulse) / FADE_OUT_S));
     const envelope = fadeIn * fadeOut * fadeOut;
@@ -174,10 +179,12 @@ export function EntranceBeacons({
   config,
   scenarioId,
   zoneId,
+  characterBones,
 }: {
   config: ClassmateConfig | null;
   scenarioId: ScenarioId;
   zoneId: string;
+  characterBones?: React.RefObject<BoneLookup>;
 }) {
   const uiHidden = useSession((s) => s.uiHidden);
   const photoMode = useSession((s) => s.photoMode);
@@ -211,7 +218,7 @@ export function EntranceBeacons({
   return (
     <group name="entrance_beacons">
       {entrances.map((entrance) => (
-        <PortalBeacon key={`${zoneId}:${entrance.id}`} entrance={entrance} pulseStart={pulseStart} />
+        <PortalBeacon key={`${zoneId}:${entrance.id}`} entrance={entrance} pulseStart={pulseStart} characterBones={characterBones} />
       ))}
     </group>
   );

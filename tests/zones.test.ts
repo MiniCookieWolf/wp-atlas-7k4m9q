@@ -7,12 +7,14 @@ import { validateClassmateConfig } from '../src/data/validate';
 import { ZoneLibrary } from '../src/game/systems/zoneLibrary';
 import {
   arrival,
+  buildBoneLookup,
   checkInteriorBounds,
   DEFAULT_ZONE_UNIT,
   findEntrance,
   IDLE,
   keepLoaded,
   rearExteriorArrival,
+  resolveZoneEntrances,
   stepTransition,
   WHOOSH_IN,
   WHOOSH_OUT,
@@ -185,6 +187,10 @@ describe('zone graph', () => {
     const linda = lindaConfigJson as unknown as ClassmateConfig;
     for (const sc of ['cafeteria', 'couch', 'sleeping', 'clinic'] as ScenarioId[]) {
       const list = exteriorEntrances(linda, sc);
+      for (const e of list) {
+        expect(e.bone, `${sc}.${e.id} missing bone`).toBeTruthy();
+        expect(e.boneOffset, `${sc}.${e.id} missing boneOffset`).toHaveLength(3);
+      }
       const mouth = list.find((e) => e.id === 'enter_mouth')!;
       const nostrilL = list.find((e) => e.id === 'enter_nostril_left')!;
       const nostrilR = list.find((e) => e.id === 'enter_nostril_right')!;
@@ -221,6 +227,34 @@ describe('zone graph', () => {
 
     const rear = arrival(linda, 'cafeteria', 'large_intestine', 'exterior', () => ({ position: [0, 1, 1] }));
     expect(rear).toEqual(rearExteriorArrival('cafeteria'));
+  });
+
+  it('tracks external entrances rigidly on character skeleton bones across arbitrary transforms', () => {
+    const linda = lindaConfigJson as unknown as ClassmateConfig;
+    const skelRoot = new THREE.Group();
+    const headBone = new THREE.Bone();
+    headBone.name = 'head';
+    headBone.position.set(1.2, 0.85, -0.6);
+    headBone.rotation.set(0, Math.PI / 2, 0); // +90 deg yaw: bone local -Z points along world -X
+    const hipsBone = new THREE.Bone();
+    hipsBone.name = 'hips';
+    hipsBone.position.set(0.9, 0.5, -0.4);
+    skelRoot.add(headBone, hipsBone);
+
+    const bones = buildBoneLookup(skelRoot);
+    const live = resolveZoneEntrances(linda, 'couch', 'exterior', bones);
+    const mouth = live.find((e) => e.id === 'enter_mouth')!;
+    const nosL = live.find((e) => e.id === 'enter_nostril_left')!;
+    const nosR = live.find((e) => e.id === 'enter_nostril_right')!;
+
+    expect(mouth.position[0]).toBeCloseTo(1.2 - 0.165, 3);
+    expect(mouth.position[1]).toBeCloseTo(0.85 + 0.069, 3);
+    expect(mouth.position[2]).toBeCloseTo(-0.6, 3);
+
+    expect(v(...nosL.position).distanceTo(v(...nosR.position))).toBeGreaterThan(nosL.radius + nosR.radius);
+
+    const rearFromHips = arrival(linda, 'couch', 'large_intestine', 'exterior', () => ({ position: [0, 0, 0] }), null, bones);
+    expect(rearFromHips.position[2]).toBeCloseTo(-0.4 + 0.24, 3);
   });
 
   it('captures exterior entrances just outside the surface when busRadius is supplied', () => {

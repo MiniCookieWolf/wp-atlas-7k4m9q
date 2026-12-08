@@ -1,4 +1,4 @@
-export const APP_VERSION = '0.6.0';
+export const APP_VERSION = '0.6.1';
 
 export interface ChangelogEntry {
   version: string;
@@ -8,6 +8,14 @@ export interface ChangelogEntry {
 }
 
 export const CHANGELOG: ReadonlyArray<ChangelogEntry> = [
+  {
+    version: '0.6.1',
+    date: '2026-12-08',
+    title: 'Bone-Attached External Entrances',
+    items: [
+      'Attached every external character entrance (mouth, left/right nostrils, auditory ear canals, dermal skin/fur pore, and clinical vaginal entry) directly to live skeleton bones so portals stay locked to exact body spots across every pose, scenario, and animation.',
+    ],
+  },
   {
     version: '0.6.0',
     date: '2026-12-08',

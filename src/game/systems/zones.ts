@@ -62,11 +62,64 @@ export function zoneUnit(config: ClassmateConfig | null, zoneId: string): number
   return config?.zones.find((z) => z.id === zoneId)?.unitScale ?? DEFAULT_ZONE_UNIT;
 }
 
+export type BoneLookup = Map<string, THREE.Object3D>;
+
+const normalizeBoneKey = (n: string) => n.replace(/[._]/g, '').toLowerCase();
+
+/** Collect all skeleton bones from a posed character root, keyed case-insensitively without `.` or `_`. */
+export function buildBoneLookup(root: THREE.Object3D | null): BoneLookup {
+  const map: BoneLookup = new Map();
+  if (!root) return map;
+  root.updateWorldMatrix(true, true);
+  root.traverse((o) => {
+    if ((o as THREE.Bone).isBone) {
+      const k = normalizeBoneKey(o.name);
+      if (!map.has(k)) map.set(k, o);
+    }
+  });
+  return map;
+}
+
+/** Resolve an entrance's live world position, locking onto its bound skeleton bone if present. */
+export function resolveEntrancePosition(
+  entrance: ZoneEntrance,
+  bones?: BoneLookup | null,
+  out = new THREE.Vector3(),
+): THREE.Vector3 {
+  if (entrance.bone && bones && bones.size > 0) {
+    const bone = bones.get(normalizeBoneKey(entrance.bone));
+    if (bone) {
+      bone.updateWorldMatrix(true, false);
+      const off = entrance.boneOffset ?? [0, 0, 0];
+      out.set(off[0], off[1], off[2]);
+      return bone.localToWorld(out);
+    }
+  }
+  return out.set(entrance.position[0], entrance.position[1], entrance.position[2]);
+}
+
 /** Entrances of a zone; the exterior's depend on the scenario pose. */
 export function entrancesOf(config: ClassmateConfig | null, scenarioId: ScenarioId, zoneId: string): ZoneEntrance[] {
   if (!config) return [];
   if (zoneId === 'exterior') return exteriorEntrances(config, scenarioId);
   return config.zones.find((z) => z.id === zoneId)?.entrances ?? [];
+}
+
+/** Like `entrancesOf`, resolving bone-bound exterior entrances to their live world positions. */
+export function resolveZoneEntrances(
+  config: ClassmateConfig | null,
+  scenarioId: ScenarioId,
+  zoneId: string,
+  bones?: BoneLookup | null,
+): ZoneEntrance[] {
+  const raw = entrancesOf(config, scenarioId, zoneId);
+  if (zoneId !== 'exterior' || !bones || bones.size === 0) return raw;
+  const tmp = new THREE.Vector3();
+  return raw.map((e) => {
+    if (!e.bone) return e;
+    resolveEntrancePosition(e, bones, tmp);
+    return { ...e, position: [tmp.x, tmp.y, tmp.z] as Vec3 };
+  });
 }
 
 /** Interior zones to keep in memory: the current one plus every zone one entrance away (never two steps). */
@@ -210,12 +263,24 @@ export function arrival(
   to: string,
   spawnOf: (zoneId: string) => { position: Vec3; lookAt?: Vec3 },
   fromEntranceId?: string | null,
+  bones?: BoneLookup | null,
 ): { position: Vec3; lookAt: Vec3; entranceId: string | null } {
   if (from === 'large_intestine' && to === 'exterior') {
+    const hips = bones?.get('hips');
+    if (hips) {
+      hips.updateWorldMatrix(true, false);
+      const pos = hips.localToWorld(new THREE.Vector3(0, -0.02, 0.24));
+      const look = hips.localToWorld(new THREE.Vector3(0, -0.02, 0.64));
+      return {
+        position: [pos.x, pos.y, pos.z],
+        lookAt: [look.x, look.y, look.z],
+        entranceId: null,
+      };
+    }
     return rearExteriorArrival(scenarioId);
   }
   const spawn = spawnOf(to);
-  const candidates = entrancesOf(config, scenarioId, to).filter((e) => e.to === from);
+  const candidates = resolveZoneEntrances(config, scenarioId, to, bones).filter((e) => e.to === from);
   let back = candidates[0];
   if (candidates.length > 1 && fromEntranceId) {
     if (fromEntranceId.endsWith('_left')) {

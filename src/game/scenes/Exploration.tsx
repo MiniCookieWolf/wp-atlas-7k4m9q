@@ -13,6 +13,7 @@ import { anchorsFromSkeleton, mapPosition, type RegionAnchor } from '../systems/
 import { useKeyboardAndMouseInput } from '../systems/keyboardInput';
 import { PartHighlighter } from '../systems/partHighlight';
 import { ZoneLibrary } from '../systems/zoneLibrary';
+import { buildBoneLookup, type BoneLookup } from '../systems/zones';
 import { EntranceBeacons } from './EntranceBeacons';
 import { FALLBACK_SCENARIOS } from './fallbackContent';
 import { Linda } from './Linda';
@@ -155,8 +156,10 @@ function World({
   // Region anchors (minimap + teleport) come from her posed skeleton.
   const [lindaPosed, setLindaPosed] = useState(0);
   const anchors = useRef<RegionAnchor[]>([]);
+  const characterBones = useRef<BoneLookup>(new Map());
   const onLindaPosed = useCallback((lindaRoot: THREE.Object3D) => {
     anchors.current = anchorsFromSkeleton(lindaRoot);
+    characterBones.current = buildBoneLookup(lindaRoot);
     setLindaPosed((n) => n + 1);
   }, []);
   const [roomReady, setRoomReady] = useState(0);
@@ -191,6 +194,7 @@ function World({
     anatomy,
     scenarioId: scenario.id,
     anchors,
+    characterBones,
     collision,
     colliders,
     busRoot: root,
@@ -218,6 +222,7 @@ function World({
     whoosh,
     meshBox,
     autopilotDrive,
+    characterBones,
   });
   // Dev-only handle for QA in the browser console (zone loader state, flight scale).
   useEffect(() => {
@@ -280,7 +285,7 @@ function World({
         )}
       </group>
       <Omnibus rootRef={root} exteriorRef={exterior} cockpitRef={cockpit} />
-      <EntranceBeacons config={config} scenarioId={scenario.id} zoneId={zoneId} />
+      <EntranceBeacons config={config} scenarioId={scenario.id} zoneId={zoneId} characterBones={characterBones} />
       <PartHighlightController root={colliders} anatomy={anatomy} />
       <Scanner
         targets={colliders}
@@ -290,6 +295,7 @@ function World({
         scenarioId={scenario.id}
         config={config}
         busRoot={root}
+        characterBones={characterBones}
         env={env}
       />
       <Whoosh amount={whoosh} />

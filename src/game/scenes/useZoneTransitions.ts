@@ -14,12 +14,13 @@ import type { ZoneLibrary } from '../systems/zoneLibrary';
 import {
   arrival,
   checkInteriorBounds,
-  entrancesOf,
   findEntrance,
   IDLE,
   keepLoaded,
+  resolveZoneEntrances,
   stepTransition,
   zoneUnit,
+  type BoneLookup,
   type TransitionState,
 } from '../systems/zones';
 
@@ -55,8 +56,10 @@ export function useZoneTransitions(opts: {
   meshBox?: RefObject<{ zoneId: string; box: THREE.Box3 } | null>;
   /** Optional Autopilot drive ref to ignore wrong-way neighbors when steering out of a junction. */
   autopilotDrive?: RefObject<AutopilotDrive | null>;
+  /** Live skeleton bones map for bone-attached exterior entrances. */
+  characterBones?: RefObject<BoneLookup>;
 }) {
-  const { classmateId, config, scenarioId, library, env, busRoot, place, exteriorSpawn, roomBounds, whoosh, meshBox, autopilotDrive } =
+  const { classmateId, config, scenarioId, library, env, busRoot, place, exteriorSpawn, roomBounds, whoosh, meshBox, autopilotDrive, characterBones } =
     opts;
   const state = useRef<TransitionState>(IDLE);
   const disarmed = useRef<string | null>(null);
@@ -111,7 +114,7 @@ export function useZoneTransitions(opts: {
     const isInterior = session.zoneId !== 'exterior';
     const currentZoneCfg = isInterior ? config.zones.find((z) => z.id === session.zoneId) : undefined;
     const zoneSpawn = currentZoneCfg?.spawn.position ?? null;
-    const list = entrancesOf(config, scenarioId, session.zoneId).filter(
+    const list = resolveZoneEntrances(config, scenarioId, session.zoneId, characterBones?.current).filter(
       (en) => en.to === 'exterior' || config.zones.some((z) => z.id === en.to),
     );
 
@@ -206,7 +209,7 @@ export function useZoneTransitions(opts: {
       const from = session.zoneId;
       const spawnOf = (id: string) =>
         id === 'exterior' ? exteriorSpawn : (config.zones.find((z) => z.id === id)?.spawn ?? exteriorSpawn);
-      const a = arrival(config, scenarioId, from, step.swap, spawnOf, pendingEntranceId.current);
+      const a = arrival(config, scenarioId, from, step.swap, spawnOf, pendingEntranceId.current, characterBones?.current);
       pendingEntranceId.current = null;
       // Entering an interior from exterior: smoothly cap busScale to fit the interior ceiling immediately on frame 1
       if (from === 'exterior' && step.swap !== 'exterior') {

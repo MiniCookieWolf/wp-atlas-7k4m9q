@@ -51,7 +51,12 @@ export function validateClassmateConfig(data: unknown, where = 'classmate.json')
     list.forEach((e, j) => {
       if (!isObj(e) || !isStr(e.id) || !isStr(e.to) || !isVec3(e.position) || typeof e.radius !== 'number')
         err(`${at}.entrances[${j}] needs id, to, position [x,y,z], radius`);
-      else if (!zoneIds.has(e.to)) err(`${at}.entrances[${j}] leads to unknown zone "${e.to}"`);
+      else {
+        if (!zoneIds.has(e.to)) err(`${at}.entrances[${j}] leads to unknown zone "${e.to}"`);
+        if (e.bone !== undefined && !isStr(e.bone)) err(`${at}.entrances[${j}].bone must be a non-empty string`);
+        if (e.boneOffset !== undefined && !isVec3(e.boneOffset))
+          err(`${at}.entrances[${j}].boneOffset must be [x,y,z]`);
+      }
     });
   };
   if (!Array.isArray(data.zones)) err('zones must be an array');
