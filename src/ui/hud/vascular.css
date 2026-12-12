@@ -1,0 +1,101 @@
+.vascular {
+  position: absolute;
+  grid-template-columns: minmax(0, 1fr);
+  inset: 0;
+  z-index: 12;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  color: #edfaff;
+  background: #061523;
+  font-family: var(--wp-font-body);
+  padding: max(8px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom));
+  overflow: auto;
+}
+.vascular header,
+.vascular aside {
+  min-width: 0;
+  width: min(100%, 540px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vascular header div {
+  margin-right: auto;
+}
+.vascular h2 {
+  font: 700 clamp(17px, 4vw, 23px) var(--wp-font-display);
+  margin: 0;
+}
+.vascular small {
+  color: #87dbe8;
+  letter-spacing: 0.09em;
+  font-size: 10px;
+}
+.vascular svg {
+  min-width: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  touch-action: manipulation;
+}
+.vascular button,
+.vascular select {
+  background: #123147;
+  color: white;
+  border: 1px solid #41718a;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.vascular aside {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin-top: 4px;
+}
+.vascular .v-key {
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(11px, 3.1vw, 14px);
+  padding-bottom: 4px;
+}
+.vascular .v-action {
+  background: #ffbf54;
+  color: #122334;
+}
+.vascular .v-note {
+  max-height: 18vh;
+  overflow: auto;
+  line-height: 1.45;
+  padding: 6px;
+  font-size: 14px;
+}
+@media (orientation: landscape) and (min-width: 620px) {
+  .vascular {
+    grid-template-columns: 1fr min(38vw, 340px);
+    grid-template-rows: auto 1fr;
+    gap: 8px;
+  }
+  .vascular svg {
+    grid-area: 1/1/3/2;
+  }
+  .vascular aside {
+    align-self: center;
+    min-height: 0;
+    max-height: 100%;
+    overflow: auto;
+  }
+  .vascular header {
+    flex-wrap: wrap;
+  }
+  .vascular .v-key {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+}

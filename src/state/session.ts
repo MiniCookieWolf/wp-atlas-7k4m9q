@@ -63,6 +63,8 @@ export interface DialogueMessage {
 }
 
 export interface AutopilotState {
+  guidance?: 'approach' | 'aiming' | 'avoiding';
+  distanceLengths?: number;
   target: string;
   label: string;
   phase: 'flying' | 'arrived' | 'cancelled' | 'unreachable';
@@ -81,6 +83,7 @@ export interface SessionState {
   busScale: number; // 0..1 (1 = full size)
   input: InputState;
   zoneId: string; // 'exterior' or interior zone id
+  vascularOrigin: string;
   busPosition: BusPosition;
   busAttitude: BusAttitude;
   portalHint: string | null;
@@ -196,6 +199,7 @@ export const useSession = create<SessionState>()((set, get) => ({
   busScale: 1,
   input: neutralInput,
   zoneId: 'exterior',
+  vascularOrigin: 'heart',
   busPosition: { region: null, mapX: 0.5, mapY: 0.5, heading: 0 },
   busAttitude: { pitchDeg: 0, yawDeg: 0 },
   portalHint: null,
@@ -335,7 +339,10 @@ export const useSession = create<SessionState>()((set, get) => ({
   setPhotoUiHidden: (photoUiHidden) => set({ photoUiHidden }),
 
   reportScan: (lastScan) => set((s) => (lastScan ? { lastScan } : { lastScan: null, scanMisses: s.scanMisses + 1 })),
-  setZone: (zoneId) => set({ zoneId, entranceHint: null }),
+  setZone: (zoneId) => set(s => ({
+    zoneId, entranceHint: null, portalHint: null,
+    vascularOrigin: zoneId === 'bloodstream' ? s.zoneId : s.vascularOrigin,
+  })),
   reportTeleport: (lastTeleport) => set({ lastTeleport }),
   reportAutopilot: (autopilot) => set({ autopilot }),
   setBusPosition: (busPosition) => set({ busPosition }),

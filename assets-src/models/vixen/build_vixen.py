@@ -82,14 +82,14 @@ def make_eye_texture(size=512):
             dx = (ix + 0.5 - half) / half
             r = math.sqrt(dx * dx + dy * dy)
             ang = math.atan2(dy, dx)
-            # Iris sized cleanly to ~30% of visible front sphere radius so iris matches concept size
-            if r < 0.13:
-                col = (0.015, 0.018, 0.020)
-            elif r < 0.325:
-                t = (r - 0.13) / (0.325 - 0.13)
+            # The pupil and limbic ring stay legible at phone resolution.
+            if r < 0.25:
+                col = (0.008, 0.009, 0.014)
+            elif r < 0.48:
+                t = (r - 0.25) / 0.23
                 fib = 0.5 + 0.5 * math.sin(ang * 28.0 + math.sin(ang * 7.0) * 1.4)
-                inner_sage = (0.54, 0.74, 0.59)
-                mid_sage = (0.42, 0.63, 0.49)
+                inner_sage = (0.56, 0.62, 0.43)
+                mid_sage = (0.31, 0.40, 0.24)
                 outer_limbal = (0.14, 0.24, 0.19)
                 if t < 0.22:
                     f = t / 0.22
@@ -104,6 +104,8 @@ def make_eye_texture(size=512):
             else:
                 edge = max(0.0, min(1.0, (r - 0.52) / 0.48))
                 col = (0.87 - 0.18 * edge, 0.86 - 0.18 * edge, 0.84 - 0.17 * edge)
+            if (dx + .155)**2 + (dy - .135)**2 < .072**2 or (dx - .19)**2 + (dy + .11)**2 < .032**2:
+                col = (.98, .98, .96)
             off = (iy * size + ix) * 4
             px[off] = col[0]
             px[off + 1] = col[1]
@@ -112,7 +114,7 @@ def make_eye_texture(size=512):
     img.pixels.foreach_set(px)
     img.pack()
 
-    mat = make_mat("_vixen_eye_mat", (1, 1, 1, 1), rough=0.14, spec=0.75, coat=0.45)
+    mat = make_mat("_vixen_eye_mat", (1, 1, 1, 1), rough=0.28, spec=0.48, coat=0.16)
     nt = mat.node_tree
     bsdf = nt.nodes.get("Principled BSDF")
     tex = nt.nodes.new("ShaderNodeTexImage")
@@ -173,9 +175,9 @@ def interp_curve(table, y):
 
 
 # True 3D spherical eyeballs seated cleanly behind Vixen's almond orbital rims
-EYE_R_CTR = V((-0.0565, -0.0620, 1.4280))
-EYE_L_CTR = V((+0.0545, -0.0630, 1.4280))
-EYE_RAD = 0.0220
+EYE_R_CTR = V((-0.052, -0.0645, 1.4280))
+EYE_L_CTR = V((+0.051, -0.0645, 1.4280))
+EYE_RAD = 0.026
 
 
 # ------------------------------------------------------------------------------ 3. Import & Normalize
@@ -292,25 +294,6 @@ def soften_head_hair_shadow(head_obj):
                     # Gently lift toward target symmetric fur tint (70% blend preserves natural shading gradient!)
                     for k in range(3):
                         px[off + k] = px[off + k] * 0.28 + tgt[k] * 0.72
-    # Also neutralize any flat baked sclera whites around orbital rim edges in tripo_part_1 texture
-    for p in head_obj.data.polygons:
-        c = p.center
-        if c.y > -0.055 or c.z < 1.404 or c.z > 1.448:
-            continue
-        for c_eye in (EYE_R_CTR, EYE_L_CTR):
-            if abs(c.x - c_eye.x) < 0.036 and abs(c.z - c_eye.z) < 0.016:
-                uvs = [uv_layer[li].uv for li in p.loop_indices]
-                us = [int(u.x * w_px) for u in uvs]
-                vs = [int(u.y * h_px) for u in uvs]
-                for iy in range(max(0, min(vs) - 2), min(h_px, max(vs) + 3)):
-                    for ix in range(max(0, min(us) - 2), min(w_px, max(us) + 3)):
-                        off = (iy * w_px + ix) * 4
-                        lum = 0.299 * px[off] + 0.587 * px[off + 1] + 0.114 * px[off + 2]
-                        if lum > 0.26:
-                            # Paint orbital rim corner to match dark charcoal eye-circle fur cleanly
-                            px[off] = 0.08
-                            px[off + 1] = 0.07
-                            px[off + 2] = 0.09
     img.pixels.foreach_set(px)
     img.pack()
 
@@ -327,16 +310,25 @@ def build_hair_and_body():
     hair = bpy.data.objects["tripo_part_0"]
     hair.name = "_vixen_hair"
     hair.data.name = "_vixen_hair"
-    decimate_obj(hair, 0.42)
-    # Relax small scan ridges while preserving the swept tips.
-    smooth = hair.modifiers.new("Lock polish", "SMOOTH")
-    smooth.factor = 0.36
-    smooth.iterations = 2
+    # Seal the original fragmented surface, then relax small ridges. A single
+    # satin material avoids the old atlas seams between adjacent locks.
+    bpy.ops.object.select_all(action="DESELECT")
+    hair.select_set(True)
     bpy.context.view_layer.objects.active = hair
+    hair.data.remesh_voxel_size = .00155
+    bpy.ops.object.voxel_remesh()
+    smooth = hair.modifiers.new("Lock polish", "SMOOTH")
+    smooth.factor = 0.65
+    smooth.iterations = 6
     bpy.ops.object.modifier_apply(modifier=smooth.name)
-    for m in hair.data.materials:
-        set_mat_pbr(m, rough=0.54, spec=0.38)
-    bpy.ops.object.shade_smooth()
+    decimate_obj(hair, min(1.0, 11000/len(hair.data.polygons)))
+    hair.data.validate(clean_customdata=True)
+    hair.data.update()
+    hair.data.materials.clear()
+    hair.data.materials.append(make_mat("_vixen_plum_satin", (.092,.035,.115,1), rough=.65,spec=.28))
+    for face in hair.data.polygons:
+        face.material_index = 0
+        face.use_smooth = True
 
     # Soften baked cast shadow from hair on forehead/bridge before decimation
     head_part = bpy.data.objects["tripo_part_1"]
@@ -404,32 +396,48 @@ def build_hair_and_body():
     dvert = bm.verts.layers.deform.verify()
     g_head_tag = body.vertex_groups["_tag_head"].index
 
-    # A) Open tight almond orbital holes centered inside eye frames (corner whites painted dark above!)
-    del_eye_faces = []
-    for f in bm.faces:
-        if f.verts[0][dvert].get(g_head_tag, 0.0) < 0.5:
-            continue
-        c = f.calc_center_median()
-        if c.y > -0.055 or c.z < 1.404 or c.z > 1.448:
-            continue
-        for c_eye in (EYE_R_CTR, EYE_L_CTR):
-            nx = (c.x - c_eye.x) / 0.0210
-            nz = (c.z - c_eye.z) / 0.0112
-            if (nx * nx + nz * nz) < 0.85:
-                del_eye_faces.append(f)
-                break
-    if del_eye_faces:
-        bmesh.ops.delete(bm, geom=del_eye_faces, context="FACES")
-
-    # Push orbital rim vertices just clear of eyeball/eyelid radius (EYE_RAD + 0.0024)
-    bm.verts.ensure_lookup_table()
+    # Recess the original eyelid surface without tearing holes in the face.
+    # Keep the original UVs so the fur and eyeliner fade into the new lids.
     for v in bm.verts:
-        if v[dvert].get(g_head_tag, 0.0) < 0.5 or v.co.y > -0.040:
+        if v[dvert].get(g_head_tag, 0.0) < .5 or v.co.y > -.04:
             continue
-        for c_eye in (EYE_R_CTR, EYE_L_CTR):
-            d_vec = v.co - c_eye
-            if d_vec.length < EYE_RAD + 0.0024 and d_vec.length > 1e-5:
-                v.co = c_eye + d_vec.normalized() * (EYE_RAD + 0.0024)
+        for ctr in (EYE_L_CTR, EYE_R_CTR):
+            d = v.co - ctr
+            r = math.hypot(d.x / .034, d.z / .026)
+            if r < 1 and d.y > -.045:
+                t = min(1.0, (1 - r) * 3.2)
+                v.co.y += max(0, ctr.y - .006 - v.co.y) * t*t*(3-2*t)
+
+    # Ease small scan ripples around the nose and cheeks before articulation.
+    cheek = [v for v in bm.verts if v[dvert].get(g_head_tag,0) > .5 and
+             1.329 < v.co.z < 1.50 and v.co.y < -.025 and abs(v.co.x) < .122 and not v.is_boundary]
+    for _ in range(2):
+        bmesh.ops.smooth_vert(bm, verts=cheek, factor=.30, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+
+    # Closed hoodie lining under the two vest panels. Skin with the torso to
+    # cover panel separation when the spine bends or the arms move.
+    liner = make_mat("_vixen_hoodie_lining", (.022,.016,.023,1), rough=.92)
+    body.data.materials.append(liner)
+    rings = []
+    for z, rx, ry, cy in [(.786,.086,.060,.014),(.85,.112,.078,.012),
+                          (.96,.106,.073,.008),(1.055,.113,.079,.006),
+                          (1.145,.107,.057,.021),(1.185,.070,.043,.022),
+                          (1.210,.038,.028,.013)]:
+        row = []
+        for i in range(32):
+            a = i*math.tau/32
+            v = bm.verts.new((rx*math.cos(a),cy+ry*math.sin(a),z))
+            v[dvert][body.vertex_groups["_tag_torso"].index] = 1
+            row.append(v)
+        rings.append(row)
+    panels = [rings[0][::-1], rings[-1]]
+    for lo, hi in zip(rings, rings[1:]):
+        for i in range(32):
+            panels.append([lo[i-1],lo[i],hi[i],hi[i-1]])
+    for panel in panels:
+        f = bm.faces.new(panel)
+        f.material_index = len(body.data.materials)-1
+        f.smooth = True
 
     # B) RAZOR-SMOOTH `bisect_plane` cut + graph-complete `split_edges` (ZERO stretched spikes!)
     bm.faces.ensure_lookup_table()
@@ -494,8 +502,8 @@ def build_hair_and_body():
     for v in jaw_verts:
         v[dvert][g_jaw_split] = 1.0
         if v.co.y < -0.082 and abs(v.co.z - lip_plane_z(v.co.y)) < 0.003:
-            v.co.z -= 0.0012
-            v.co.x *= 0.960
+            v.co.z += 0.00025
+            v.co.x *= 0.997
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     bm.to_mesh(body.data)
@@ -507,8 +515,7 @@ def build_hair_and_body():
 # ------------------------------------------------------------------------------ 6. Eyes & Full-Cup Eyelids
 def build_eyes_and_eyelids():
     eye_mat = make_eye_texture(512)
-    cornea_mat = make_mat("_vixen_cornea_mat", (0.98, 0.99, 1.0, 1.0), rough=0.03, spec=0.95, coat=0.9, alpha=0.14)
-    lid_mat = make_mat("_vixen_eyelid_fur", (0.065, 0.058, 0.075, 1.0), rough=0.78, spec=0.35)
+    lid_mat = make_mat("_vixen_eyelid_fur", (0.076, 0.057, 0.065, 1.0), rough=0.94, spec=0.14)
     lash_mat = make_mat("_vixen_lash_mat", (0.015, 0.014, 0.018, 1.0), rough=0.45, spec=0.4)
 
     eyes = []
@@ -520,7 +527,7 @@ def build_eyes_and_eyelids():
         uv_layer = bm.loops.layers.uv.verify()
 
         bmesh.ops.create_uvsphere(
-            bm, u_segments=28, v_segments=18, radius=EYE_RAD,
+            bm, u_segments=48, v_segments=32, radius=EYE_RAD,
             matrix=Matrix.Rotation(math.pi * 0.5, 4, "X"),
         )
         for f in bm.faces:
@@ -529,23 +536,13 @@ def build_eyes_and_eyelids():
             for l in f.loops:
                 co = l.vert.co
                 if co.y <= 0.0:
-                    u = 0.5 + (co.x / (EYE_RAD * 2.15))
-                    v = 0.5 + (co.z / (EYE_RAD * 2.15))
+                    u = (0.534 if side == "L" else 0.466) + (co.x / (EYE_RAD * 2.15))
+                    v = 0.499 + (co.z / (EYE_RAD * 2.15))
                 else:
                     ang = math.atan2(co.z, co.x)
                     u = 0.5 + 0.48 * math.cos(ang)
                     v = 0.5 + 0.48 * math.sin(ang)
                 l[uv_layer].uv = (u, v)
-
-        bmesh.ops.create_uvsphere(
-            bm, u_segments=24, v_segments=14, radius=EYE_RAD + 0.0004,
-            matrix=Matrix.Rotation(math.pi * 0.5, 4, "X"),
-        )
-        bm.faces.ensure_lookup_table()
-        for f in bm.faces:
-            if f.calc_center_median().length > EYE_RAD + 0.0002:
-                f.material_index = 1
-                f.smooth = True
 
         bmesh.ops.translate(bm, verts=bm.verts, vec=ctr)
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
@@ -557,7 +554,6 @@ def build_eyes_and_eyelids():
         obj = bpy.data.objects.new(obj_name, mesh)
         bpy.context.scene.collection.objects.link(obj)
         obj.data.materials.append(eye_mat)
-        obj.data.materials.append(cornea_mat)
         vg = obj.vertex_groups.new(name=vg_name)
         vg.add(list(range(len(obj.data.vertices))), 1.0, "REPLACE")
         eyes.append(obj)
@@ -571,65 +567,69 @@ def build_eyes_and_eyelids():
     obj_lids.data.materials.append(lid_mat)   # 0
     obj_lids.data.materials.append(lash_mat)  # 1
 
+    blink = []
+    socket_group = obj_lids.vertex_groups.new(name="head").index
     for side, ctr in (("L", EYE_L_CTR), ("R", EYE_R_CTR)):
         g_up = obj_lids.vertex_groups.new(name=f"eyelid_upper.{side}").index
         g_lo = obj_lids.vertex_groups.new(name=f"eyelid_lower.{side}").index
 
-        R_lid = EYE_RAD + 0.0012
-        lons = [math.radians(a) for a in range(-96, 97, 6)]
-
-        # Upper lid dome: covers top from +92 deg down to +14 deg (tired heavy-lidded rest rim) cleanly above cornea
-        lats_u = [math.radians(a) for a in (90, 76, 62, 48, 36, 24, 18, 13)]
-        grid_u = []
-        for il, lat in enumerate(lats_u):
-            row = []
-            for lon in lons:
-                slant = math.radians(-2.5) * (lon * (1.0 if side == "L" else -1.0))
-                phi = lat + slant
-                r_cur = R_lid + (0.0009 if il == len(lats_u) - 1 else 0.0)
-                pt = ctr + V((
-                    r_cur * math.cos(phi) * math.sin(lon),
-                    -r_cur * math.cos(phi) * math.cos(lon),
-                    r_cur * math.sin(phi),
-                ))
-                v = bm_lids.verts.new(pt)
-                v[dvert_l][g_up] = 1.0
-                row.append(v)
-            grid_u.append(row)
-        for il in range(len(grid_u) - 1):
-            m_idx = 1 if il == len(grid_u) - 2 else 0
-            for io in range(len(lons) - 1):
-                f = bm_lids.faces.new((grid_u[il][io], grid_u[il][io + 1], grid_u[il + 1][io + 1], grid_u[il + 1][io]))
-                f.material_index = m_idx
-                f.smooth = True
-
-        # Lower lid rim tucked low (-40 deg .. -92 deg) so natural socket rim frames bottom cleanly; lifts on blink!
-        lats_d = [math.radians(a) for a in (-40, -43, -54, -66, -78, -90)]
-        grid_d = []
-        for il, lat in enumerate(lats_d):
-            row = []
-            for lon in lons:
-                r_cur = R_lid + (0.0006 if il == 0 else 0.0)
-                pt = ctr + V((
-                    r_cur * math.cos(lat) * math.sin(lon),
-                    -r_cur * math.cos(lat) * math.cos(lon),
-                    r_cur * math.sin(lat),
-                ))
-                v = bm_lids.verts.new(pt)
-                v[dvert_l][g_lo] = 1.0
-                row.append(v)
-            grid_d.append(row)
-        for il in range(len(grid_d) - 1):
-            m_idx = 1 if il == 0 else 0
-            for io in range(len(lons) - 1):
-                f = bm_lids.faces.new((grid_d[il][io], grid_d[il][io + 1], grid_d[il + 1][io + 1], grid_d[il + 1][io]))
-                f.material_index = m_idx
-                f.smooth = True
+        # Outer corner tucked under the fur instead of exposing the baked eye.
+        # Tapered eyeliner at the outer canthus.
+        sign = 1 if side == "L" else -1
+        wing = []
+        for x,y,z in ((.016,-.023,.006),(.020,-.020,.004),(.024,-.018,.003),(.033,-.015,.008),(.025,-.019,.006)):
+            v = bm_lids.verts.new(ctr + V((x*sign,y,z)))
+            v[dvert_l][g_up] = 1
+            blink.append((v,v.co.copy()+V((0,0,-.002))))
+            wing.append(v)
+        face = bm_lids.faces.new(wing)
+        face.material_index = 1
+        # A continuous eyelid-to-cheek loft. The rim follows the lid bones
+        # while the outside edge remains attached to the skull during closure.
+        for upper, group in ((True,g_up),(False,g_lo)):
+            rows = []
+            for j,(t,weight) in enumerate(((0,1),(.085,1),(.18,.92),(.31,.72),(.48,.47),(.66,.20),(.84,.06),(1,0),(1.20,0))):
+                row = []
+                for i in range(49):
+                    lon = -math.pi/2 + math.pi*i/48
+                    x = math.sin(lon)
+                    outer = x * sign
+                    arch = math.cos(lon)
+                    edge = (.005 if upper else -.0115)*arch + .0035*outer - .0008*arch
+                    xx = x*(.024+.020*t)
+                    zz = edge*(1-t)+(.027 if upper else -.026)*arch*t + .0035*outer*t
+                    depth = math.sqrt(max(.00006,(EYE_RAD+.00115)**2 - xx*xx - zz*zz))
+                    # Round over the socket then taper into the facial plane.
+                    blend = min(1,max(0,(t-.13)/.65))
+                    depth = depth*(1-blend) + (.024-.013*t-.001*outer)*blend
+                    depth = max(depth, math.sqrt(max(0,(EYE_RAD+.00075)**2-xx*xx-zz*zz)))
+                    if t > .84:
+                        depth -= (t-.84)*.063
+                    v = bm_lids.verts.new(ctr + V((xx, -depth, zz)))
+                    closed_z = zz + ((-.0045*arch + .0035*outer) - edge)*(1-min(1,t))
+                    closed_depth = max(depth, math.sqrt(max(0,(EYE_RAD+.0012)**2-xx*xx-closed_z*closed_z)))
+                    blink.append((v,ctr+V((xx,-closed_depth,closed_z))))
+                    if weight: v[dvert_l][group] = weight
+                    if weight < 1: v[dvert_l][socket_group] = 1-weight
+                    row.append(v)
+                rows.append(row)
+            for j,(a,b) in enumerate(zip(rows,rows[1:])):
+                for i in range(48):
+                    face = bm_lids.faces.new((a[i],a[i+1],b[i+1],b[i]))
+                    face.material_index = 1 if j == 0 else 0
+                    face.smooth = True
 
     bmesh.ops.recalc_face_normals(bm_lids, faces=bm_lids.faces)
+    bm_lids.verts.index_update()
+    pose_coords = [(v.index,co) for v,co in blink]
     bm_lids.to_mesh(mesh_lids)
     bm_lids.free()
     mesh_lids.update()
+    obj_lids.shape_key_add(name="Basis", from_mix=False)
+    closed = obj_lids.shape_key_add(name="blink", from_mix=False)
+    closed.value = 0.0
+    for index,co in pose_coords:
+        closed.data[index].co = co
     return eyes[0], eyes[1], obj_lids
 
 
@@ -1206,6 +1206,7 @@ def build_rig_and_weights(hair, body, eye_l, eye_r, eyelids, maw_objs):
 
     body.shape_key_add(name="Basis", from_mix=False)
     sk_breath = body.shape_key_add(name="breathe", from_mix=False)
+    sk_breath.value = 0.0
     for i, v in enumerate(body.data.vertices):
         co = v.co
         if 0.88 < co.z < 1.22 and co.y < 0.05:
@@ -1278,7 +1279,7 @@ def bake_actions(rig):
         for i, d in enumerate((5, 7, 6, 4, 2, 1)):
             rot(f"tail_{i+1:02d}", (0, 0, 1), d)
 
-    def pose_noodle():
+    def pose_bar():
         reset()
         root_xf(M.Translation((0, 0, -0.34)))
         rot("hips", (0, 0, 1), 4)
@@ -1294,7 +1295,7 @@ def bake_actions(rig):
         rot("head", (0, 0, 1), -5)
         for side, sx in (("L", 1), ("R", -1)):
             chain([f"upper_arm.{side}", f"forearm.{side}", f"hand.{side}"],
-                  [V((sx*.20, -.11, .63)), V((sx*.115, -.30, .70)), V((sx*.080, -.40, .75))])
+                  [V((sx*.18, -.144, .636)), V((sx*.071, -.314, .742)), V((sx*.044, -.388, .815))])
         for i, d in enumerate((-4, -6, -6, -4, 3, 5)):
             rot(f"tail_{i+1:02d}", (0, 0, 1), d)
 
@@ -1307,9 +1308,7 @@ def bake_actions(rig):
         rot("neck", (1, 0, 0), 5)
         rot("head", (1, 0, 0), 6)
         rot("head", (0, 0, 1), -7)
-        for side in ("L", "R"):
-            rot(f"eyelid_upper.{side}", (1, 0, 0), 44)
-            rot(f"eyelid_lower.{side}", (1, 0, 0), -24)
+        # The viewer blends the continuous blink morph for the nap.
         k_l = V((0.22, 0.09, 0.55)); a_l = V((0.06, -0.21, 0.56))
         chain(["thigh.L", "shin.L", "foot.L"], [k_l, a_l, a_l + V((0.09, -0.09, 0.0))])
         k_r = V((0.34, 0.24, 0.66)); a_r = V((0.20, -0.06, 0.61))
@@ -1349,7 +1348,7 @@ def bake_actions(rig):
     rig.animation_data_create()
     for aname, pfn in [
         ("pose_alley", pose_alley),
-        ("pose_noodle", pose_noodle),
+        ("pose_bar", pose_bar),
         ("pose_nap", pose_nap),
         ("pose_clinic", pose_clinic),
         ("mouth_open", pose_mouth_open),
@@ -1359,10 +1358,11 @@ def bake_actions(rig):
         rig.animation_data.action = act
         bpy.context.scene.frame_set(0)
         pfn()
-        if aname == "pose_noodle":
+        if aname == "pose_bar":
+            print("Glass grip lip", P["head"].matrix @ B["head"].matrix_local.inverted() @ CUT_P0)
             for side in ("L", "R"):
                 hand = P[f"hand.{side}"]
-                print("Bowl grip", side, hand.head, hand.tail)
+                print("Glass grip", side, hand.head, hand.tail, "mouth", P["jaw"].tail)
         for pb in P:
             pb.keyframe_insert(data_path="location", frame=0)
             pb.keyframe_insert(data_path="rotation_quaternion", frame=0)
@@ -1467,9 +1467,9 @@ def render_previews(rig, hair, body, eye_l, eye_r, eyelids, maw_objs):
     scene.render.filepath = rf"{PREVIEW_DIR}\pose_clinic.png"
     bpy.ops.render.render(write_still=True)
 
-    apply_act("pose_noodle")
+    apply_act("pose_bar")
     aim((1.4, -2.2, 1.05), (0.0, -0.05, 0.65), lens=50.0)
-    scene.render.filepath = rf"{PREVIEW_DIR}\pose_noodle.png"
+    scene.render.filepath = rf"{PREVIEW_DIR}\pose_bar.png"
     bpy.ops.render.render(write_still=True)
 
     clear_act()
@@ -1485,6 +1485,10 @@ def main():
     maw_objs = build_modular_maw()
     rig = build_rig_and_weights(hair, body, eye_l, eye_r, eyelids, maw_objs)
     bake_actions(rig)
+    for item in (body,eyelids):
+        for key in item.data.shape_keys.key_blocks[1:]:
+            key.value = 0.0
+    bpy.context.view_layer.update()
 
     bpy.ops.wm.save_as_mainfile(filepath=BLEND_OUT)
 

@@ -13,6 +13,17 @@ function worldWithFloorAndWall() {
 }
 
 describe('CollisionWorld', () => {
+  it('keeps both ends clear when the bus turns beside a wall', () => {
+    const world = worldWithFloorAndWall();
+    for (const sign of [1, -1]) {
+      const p = new THREE.Vector3(1.85, 1, 0);
+      const n = new THREE.Vector3();
+      expect(world.moveHull(p, new THREE.Vector3(), new THREE.Vector3(sign, 0, 0), 0.1, n)).toBe(true);
+      expect(p.x + 0.166).toBeLessThan(1.975);
+      expect(n.x).toBeLessThan(-.99);
+    }
+    world.dispose();
+  });
   it('pushes a sphere out of the floor', () => {
     const w = worldWithFloorAndWall();
     const p = new THREE.Vector3(0, 0.05, 0);

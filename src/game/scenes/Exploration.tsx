@@ -1,4 +1,5 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { VascularMap } from '../../ui/hud/VascularMap';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useAudioAmbience } from '../../audio';
@@ -242,7 +243,7 @@ function World({
       <hemisphereLight args={['#fff4e0', '#5a4a6a', zone ? 0.35 : 0.9]} />
       <directionalLight
         key={preset.shadowMapSize /* new shadow map size needs a fresh light */}
-        position={[3, 6, 4]}
+        position={scenario.id === 'cafeteria' ? [-5, 3.8, 2.6] : [3, 6, 4]}
         intensity={zone ? 0 : 1.6}
         color="#ffe2b8"
         castShadow={preset.shadows}
@@ -273,6 +274,7 @@ function World({
         </group>
         {zone && (
           <ZoneScene
+            collision={collision}
             key={zone.id}
             zone={zone}
             scenarioId={scenario.id}
@@ -304,6 +306,7 @@ function World({
 }
 
 export default function Exploration() {
+  const vascular = useSession(s => s.zoneId === 'bloodstream');
   const classmateId = useSession((s) => s.classmateId) ?? 'linda';
   const scenarioId = useSession((s) => s.scenarioId) ?? 'couch';
   const [loaded, setLoaded] = useState<LoadedClassmate | null>(null);
@@ -324,6 +327,7 @@ export default function Exploration() {
   return (
     <div style={{ position: 'absolute', inset: 0 }}>
       <Canvas
+        frameloop={vascular ? 'never' : 'always'}
         ref={setCanvasEl}
         shadows={preset.shadows}
         dpr={preset.dpr}
@@ -345,7 +349,7 @@ export default function Exploration() {
           dialogue={loaded?.dialogue}
         />
       </Canvas>
-      <ExplorationHud />
+      {vascular && loaded ? <VascularMap anatomy={loaded.anatomy} /> : <ExplorationHud />}
     </div>
   );
 }

@@ -9,7 +9,7 @@ const FALLBACK_LIST: ClassmateListEntry[] = [
 ];
 
 const Preview = lazy(() => import('../../game/scenes/VixenPreview'));
-const poses = { alley: 'Alley', noodle_stall: 'Noodles', nap_bench: 'Nap', clinic: 'Clinic' };
+const poses = { alley: 'Alley', bar: 'Beer', nap_bench: 'Nap', clinic: 'Clinic' };
 
 export function LevelSelectScreen() {
   const selectClassmate = useSession((s) => s.selectClassmate);
@@ -19,6 +19,7 @@ export function LevelSelectScreen() {
   const registerParts = useProgress((p) => p.registerParts);
   const debugUnlockAll = useSettings((s) => s.debugUnlockAll);
 
+  const [portrait,setPortrait] = useState(true);
   const [pose, setPose] = useState<keyof typeof poses | null>(null);
   const [classmates, setClassmates] = useState<ClassmateListEntry[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -67,12 +68,14 @@ export function LevelSelectScreen() {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: 8 }}>
-          <strong>Vixen · Model preview</strong>
+          <Button variant="secondary" onClick={() => setPortrait(!portrait)}>
+            {portrait ? 'Full body' : 'Portrait'}
+          </Button>
           <Button onClick={() => setPose(null)}>Back to roster</Button>
         </div>
         <div style={{ flex: 1, minHeight: 0 }}>
           <Suspense fallback={<LoadingSplash message="Loading Vixen…" />}>
-            <Preview pose={pose} />
+            <Preview pose={pose} portrait={portrait} />
           </Suspense>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 5, padding: 6 }}>

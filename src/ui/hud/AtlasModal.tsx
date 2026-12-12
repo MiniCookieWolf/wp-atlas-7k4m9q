@@ -29,6 +29,8 @@ export function AtlasModal({ open, onClose }: { open: boolean; onClose: () => vo
   const [selectedRegion, setSelectedRegion] = useState<string | 'all'>('all');
   const [selectedZoneFilter, setSelectedZoneFilter] = useState<string | 'all'>('all');
   const [selectedPartId, setSelectedPartId] = useState<string | null>(null);
+  const [search, setSearch] = useState('');
+  const [unscannedOnly, setUnscannedOnly] = useState(false);
   const [navMode, setNavMode] = useState<'teleport' | 'autopilot'>('autopilot');
   const [filterSystem, setFilterSystem] = useState<BodySystem | 'all'>('all');
   const [quizSeed, setQuizSeed] = useState(42);
@@ -88,12 +90,16 @@ export function AtlasModal({ open, onClose }: { open: boolean; onClose: () => vo
   const partsList = useMemo(() => {
     if (!anatomy) return [];
     const visibleZoneIds = new Set(zones.map((z) => z.id));
-    return Object.entries(anatomy).filter(([, e]) => {
+    const terms = search.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    return Object.entries(anatomy).filter(([id, e]) => {
+      if (unscannedOnly && scannedSet.has(id)) return false;
+      const text = [id, e.name, e.latin, e.zone, e.system].join(' ').toLowerCase().replace(/_/g, ' ');
+      if (!terms.every(term => text.includes(term))) return false;
       if (activeZoneFilter !== 'all') return e.zone === activeZoneFilter;
       if (selectedRegion !== 'all') return visibleZoneIds.has(e.zone) || e.minimapRegion === selectedRegion;
       return true;
     });
-  }, [anatomy, zones, activeZoneFilter, selectedRegion]);
+  }, [anatomy, zones, activeZoneFilter, selectedRegion, search, unscannedOnly, scannedSet]);
 
   const systems = useMemo(() => {
     if (!anatomy) return [];
@@ -386,7 +392,7 @@ export function AtlasModal({ open, onClose }: { open: boolean; onClose: () => vo
                           }}
                         >
                           <h3 style={{ margin: 0, fontFamily: 'var(--wp-font-display)', fontSize: '1.02em' }}>
-                            Anatomical Parts ({scannedInView}/{partsList.length})
+                            {unscannedOnly ? `${partsList.length} unscanned` : `Anatomical Parts (${scannedInView}/${partsList.length})`}
                           </h3>
                           {activeZoneFilter !== 'all' && (
                             <Button variant="onCard" onClick={() => setSelectedZoneFilter('all')}>
@@ -395,6 +401,30 @@ export function AtlasModal({ open, onClose }: { open: boolean; onClose: () => vo
                           )}
                         </div>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                          <input
+                            type="search"
+                            className="wp-atlas-search"
+                            placeholder="Name, Latin term or system"
+                            aria-label="Search anatomical parts"
+                            value={search}
+                            onChange={(event) => setSearch(event.target.value)}
+                          />
+                          <label className="wp-atlas-undiscovered">
+                            <input type="checkbox" checked={unscannedOnly}
+                              onChange={event => setUnscannedOnly(event.target.checked)} />
+                            Unscanned only
+                          </label>
+                          {anatomy && !partsList.length && (
+                            <div role="status">
+                              <p>No parts match these filters.</p>
+                              <Button variant="onCard" onClick={() => {
+                                setSearch('');
+                                setSelectedRegion('all');
+                                setSelectedZoneFilter('all');
+                                setUnscannedOnly(false);
+                              }}>Clear filters</Button>
+                            </div>
+                          )}
                           {partsList.map(([id, entry]) => {
                             const isScanned = scannedSet.has(id);
                             const unlocked = isZoneUnlocked(entry.zone);

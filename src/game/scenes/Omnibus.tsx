@@ -65,10 +65,13 @@ export function Omnibus({
   cockpitRef: React.Ref<THREE.Group>;
 }) {
   const headlampOn = useSession((s) => s.headlampOn);
+  const interior = useSession((s) => s.zoneId !== 'exterior');
 
   return (
     <group ref={rootRef}>
-      <pointLight position={[0, 0.05, -0.6]} color="#fff3d6" intensity={headlampOn ? 0.55 : 0} distance={2.4} decay={2} />
+      {!interior && (
+        <pointLight position={[0, 0.05, -0.6]} color="#fff3d6" intensity={headlampOn ? 0.55 : 0} distance={2.4} decay={2} />
+      )}
       <group ref={exteriorRef}>
         {OMNIBUS_EXTERIOR_GLB ? (
           <Suspense fallback={<OmnibusPlaceholderExterior />}>

@@ -10,6 +10,8 @@ const ray = new THREE.Ray();
 const stepTarget = new THREE.Vector3();
 const remStep = new THREE.Vector3();
 const hitNorm = new THREE.Vector3();
+const endCentre = new THREE.Vector3();
+const endOffset = new THREE.Vector3();
 
 function isSoftOrCutawayMesh(m: THREE.Mesh): boolean {
   if (m.name === 'intestinal_villi' || m.name.startsWith('intestinal_villi_')) return true;
@@ -43,6 +45,7 @@ function floatPositions(m: THREE.Mesh): THREE.Mesh {
 }
 
 export class CollisionWorld {
+  private generator: StaticGeometryGenerator | null = null;
   private bvh: MeshBVH | null = null;
   private geometry: THREE.BufferGeometry | null = null;
 
@@ -64,12 +67,22 @@ export class CollisionWorld {
     gen.attributes = ['position'];
     gen.useGroups = false;
     this.geometry = gen.generate();
+    if (keep.some(m => m.geometry.getAttribute('position') instanceof THREE.BufferAttribute &&
+        (m.geometry.getAttribute('position') as THREE.BufferAttribute).usage === THREE.DynamicDrawUsage)) {
+      this.generator = gen;
+    }
     for (const m of keep) if (!m.parent) m.geometry.dispose(); // float stand-ins from floatPositions()
     this.bvh = new MeshBVH(this.geometry);
   }
 
   get ready(): boolean {
     return this.bvh !== null;
+  }
+
+  refit() {
+    if (!this.generator || !this.geometry || !this.bvh) return;
+    this.generator.generate(this.geometry);
+    this.bvh.refit();
   }
 
   /**
@@ -145,6 +158,23 @@ export class CollisionWorld {
     return hit;
   }
 
+  /** The two end spheres overlap the cabin, covering the nose and tail when turning. */
+  moveHull(position: THREE.Vector3, delta: THREE.Vector3, forward: THREE.Vector3,
+    radius: number, normal: THREE.Vector3): boolean {
+    let contact = this.moveSphere(position, delta, radius, normal);
+    if (!this.bvh) return contact;
+    for (let side = 1; side >= -1; side -= 2) {
+      endOffset.copy(forward).multiplyScalar(side * radius * .8);
+      endCentre.copy(position).add(endOffset);
+      if (this.resolveSphere(endCentre, radius * .87, normal)) {
+        position.copy(endCentre).sub(endOffset);
+        contact = true;
+      }
+    }
+    if (contact) this.resolveSphere(position, radius, normal);
+    return contact;
+  }
+
   /** Distance along a segment before it hits geometry (for keeping the chase camera out of walls). */
   sweepDistance(origin: THREE.Vector3, target: THREE.Vector3): number {
     const full = origin.distanceTo(target);
@@ -156,6 +186,7 @@ export class CollisionWorld {
   }
 
   dispose(): void {
+    this.generator = null;
     this.geometry?.dispose();
     this.geometry = null;
     this.bvh = null;

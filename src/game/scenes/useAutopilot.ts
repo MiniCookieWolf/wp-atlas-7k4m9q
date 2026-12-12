@@ -21,7 +21,7 @@ import {
 import { busLength, busRadius } from '../systems/busScale';
 import type { CollisionWorld } from '../systems/collision';
 import type { FlightEnv } from '../systems/flight';
-import { computeZoneLandmarkGoal } from '../systems/landmarkGoal';
+import { computeZoneLandmarkGoal, findScanPatch } from '../systems/landmarkGoal';
 import { bodyAxisAt, mapPosition, regionCentre, viewpointNear, type RegionAnchor } from '../systems/regions';
 import { resolveEntrancePosition, type BoneLookup } from '../systems/zones';
 import { BUILT_ZONES } from './useTeleport';
@@ -50,6 +50,8 @@ export function useAutopilot(opts: {
     finalPos: THREE.Vector3;
     aimAt: THREE.Vector3 | null;
     aimTimer: number;
+    verified: boolean;
+    retried?: boolean;
     waypoints: THREE.Vector3[];
     idx: number;
   } | null>(null);
@@ -232,6 +234,7 @@ export function useAutopilot(opts: {
           finalPos: portalPos.clone(),
           aimAt: null,
           aimTimer: 0,
+          verified: false,
           waypoints: wps,
           idx: 0,
         };
@@ -281,6 +284,7 @@ export function useAutopilot(opts: {
 
     if (!cachedGoal.current || cachedGoal.current.zone !== session.zoneId || cachedGoal.current.target !== plan.target) {
       let finalPos: THREE.Vector3 | null = null;
+      let verified = false;
       let aimAt: THREE.Vector3 | null = null;
       if (plan.destZone === 'exterior' && (plan.anatomyId || plan.region)) {
         const landmarkGoal = plan.anatomyId
@@ -288,6 +292,7 @@ export function useAutopilot(opts: {
               colliders: colliders.current,
               collision,
               anatomyId: plan.anatomyId,
+              scan: { anatomy, length: len },
               zoneSpawnPos: spawn.position,
               zoneSpawnLookAt: spawn.lookAt,
               busPos: b.position,
@@ -297,6 +302,7 @@ export function useAutopilot(opts: {
           : null;
         if (landmarkGoal?.aimAt) {
           finalPos = landmarkGoal.pos;
+          verified = !!landmarkGoal.verified;
           aimAt = landmarkGoal.aimAt;
         } else if (plan.region) {
           const list = anchors.current ?? [];
@@ -330,6 +336,7 @@ export function useAutopilot(opts: {
               colliders: colliders.current,
               collision,
               anatomyId: plan.anatomyId,
+              scan: { anatomy, length: len },
               zoneSpawnPos: zone.spawn.position,
               zoneSpawnLookAt: zone.spawn.lookAt,
               busPos: b.position,
@@ -337,6 +344,7 @@ export function useAutopilot(opts: {
               busRadius: radius,
             });
             finalPos = landmark.pos;
+            verified = !!landmark.verified;
             aimAt = landmark.aimAt;
           } else {
             finalPos = b.position.clone();
@@ -358,6 +366,7 @@ export function useAutopilot(opts: {
         finalPos,
         aimAt,
         aimTimer: 0,
+        verified,
         waypoints: wps,
         idx: 0,
       };
@@ -377,26 +386,80 @@ export function useAutopilot(opts: {
     const subGoal = cg.waypoints[Math.min(cg.idx, cg.waypoints.length - 1)]!;
 
     const isFinalSubGoal = cg.idx === cg.waypoints.length - 1;
-    const arrivalRadius = isFinalSubGoal
+    let arrivalRadius = isFinalSubGoal
       ? plan.destZone === 'exterior'
         ? Math.max(1.4 * len, 0.06)
         : Math.max(1.8 * len, 0.14)
       : 0.22;
-    const slowdownDist = isFinalSubGoal ? arrivalRadius * 3 : 0;
+    if (isFinalSubGoal && cg.verified && cg.aimAt && !cg.retried) {
+      arrivalRadius = Math.min(arrivalRadius, cg.finalPos.distanceTo(cg.aimAt) * .2);
+    }
+    const slowdownDist = isFinalSubGoal ? Math.max(arrivalRadius * 3, len * 2) : 0;
     const step = computeSteeringStep(b.position, subGoal, arrivalRadius, slowdownDist, wallNormal);
 
-    if (isFinalSubGoal && step.arrived) {
+    // Quantize the straight-line distance to avoid re-rendering the HUD on every frame.
+    const lengths = b.position.distanceTo(cg.finalPos) / len;
+    const quantum = lengths > 50 ? 10 : lengths > 10 ? 5 : 1;
+    const distanceLengths = Math.ceil(lengths / quantum) * quantum;
+    const guide = (guidance: 'approach' | 'aiming' | 'avoiding') => {
+      const ap = session.autopilot;
+      if (ap && (ap.guidance !== guidance || ap.distanceLengths !== distanceLengths))
+        session.reportAutopilot({ ...ap, guidance, distanceLengths });
+    };
+
+    if (isFinalSubGoal && (step.arrived || cg.retried)) {
       if (cg.aimAt) {
         const aimDir = cg.aimAt.clone().sub(b.position);
         if (aimDir.lengthSq() > 1e-8) {
           aimDir.normalize();
-          const aligned = curFwd.angleTo(aimDir) <= 0.04;
-          if (!aligned && cg.aimTimer < 1.1) {
+          // Correct the actual beam error once facing the target. The cockpit eye
+          // is above the bus centre and the chase camera trails during turns.
+          if (cg.verified && curFwd.dot(aimDir) > .94) {
+            const beam = session.cameraMode === 'third'
+              ? chaseScanRay(camera, b, len)
+              : { origin: camera.position, direction: camera.getWorldDirection(new THREE.Vector3()) };
+            const desired = cg.aimAt.clone().sub(beam.origin).normalize();
+            aimDir.copy(curFwd).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(beam.direction, desired));
+          }
+          const aligned = curFwd.angleTo(aimDir) <= (cg.verified ? .006 : .04);
+          if ((!aligned || (cg.verified && cg.aimTimer < .24)) && cg.aimTimer < 1.5) {
             cg.aimTimer += dt;
+            guide('aiming');
             drive.current.active = true;
             drive.current.direction = null;
             drive.current.aimDirection = aimDir;
             drive.current.throttle = 0;
+            return;
+          }
+        }
+      }
+      // Confirm actual visibility from the scanner, including occluding walls and chase-camera parallax.
+      let scanReady = false;
+      if (plan.anatomyId && colliders.current) {
+        camera.updateMatrixWorld();
+        const roots = [colliders.current];
+        const range = SCAN_RANGE_BUS_LENGTHS * len;
+        const ray = chaseScanRay(camera, b, len);
+        const hit = session.cameraMode === 'third'
+          ? castScanFromRay(ray.origin, ray.direction, roots, anatomy, range)
+          : castScan(camera, 0, 0, roots, anatomy, range);
+        scanReady = hit?.anatomyId === plan.anatomyId;
+        if (!scanReady && !cg.retried) {
+          cg.retried = true;
+          const third = session.cameraMode === 'third';
+          const patch = findScanPatch(
+            third ? ray.origin : camera.position,
+            third ? ray.direction : camera.getWorldDirection(new THREE.Vector3()),
+            colliders.current, anatomy, plan.anatomyId, range,
+          );
+          if (patch) {
+            cg.aimAt = patch;
+            cg.aimTimer = 0;
+            cg.verified = true;
+            drive.current.direction = null;
+            drive.current.throttle = 0;
+            drive.current.aimDirection = patch.clone().sub(b.position).normalize();
+            guide('aiming');
             return;
           }
         }
@@ -406,17 +469,6 @@ export function useAutopilot(opts: {
       drive.current.direction = null;
       drive.current.aimDirection = null;
       drive.current.targetNextZone = null;
-      // Confirm actual visibility from the scanner, including occluding walls and chase-camera parallax.
-      let scanReady = false;
-      if (plan.anatomyId && colliders.current) {
-        const roots = [colliders.current];
-        const range = SCAN_RANGE_BUS_LENGTHS * len;
-        const ray = chaseScanRay(camera, b, len);
-        const hit = session.cameraMode === 'third'
-          ? castScanFromRay(ray.origin, ray.direction, roots, anatomy, range)
-          : castScan(camera, 0, 0, roots, anatomy, range);
-        scanReady = hit?.anatomyId === plan.anatomyId;
-      }
       session.levelHorizon();
       if (plan.anatomyId) session.flashAnatomyPart(plan.anatomyId);
       session.reportAutopilot({
@@ -432,14 +484,17 @@ export function useAutopilot(opts: {
 
     let steerDir = step.direction.lengthSq() > 0.1 ? step.direction.clone().normalize() : curFwd.clone();
     const probeDist = Math.max(3.5 * len, radius * 3.8, 0.28);
+    let avoiding = false;
     if (collision.ready && steerDir.lengthSq() > 0.1) {
       const probeEnd = b.position.clone().addScaledVector(steerDir, probeDist);
       const free = collision.sweepDistance(b.position, probeEnd);
       if (free < radius * 2.4) {
         const avoidDir = chooseObstacleAvoidDirection(b.position, subGoal, curFwd, collision, probeDist, radius);
         steerDir = avoidDir.lerp(steerDir, 0.45).normalize();
+        avoiding = true;
       }
     }
+    guide(avoiding ? 'avoiding' : 'approach');
     drive.current.active = true;
     drive.current.direction = steerDir;
     drive.current.aimDirection = null;

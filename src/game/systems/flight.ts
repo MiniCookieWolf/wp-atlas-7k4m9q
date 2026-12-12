@@ -223,6 +223,9 @@ export function useFlight(
     }
 
     s.vel.lerp(want, 1 - Math.exp(-dt * ACCEL));
+    // Brake at the observation point. Residual cruise speed can carry the nose
+    // through a thin landmark before the scanner has turned toward it.
+    if (autoActive && drive?.aimDirection) s.vel.set(0, 0, 0);
     // Cap to the current size's speed, so momentum from a big bus can't fling a tiny one.
     if (s.vel.length() > speed * 1.05) s.vel.setLength(speed);
 
@@ -234,7 +237,7 @@ export function useFlight(
       // stay put
     } else if (collision.ready) {
       normal.set(0, 0, 0);
-      if (collision.moveSphere(b.position, delta, radius, normal)) {
+      if (collision.moveHull(b.position, delta, fwd, radius, normal)) {
         // Slide: drop the velocity component going into the surface.
         if (normal.lengthSq() > 0.5) {
           const into = s.vel.dot(normal);

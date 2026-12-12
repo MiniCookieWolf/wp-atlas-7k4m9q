@@ -829,7 +829,7 @@
     "system": "digestive",
     "zone": "small_intestine",
     "function": "Distal segment of the small intestine distinguished by thinner walls, shorter vasa recta with multiple arterial arcades, and aggregated submucosal lymphoid follicles (Peyer's patches). It is the primary site for vitamin B12–intrinsic factor uptake and the main site of active (ASBT-mediated) conjugated bile-salt reabsorption.",
-    "funFact": "Over 90–95% of secreted bile salts are reclaimed in the terminal ileum via the apical sodium-dependent bile acid transporter (ASBT) and recycled back to the liver (enterohepatic circulation).",
+    "funFact": "The intestine reclaims about 95% of bile acids for reuse by the liver. Most uptake is active in the distal ileum, but some bile acids diffuse passively across the upper small intestine.",
     "omniLines": [
       "Primary pickup zone for vitamin B12 and active bile-salt recycling. Also heavily patrolled by Peyer's patches.",
       "Multiple mesenteric arterial arcades and dense immune surveillance before the colonic border."
@@ -966,13 +966,13 @@
     "system": "digestive",
     "zone": "hepatobiliary",
     "function": "Largest internal visceral organ, receiving dual blood supply from the nutrient-rich hepatic portal vein (~75%) and oxygen-rich hepatic artery (~25%). Hepatocytes perform gluconeogenesis, plasma protein synthesis, xenobiotic detoxification, and bile production.",
-    "funFact": "Canids have a deeply fissured six-lobed liver (right/left lateral and medial, caudate, and quadrate) that flexes easily during galloping, whereas humans have four functionally divided anatomical lobes.",
+    "funFact": "The human liver has four anatomical lobes: right, left, quadrate and caudate. Surgeons also use the Couinaud system, which maps eight segments by their vascular supply and biliary drainage.",
     "omniLines": [
       "Dual vascular inflow—portal vein for substrates, hepatic artery for oxygen. Metabolic headquarters.",
       "Hepatocytes regenerate remarkably well, though I still advise against testing that capacity."
     ],
     "lindaLines": [
-      "A real fox liver has six flexible lobes—comes in handy when sprinting."
+      "Four lobes and eight segments. Same liver, two ways to read the map."
     ],
     "sensationLines": [
       "*presses gently below her right ribcage* Funny cozy warmth tucked under my right ribs today."
@@ -1047,7 +1047,7 @@
     "latin": "Ductus choledochus",
     "system": "digestive",
     "zone": "hepatobiliary",
-    "function": "Fibromuscular conduit formed by the union of the common hepatic duct and cystic duct, coursing behind the superior duodenum and through the pancreatic head to join the main pancreatic duct at the major duodenal papilla.",
+    "function": "The common hepatic duct and cystic duct join to form the common bile duct. It passes behind the first part of the duodenum and along or through the pancreatic head. It usually joins the main pancreatic duct before opening into the duodenum at the major papilla. Separate openings are an anatomical variant.",
     "funFact": "Amphipathic bile salts delivered via the common bile duct emulsify dietary triglycerides into tiny fat droplets (expanding surface area for pancreatic lipase), then form mixed micelles that shuttle lipolysis products to the enterocyte brush border.",
     "omniLines": [
       "Express pipeline from cystic and common hepatic ducts straight down to the duodenum.",

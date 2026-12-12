@@ -39,6 +39,7 @@ export function Hud() {
   const busScale = useSession((s) => s.busScale);
   const paused = useSession((s) => s.paused);
   const autopilot = useSession((s) => s.autopilot);
+  const nextZone = autopilot?.zonePath[(autopilot?.zonePath.indexOf(zoneId) ?? -1) + 1];
   const busAttitude = useSession((s) => s.busAttitude);
   const portalHint = useSession((s) => s.portalHint);
   const autoLevel = useSession((s) => s.autoLevel);
@@ -663,8 +664,13 @@ export function Hud() {
             <div style={{ fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               To {autopilot.label}
             </div>
-            <div style={{ fontSize: '0.84em', color: 'var(--wp-hud-muted)' }}>
-              360° Free-Look unlocked · Speed adjustable
+            <div className="wp-flight-progress">
+              {autopilot.guidance === 'aiming' ? 'Aligning scanner'
+                : autopilot.guidance === 'avoiding' ? 'Avoiding obstacle'
+                : nextZone ? `Next · ${nextZone.replace(/_/g, ' ')}`
+                : autopilot.distanceLengths !== undefined
+                  ? autopilot.distanceLengths <= 1 ? 'Final approach' : `~${autopilot.distanceLengths} bus lengths`
+                  : 'Plotting approach'}
             </div>
           </div>
           <Button variant="secondary" ariaLabel="Re-center camera" onClick={() => resetFreeLook()}>

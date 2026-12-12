@@ -2,6 +2,36 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-13 06:41 · codex · V13 Night bar and release
+
+- Status: ready for GitHub Pages with V3–V12. No credits used.
+- Changed: NightBar.tsx adds a softly lit backdrop, rim light, walnut counter and coaster. BeerGlass.tsx updates surface normals as the pint tilts.
+- How to test: open Vixen in the roster, select Beer, rotate during a drink and switch to Alley. See [rest](qa/dec13/night/beer0.png) and [lift](qa/dec13/night/beer3.png).
+- Notes: verified in phone-sized Chromium. All 115 tests, typecheck, lint and production build passed. Content validation has the existing runtime uvula warning. Vixen remains a roster preview.
+
+## 2026-12-13 06:37 · codex · V12 One-handed pint
+
+- Status: done in the roster preview. No credits used.
+- Changed: BeerGlass.tsx gives the left arm the pint and plants the right elbow on the new counter in VixenPreview.tsx. Softened the smile, raised the inner brows and adjusted gaze, blush and head tilt. Updated the character spec.
+- How to test: watch Beer through a full cycle, rotate to check the free paw and rim, then switch to Alley. Front and side captures in docs/qa/dec13/bar.
+- Notes: the pose runs at runtime. The source clip and cocktail assets remain available. Both Vixen tests, lint and production build passed.
+
+## 2026-12-13 06:32 · codex · V11 Bar animation
+
+- Status: done in the roster preview. No credits used.
+- Changed: BeerGlass.tsx drives a pint, liquid and foam, both arm chains, the head, jaw, eyelids and cheek tint. Cocktail.tsx preserves the prior drink, straw, ice and garnish. The original pose_bar clip stays intact.
+- How to test: select Beer in Vixen's preview. Watch a full 10.5-second cycle and rotate to check the rim. Return to Alley to check the expression reset. See docs/qa/dec13/beer0.png, beer3.png and beer9.png.
+- Notes: the smile and grip are procedural in the game. The animation is not baked into the Blender file. Model and timing tests, lint and production build passed.
+
+## 2026-12-13 06:27 · codex · V3–V10 Vixen, navigation, motion and cafeteria
+
+- Status: done for this pass. Changes are local. No Tripo credits used.
+- Changed: Vixen's Blender builder, shipped GLB, portrait controls, pose_bar, cocktail and blink morph. The source blend remains local. The exterior is 1,467,952 bytes and 81,692 triangles. The original pose_noodle clip is retired.
+- Changed: approach planning checks scanner visibility, searches around obstructions, compensates for camera offset and brakes on approach. Added progress guidance, Atlas search, an unscanned filter, interior beam and cafeteria details. Updated three digestive entries. See [visual review and references](qa/dec13/review.md).
+- Changed: shared digestive deformation updates the display, scanner geometry and collision BVH. Nose and tail clearance now supplements the central sphere. The bloodstream uses the VascularMap schematic with 17 vessel landmarks and nine organ exits.
+- How to test: npm test, npm run lint, npm run build and npm run validate-content. All 114 tests pass. One existing content warning concerns Linda's runtime uvula. Check Portrait and Full body in the roster, scan the hard palate, then enter the bloodstream, select Renal vein, scan it and exit to the lungs.
+- Notes / next: phone-sized Chromium tests used discovery unlock for direct zone access. Physical phone frame rates, all portal combinations and full clinical review are outstanding. Vixen is still a character preview. Preserve the blink and breathe channels when re-exporting. No new GitHub push.
+
 ## 2026-12-12 22:10 · codex · V2 Vixen Blender refinement
 
 - Status: first cleanup pass complete. Original vixen.blend retained. Use assets-src/models/vixen/vixen_refined.blend for the new poses.

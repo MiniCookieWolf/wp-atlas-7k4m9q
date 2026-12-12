@@ -1,7 +1,8 @@
 // C3.1 Interior zone scene: the zone's GLB from the ZoneLibrary, or a placeholder tunnel while its model isn't built.
 // Lit by a soft fill plus the Omnibus headlight (interiors have no sun).
 import { useFrame } from '@react-three/fiber';
-import { useEffect, useMemo, useRef, useSyncExternalStore, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useSyncExternalStore, type RefObject } from 'react';
+import type { CollisionWorld } from '../systems/collision';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
@@ -135,6 +136,7 @@ export function zoneBounds(scene: THREE.Object3D, margin = 0.15): FlightBounds {
 const EMPTY_ANATOMY: AnatomyDatabase = {};
 
 export function ZoneScene({
+  collision,
   zone,
   scenarioId = 'couch',
   library,
@@ -144,6 +146,7 @@ export function ZoneScene({
   breathsPerMinute = 14,
 }: {
   zone: ZoneConfig;
+  collision: CollisionWorld;
   scenarioId?: string;
   library: ZoneLibrary;
   busRoot: RefObject<THREE.Group | null>;
@@ -164,15 +167,15 @@ export function ZoneScene({
   useEffect(() => {
     if (scene) onReady(scene);
   }, [scene, onReady]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!scene) return;
-    const handle = attachPeristalsis(scene, getPeristalsisParams(zone.id, scenarioId));
+    const handle = attachPeristalsis(scene, getPeristalsisParams(zone.id, scenarioId), () => collision.refit());
     periRef.current = handle;
     return () => {
       handle.dispose();
       periRef.current = null;
     };
-  }, [scene, zone.id, scenarioId]);
+  }, [scene, zone.id, scenarioId, collision]);
   useEffect(() => {
     if (!scene) return;
     applyZoneXray(scene, anatomy, activeSystem);
@@ -188,19 +191,30 @@ export function ZoneScene({
     [placeholder],
   );
 
-  const headlight = useRef<THREE.PointLight>(null);
-  useFrame(({ clock }) => {
+  const headlight = useRef<THREE.SpotLight>(null);
+  const beamTarget = useMemo(() => new THREE.Object3D(), []);
+  const elapsed = useRef(0);
+  useFrame((_, dt) => {
+    if (useSession.getState().paused) return;
+    elapsed.current += Math.min(dt, .05);
+    periRef.current?.update(elapsed.current);
+  }, -2);
+  useFrame(() => {
     const b = busRoot.current;
     const l = headlight.current;
-    if (b && l) l.position.copy(b.position);
-    periRef.current?.update(clock.elapsedTime);
+    if (b && l) {
+      l.position.copy(b.position);
+      beamTarget.position.set(0, 0, -1).applyQuaternion(b.quaternion).add(b.position);
+    }
   });
 
   const tint = zoneTint(zone.system);
   return (
     <>
       <ambientLight color={tint} intensity={0.75} />
-      <pointLight ref={headlight} color="#fff1dc" intensity={headlampOn ? 1.6 : 0} distance={10} decay={1.8} />
+      <primitive object={beamTarget} />
+      <spotLight ref={headlight} target={beamTarget} color="#fff4e5"
+        intensity={headlampOn ? 1.75 : 0} angle={Math.PI / 3} penumbra={0.72} distance={6} decay={0} />
       {scene && <primitive object={scene} />}
       {zone.id === 'mouth' && (
         <UvulaProp

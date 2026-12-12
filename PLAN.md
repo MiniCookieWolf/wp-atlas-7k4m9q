@@ -267,6 +267,22 @@ Linda is a **hybrid**: the torso and limbs use generalized mammal/human-like org
 
 ## 9. Roadmap: two parallel tracks
 
+- [x] **V13 (codex)** Night bar lighting, counter and glass finish, verify and publish the accumulated game update.
+- [x] **V12 (codex)** One-handed drinking and a bittersweet expression based on Vixen's night bar concept.
+
+- [x] **V11 (codex)** Animate Vixen lifting a beer glass, smiling and blushing. Preserve the cocktail for reuse.
+
+- [x] **V10 (codex)** Test the reference cafeteria palette, practical lamps, ceiling and wall details in the playable scene.
+
+- [x] **V6 (codex)** Repair Vixen's eye and back geometry and review the cafeteria reference.
+- [x] **V7 (codex)** Match Vixen's expression sheet and replace noodles with an adult bar drink.
+- [x] **V8 (codex)** Coordinate peristalsis and collision across tissue seams.
+- [x] **V9 (codex)** Replace the bloodstream flight view with an interactive 2D vascular map.
+
+- [x] **V3 (codex)** Improve autopilot approach visibility and final scanner aiming.
+- [x] **V4 (codex)** Make flight progress readable on phones and focus interior lighting on scanned anatomy.
+- [x] **V5 (codex)** Search the Atlas, filter discoveries and reference digestive anatomy corrections.
+
 - [x] **V2 (codex)** Clean up Vixen's model and poses in Blender and verify the roster preview.
 
 - [x] **V1 (codex)** Verify Tripo, review navigation and presentation, prepare Vixen's four-pose mobile model and preview.

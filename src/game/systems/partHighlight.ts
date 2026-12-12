@@ -89,8 +89,8 @@ export class PartHighlighter {
       target.clonedMats.forEach((mat, i) => {
         const baseE = target.baseEmissive[i]!;
         const baseI = target.baseIntensity[i]!;
-        mat.emissive.copy(baseE).lerp(HIGHLIGHT_COLOR, pulseAmt * 0.92);
-        mat.emissiveIntensity = baseI + pulseAmt * 1.45;
+        mat.emissive.copy(baseE).lerp(HIGHLIGHT_COLOR, pulseAmt * 0.36);
+        mat.emissiveIntensity = baseI + pulseAmt * 0.25;
       });
     }
     return false;

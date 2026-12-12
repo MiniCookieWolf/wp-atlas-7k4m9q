@@ -89,8 +89,20 @@ export function useZoneTransitions(opts: {
     apply(useSession.getState().zoneId);
     return useSession.subscribe((s, prev) => {
       if (s.zoneId !== prev.zoneId) apply(s.zoneId);
+      if (prev.zoneId === 'bloodstream' && s.zoneId !== prev.zoneId) {
+        const z = config?.zones.find(item => item.id === s.zoneId);
+        state.current = IDLE;
+        disarmed.current = z?.entrances?.find(en => en.to === 'bloodstream')?.id ?? null;
+        whoosh.current = 0;
+        audioEngine.setWhoosh(0);
+        if (env.current) {
+          env.current.hold = false;
+          env.current.fovKick = 0;
+        }
+        if (z?.spawn) place(z.spawn.position, z.spawn.lookAt);
+      }
     });
-  }, [classmateId, config, scenarioId, library, env, roomBounds]);
+  }, [classmateId, config, scenarioId, library, env, roomBounds, place, whoosh]);
 
   useFrame((_, rawDt) => {
     const b = busRoot.current;
@@ -217,6 +229,10 @@ export function useZoneTransitions(opts: {
         if (session.busScale > cap) session.setBusScale(cap);
       }
       session.setZone(step.swap); // → scale, bounds, preloading (subscription above)
+      if (step.swap === 'bloodstream') {
+        audioEngine.setWhoosh(0);
+        whoosh.current = 0;
+      }
       if (session.portalHint !== null) session.setPortalHint(null);
       if (reversing.current) {
         // Face back out of the zone, keep moving in.

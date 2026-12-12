@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { assetUrl } from '../../data/loader';
 import type { ScenarioConfig } from '../../data/types';
 import { Room } from './placeholders';
+import { CafeteriaDetails } from './CafeteriaDetails';
 
 /** Room meshes that receive shadows only (large flat shell pieces). */
 const SHELL = /^room_(floor|wall|wainscot|rail|rug)/;
@@ -38,7 +39,7 @@ function RoomLights({ kind }: { kind: string }) {
     );
   }
   // cafeteria: daylight bounce from the left window
-  return <directionalLight position={[-4.5, 2.5, 1.0]} color="#fff1d6" intensity={0.35} />;
+  return <directionalLight position={[2.5, -0.6, 4.0]} color="#fff1d6" intensity={0.85} />;
 }
 
 function RoomModel({ url, kind, onReady }: { url: string; kind: string; onReady?: () => void }) {
@@ -59,6 +60,7 @@ function RoomModel({ url, kind, onReady }: { url: string; kind: string; onReady?
   return (
     <>
       <primitive object={scene} />
+      {kind === 'cafeteria' && <CafeteriaDetails />}
       <RoomLights kind={kind} />
     </>
   );
