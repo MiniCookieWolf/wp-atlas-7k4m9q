@@ -1,5 +1,3 @@
-export const APP_VERSION = '0.6.1';
-
 export interface ChangelogEntry {
   version: string;
   date: string;
@@ -8,6 +6,29 @@ export interface ChangelogEntry {
 }
 
 export const CHANGELOG: ReadonlyArray<ChangelogEntry> = [
+  {
+    version: '0.8.0',
+    date: '2026-12-13',
+    title: 'Vascular map and Vixen’s night bar',
+    items: [
+      'Navigate the bloodstream on a color-coded 2D map. Follow the Omnibus marker between 17 vessel landmarks and nine organ exits.',
+      'Search the Field Atlas and filter for anatomy you haven’t scanned yet.',
+      'Autopilot now checks the scanner’s line of sight and looks for a clear approach around obstacles.',
+      'Digestive surfaces, scan targets and collision boundaries now move together. Collision checks also cover the nose and tail of the bus.',
+      'Updated the atlas notes on liver anatomy, bile salts and duct openings. Added pendant lights, ceiling beams and wall details to the cafeteria.',
+      'Switch between portrait and full-body views in Vixen’s roster preview. Her eyes, hair and jacket have been refined, and she now lifts a pint one-handed in a softly lit bar. Vixen is still preview-only.',
+      'The version shown in Settings now follows the latest changelog entry.',
+    ],
+  },
+  {
+    version: '0.7.0',
+    date: '2026-12-12',
+    title: 'Meet Vixen',
+    items: [
+      'Added a rotating 3D roster preview of Vixen with four animated poses.',
+      'Improved scanner alignment when autopilot arrives at an anatomical target.',
+    ],
+  },
   {
     version: '0.6.1',
     date: '2026-12-08',
@@ -93,3 +114,5 @@ export const CHANGELOG: ReadonlyArray<ChangelogEntry> = [
     ],
   },
 ];
+
+export const APP_VERSION = CHANGELOG[0]!.version;

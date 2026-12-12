@@ -2,6 +2,29 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-13 06:47 · codex · V16 Publish v0.8.0 release notes
+
+- Status: V14 and V15 are included in this release. The pending commit instructions below are superseded.
+- Changed: Settings and the repository changelog share ten releases through v0.8.0. No gameplay changes since a6f8fae.
+- How to test: open Settings → View Changelog on GitHub Pages. Check that v0.8.0 appears above v0.7.0.
+- Notes / next: keep using the release workflow in AGENTS.md. Raw models, debug logs and extra captures remain local.
+
+## 2026-12-13 06:46 · codex · V15 Handoff to Gemini for V1–V14
+
+- **Status** — The [live game](https://minicookiewolf.github.io/wp-atlas-7k4m9q/) was verified after publishing [a6f8fae](https://github.com/MiniCookieWolf/wp-atlas-7k4m9q/commit/a6f8fae). It includes V1–V13. The V14 changelog and this handoff are local and uncommitted. The live Settings screen still reports v0.6.1. The local history assigns v0.7.0 to the first preview (`683ef00`) and v0.8.0 to the latest game update.
+- **Changed — Vixen** — The roster supports portrait and full-body views of Alley, Beer, Nap and Clinic. Vixen remains preview-only. Updated eyes, lids, hair and jacket lining. In Beer, she leans on her right paw and lifts the pint with her left. [Resting pose](qa/dec13/night/beer0.png) · [Drinking pose](qa/dec13/night/beer3.png). The bar uses `VixenPreview.tsx`, `NightBar.tsx` and `BeerGlass.tsx` in `src/game/scenes/`. The grip, expression and liquid animate at runtime. Keep `Cocktail.tsx` for reuse.
+- **Changed — Flight and anatomy** — Autopilot checks visibility and scanner aim. Digestive motion now updates visible surfaces, scan targets and collision geometry together. The bus checks nose and tail clearance. The [vascular map](qa/dec13/xray.png) shows 17 authored vessel landmarks and nine exits. Its routes represent travel options, not blood flow. Atlas search, the unscanned filter, interior lighting, cafeteria details and three digestive content corrections are covered in the [review](qa/dec13/review.md).
+- **How to test** — Run `npm test`, `npm run typecheck`, `npm run lint`, `npm run validate-content` and `npm run build`. V13 passed 115 tests with one existing content warning for Linda’s runtime uvula. V14 passed the production build and the Settings changelog opened and closed with ten entries at 390×844.
+- **Browser checks** — Rotate Vixen through a full 10.5-second Beer cycle, then switch to Alley to check the reset. In Linda, use autopilot to scan the hard palate, check moving gut seams, then select and scan Renal vein on the map and exit to the lungs. Earlier direct zone checks used discovery unlock. Normal progression and physical phone performance still need coverage.
+- **Next release** — Update `src/data/changelog.ts` after every game update. Run `npm run changelog` and include `CHANGELOG.md`, `tools/changelog.mjs`, both package files, `AGENTS.md`, the changelog source, plan and handoff in the next commit. The build checks that the files agree. Keep raw Tripo inputs, extra previews and debug logs local.
+- **Remaining work** — Test portal combinations on phones and tablets and review the atlas clinically. For further Vixen work, start from the local `assets-src/models/vixen/vixen_refined.blend` and preserve `pose_bar`, `blink` and `breathe`. Individual finger motion, facial rig refinement and playable interiors remain open. Obtain user approval per paid generation task.
+
+## 2026-12-13 · codex · V14 Release notes
+
+- Status: complete locally. Assigned v0.7.0 to 683ef00 and v0.8.0 to the a6f8fae update. Earlier history is intact.
+- Changed: AGENTS.md requires notes for each update. Edit src/data/changelog.ts and run npm run changelog to sync CHANGELOG.md and package versions. Production builds check for drift.
+- How to test: Settings → View Changelog. Verified all ten entries and closing the panel in a 390×844 Chromium production preview. The offline build passed.
+
 ## 2026-12-13 06:41 · codex · V13 Night bar and release
 
 - Status: ready for GitHub Pages with V3–V12. No credits used.

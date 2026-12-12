@@ -1,10 +1,12 @@
 {
   "name": "wanderpaw-omnibus",
   "private": true,
-  "version": "0.0.1",
+  "version": "0.8.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host",
+    "changelog": "node --experimental-strip-types tools/changelog.mjs",
+    "prebuild": "npm run changelog -- --check",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host",
     "typecheck": "tsc -b",

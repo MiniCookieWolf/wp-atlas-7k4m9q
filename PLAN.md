@@ -267,6 +267,9 @@ Linda is a **hybrid**: the torso and limbs use generalized mammal/human-like org
 
 ## 9. Roadmap: two parallel tracks
 
+- [x] **V16 (codex)** Publish the v0.8.0 changelog and handoff on GitHub.
+- [x] **V15 (codex)** Consolidate the V1–V14 release status, verification and remaining work for Gemini.
+- [x] **V14 (codex)** Backfill the in-game changelog and keep release notes current for every game update.
 - [x] **V13 (codex)** Night bar lighting, counter and glass finish, verify and publish the accumulated game update.
 - [x] **V12 (codex)** One-handed drinking and a bittersweet expression based on Vixen's night bar concept.
 
