@@ -290,7 +290,11 @@ export function Hud() {
         const ap = state.autopilot;
         const msg =
           ap.phase === 'arrived'
-            ? `Arrived & aimed at ${ap.label} — tap SCAN!`
+            ? ap.reason === 'manual-aim'
+              ? `Near ${ap.label}. Centre the target before scanning.`
+              : ap.reason === 'scan-ready'
+                ? `${ap.label} in sight. Tap Scan.`
+                : `Arrived at ${ap.label}.`
             : ap.phase === 'cancelled'
               ? 'Autopilot disengaged — manual control active.'
               : 'Autopilot could not route to that target.';

@@ -13,6 +13,8 @@ import {
   castEntranceScan,
   castScan,
   castScanFromRay,
+  chaseScanRay,
+  SCAN_RANGE_BUS_LENGTHS,
   formatEntranceDestination,
   TAP_MAX_MS,
   TAP_MAX_PX,
@@ -20,12 +22,8 @@ import {
 import { resolveZoneEntrances, type BoneLookup } from '../systems/zones';
 
 /** Scanner reach, in bus lengths (scales with the size slider). */
-const SCAN_RANGE_BUS_LENGTHS = 45;
 const ndcTmp = new THREE.Vector2();
 const rayHelper = new THREE.Raycaster();
-const busFwdTmp = new THREE.Vector3();
-const camFwdTmp = new THREE.Vector3();
-const aimTmp = new THREE.Vector3();
 
 export function Scanner({
   targets,
@@ -66,13 +64,9 @@ export function Scanner({
       let rayOrigin: THREE.Vector3;
       let rayDir: THREE.Vector3;
       if (useBusOrigin) {
-        const busObj = busRoot!.current!;
-        busFwdTmp.set(0, 0, -1).applyQuaternion(busObj.quaternion).normalize();
-        rayOrigin = busObj.position.clone().addScaledVector(busFwdTmp, 0.48 * len);
-        camFwdTmp.set(0, 0, -1).applyQuaternion(camera.quaternion).normalize();
-        aimTmp.copy(camera.position).addScaledVector(camFwdTmp, Math.max(range * 0.6, 6 * len));
-        const toAim = aimTmp.sub(rayOrigin);
-        rayDir = toAim.dot(busFwdTmp) > 0.25 * len ? toAim.normalize() : busFwdTmp.clone();
+        const ray = chaseScanRay(camera, busRoot!.current!, len);
+        rayOrigin = ray.origin;
+        rayDir = ray.direction;
       } else {
         ndcTmp.set(ndcX, ndcY);
         rayHelper.setFromCamera(ndcTmp, camera);

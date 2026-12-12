@@ -1,5 +1,6 @@
 // Autopilot scene controller: plans multi-zone portal routes, follows open-lumen centerline rails,
 // runs multi-ray obstacle avoidance, dynamically tunes busScale for narrow passages, and prevents ping-ponging.
+import { castScan, castScanFromRay, chaseScanRay, SCAN_RANGE_BUS_LENGTHS } from '../systems/scanner';
 import { useFrame } from '@react-three/fiber';
 import { useEffect, useRef, type RefObject } from 'react';
 import * as THREE from 'three';
@@ -126,7 +127,7 @@ export function useAutopilot(opts: {
     });
   }, [config, anatomy, scenarioId, spawn, place, drive]);
 
-  useFrame((_, rawDt) => {
+  useFrame(({ camera }, rawDt) => {
     const plan = activePlan.current;
     const b = busRoot.current;
     if (!plan || plan.kind === 'fail' || !b || !config) {
@@ -389,7 +390,8 @@ export function useAutopilot(opts: {
         const aimDir = cg.aimAt.clone().sub(b.position);
         if (aimDir.lengthSq() > 1e-8) {
           aimDir.normalize();
-          if (curFwd.angleTo(aimDir) > 0.04 && cg.aimTimer < 1.1) {
+          const aligned = curFwd.angleTo(aimDir) <= 0.04;
+          if (!aligned && cg.aimTimer < 1.1) {
             cg.aimTimer += dt;
             drive.current.active = true;
             drive.current.direction = null;
@@ -404,12 +406,24 @@ export function useAutopilot(opts: {
       drive.current.direction = null;
       drive.current.aimDirection = null;
       drive.current.targetNextZone = null;
+      // Confirm actual visibility from the scanner, including occluding walls and chase-camera parallax.
+      let scanReady = false;
+      if (plan.anatomyId && colliders.current) {
+        const roots = [colliders.current];
+        const range = SCAN_RANGE_BUS_LENGTHS * len;
+        const ray = chaseScanRay(camera, b, len);
+        const hit = session.cameraMode === 'third'
+          ? castScanFromRay(ray.origin, ray.direction, roots, anatomy, range)
+          : castScan(camera, 0, 0, roots, anatomy, range);
+        scanReady = hit?.anatomyId === plan.anatomyId;
+      }
       session.levelHorizon();
       if (plan.anatomyId) session.flashAnatomyPart(plan.anatomyId);
       session.reportAutopilot({
         target: plan.target,
         label: plan.label,
         phase: 'arrived',
+        reason: plan.anatomyId ? (scanReady ? 'scan-ready' : 'manual-aim') : undefined,
         zonePath: [plan.destZone],
         destinationZone: plan.destZone,
       });

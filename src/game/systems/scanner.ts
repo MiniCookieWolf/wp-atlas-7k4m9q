@@ -126,3 +126,14 @@ function isVisible(o: THREE.Object3D): boolean {
 /** A pointer press counts as a tap (not a look-drag) if it is short and barely moves. */
 export const TAP_MAX_MS = 300;
 export const TAP_MAX_PX = 8;
+
+export const SCAN_RANGE_BUS_LENGTHS = 45;
+
+/** Match the crosshair in chase view while starting the beam in front of the hull. */
+export function chaseScanRay(camera: THREE.Camera, bus: THREE.Object3D, len: number) {
+  const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(bus.quaternion).normalize();
+  const origin = bus.position.clone().addScaledVector(forward, 0.48 * len);
+  const cameraForward = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion).normalize();
+  const aim = camera.position.clone().addScaledVector(cameraForward, SCAN_RANGE_BUS_LENGTHS * len * 0.6).sub(origin);
+  return { origin, direction: aim.dot(forward) > 0.25 * len ? aim.normalize() : forward };
+}

@@ -2,6 +2,23 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-12 22:10 · codex · V2 Vixen Blender refinement
+
+- Status: first cleanup pass complete. Original vixen.blend retained. Use assets-src/models/vixen/vixen_refined.blend for the new poses.
+- Changed: build_vixen.py now smooths hair, adjusts its material, stabilizes palm weights, seats Alley, adjusts eyelids and Noodles grip and reduces chew amplitude. Rebuild with Blender then npm run assets:vixen. The shipped model has 75,858 triangles and six clips in 1.53 MB.
+- Preview: VixenPreview.tsx drives the breathe morph from the scenario rates and adds a bowl only for Noodles. Reuse the prop in the future playable room. No new Tripo tasks.
+- Checks: model test, TypeScript, preview lint and production build passed. See docs/qa/vixen/Refined*.png for phone viewport checks. Rotate Noodles to inspect grip. Blender reported cache and thumbnail warnings during export.
+- Remaining: individual finger articulation, texture repainting and playable environments. Budget the remaining scene geometry carefully on mobile.
+
+## 2026-12-12 22:02 · codex · V1 Vixen model preview and scan arrival
+
+- Status: preview ready. Tripo Studio OAuth verified with a read-only request. No credits used.
+- Checks: tests, lint and production build passed. Content validation reported one warning for Linda's uvula mesh. Offline precache totals 7,730 KiB.
+- Changed: optimized Gemini's existing export to public/models/vixen/exterior.glb (1.51 MB, 72,275 triangles, six clips). Added a lazy roster viewer with pose-specific framing. Kept progression locked. The autopilot now checks the scanner beam before announcing scan readiness. Missing or obstructed targets prompt manual aim.
+- Test: open classmate selection, choose Preview Vixen in 3D, cycle the four poses and rotate. Phone viewport captures in docs/qa/vixen. In flight, compare clear and occluded landmarks in both camera modes. Full multi-zone flight and physical device performance still need testing.
+- Next for Gemini: refine hands and hair, seat Alley, close eyes in Nap and align the noodle bowl with the hands. Keep pose changes compatible with all six clip names. The preview hides _vixen_uvula pending clinical review of the hybrid anatomy convention. No source mesh removed.
+- Next for engineering: budget room geometry around the 72k character, measure first-install caching of GLBs, try clear approach angles before asking for manual aim, and test roster and HUD controls at large text sizes. Vixen rooms, entrances and anatomy remain separate work.
+
 ## 2026-12-08 · gemini · Concept Art Reorganization + Vixen Concept Sheet Suite
 
 - Status: done (`assets-src/concept/` organized per character + full Vixen clothed concept art pack generated and verified)

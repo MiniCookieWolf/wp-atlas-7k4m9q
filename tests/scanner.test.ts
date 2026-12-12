@@ -6,6 +6,7 @@ import {
   castEntranceScan,
   castScan,
   castScanFromRay,
+  chaseScanRay,
   formatEntranceDestination,
   resolveAnatomyId,
 } from '../src/game/systems/scanner';
@@ -26,6 +27,16 @@ const camera = new THREE.PerspectiveCamera(60, 1, 0.01, 100);
 camera.position.set(0, 0, 5);
 camera.lookAt(0, 0, 0);
 camera.updateMatrixWorld();
+
+it('the chase beam starts at the nose and hits the nearer landmark first', () => {
+  const root = new THREE.Group();
+  box('tongue_apex', -2, root);
+  box('hard_palate', -4, root);
+  root.updateMatrixWorld(true);
+  const ray = chaseScanRay(camera, new THREE.Group(), 1);
+  expect(ray.origin.z).toBeCloseTo(-0.48);
+  expect(castScanFromRay(ray.origin, ray.direction, [root], anatomy, 45)?.anatomyId).toBe('tongue_apex');
+});
 
 describe('scanner', () => {
   it('resolves anatomyIds from mesh names, ancestors and glTF duplicate suffixes', () => {

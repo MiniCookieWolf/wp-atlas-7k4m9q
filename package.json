@@ -15,6 +15,7 @@
     "validate-content": "node tools/validate-content.mjs",
     "new-classmate": "node tools/new-classmate.mjs",
     "assets:linda": "gltf-transform optimize assets-src/export/linda_raw.glb public/models/linda/exterior.glb --compress meshopt --texture-compress webp --texture-size 2048 --simplify false --join false --instance false --flatten false --palette false",
+    "assets:vixen": "gltf-transform optimize assets-src/export/vixen_raw.glb public/models/vixen/exterior.glb --compress meshopt --texture-compress webp --texture-size 2048 --simplify true --simplify-ratio 0.55 --simplify-error 0.001 --join false --instance false --flatten false --palette false",
     "assets:omnibus": "npm run assets:omnibus:cockpit && npm run assets:omnibus:exterior",
     "assets:zones": "node tools/build-zones.mjs",
     "assets:rooms": "node tools/build-rooms.mjs",

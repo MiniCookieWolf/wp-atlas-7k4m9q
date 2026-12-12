@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { assetUrl, loadClassmate, loadClassmateList } from '../../data/loader';
 import type { BodySystem, ClassmateListEntry } from '../../data/types';
 import { useProgress, useSession, useSettings } from '../../state';
@@ -8,6 +8,9 @@ const FALLBACK_LIST: ClassmateListEntry[] = [
   { id: 'linda', displayName: 'Linda', species: 'Red Fox (Vulpes vulpes)', locked: false },
 ];
 
+const Preview = lazy(() => import('../../game/scenes/VixenPreview'));
+const poses = { alley: 'Alley', noodle_stall: 'Noodles', nap_bench: 'Nap', clinic: 'Clinic' };
+
 export function LevelSelectScreen() {
   const selectClassmate = useSession((s) => s.selectClassmate);
   const goTo = useSession((s) => s.goTo);
@@ -16,6 +19,7 @@ export function LevelSelectScreen() {
   const registerParts = useProgress((p) => p.registerParts);
   const debugUnlockAll = useSettings((s) => s.debugUnlockAll);
 
+  const [pose, setPose] = useState<keyof typeof poses | null>(null);
   const [classmates, setClassmates] = useState<ClassmateListEntry[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -50,6 +54,36 @@ export function LevelSelectScreen() {
     };
   }, [registerParts]);
 
+  if (pose)
+    return (
+      <div
+        style={{
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          background: '#26354b',
+          padding: 'var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left)',
+          boxSizing: 'border-box',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: 8 }}>
+          <strong>Vixen · Model preview</strong>
+          <Button onClick={() => setPose(null)}>Back to roster</Button>
+        </div>
+        <div style={{ flex: 1, minHeight: 0 }}>
+          <Suspense fallback={<LoadingSplash message="Loading Vixen…" />}>
+            <Preview pose={pose} />
+          </Suspense>
+        </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 5, padding: 6 }}>
+          {(Object.keys(poses) as (keyof typeof poses)[]).map((k) => (
+            <Button key={k} variant={pose === k ? 'primary' : 'secondary'} onClick={() => setPose(k)}>
+              {poses[k]}
+            </Button>
+          ))}
+        </div>
+      </div>
+    );
   return (
     <ScreenShell title="Select Classmate" subtitle="Choose a volunteer for your anatomical field tour">
       {error && (
@@ -72,8 +106,22 @@ export function LevelSelectScreen() {
               const unlockedSlot = req ? reqPct >= req.percent || debugUnlockAll : false;
               return (
                 <Panel key={c.id} className="wp-card--locked">
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 10, opacity: unlockedSlot ? 0.95 : 0.78 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 10,
+                      opacity: unlockedSlot ? 0.95 : 0.78,
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        gap: 8,
+                      }}
+                    >
                       <strong style={{ fontFamily: 'var(--wp-font-display)', fontSize: '1.1em' }}>
                         {c.displayName}
                       </strong>
@@ -84,7 +132,14 @@ export function LevelSelectScreen() {
                     <p style={{ margin: 0, fontSize: '0.9em', color: 'var(--wp-hud-muted)' }}>{c.species}</p>
                     {req && (
                       <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-                        <div style={{ height: 6, borderRadius: 999, background: 'rgba(255,255,255,0.12)', overflow: 'hidden' }}>
+                        <div
+                          style={{
+                            height: 6,
+                            borderRadius: 999,
+                            background: 'rgba(255,255,255,0.12)',
+                            overflow: 'hidden',
+                          }}
+                        >
                           <div
                             style={{
                               width: `${Math.min(100, (reqPct / req.percent) * 100)}%`,
@@ -100,9 +155,15 @@ export function LevelSelectScreen() {
                         </span>
                       </div>
                     )}
-                    <Button variant="ghost" disabled fullWidth>
-                      {unlockedSlot ? 'Unlocked (3D Model Pending Roster Pick)' : 'Locked'}
-                    </Button>
+                    {c.displayName === 'Vixen' ? (
+                      <Button variant="secondary" fullWidth onClick={() => setPose('alley')}>
+                        Preview Vixen in 3D
+                      </Button>
+                    ) : (
+                      <Button variant="ghost" disabled fullWidth>
+                        {unlockedSlot ? 'Unlocked (3D Model Pending Roster Pick)' : 'Locked'}
+                      </Button>
+                    )}
                   </div>
                 </Panel>
               );
@@ -125,7 +186,14 @@ export function LevelSelectScreen() {
                       }}
                     />
                   )}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'flex-start',
+                      gap: 8,
+                    }}
+                  >
                     <div>
                       <h2 style={{ margin: 0, fontFamily: 'var(--wp-font-display)', fontSize: '1.35em' }}>
                         {c.displayName}

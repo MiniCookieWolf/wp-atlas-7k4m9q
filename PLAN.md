@@ -267,6 +267,10 @@ Linda is a **hybrid**: the torso and limbs use generalized mammal/human-like org
 
 ## 9. Roadmap: two parallel tracks
 
+- [x] **V2 (codex)** Clean up Vixen's model and poses in Blender and verify the roster preview.
+
+- [x] **V1 (codex)** Verify Tripo, review navigation and presentation, prepare Vixen's four-pose mobile model and preview.
+
 Claude and Gemini work **at the same time** on separate tracks, in **waves**. Within a wave, each agent only touches the files it owns (§11.1), so they never collide. A **sync point** ends each wave: both agents log their work in `docs/HANDOFF.md`, review the other's work, and only then start the next wave. An agent that finishes early takes the next task in its own track, never the other agent's.
 
 Status: `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked. IDs (C = Claude, G = Gemini, U = user) are used in HANDOFF entries.
