@@ -20320,16 +20320,6 @@
   ]
  },
  {
-  "key": "131f6b40",
-  "voice": "vixen",
-  "text": "Mmm…",
-  "expression": "sleepy",
-  "mode": "unaware",
-  "contexts": [
-   "vixen:unaware:scanSystem:digestive@nap_bench"
-  ]
- },
- {
   "key": "1340d025",
   "voice": "vixen",
   "text": "All right, OMNI. Try to get my good side. Anatomically speaking.",
@@ -20357,16 +20347,6 @@
   "mode": "aware",
   "contexts": [
    "vixen:lips:aware"
-  ]
- },
- {
-  "key": "32eadbd2",
-  "voice": "vixen",
-  "text": "Mmm… five more minutes.",
-  "expression": "sleepy",
-  "mode": "unaware",
-  "contexts": [
-   "vixen:unaware:scenario:nap_bench"
   ]
  },
  {
@@ -20527,6 +20507,2934 @@
   "mode": "unaware",
   "contexts": [
    "vixen:unaware:scanZone:small_intestine"
+  ]
+ },
+ {
+  "key": "00691cc9",
+  "voice": "vixen",
+  "text": "Legs ache. Twelve hours standing will do that.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:quadriceps_femoris:sensation"
+  ]
+ },
+ {
+  "key": "017c76e2",
+  "voice": "vixen",
+  "text": "*coughs* Tickle at the back of my throat.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:soft_palate:sensation"
+  ]
+ },
+ {
+  "key": "01e28ead",
+  "voice": "vixen",
+  "text": "Ear itches deep inside. The kind you can't reach.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:ear_canal_left",
+   "vixen:unaware:scanZone:ear_canal_right"
+  ]
+ },
+ {
+  "key": "03419339",
+  "voice": "vixen",
+  "text": "Vocal folds. That's what you're hearing right now. Rasp included, no extra charge.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:vocal_folds:aware"
+  ]
+ },
+ {
+  "key": "05de0a54",
+  "voice": "vixen",
+  "text": "Portal vein. Everything I absorb, beer included, gets checked by the liver first.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:hepatic_portal_vein:aware"
+  ]
+ },
+ {
+  "key": "0651fbfe",
+  "voice": "vixen",
+  "text": "Closing time's the best part. Chairs up, lights down, city quiet. The whole place finally exhales.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "06f7a30e",
+  "voice": "vixen",
+  "text": "*sniffs* Stuffy. Annoying.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:nasal_conchae:sensation"
+  ]
+ },
+ {
+  "key": "07a803fa",
+  "voice": "vixen",
+  "text": "Goosebumps under all this fur. Cute.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:integumentary"
+  ]
+ },
+ {
+  "key": "07bf7e4f",
+  "voice": "vixen",
+  "text": "Hush, Rumbler. Nobody asked.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:stomach"
+  ]
+ },
+ {
+  "key": "085c7054",
+  "voice": "vixen",
+  "text": "*stretches out on the table with a sigh* I'm off the clock. Ask me anything about guts and I'll actually answer.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:scenario:clinic"
+  ]
+ },
+ {
+  "key": "0885e976",
+  "voice": "vixen",
+  "text": "*works her jaw* Teeth feel funny.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:mouth"
+  ]
+ },
+ {
+  "key": "088bd37c",
+  "voice": "vixen",
+  "text": "Auditory tube. Equalizes pressure. Swallow or yawn and it opens.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:auditory_tube_left:aware",
+   "vixen:auditory_tube_right:aware"
+  ]
+ },
+ {
+  "key": "08dea927",
+  "voice": "vixen",
+  "text": "Temples are throbbing. Tension headache.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:temporalis_muscle:sensation"
+  ]
+ },
+ {
+  "key": "08f17761",
+  "voice": "vixen",
+  "text": "Masseter. Big chewing muscle. Mine's strong from biting back comments.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:masseter_muscle:aware"
+  ]
+ },
+ {
+  "key": "0a5d8570",
+  "voice": "vixen",
+  "text": "Left ventricle. Thickest wall in the heart. Pushes blood around the whole body, all night, no breaks.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:left_ventricle:aware"
+  ]
+ },
+ {
+  "key": "0ba20f79",
+  "voice": "vixen",
+  "text": "*shifts on the bench and settles again*",
+  "expression": "sleepy",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:exterior@nap_bench"
+  ]
+ },
+ {
+  "key": "0c213522",
+  "voice": "vixen",
+  "text": "*coughs* Something went down the wrong pipe.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:epiglottis:sensation"
+  ]
+ },
+ {
+  "key": "0deaab39",
+  "voice": "vixen",
+  "text": "Mind the carnassials. They don't know you're a guest.",
+  "expression": "teasing",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:mouth"
+  ]
+ },
+ {
+  "key": "0e9eb4dd",
+  "voice": "vixen",
+  "text": "Acid, folds and a grudge. Don't touch anything.",
+  "expression": "teasing",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:stomach"
+  ]
+ },
+ {
+  "key": "0ec0d630",
+  "voice": "vixen",
+  "text": "*thumps her chest* Heartburn already? I haven't even ordered fries.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:esophagus"
+  ]
+ },
+ {
+  "key": "0eccc113",
+  "voice": "vixen",
+  "text": "*winces* Signal before you turn.",
+  "expression": "teasing",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:bump"
+  ]
+ },
+ {
+  "key": "0f727086",
+  "voice": "vixen",
+  "text": "*presses under her right ribs* Ugh. Too greasy.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:gallbladder:sensation"
+  ]
+ },
+ {
+  "key": "0fb57118",
+  "voice": "vixen",
+  "text": "Ears swivel independently. I've followed three conversations at once behind the bar.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:pinna_auricle:aware"
+  ]
+ },
+ {
+  "key": "105e9132",
+  "voice": "vixen",
+  "text": "Pelvic floor. The muscles holding everything up. Underrated.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:pelvic_floor_muscles:aware"
+  ]
+ },
+ {
+  "key": "1127c01a",
+  "voice": "vixen",
+  "text": "Good catch. I'd buy you a drink if you were bigger.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:scan:first"
+  ]
+ },
+ {
+  "key": "1233a18b",
+  "voice": "vixen",
+  "text": "Write that one down. It's on the exam.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:scan:first"
+  ]
+ },
+ {
+  "key": "1257c12f",
+  "voice": "vixen",
+  "text": "*sniffs sharply and rubs her snout* Alley dust, or static up my nose?",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:nasal_cavity"
+  ]
+ },
+ {
+  "key": "131c0c59",
+  "voice": "vixen",
+  "text": "*rubs her eyes* I've been awake so long I can hear colors. Mostly purple.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "1410ed90",
+  "voice": "vixen",
+  "text": "Medulla. Breathing, heart rate, the vomiting reflex. Respect the medulla.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:medulla_oblongata:aware"
+  ]
+ },
+ {
+  "key": "154536ad",
+  "voice": "vixen",
+  "text": "*smacks her lips* Mouth's dry. Should've grabbed water.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:mouth@alley"
+  ]
+ },
+ {
+  "key": "15d9a039",
+  "voice": "vixen",
+  "text": "*snores faintly, ear flicking at a passing draft*",
+  "expression": "sleepy",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scenario:nap_bench"
+  ]
+ },
+ {
+  "key": "15f2ac01",
+  "voice": "vixen",
+  "text": "I keep flash cards in my locker. Liver enzymes on one side, bar tabs on the other.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "16522c7c",
+  "voice": "vixen",
+  "text": "Tonsils. Lymphoid tissue checking IDs at the door.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:palatine_tonsil:aware"
+  ]
+ },
+ {
+  "key": "1674179c",
+  "voice": "vixen",
+  "text": "*nearly sloshes her pint* Whoa. Steady, steady.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:bump@bar"
+  ]
+ },
+ {
+  "key": "18550f97",
+  "voice": "vixen",
+  "text": "*works her tongue around* Something tastes like metal.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:tongue_body:sensation"
+  ]
+ },
+ {
+  "key": "1b77e223",
+  "voice": "vixen",
+  "text": "Duodenum. Bile and pancreatic juice show up here and neutralize the acid. Teamwork.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:duodenum:aware"
+  ]
+ },
+ {
+  "key": "1b9b159d",
+  "voice": "vixen",
+  "text": "*wrinkles her nose* Hops and spilled cider. Smells like home.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:nasal_cavity@bar"
+  ]
+ },
+ {
+  "key": "1d9f6385",
+  "voice": "vixen",
+  "text": "*takes a deep breath* Chest feels tight. Cold air, probably.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:lungs"
+  ]
+ },
+ {
+  "key": "1e17b0e1",
+  "voice": "vixen",
+  "text": "Note to self: buy groceries. Note from self: you won't.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "1e27d83c",
+  "voice": "vixen",
+  "text": "Eardrum. Thin as paper. Please don't knock.",
+  "expression": "teasing",
+  "mode": "aware",
+  "contexts": [
+   "vixen:tympanic_membrane_left:aware",
+   "vixen:tympanic_membrane_right:aware"
+  ]
+ },
+ {
+  "key": "1e919358",
+  "voice": "vixen",
+  "text": "Reproductive tract. Textbook terms, textbook pace, OMNI.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:reproductive_tract"
+  ]
+ },
+ {
+  "key": "1f558132",
+  "voice": "vixen",
+  "text": "Chest flutters. Weird.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:aortic_valve:sensation"
+  ]
+ },
+ {
+  "key": "1fb3d39e",
+  "voice": "vixen",
+  "text": "Upper sphincter. Closed by default, opens for a swallow. Strict door policy.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:upper_esophageal_sphincter:aware"
+  ]
+ },
+ {
+  "key": "1feaf6af",
+  "voice": "vixen",
+  "text": "Half this pint, then a glass of water. My liver and I made a deal.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "20ac6991",
+  "voice": "vixen",
+  "text": "Left ear canal. It bends down, then in. Don't knock. I'll hear it.",
+  "expression": "teasing",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:ear_canal_left"
+  ]
+ },
+ {
+  "key": "2221884d",
+  "voice": "vixen",
+  "text": "*stares into the glass* Ever notice the bubbles always go up? At least something around here is optimistic.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "223f4007",
+  "voice": "vixen",
+  "text": "Somebody left a scarf here three weeks ago. It lives behind the bar now. It's family.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "23d460ac",
+  "voice": "vixen",
+  "text": "Adrenals. Adrenaline and cortisol. Closing time with a rowdy crowd lights these right up.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:adrenal_glands:aware"
+  ]
+ },
+ {
+  "key": "248f4703",
+  "voice": "vixen",
+  "text": "The colon pulls water back out. Skip the water at the bar and this is who pays.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:transverse_colon:aware"
+  ]
+ },
+ {
+  "key": "25fed571",
+  "voice": "vixen",
+  "text": "This is the fine print. Every useful calorie I own gets signed for in here.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:small_intestine"
+  ]
+ },
+ {
+  "key": "26229a4a",
+  "voice": "vixen",
+  "text": "*presses a paw to her chest* Heart's doing a little drum solo. Too much coffee.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:heart"
+  ]
+ },
+ {
+  "key": "2660c6d6",
+  "voice": "vixen",
+  "text": "*deep breath* Chest feels heavy.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:lung_lobes:sensation"
+  ]
+ },
+ {
+  "key": "26d533c7",
+  "voice": "vixen",
+  "text": "*hiccups* Oh, great. Hiccups.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:diaphragm:sensation"
+  ]
+ },
+ {
+  "key": "286361a2",
+  "voice": "vixen",
+  "text": "Clinical voice, please. Name the structures and keep moving.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:reproductive_tract"
+  ]
+ },
+ {
+  "key": "28cb9d2a",
+  "voice": "vixen",
+  "text": "*licks foam off her lip* Bitter. Perfect.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:mouth@bar"
+  ]
+ },
+ {
+  "key": "28dd8d4e",
+  "voice": "vixen",
+  "text": "Haustra. The colon's little pouches. From in here, it looks like a row of bar stools.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:haustra_of_colon:aware"
+  ]
+ },
+ {
+  "key": "2952fe87",
+  "voice": "vixen",
+  "text": "Again? Fine. Repetition is how it sticks.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:scan:repeat"
+  ]
+ },
+ {
+  "key": "2a12ef84",
+  "voice": "vixen",
+  "text": "Three tiny bones. Hammer, anvil, stirrup. Smallest band in the city.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:middle_ear_left",
+   "vixen:aware:enterZone:middle_ear_right"
+  ]
+ },
+ {
+  "key": "2a572341",
+  "voice": "vixen",
+  "text": "*shakes her head, left ear flicking* Something's buzzing in there.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:ear_canal_left"
+  ]
+ },
+ {
+  "key": "2acaa58f",
+  "voice": "vixen",
+  "text": "*sniffs* Scroll bones, warm air and a ridiculous number of smell receptors. Welcome to my best feature.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:nasal_cavity"
+  ]
+ },
+ {
+  "key": "2af92cf3",
+  "voice": "vixen",
+  "text": "Mom calls every Sunday to ask if I'm eating vegetables. Does the garnish count? It counts.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "2b9ec8e5",
+  "voice": "vixen",
+  "text": "Tip of the tongue. Lapping, tasting and pulling faces at customers.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:tongue_apex:aware"
+  ]
+ },
+ {
+  "key": "2bafa43d",
+  "voice": "vixen",
+  "text": "Vomeronasal organ. Picks up chemical signals. In humans it's mostly vestigial.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:vomeronasal_organ:aware"
+  ]
+ },
+ {
+  "key": "2e8e1cb0",
+  "voice": "vixen",
+  "text": "Something's cramping, just right of center.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:pyloric_sphincter:sensation"
+  ]
+ },
+ {
+  "key": "31628b30",
+  "voice": "vixen",
+  "text": "The big ring of papillae at the back. Packed with taste buds, which is why a bitter finish hangs on.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:vallate_papillae:aware"
+  ]
+ },
+ {
+  "key": "3379d1e9",
+  "voice": "vixen",
+  "text": "*smacks her lips in her sleep*",
+  "expression": "sleepy",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:mouth@nap_bench"
+  ]
+ },
+ {
+  "key": "3503c8a6",
+  "voice": "vixen",
+  "text": "Something's gurgling just under my ribs.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:duodenum:sensation"
+  ]
+ },
+ {
+  "key": "37312802",
+  "voice": "vixen",
+  "text": "SA node. My built-in pacemaker. Coffee leans on it pretty hard.",
+  "expression": "teasing",
+  "mode": "aware",
+  "contexts": [
+   "vixen:sinoatrial_node:aware"
+  ]
+ },
+ {
+  "key": "37af53cb",
+  "voice": "vixen",
+  "text": "Reticular activating system. The part keeping me awake. Running on fumes.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:reticular_activating_system:aware"
+  ]
+ },
+ {
+  "key": "3837469a",
+  "voice": "vixen",
+  "text": "*licks her lips* Tingly. Weird.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:lips:sensation"
+  ]
+ },
+ {
+  "key": "398ae79c",
+  "voice": "vixen",
+  "text": "Biceps. Lifting crates, lifting pints. Same muscle.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:biceps_brachii:aware"
+  ]
+ },
+ {
+  "key": "3a8cf8fe",
+  "voice": "vixen",
+  "text": "Pleura. Slick layers so the lungs slide when I breathe. No friction, no drama.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:visceral_pleura:aware"
+  ]
+ },
+ {
+  "key": "3b718803",
+  "voice": "vixen",
+  "text": "Ground rules: nobody parks on my vagus nerve, and nobody touches my coffee after this.",
+  "expression": "teasing",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:scenario:clinic"
+  ]
+ },
+ {
+  "key": "3c63d3a3",
+  "voice": "vixen",
+  "text": "The Rumbler and I have an understanding. It yells, I ignore it, and we both lose.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "3d42a70a",
+  "voice": "vixen",
+  "text": "*breathes out slowly, chest rising and falling*",
+  "expression": "sleepy",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:lungs@nap_bench"
+  ]
+ },
+ {
+  "key": "3d458028",
+  "voice": "vixen",
+  "text": "Little twist, low in my belly. Weird.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:small_intestine"
+  ]
+ },
+ {
+  "key": "3d5f4b49",
+  "voice": "vixen",
+  "text": "Pulse is thumping in my ears. Lovely.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:bloodstream"
+  ]
+ },
+ {
+  "key": "3d6b1419",
+  "voice": "vixen",
+  "text": "*right ear twitches* A bug? Better not be a bug.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:ear_canal_right"
+  ]
+ },
+ {
+  "key": "3d80d6f8",
+  "voice": "vixen",
+  "text": "*coughs once* Excuse me.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:trachea"
+  ]
+ },
+ {
+  "key": "3ddbf9fc",
+  "voice": "vixen",
+  "text": "Throat feels tight.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:tracheal_cartilages:sensation"
+  ]
+ },
+ {
+  "key": "3f1ffbef",
+  "voice": "vixen",
+  "text": "Fun fact. Beer foam holds together because of proteins from the barley. I learned that instead of sleeping.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "3f5da0c2",
+  "voice": "vixen",
+  "text": "*shakes her head* Ear feels plugged.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:tympanic_membrane_left:sensation",
+   "vixen:tympanic_membrane_right:sensation"
+  ]
+ },
+ {
+  "key": "3ff64089",
+  "voice": "vixen",
+  "text": "Cricoid. The only complete cartilage ring in the airway. Clinicians use it as a landmark.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:cricoid_cartilage:aware"
+  ]
+ },
+ {
+  "key": "40968d48",
+  "voice": "vixen",
+  "text": "Belly's busy. At least something in me is working.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:jejunum:sensation"
+  ]
+ },
+ {
+  "key": "42c6fc29",
+  "voice": "vixen",
+  "text": "Mouth's watering. Somebody's frying onions nearby.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:parotid_duct_papilla:sensation"
+  ]
+ },
+ {
+  "key": "4931bfae",
+  "voice": "vixen",
+  "text": "*nose twitches in her sleep*",
+  "expression": "sleepy",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:nasal_cavity@nap_bench"
+  ]
+ },
+ {
+  "key": "4a27f020",
+  "voice": "vixen",
+  "text": "Gallbladder. Stores and concentrates bile, then squeezes it out when fat shows up.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:gallbladder:aware"
+  ]
+ },
+ {
+  "key": "4a356739",
+  "voice": "vixen",
+  "text": "*ear flicks* Buzzing in my ear.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:external_acoustic_meatus_left:sensation",
+   "vixen:external_acoustic_meatus_right:sensation"
+  ]
+ },
+ {
+  "key": "4bffcbff",
+  "voice": "vixen",
+  "text": "Welcome to the control room. Don't touch anything labeled sleep debt.",
+  "expression": "teasing",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:brain"
+  ]
+ },
+ {
+  "key": "4c08d3a1",
+  "voice": "vixen",
+  "text": "Skipped a beat. Or I imagined it. Coffee does that.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:heart"
+  ]
+ },
+ {
+  "key": "4c0df736",
+  "voice": "vixen",
+  "text": "Mandible. Long jaw, strong hinge. Built for grip.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:mandible:aware"
+  ]
+ },
+ {
+  "key": "4c30d361",
+  "voice": "vixen",
+  "text": "Pineal gland. Melatonin. It thinks I should be asleep right now. It's not wrong.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:pineal_gland:aware"
+  ]
+ },
+ {
+  "key": "4ca34f2d",
+  "voice": "vixen",
+  "text": "Red blood cells. No nucleus, all hemoglobin. Pure delivery drivers.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:erythrocytes:aware"
+  ]
+ },
+ {
+  "key": "4d214835",
+  "voice": "vixen",
+  "text": "*hiccups* Excuse me.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:stomach_fundus:sensation"
+  ]
+ },
+ {
+  "key": "4d4cc4bd",
+  "voice": "vixen",
+  "text": "That sip's taking the scenic route down.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:esophagus@bar"
+  ]
+ },
+ {
+  "key": "4d5ece13",
+  "voice": "vixen",
+  "text": "*clears her throat* Something's tickling down there.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:trachea"
+  ]
+ },
+ {
+  "key": "4fcf5d32",
+  "voice": "vixen",
+  "text": "Back outside already? I was just getting used to the company.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:exterior"
+  ]
+ },
+ {
+  "key": "5098e841",
+  "voice": "vixen",
+  "text": "*nose twitches*",
+  "expression": "sleepy",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:rhinarium:sensation"
+  ]
+ },
+ {
+  "key": "50a0ee90",
+  "voice": "vixen",
+  "text": "*swallows carefully* Easy. This is the part that decides whether I choke.",
+  "expression": "teasing",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:pharynx"
+  ]
+ },
+ {
+  "key": "5172f13e",
+  "voice": "vixen",
+  "text": "*clears her throat* Voice is going. Too much yelling at last call.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:vocal_folds:sensation"
+  ]
+ },
+ {
+  "key": "51c8e428",
+  "voice": "vixen",
+  "text": "Paw pads. Thick, tough skin. I walk over more broken glass than I'd like.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:digital_footpads:aware"
+  ]
+ },
+ {
+  "key": "52e88917",
+  "voice": "vixen",
+  "text": "A canid ear canal runs down, then turns inward. Makes it a pain to clean.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:external_acoustic_meatus_left:aware",
+   "vixen:external_acoustic_meatus_right:aware"
+  ]
+ },
+ {
+  "key": "53d47e63",
+  "voice": "vixen",
+  "text": "Pins and needles in my paw.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:bloodstream"
+  ]
+ },
+ {
+  "key": "54ad61fc",
+  "voice": "vixen",
+  "text": "*shifts* Should've hit the restroom before I sat down.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:urinary"
+  ]
+ },
+ {
+  "key": "5532db33",
+  "voice": "vixen",
+  "text": "Carina. Tickle that and I'll cough so hard you'll want a seatbelt.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:carina_of_trachea:aware"
+  ]
+ },
+ {
+  "key": "565a2883",
+  "voice": "vixen",
+  "text": "Bone marrow. Makes new blood cells every day. Night shift, like me.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:bone_marrow:aware"
+  ]
+ },
+ {
+  "key": "58146772",
+  "voice": "vixen",
+  "text": "Lobules. Tiny processing units. Blood flows toward the center, bile flows the other way.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:hepatic_lobule:aware"
+  ]
+ },
+ {
+  "key": "597afa1c",
+  "voice": "vixen",
+  "text": "Throat's a little raw. Please don't be a cold.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:palatine_tonsil:sensation"
+  ]
+ },
+ {
+  "key": "5a3a147f",
+  "voice": "vixen",
+  "text": "Twitchy muscle. Happens when I'm running on empty.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanSystem:muscular"
+  ]
+ },
+ {
+  "key": "5b7f803a",
+  "voice": "vixen",
+  "text": "*flinches* Okay. What was that?",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:bump@alley"
+  ]
+ },
+ {
+  "key": "5bdb5459",
+  "voice": "vixen",
+  "text": "Say hi to my liver. It's had a long few years.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:hepatobiliary"
+  ]
+ },
+ {
+  "key": "5c621459",
+  "voice": "vixen",
+  "text": "Throat's scratchy. Too much shouting over the jukebox.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:pharynx"
+  ]
+ },
+ {
+  "key": "5eef3545",
+  "voice": "vixen",
+  "text": "*runs her tongue over a fang* Tooth feels off. Did I chip it on that bottle?",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:canine_tooth:sensation"
+  ]
+ },
+ {
+  "key": "5fa7ac60",
+  "voice": "vixen",
+  "text": "Brain fog. Must be Tuesday.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:brain"
+  ]
+ },
+ {
+  "key": "60960936",
+  "voice": "vixen",
+  "text": "Circular folds. They slow things down so absorption can happen. Like the line at last call.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:plicae_circulares:aware"
+  ]
+ },
+ {
+  "key": "6197261b",
+  "voice": "vixen",
+  "text": "Tail vertebrae. Lots of small, mobile bones. Humans get a fused coccyx. Tough luck.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:caudal_vertebrae:aware"
+  ]
+ },
+ {
+  "key": "6222061f",
+  "voice": "vixen",
+  "text": "Ileocecal valve. One-way door into the large intestine.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:ileocecal_valve:aware"
+  ]
+ },
+ {
+  "key": "62db1718",
+  "voice": "vixen",
+  "text": "*pats her stomach* Easy, Rumbler. Easy.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:stomach"
+  ]
+ },
+ {
+  "key": "637d89a5",
+  "voice": "vixen",
+  "text": "*breathes in slowly* Count with me. That's what quiet lungs sound like.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:lungs"
+  ]
+ },
+ {
+  "key": "63d85304",
+  "voice": "vixen",
+  "text": "Roof of my mouth's itchy. Too-hot coffee. Again.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:hard_palate:sensation"
+  ]
+ },
+ {
+  "key": "63eb19da",
+  "voice": "vixen",
+  "text": "*takes a long sip* You know what nobody tells you about night shifts? The sun becomes a rumor.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "64237124",
+  "voice": "vixen",
+  "text": "Mind the traffic. Red cells don't use turn signals.",
+  "expression": "teasing",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:bloodstream"
+  ]
+ },
+ {
+  "key": "64446500",
+  "voice": "vixen",
+  "text": "Heart just skipped. Too much coffee.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:sinoatrial_node:sensation"
+  ]
+ },
+ {
+  "key": "64a1f61f",
+  "voice": "vixen",
+  "text": "Gums feel sore. I should floss. I won't.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:gingiva:sensation"
+  ]
+ },
+ {
+  "key": "650fe209",
+  "voice": "vixen",
+  "text": "Tastes like pennies. Weird.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:mouth"
+  ]
+ },
+ {
+  "key": "66b53362",
+  "voice": "vixen",
+  "text": "Amygdala. Threat detector. Working the door late at night keeps it busy.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:amygdala:aware"
+  ]
+ },
+ {
+  "key": "66bf8d58",
+  "voice": "vixen",
+  "text": "Earwax. It's protective. I'm not embarrassed. You're embarrassed.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:cerumen_left:aware",
+   "vixen:cerumen_right:aware"
+  ]
+ },
+ {
+  "key": "675abd1e",
+  "voice": "vixen",
+  "text": "Pancreas. Digestive enzymes plus bicarbonate to cancel the acid. Unsung hero.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:pancreas_exocrine:aware"
+  ]
+ },
+ {
+  "key": "677c5882",
+  "voice": "vixen",
+  "text": "Alveoli. Oxygen crosses into my blood here. Walls thinner than my patience.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:alveolar_sac:aware"
+  ]
+ },
+ {
+  "key": "67862320",
+  "voice": "vixen",
+  "text": "Long hallway, no elevator. The muscles do the walking.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:esophagus"
+  ]
+ },
+ {
+  "key": "67a2a640",
+  "voice": "vixen",
+  "text": "Landlord texted again. Says the radiator is charming. It clanks like a haunted pipe organ.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "6897e6fc",
+  "voice": "vixen",
+  "text": "The wet nose. Moisture helps scent molecules stick. Also makes it cold in winter.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:rhinarium:aware"
+  ]
+ },
+ {
+  "key": "68ebc4bc",
+  "voice": "vixen",
+  "text": "Tip of my tongue's tingling. Hot sauce from earlier?",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:tongue_apex:sensation"
+  ]
+ },
+ {
+  "key": "68ec28d7",
+  "voice": "vixen",
+  "text": "Pressure behind my eyes. Sinuses or sleep debt. Probably both.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:paranasal_sinuses:sensation"
+  ]
+ },
+ {
+  "key": "6af96c83",
+  "voice": "vixen",
+  "text": "Neck feels a little tender. I'm not getting sick. I refuse.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanSystem:lymphatic"
+  ]
+ },
+ {
+  "key": "6de26dbf",
+  "voice": "vixen",
+  "text": "*chuckles to herself* Broke up a fight tonight with one look. Years of practice. The eyebrow does the work.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "6e615819",
+  "voice": "vixen",
+  "text": "*rolls her shoulder* Everything aches. Hauling kegs will do that.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:musculoskeletal"
+  ]
+ },
+ {
+  "key": "6ea75636",
+  "voice": "vixen",
+  "text": "Face feels warm. It's the room. Definitely the room.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:cutaneous_vascular_plexus:sensation"
+  ]
+ },
+ {
+  "key": "704947fd",
+  "voice": "vixen",
+  "text": "*swallows* Tickle in the back of my throat. Great. Just what I need.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:pharynx"
+  ]
+ },
+ {
+  "key": "7203f6a0",
+  "voice": "vixen",
+  "text": "Lower sphincter. Relax it at the wrong time and you get heartburn. Alcohol makes it sloppier.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:lower_esophageal_sphincter:aware"
+  ]
+ },
+ {
+  "key": "7261612e",
+  "voice": "vixen",
+  "text": "*stretches until something cracks* Ahh. That's the one.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:musculoskeletal"
+  ]
+ },
+ {
+  "key": "7304e05c",
+  "voice": "vixen",
+  "text": "Hey. Indicators, tin can.",
+  "expression": "teasing",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:bump"
+  ]
+ },
+ {
+  "key": "7467ac66",
+  "voice": "vixen",
+  "text": "*thumps her sternum* Heartburn. Should've eaten first.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:lower_esophageal_sphincter:sensation"
+  ]
+ },
+ {
+  "key": "7492c32e",
+  "voice": "vixen",
+  "text": "*cracks her neck* Stiff.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:cervical_vertebrae:sensation"
+  ]
+ },
+ {
+  "key": "74efab59",
+  "voice": "vixen",
+  "text": "Right ear. The one I point at the door when the bar gets rowdy.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:ear_canal_right"
+  ]
+ },
+ {
+  "key": "766ad32e",
+  "voice": "vixen",
+  "text": "*stomach gurgles; she doesn't stir*",
+  "expression": "sleepy",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:stomach@nap_bench"
+  ]
+ },
+ {
+  "key": "778c758b",
+  "voice": "vixen",
+  "text": "Dull throb in my back teeth. Grinding them in my sleep again.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:molar_tooth:sensation"
+  ]
+ },
+ {
+  "key": "77de7dab",
+  "voice": "vixen",
+  "text": "Stomach feels hollow and cranky.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:gastric_rugae:sensation"
+  ]
+ },
+ {
+  "key": "79090b50",
+  "voice": "vixen",
+  "text": "Smell receptors. A canid nose carries far more than a human one. I can smell who skipped a shower from the door.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:olfactory_epithelium:aware"
+  ]
+ },
+ {
+  "key": "7a476d4e",
+  "voice": "vixen",
+  "text": "There's a pigeon on the fire escape I named Gerald. Gerald is my most reliable coworker.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "7a6eed45",
+  "voice": "vixen",
+  "text": "*swallows* That went down slow.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:esophageal_lumen:sensation"
+  ]
+ },
+ {
+  "key": "7ab68dec",
+  "voice": "vixen",
+  "text": "Pulse is thumping in my neck.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:internal_carotid_artery:sensation"
+  ]
+ },
+ {
+  "key": "7b333f26",
+  "voice": "vixen",
+  "text": "Did that go down the wrong pipe? No. Just a weird swallow.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:pharynx@bar"
+  ]
+ },
+ {
+  "key": "7d8b52b7",
+  "voice": "vixen",
+  "text": "Headache, right behind the forehead. Ugh.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:frontal_lobe:sensation"
+  ]
+ },
+ {
+  "key": "7dab89c5",
+  "voice": "vixen",
+  "text": "Scroll bones. They warm and filter air before it hits the lungs. City air needs all the help it can get.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:nasal_conchae:aware"
+  ]
+ },
+ {
+  "key": "7e498f3a",
+  "voice": "vixen",
+  "text": "*slaps a paw over her midriff* Oh, real subtle. Sounded like a subway train under my ribs.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:stomach@alley"
+  ]
+ },
+ {
+  "key": "7eea7ad4",
+  "voice": "vixen",
+  "text": "*sighs into the foam* Twelve hours on my feet. My boots have filed for divorce.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "82a1998c",
+  "voice": "vixen",
+  "text": "Airway. Don't tickle it unless you want to meet my cough reflex.",
+  "expression": "teasing",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:trachea"
+  ]
+ },
+ {
+  "key": "82aad2f7",
+  "voice": "vixen",
+  "text": "Ovaries. Hormones and follicles. Next structure.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:ovary_left:aware",
+   "vixen:ovary_right:aware"
+  ]
+ },
+ {
+  "key": "8330241c",
+  "voice": "vixen",
+  "text": "Hair follicles, oil glands, sweat glands. My whole weatherproofing system.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:integumentary"
+  ]
+ },
+ {
+  "key": "838a629d",
+  "voice": "vixen",
+  "text": "Fur's prickling. Static from this hoodie.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:hair_follicle:sensation"
+  ]
+ },
+ {
+  "key": "84a900be",
+  "voice": "vixen",
+  "text": "Hate to admit it, but I like this place. Sticky floors and all. Closest thing to home I've got.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "84f77d46",
+  "voice": "vixen",
+  "text": "*breathes deep* Air's cold tonight.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanSystem:respiratory"
+  ]
+ },
+ {
+  "key": "86925a10",
+  "voice": "vixen",
+  "text": "Bones and muscle. Everything that hauls crates at closing time.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:musculoskeletal"
+  ]
+ },
+ {
+  "key": "8747ddfd",
+  "voice": "vixen",
+  "text": "Dull ache under my right ribs. Probably slouching. Probably.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:hepatobiliary"
+  ]
+ },
+ {
+  "key": "87735449",
+  "voice": "vixen",
+  "text": "Tiny pinch under my ribs. Nothing. Probably.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:hepatobiliary"
+  ]
+ },
+ {
+  "key": "878319ed",
+  "voice": "vixen",
+  "text": "Hypothalamus. Hunger, thirst, temperature and sleep. Basically my whole job description.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:hypothalamus:aware"
+  ]
+ },
+ {
+  "key": "8957691f",
+  "voice": "vixen",
+  "text": "*leans back against the cold bricks* Fire escape, city hum, no customers. Best seat in town.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scenario:alley"
+  ]
+ },
+ {
+  "key": "8a37af9a",
+  "voice": "vixen",
+  "text": "*coughs hard* Okay. Okay. I'm fine.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:carina_of_trachea:sensation"
+  ]
+ },
+ {
+  "key": "8a5f9c57",
+  "voice": "vixen",
+  "text": "Pylorus. Lets food through in small squirts. Fatty food slows it down. Fries before beer, people.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:pyloric_sphincter:aware"
+  ]
+ },
+ {
+  "key": "8a8a0102",
+  "voice": "vixen",
+  "text": "Skin vessels. Alcohol opens them up. That's why I go warm and flushed after a pint.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:cutaneous_vascular_plexus:aware"
+  ]
+ },
+ {
+  "key": "8b3e20ce",
+  "voice": "vixen",
+  "text": "Diaphragm. Main breathing muscle. Also the reason hiccups exist.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:diaphragm:aware"
+  ]
+ },
+ {
+  "key": "8c7ab59b",
+  "voice": "vixen",
+  "text": "*left ear flicks in her sleep*",
+  "expression": "sleepy",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:ear_canal_left@nap_bench"
+  ]
+ },
+ {
+  "key": "8c8ec76d",
+  "voice": "vixen",
+  "text": "The regular at table four tells me the same fishing story every night. The fish gets bigger every time. I love that guy.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "8ccbebb9",
+  "voice": "vixen",
+  "text": "Gurgle, lower right. Okay then.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:cecum:sensation"
+  ]
+ },
+ {
+  "key": "8d0cea4b",
+  "voice": "vixen",
+  "text": "*ear swivels* Thought I heard my name.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:pinna_auricle:sensation",
+   "vixen:unaware:scanZone:exterior"
+  ]
+ },
+ {
+  "key": "8d2f1ca0",
+  "voice": "vixen",
+  "text": "The bar's my home, beer's my fix, and life is awesome. Not really. But hell yeah, I'm living.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scenario:bar"
+  ]
+ },
+ {
+  "key": "8da7df8f",
+  "voice": "vixen",
+  "text": "Still catching my breath. Took the stairs like an idiot.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:lungs"
+  ]
+ },
+ {
+  "key": "8f9d577f",
+  "voice": "vixen",
+  "text": "Cerebellum. Balance and coordination. First thing to get sloppy after a few drinks.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:cerebellum:aware"
+  ]
+ },
+ {
+  "key": "8fe7f82a",
+  "voice": "vixen",
+  "text": "One day I'll take a vacation. Somewhere quiet, with a real bed and no jukebox playing the same three songs.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "915fab3e",
+  "voice": "vixen",
+  "text": "Lump in my throat. Not emotional. Just weird.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:upper_esophageal_sphincter:sensation"
+  ]
+ },
+ {
+  "key": "919dc0f6",
+  "voice": "vixen",
+  "text": "In canids, most sweat glands sit in the paw pads. Panting does the real cooling.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:eccrine_sweat_gland:aware"
+  ]
+ },
+ {
+  "key": "919f24d8",
+  "voice": "vixen",
+  "text": "Skin and fur. The coat's real. The purple isn't.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:integumentary"
+  ]
+ },
+ {
+  "key": "92c7e105",
+  "voice": "vixen",
+  "text": "*runs her tongue over her teeth* Something stuck in there?",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:mouth"
+  ]
+ },
+ {
+  "key": "9339b4cc",
+  "voice": "vixen",
+  "text": "Burning right under my sternum. Wonderful.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:stomach_cardia:sensation"
+  ]
+ },
+ {
+  "key": "9392b0ad",
+  "voice": "vixen",
+  "text": "*presses a paw to her chest* Fluttery.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:right_atrium:sensation"
+  ]
+ },
+ {
+  "key": "9478861f",
+  "voice": "vixen",
+  "text": "Parotid opening. Smell food and it starts pumping saliva. Pavlov would love me.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:parotid_duct_papilla:aware"
+  ]
+ },
+ {
+  "key": "94c6e11e",
+  "voice": "vixen",
+  "text": "*swallows twice* Something won't go down.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:esophagus"
+  ]
+ },
+ {
+  "key": "95fd60b5",
+  "voice": "vixen",
+  "text": "*ear flicks*",
+  "expression": "sleepy",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:pinna_auricle:sensation"
+  ]
+ },
+ {
+  "key": "972e15fc",
+  "voice": "vixen",
+  "text": "Watch the wave behind you. That's peristalsis, not me being dramatic.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:esophagus"
+  ]
+ },
+ {
+  "key": "98a1472b",
+  "voice": "vixen",
+  "text": "Hippocampus. Memory formation. Enough alcohol blocks it, which is why some nights have blank pages.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:hippocampus:aware"
+  ]
+ },
+ {
+  "key": "9c11993d",
+  "voice": "vixen",
+  "text": "Jaw's sore. Clenching again.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:masseter_muscle:sensation"
+  ]
+ },
+ {
+  "key": "9d8a80b3",
+  "voice": "vixen",
+  "text": "Right side feels heavy. My liver's filing a complaint.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:hepatobiliary@bar"
+  ]
+ },
+ {
+  "key": "9d9bbd37",
+  "voice": "vixen",
+  "text": "Weird pressure behind my eyes. I need nine hours of sleep. I'll get four.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:brain"
+  ]
+ },
+ {
+  "key": "9ee65436",
+  "voice": "vixen",
+  "text": "*flexes a paw* All levers and tendons. Pretty elegant for something that aches this much.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:musculoskeletal"
+  ]
+ },
+ {
+  "key": "9f565685",
+  "voice": "vixen",
+  "text": "*hums along to the jukebox, badly* What? It's a good song. Don't judge me.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "a048fa3a",
+  "voice": "vixen",
+  "text": "Careful up there. This nose clocks a burnt pot of coffee from two blocks away.",
+  "expression": "teasing",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:nasal_cavity"
+  ]
+ },
+ {
+  "key": "a169474e",
+  "voice": "vixen",
+  "text": "Fur's standing up. Somebody walk over my grave?",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanSystem:integumentary"
+  ]
+ },
+ {
+  "key": "a1a06f78",
+  "voice": "vixen",
+  "text": "Ear's ringing. Stood too close to the speakers.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:stapes_left:sensation",
+   "vixen:stapes_right:sensation"
+  ]
+ },
+ {
+  "key": "a296a24a",
+  "voice": "vixen",
+  "text": "Uterus. Muscular organ. Textbook terms only, OMNI.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:uterus:aware"
+  ]
+ },
+ {
+  "key": "a2ab153b",
+  "voice": "vixen",
+  "text": "My sister says I should go back to school. Anatomy, maybe. I already know more about livers than I'd like.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "a3a3a114",
+  "voice": "vixen",
+  "text": "Paws itch. These boots run too warm.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:digital_footpads:sensation"
+  ]
+ },
+ {
+  "key": "a4140138",
+  "voice": "vixen",
+  "text": "Okay, gut. Calm down.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:large_intestine"
+  ]
+ },
+ {
+  "key": "a50df9b0",
+  "voice": "vixen",
+  "text": "*right ear flicks in her sleep*",
+  "expression": "sleepy",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:ear_canal_right@nap_bench"
+  ]
+ },
+ {
+  "key": "a8ebcb3f",
+  "voice": "vixen",
+  "text": "Something creaked. Hopefully the bench.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanSystem:skeletal"
+  ]
+ },
+ {
+  "key": "a9d864e6",
+  "voice": "vixen",
+  "text": "*glares down at her stomach* Oh, real subtle.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:stomach_body:sensation"
+  ]
+ },
+ {
+  "key": "a9e0bb0e",
+  "voice": "vixen",
+  "text": "Low right-side twinge. Weird.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:ileocecal_valve:sensation"
+  ]
+ },
+ {
+  "key": "aabf333f",
+  "voice": "vixen",
+  "text": "Stapes. Smallest bone in my body. Pushes on the oval window like a tiny doorman.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:stapes_left:aware",
+   "vixen:stapes_right:aware"
+  ]
+ },
+ {
+  "key": "ab8493e4",
+  "voice": "vixen",
+  "text": "Oil glands. They keep the coat water-resistant. That's why I don't fully drown in the rain.",
+  "expression": "teasing",
+  "mode": "aware",
+  "contexts": [
+   "vixen:sebaceous_gland:aware"
+  ]
+ },
+ {
+  "key": "acd44d43",
+  "voice": "vixen",
+  "text": "*mumbles something about last call and burrows into her hoodie*",
+  "expression": "sleepy",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scenario:nap_bench"
+  ]
+ },
+ {
+  "key": "ad738324",
+  "voice": "vixen",
+  "text": "If you see my eardrum, wave. Gently.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:middle_ear_left",
+   "vixen:aware:enterZone:middle_ear_right"
+  ]
+ },
+ {
+  "key": "af98abc7",
+  "voice": "vixen",
+  "text": "*twitches and grumbles in her sleep*",
+  "expression": "sleepy",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:bump@nap_bench"
+  ]
+ },
+ {
+  "key": "b07a9a76",
+  "voice": "vixen",
+  "text": "*rolls her shoulders* Okay. Whatever that was, it's over.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:exterior"
+  ]
+ },
+ {
+  "key": "b39b04df",
+  "voice": "vixen",
+  "text": "Something's churning, low and steady. Digesting, I hope.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:small_intestine"
+  ]
+ },
+ {
+  "key": "b3e4a6c3",
+  "voice": "vixen",
+  "text": "*sniffs deeply* Rain's coming. I can smell it.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:olfactory_epithelium:sensation"
+  ]
+ },
+ {
+  "key": "b4045fbe",
+  "voice": "vixen",
+  "text": "Rib aches when I breathe in. Slept wrong.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:thoracic_rib_cage:sensation"
+  ]
+ },
+ {
+  "key": "b7b46ebb",
+  "voice": "vixen",
+  "text": "Cervix. Connects the uterus to the vagina. Moving on.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:cervix_uteri:aware"
+  ]
+ },
+ {
+  "key": "b8c81518",
+  "voice": "vixen",
+  "text": "*sniffs* Smells like rain on hot asphalt.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:nasal_cavity"
+  ]
+ },
+ {
+  "key": "ba3e2b6c",
+  "voice": "vixen",
+  "text": "Cartilage rings in front, soft muscle in back. That's so my esophagus can bulge when I swallow.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:trachea"
+  ]
+ },
+ {
+  "key": "bb4e3296",
+  "voice": "vixen",
+  "text": "Arm's sore from hauling crates.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:biceps_brachii:sensation"
+  ]
+ },
+ {
+  "key": "bbd6f12d",
+  "voice": "vixen",
+  "text": "*tilts her head* Sound went all muffled for a second.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:middle_ear_left",
+   "vixen:unaware:scanZone:middle_ear_right"
+  ]
+ },
+ {
+  "key": "bc68c7de",
+  "voice": "vixen",
+  "text": "*sneezes* Ugh. Dust.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:nasal_septum:sensation"
+  ]
+ },
+ {
+  "key": "bcaac8cc",
+  "voice": "vixen",
+  "text": "First sip after a double shift. Don't talk to me for thirty seconds.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scenario:bar"
+  ]
+ },
+ {
+  "key": "bcaea0b8",
+  "voice": "vixen",
+  "text": "*winces* Ow. Cramp, out of nowhere.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:bump"
+  ]
+ },
+ {
+  "key": "bd620f1e",
+  "voice": "vixen",
+  "text": "Hear that lub-dub? That's the valves closing, not the muscle squeezing. Free fact.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:heart"
+  ]
+ },
+ {
+  "key": "bf361d7f",
+  "voice": "vixen",
+  "text": "Left ear just popped. Weather's turning.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:middle_ear_left"
+  ]
+ },
+ {
+  "key": "bf71d45b",
+  "voice": "vixen",
+  "text": "Guy came in tonight, ordered a water, tipped in pennies. Honestly? Respect. Commitment to the bit.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "bf91f2a9",
+  "voice": "vixen",
+  "text": "The liver. My hardest-working coworker, and it never calls in sick.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:hepatobiliary"
+  ]
+ },
+ {
+  "key": "c05466ed",
+  "voice": "vixen",
+  "text": "Mitral valve. Two leaflets. Its closing is part of the first heart sound.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:mitral_valve:aware"
+  ]
+ },
+ {
+  "key": "c08b1bbb",
+  "voice": "vixen",
+  "text": "Rectum. Textbook terms. Moving on.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:rectum:aware"
+  ]
+ },
+ {
+  "key": "c331e605",
+  "voice": "vixen",
+  "text": "Stomach's making plans without me.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanSystem:digestive"
+  ]
+ },
+ {
+  "key": "c4fab741",
+  "voice": "vixen",
+  "text": "Tingly. Like when your foot falls asleep, except everywhere.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanSystem:nervous"
+  ]
+ },
+ {
+  "key": "c562a0c2",
+  "voice": "vixen",
+  "text": "*yawns* Ears popped.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:auditory_tube_left:sensation",
+   "vixen:auditory_tube_right:sensation"
+  ]
+ },
+ {
+  "key": "c586184f",
+  "voice": "vixen",
+  "text": "*cracks her neck* Out in the open again. Where to next, tin can?",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:exterior"
+  ]
+ },
+ {
+  "key": "c7e85fd1",
+  "voice": "vixen",
+  "text": "Pulse feels loud. Too much coffee, too little sleep.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanSystem:circulatory"
+  ]
+ },
+ {
+  "key": "c8780a5c",
+  "voice": "vixen",
+  "text": "*tail twitches* Tail's jumpy tonight.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:caudal_vertebrae:sensation"
+  ]
+ },
+ {
+  "key": "caa90057",
+  "voice": "vixen",
+  "text": "Ride the current. And don't get swallowed by a white blood cell. They're thorough.",
+  "expression": "teasing",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:bloodstream"
+  ]
+ },
+ {
+  "key": "cbd9d5ac",
+  "voice": "vixen",
+  "text": "The filtration plant. Very boring, very essential.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:urinary"
+  ]
+ },
+ {
+  "key": "ce2f8ed7",
+  "voice": "vixen",
+  "text": "Welcome to the front door. Sorry about the coffee breath.",
+  "expression": "teasing",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:mouth"
+  ]
+ },
+ {
+  "key": "d098a347",
+  "voice": "vixen",
+  "text": "Beer goes in, restroom trips go up. Something about a hormone. I forget which.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:urinary@bar"
+  ]
+ },
+ {
+  "key": "d2101297",
+  "voice": "vixen",
+  "text": "*taps her temple* Running on four hours and caffeine. Be gentle up here.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:brain"
+  ]
+ },
+ {
+  "key": "d25f4588",
+  "voice": "vixen",
+  "text": "Huh. That weird feeling's gone. Good.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:exterior"
+  ]
+ },
+ {
+  "key": "d3d7491c",
+  "voice": "vixen",
+  "text": "Islets. Insulin and glucagon. The reason skipping dinner makes me shaky and cranky.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:pancreatic_islets:aware"
+  ]
+ },
+ {
+  "key": "d4308755",
+  "voice": "vixen",
+  "text": "*raises the pint* To surviving another night of other people's problems.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scenario:bar"
+  ]
+ },
+ {
+  "key": "d474aa27",
+  "voice": "vixen",
+  "text": "*scratches her arm through the sleeve* Itchy. Cheap detergent or fleas. Rooting for detergent.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:integumentary"
+  ]
+ },
+ {
+  "key": "d5650651",
+  "voice": "vixen",
+  "text": "Crossroads. Air goes front, food goes back. Pick the wrong lane and I'll cough you out.",
+  "expression": "teasing",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:pharynx"
+  ]
+ },
+ {
+  "key": "d61677cd",
+  "voice": "vixen",
+  "text": "Sudden jolt of energy. Weird.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:adrenal_glands:sensation"
+  ]
+ },
+ {
+  "key": "d62a9b06",
+  "voice": "vixen",
+  "text": "Ridges on the palate. They help the tongue grip food. And yes, I burned them on pizza last week.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:palatine_rugae:aware"
+  ]
+ },
+ {
+  "key": "d68f2386",
+  "voice": "vixen",
+  "text": "Restroom soon. Mental note.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanSystem:urinary"
+  ]
+ },
+ {
+  "key": "d764598f",
+  "voice": "vixen",
+  "text": "Rugae. The stomach folds up when empty and smooths out after a big meal. Rarely an issue for me.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:gastric_rugae:aware"
+  ]
+ },
+ {
+  "key": "d788a508",
+  "voice": "vixen",
+  "text": "Fluorescent lights, paper sheet, cold table. Very glamorous. Okay, tin can, let's learn something.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:scenario:clinic"
+  ]
+ },
+ {
+  "key": "d8b273cb",
+  "voice": "vixen",
+  "text": "Bit of wax in there. It's supposed to be there, I swear.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:ear_canal_left",
+   "vixen:aware:enterZone:ear_canal_right"
+  ]
+ },
+ {
+  "key": "da2696b2",
+  "voice": "vixen",
+  "text": "Small front teeth. Great for nibbling and grooming. Terrible for opening packages.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:incisor_tooth:aware"
+  ]
+ },
+ {
+  "key": "da7e5f82",
+  "voice": "vixen",
+  "text": "*deadpan* Yes, we're doing the colon. Medicine is not a glamorous job.",
+  "expression": "teasing",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:large_intestine"
+  ]
+ },
+ {
+  "key": "dc0db79c",
+  "voice": "vixen",
+  "text": "Those rough little spikes give the tongue grip. Texture, not taste. No taste buds on them.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:filiform_papillae:aware"
+  ]
+ },
+ {
+  "key": "dcab10f1",
+  "voice": "vixen",
+  "text": "Ten minutes of break. Nobody needs anything from me for ten whole minutes.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scenario:alley"
+  ]
+ },
+ {
+  "key": "dd0d024b",
+  "voice": "vixen",
+  "text": "Coronary arteries. The heart feeds itself first. Smart.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:coronary_arteries:aware"
+  ]
+ },
+ {
+  "key": "e0709fbe",
+  "voice": "vixen",
+  "text": "Thyroid. Sets the metabolic pace. Mine's permanently on night shift.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:thyroid_gland:aware"
+  ]
+ },
+ {
+  "key": "e18a5f7d",
+  "voice": "vixen",
+  "text": "Ileum. Vitamin B12 and bile salts get taken back here. The recycling program.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:ileum:aware"
+  ]
+ },
+ {
+  "key": "e19f893c",
+  "voice": "vixen",
+  "text": "Ear feels full. Like I'm underwater.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:tympanic_cavity_left:sensation",
+   "vixen:tympanic_cavity_right:sensation"
+  ]
+ },
+ {
+  "key": "e1c2b51c",
+  "voice": "vixen",
+  "text": "Kidneys. They filter my blood all day, every day, and never get a thank-you.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:urinary"
+  ]
+ },
+ {
+  "key": "e2355489",
+  "voice": "vixen",
+  "text": "*snorts* Something's stuck behind my nose.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:nasopharynx:sensation"
+  ]
+ },
+ {
+  "key": "e3d25d9f",
+  "voice": "vixen",
+  "text": "Huh. Weird little twinge.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scan:first"
+  ]
+ },
+ {
+  "key": "e4433cef",
+  "voice": "vixen",
+  "text": "*stomach gurgles*",
+  "expression": "sleepy",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:stomach_body:sensation"
+  ]
+ },
+ {
+  "key": "e47518f7",
+  "voice": "vixen",
+  "text": "Portal triad. Artery, vein, bile duct. The classic trio, like beer, fries and regret.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:portal_triad:aware"
+  ]
+ },
+ {
+  "key": "e65cdf10",
+  "voice": "vixen",
+  "text": "The back office. Water recovery, gut bacteria and very little glamour.",
+  "expression": "teasing",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:large_intestine"
+  ]
+ },
+ {
+  "key": "e8146504",
+  "voice": "vixen",
+  "text": "Olfactory bulb. Big one, for a canid. My nose has its own office upstairs.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:olfactory_bulb:aware"
+  ]
+ },
+ {
+  "key": "e9ef6d1f",
+  "voice": "vixen",
+  "text": "Millions of tiny air sacs, all doing their job without complaining. Unlike me.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:lungs"
+  ]
+ },
+ {
+  "key": "ec5d7101",
+  "voice": "vixen",
+  "text": "Low in my back. Something aches.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:urinary"
+  ]
+ },
+ {
+  "key": "eceb07d5",
+  "voice": "vixen",
+  "text": "*sighs in her sleep, tail curling tighter*",
+  "expression": "sleepy",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scenario:nap_bench"
+  ]
+ },
+ {
+  "key": "ede7724f",
+  "voice": "vixen",
+  "text": "Kidneys. They filter my blood all day long. No overtime pay.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:right_kidney:aware"
+  ]
+ },
+ {
+  "key": "ef9a63e3",
+  "voice": "vixen",
+  "text": "Bladder. Stretchy storage. Moving on, professionally.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:urinary_bladder:aware"
+  ]
+ },
+ {
+  "key": "efb253e1",
+  "voice": "vixen",
+  "text": "Soft palate lifts when I swallow so nothing goes up my nose. Mostly.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:soft_palate:aware"
+  ]
+ },
+ {
+  "key": "f163775e",
+  "voice": "vixen",
+  "text": "*swirls the glass* I wanted to be a paramedic once. Now I just know where every bar keeps its first-aid kit.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "f299dcbe",
+  "voice": "vixen",
+  "text": "Right ear feels full. Like I'm underwater.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:middle_ear_right"
+  ]
+ },
+ {
+  "key": "f29a32a0",
+  "voice": "vixen",
+  "text": "Long roots, curved crowns. Built for gripping, not bottle caps. Ask my dentist.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:canine_tooth:aware"
+  ]
+ },
+ {
+  "key": "f2a2175a",
+  "voice": "vixen",
+  "text": "Somebody asked if the purple is natural. Sure. I'm a rare tropical wolf. Very endangered.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "f2e02147",
+  "voice": "vixen",
+  "text": "*groans quietly* Churning. Lots of churning.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:pyloric_antrum:sensation"
+  ]
+ },
+ {
+  "key": "f40b2200",
+  "voice": "vixen",
+  "text": "Rent, phone bill, boot repair. And then there's this pint. This pint is self-care.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "f60256e5",
+  "voice": "vixen",
+  "text": "*swallows hard* Throat's dry.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:oropharynx:sensation"
+  ]
+ },
+ {
+  "key": "f643f9a5",
+  "voice": "vixen",
+  "text": "Fundus. That's where the gas bubble sits. Explains a lot about my evenings.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:stomach_fundus:aware"
+  ]
+ },
+ {
+  "key": "f66eb439",
+  "voice": "vixen",
+  "text": "*whiskers twitch* Something brushed my whiskers.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:mystacial_vibrissae:sensation"
+  ]
+ },
+ {
+  "key": "f7bb02bb",
+  "voice": "vixen",
+  "text": "Epiglottis. It tips back over the airway when I swallow, but the larynx lifting does the real bouncing.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:epiglottis:aware"
+  ]
+ },
+ {
+  "key": "f8b3977b",
+  "voice": "vixen",
+  "text": "Beer on an empty stomach. Classic me. Classic bad idea.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:stomach@bar"
+  ]
+ },
+ {
+  "key": "f8f7316d",
+  "voice": "vixen",
+  "text": "Villi everywhere. Like a shag carpet that actually pays the bills.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:small_intestine"
+  ]
+ },
+ {
+  "key": "fa32f203",
+  "voice": "vixen",
+  "text": "Kidneys. Alcohol blocks ADH, so they let more water go. Hence the restroom line.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:left_kidney:aware"
+  ]
+ },
+ {
+  "key": "faaf84bc",
+  "voice": "vixen",
+  "text": "Weird jolt of energy. Second wind, or adrenaline.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanSystem:endocrine"
+  ]
+ },
+ {
+  "key": "fb3f181c",
+  "voice": "vixen",
+  "text": "Ear itches. Deep in.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:cerumen_left:sensation",
+   "vixen:cerumen_right:sensation"
+  ]
+ },
+ {
+  "key": "fc439313",
+  "voice": "vixen",
+  "text": "Villi. Tiny finger-like folds that multiply the surface area. Fold, fold, fold, like a bar towel.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:intestinal_villi:aware"
+  ]
+ },
+ {
+  "key": "ff4a97a9",
+  "voice": "vixen",
+  "text": "Whiskers. Touch sensors at the follicle. Brush one and I'll know.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:mystacial_vibrissae:aware"
+  ]
+ },
+ {
+  "key": "ff4c7a53",
+  "voice": "vixen",
+  "text": "*shifts in her seat* Okay. That's a deep, uncomfortable kind of gurgle.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:large_intestine"
   ]
  }
 ]

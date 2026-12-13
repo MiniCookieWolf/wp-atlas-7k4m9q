@@ -3345,11 +3345,11 @@
 },
 "5dfbc0e6": {
 "voice": "vixen",
-"sig": "3b297e19fe29",
-"dur": 5.887,
-"seed": 3877246,
+"sig": "dfb9f6cb8d7f",
+"dur": 5.656,
+"seed": 14662134,
 "ok": true,
-"say": "Upper fourth premolar, lower first molar. [chuckle] My favorite pair of shears."
+"say": "[sarcastic] Upper fourth premolar, lower first molar. [chuckle] My favorite pair of shears."
 },
 "d802308b": {
 "voice": "linda",
@@ -6797,7 +6797,7 @@
 "dur": 6.81,
 "seed": 1235228,
 "ok": true,
-"say": "[whispering] Pre-B\u00f6tzinger pacemaker sustaining calm, steady about 10 breaths per minute automatic ventilation."
+"say": "[whispering] Pre-Bötzinger pacemaker sustaining calm, steady about 10 breaths per minute automatic ventilation."
 },
 "3e4fb0c5": {
 "voice": "omni",
@@ -11069,7 +11069,7 @@
 "dur": 6.801,
 "seed": 14079993,
 "ok": true,
-"say": "Past Cannon-B\u00f6hm's point, vagus nerve control hands the baton to sacral parasympathetics."
+"say": "Past Cannon-Böhm's point, vagus nerve control hands the baton to sacral parasympathetics."
 },
 "a323c7c3": {
 "voice": "omni",
@@ -14205,7 +14205,7 @@
 "dur": 8.355,
 "seed": 9652891,
 "ok": true,
-"say": "Pre-B\u00f6tzinger complex for automatic breathing rhythm, N T S for baroreflexes, and pyramids for motor decussation."
+"say": "Pre-Bötzinger complex for automatic breathing rhythm, N T S for baroreflexes, and pyramids for motor decussation."
 },
 "ea3a32a1": {
 "voice": "omni",
@@ -15321,11 +15321,11 @@
 },
 "b7614dcc": {
 "voice": "vixen",
-"sig": "517ac2ebdeba",
-"dur": 4.252,
-"seed": 5339842,
+"sig": "d148d2c30c9a",
+"dur": 4.628,
+"seed": 13715666,
 "ok": true,
-"say": "Two enzymes, two steps. [chuckle] I put that one on a flash card."
+"say": "[sarcastic] Two enzymes, two steps. [laugh] I put that one on a flash card."
 },
 "0b5f8ba3": {
 "voice": "linda",
@@ -15945,43 +15945,27 @@
 },
 "036ca1f9": {
 "voice": "vixen",
-"sig": "61cf4c6f285d",
-"dur": 2.994,
-"seed": 6410060,
+"sig": "3bd67bd95812",
+"dur": 2.748,
+"seed": 3921531,
 "ok": true,
-"say": "[sarcastic] I hear you, Rumbler. [chuckle] Dinner soon."
-},
-"131f6b40": {
-"voice": "vixen",
-"sig": "397f8c6449ac",
-"dur": 0.749,
-"seed": 3768204,
-"ok": true,
-"say": "[whispering] Mmm\u2026"
+"say": "[groan] I hear you, Rumbler. Dinner soon."
 },
 "1340d025": {
 "voice": "vixen",
-"sig": "75fe91cfebc3",
-"dur": 3.994,
-"seed": 7732881,
+"sig": "23481e85af5b",
+"dur": 3.799,
+"seed": 2312222,
 "ok": true,
-"say": "[sarcastic] All right, Omni. Try to get my good side. Anatomically speaking."
+"say": "All right, Omni. Try to get my good side. Anatomically speaking."
 },
 "1bb60fd6": {
 "voice": "vixen",
-"sig": "9181447047fa",
-"dur": 2.077,
-"seed": 9535812,
+"sig": "ce300d531c4c",
+"dur": 1.708,
+"seed": 13512717,
 "ok": true,
-"say": "[sigh] Foam on my nose again."
-},
-"32eadbd2": {
-"voice": "vixen",
-"sig": "1ded38046e98",
-"dur": 2.482,
-"seed": 1961272,
-"ok": true,
-"say": "[whispering] Mmm\u2026 five more minutes."
+"say": "[sarcastic] Foam on my nose again."
 },
 "36d95253": {
 "voice": "vixen",
@@ -16001,43 +15985,43 @@
 },
 "4c37da8f": {
 "voice": "vixen",
-"sig": "98f46004cebb",
-"dur": 2.765,
-"seed": 10024032,
+"sig": "5f8c84bf6f54",
+"dur": 2.401,
+"seed": 6261892,
 "ok": true,
-"say": "[sarcastic] That better be my stomach and not the plumbing."
+"say": "That better be my stomach and not the plumbing."
 },
 "6493ddc9": {
 "voice": "vixen",
-"sig": "9fbe42f3761d",
-"dur": 4.311,
-"seed": 10468930,
+"sig": "416febcba01d",
+"dur": 4.751,
+"seed": 4288491,
 "ok": true,
-"say": "[sigh] Welcome to the Rumbler. It has strong opinions about my shifts."
+"say": "[sarcastic] Welcome to the Rumbler. [chuckle] It has strong opinions about my shifts."
 },
 "78cbff49": {
 "voice": "vixen",
-"sig": "8d1e1697c9d4",
-"dur": 2.044,
-"seed": 9248278,
+"sig": "c951574f2c29",
+"dur": 2.386,
+"seed": 13193559,
 "ok": true,
-"say": "[sarcastic] Finally getting a chance to catch my breath."
+"say": "Finally getting a chance to catch my breath."
 },
 "82518bba": {
 "voice": "vixen",
-"sig": "7b4fdc736bd8",
-"dur": 1.381,
-"seed": 8081372,
+"sig": "2a3e5eb6f1b7",
+"dur": 2.086,
+"seed": 2768478,
 "ok": true,
-"say": "[sarcastic] Still a little bitter."
+"say": "[sigh] Still a little bitter."
 },
 "915bc853": {
 "voice": "vixen",
-"sig": "8e540406d5bc",
-"dur": 2.098,
-"seed": 9327620,
+"sig": "31efcd30313b",
+"dur": 2.289,
+"seed": 3272653,
 "ok": true,
-"say": "[sarcastic] One down. What did you find?"
+"say": "One down. What did you find?"
 },
 "9f06b47e": {
 "voice": "vixen",
@@ -16057,18 +16041,2346 @@
 },
 "cb997861": {
 "voice": "vixen",
-"sig": "a2f68aeb8b21",
-"dur": 2.658,
-"seed": 10679946,
+"sig": "2dbad464a7ab",
+"dur": 2.993,
+"seed": 2996948,
 "ok": true,
-"say": "[sarcastic] Quiet street. Loud stomach. Typical."
+"say": "Quiet street. Loud stomach. Typical."
 },
 "f16a54c8": {
 "voice": "vixen",
-"sig": "10ec4ced8fd6",
-"dur": 2.073,
-"seed": 1109068,
+"sig": "c62734673547",
+"dur": 2.884,
+"seed": 12986164,
 "ok": true,
-"say": "[sarcastic] I should probably pack a proper dinner."
+"say": "[sigh] I should probably pack a proper dinner."
+},
+"00691cc9": {
+"voice": "vixen",
+"sig": "349bd9e40f54",
+"dur": 3.925,
+"seed": 3447769,
+"ok": true,
+"say": "[groan] Legs ache. Twelve hours standing will do that."
+},
+"017c76e2": {
+"voice": "vixen",
+"sig": "ab927491051f",
+"dur": 2.168,
+"seed": 11244148,
+"ok": true,
+"say": "[cough] Tickle at the back of my throat."
+},
+"01e28ead": {
+"voice": "vixen",
+"sig": "12260db6c6e2",
+"dur": 3.282,
+"seed": 1189389,
+"ok": true,
+"say": "Ear itches deep inside. The kind you can't reach."
+},
+"03419339": {
+"voice": "vixen",
+"sig": "bf3a801ae1ce",
+"dur": 6.761,
+"seed": 12532352,
+"ok": true,
+"say": "[sarcastic] Vocal folds. [chuckle] That's what you're hearing right now. Rasp included, no extra charge."
+},
+"05de0a54": {
+"voice": "vixen",
+"sig": "83a2af714365",
+"dur": 5.2,
+"seed": 8626863,
+"ok": true,
+"say": "Portal vein. Everything I absorb, beer included, gets checked by the liver first."
+},
+"0651fbfe": {
+"voice": "vixen",
+"sig": "c5c21de0dca3",
+"dur": 7.283,
+"seed": 12960285,
+"ok": true,
+"say": "[happy] Closing time's the best part. Chairs up, lights down, city quiet. The whole place finally exhales."
+},
+"06f7a30e": {
+"voice": "vixen",
+"sig": "86dd7da37160",
+"dur": 2.007,
+"seed": 8838525,
+"ok": true,
+"say": "[sniff] Stuffy. Annoying."
+},
+"07a803fa": {
+"voice": "vixen",
+"sig": "6b0120fd096e",
+"dur": 2.656,
+"seed": 7012640,
+"ok": true,
+"say": "[sarcastic] Goosebumps under all this fur. Cute."
+},
+"07bf7e4f": {
+"voice": "vixen",
+"sig": "80e2c030537c",
+"dur": 3.162,
+"seed": 8446656,
+"ok": true,
+"say": "[sarcastic] Hush, Rumbler. [chuckle] Nobody asked."
+},
+"085c7054": {
+"voice": "vixen",
+"sig": "1cc4e56700d7",
+"dur": 4.846,
+"seed": 1885413,
+"ok": true,
+"say": "[sigh] I'm off the clock. Ask me anything about guts and I'll actually answer."
+},
+"0885e976": {
+"voice": "vixen",
+"sig": "79a6a859e645",
+"dur": 1.724,
+"seed": 7972520,
+"ok": true,
+"say": "Teeth feel funny."
+},
+"088bd37c": {
+"voice": "vixen",
+"sig": "36741078667a",
+"dur": 4.527,
+"seed": 3568656,
+"ok": true,
+"say": "[sarcastic] Auditory tube. Equalizes pressure. Swallow or yawn and it opens."
+},
+"08dea927": {
+"voice": "vixen",
+"sig": "a6fbd2cd5fbd",
+"dur": 2.959,
+"seed": 10943442,
+"ok": true,
+"say": "[groan] Temples are throbbing. Tension headache."
+},
+"08f17761": {
+"voice": "vixen",
+"sig": "2e87a741371d",
+"dur": 5.819,
+"seed": 3049383,
+"ok": true,
+"say": "[sarcastic] Masseter. [chuckle] Big chewing muscle. Mine's strong from biting back comments."
+},
+"0a5d8570": {
+"voice": "vixen",
+"sig": "30b2be2a983b",
+"dur": 7.173,
+"seed": 3191486,
+"ok": true,
+"say": "[sarcastic] Left ventricle. Thickest wall in the heart. Pushes blood around the whole body, all night, no breaks."
+},
+"0ba20f79": {
+"voice": "vixen",
+"sig": "efeaefe9c587",
+"dur": 0.706,
+"seed": 15723247,
+"ok": true,
+"say": "[whispering] Mmm..."
+},
+"0c213522": {
+"voice": "vixen",
+"sig": "a018833c646e",
+"dur": 2.49,
+"seed": 10492035,
+"ok": true,
+"say": "[cough] Something went down the wrong pipe."
+},
+"0deaab39": {
+"voice": "vixen",
+"sig": "5fb6ae736949",
+"dur": 3.17,
+"seed": 6272686,
+"ok": true,
+"say": "Mind the carnassials. They don't know you're a guest."
+},
+"0e9eb4dd": {
+"voice": "vixen",
+"sig": "b275aacb76e0",
+"dur": 3.503,
+"seed": 11695530,
+"ok": true,
+"say": "Acid, folds and a grudge. Don't touch anything."
+},
+"0ec0d630": {
+"voice": "vixen",
+"sig": "e92a30e9fc37",
+"dur": 3.557,
+"seed": 15280688,
+"ok": true,
+"say": "[groan] Heartburn already? I haven't even ordered fries."
+},
+"0eccc113": {
+"voice": "vixen",
+"sig": "f7061af852d6",
+"dur": 2.13,
+"seed": 16188954,
+"ok": true,
+"say": "[groan] Signal before you turn."
+},
+"0f727086": {
+"voice": "vixen",
+"sig": "e62ffbac2d39",
+"dur": 1.804,
+"seed": 15085563,
+"ok": true,
+"say": "[groan] Ugh. Too greasy."
+},
+"0fb57118": {
+"voice": "vixen",
+"sig": "633461600517",
+"dur": 5.097,
+"seed": 6501473,
+"ok": true,
+"say": "Ears swivel independently. I've followed three conversations at once behind the bar."
+},
+"105e9132": {
+"voice": "vixen",
+"sig": "8ce5b52ed024",
+"dur": 4.239,
+"seed": 9233845,
+"ok": true,
+"say": "Pelvic floor. The muscles holding everything up. Underrated."
+},
+"1127c01a": {
+"voice": "vixen",
+"sig": "718f6aaa5074",
+"dur": 3.871,
+"seed": 7442282,
+"ok": true,
+"say": "[sarcastic] Good catch. [chuckle] I'd buy you a drink if you were bigger."
+},
+"1233a18b": {
+"voice": "vixen",
+"sig": "d888e5b5e847",
+"dur": 2.319,
+"seed": 14190821,
+"ok": true,
+"say": "Write that one down. It's on the exam."
+},
+"1257c12f": {
+"voice": "vixen",
+"sig": "696d0b30b90f",
+"dur": 2.905,
+"seed": 6909195,
+"ok": true,
+"say": "[sniff] Alley dust, or static up my nose?"
+},
+"131c0c59": {
+"voice": "vixen",
+"sig": "acd8177a6514",
+"dur": 3.511,
+"seed": 11327511,
+"ok": true,
+"say": "I've been awake so long I can hear colors. Mostly purple."
+},
+"1410ed90": {
+"voice": "vixen",
+"sig": "35add637e28b",
+"dur": 6.291,
+"seed": 3517910,
+"ok": true,
+"say": "[sarcastic] Medulla. [chuckle] Breathing, heart rate, the vomiting reflex. Respect the medulla."
+},
+"154536ad": {
+"voice": "vixen",
+"sig": "c1040ab3dddd",
+"dur": 2.145,
+"seed": 12649482,
+"ok": true,
+"say": "Mouth's dry. Should've grabbed water."
+},
+"15d9a039": {
+"voice": "vixen",
+"sig": "efeaefe9c587",
+"dur": 0.706,
+"seed": 15723247,
+"ok": true,
+"say": "[whispering] Mmm..."
+},
+"15f2ac01": {
+"voice": "vixen",
+"sig": "af55fe14b708",
+"dur": 5.96,
+"seed": 11490814,
+"ok": true,
+"say": "[sarcastic] I keep flash cards in my locker. [chuckle] Liver enzymes on one side, bar tabs on the other."
+},
+"16522c7c": {
+"voice": "vixen",
+"sig": "a8f0cdaf8066",
+"dur": 4.505,
+"seed": 11071693,
+"ok": true,
+"say": "[sarcastic] Tonsils. [chuckle] Lymphoid tissue checking IDs at the door."
+},
+"1674179c": {
+"voice": "vixen",
+"sig": "35dd9cdb0e21",
+"dur": 2.188,
+"seed": 3530140,
+"ok": true,
+"say": "[surprised] Whoa. Steady, steady."
+},
+"18550f97": {
+"voice": "vixen",
+"sig": "ca6932bb67f5",
+"dur": 1.544,
+"seed": 13265202,
+"ok": true,
+"say": "Something tastes like metal."
+},
+"1b77e223": {
+"voice": "vixen",
+"sig": "d1ffc4640121",
+"dur": 6.003,
+"seed": 13762500,
+"ok": true,
+"say": "[sarcastic] Duodenum. Bile and pancreatic juice show up here and neutralize the acid. Teamwork."
+},
+"1b9b159d": {
+"voice": "vixen",
+"sig": "69c4f14070f0",
+"dur": 3.258,
+"seed": 6931697,
+"ok": true,
+"say": "[happy] [sniff] Hops and spilled cider. Smells like home."
+},
+"1d9f6385": {
+"voice": "vixen",
+"sig": "98450d57680c",
+"dur": 2.549,
+"seed": 9979149,
+"ok": true,
+"say": "Chest feels tight. Cold air, probably."
+},
+"1e17b0e1": {
+"voice": "vixen",
+"sig": "bfd8f86cf897",
+"dur": 4.157,
+"seed": 12572920,
+"ok": true,
+"say": "[sarcastic] Note to self: buy groceries. Note from self: you won't."
+},
+"1e27d83c": {
+"voice": "vixen",
+"sig": "9e2409a1f0ba",
+"dur": 3.653,
+"seed": 10363913,
+"ok": true,
+"say": "Eardrum. Thin as paper. Please don't knock."
+},
+"1e919358": {
+"voice": "vixen",
+"sig": "2cae6cec7155",
+"dur": 4.128,
+"seed": 2928236,
+"ok": true,
+"say": "[sarcastic] Reproductive tract. Textbook terms, textbook pace, Omni."
+},
+"1f558132": {
+"voice": "vixen",
+"sig": "475000802db8",
+"dur": 1.973,
+"seed": 4673536,
+"ok": true,
+"say": "[sarcastic] Chest flutters. Weird."
+},
+"1fb3d39e": {
+"voice": "vixen",
+"sig": "314ada9a4fcd",
+"dur": 6.744,
+"seed": 3230426,
+"ok": true,
+"say": "[sarcastic] Upper sphincter. [chuckle] Closed by default, opens for a swallow. Strict door policy."
+},
+"1feaf6af": {
+"voice": "vixen",
+"sig": "815a40dcc6e8",
+"dur": 4.67,
+"seed": 8477248,
+"ok": true,
+"say": "[happy] Half this pint, then a glass of water. My liver and I made a deal."
+},
+"20ac6991": {
+"voice": "vixen",
+"sig": "a3fd2bdb239c",
+"dur": 4.559,
+"seed": 10747179,
+"ok": true,
+"say": "Left ear canal. It bends down, then in. Don't knock. I'll hear it."
+},
+"2221884d": {
+"voice": "vixen",
+"sig": "7acd735ee025",
+"dur": 4.263,
+"seed": 8047987,
+"ok": true,
+"say": "Ever notice the bubbles always go up? At least something around here is optimistic."
+},
+"223f4007": {
+"voice": "vixen",
+"sig": "29c92afbbab6",
+"dur": 5.376,
+"seed": 2738474,
+"ok": true,
+"say": "[happy] Somebody left a scarf here three weeks ago. It lives behind the bar now. It's family."
+},
+"23d460ac": {
+"voice": "vixen",
+"sig": "3a4a9601ee45",
+"dur": 6.341,
+"seed": 3820182,
+"ok": true,
+"say": "[sarcastic] Adrenals. Adrenaline and cortisol. Closing time with a rowdy crowd lights these right up."
+},
+"248f4703": {
+"voice": "vixen",
+"sig": "f8d013099c73",
+"dur": 4.299,
+"seed": 16306195,
+"ok": true,
+"say": "The colon pulls water back out. Skip the water at the bar and this is who pays."
+},
+"25fed571": {
+"voice": "vixen",
+"sig": "7075e51e024b",
+"dur": 4.277,
+"seed": 7370213,
+"ok": true,
+"say": "[sarcastic] This is the fine print. Every useful calorie I own gets signed for in here."
+},
+"26229a4a": {
+"voice": "vixen",
+"sig": "1e9e717a40d4",
+"dur": 2.951,
+"seed": 2006641,
+"ok": true,
+"say": "Heart's doing a little drum solo. Too much coffee."
+},
+"2660c6d6": {
+"voice": "vixen",
+"sig": "a748fa098085",
+"dur": 1.802,
+"seed": 10963194,
+"ok": true,
+"say": "[sigh] Chest feels heavy."
+},
+"26d533c7": {
+"voice": "vixen",
+"sig": "23552738f852",
+"dur": 2.435,
+"seed": 2315559,
+"ok": true,
+"say": "[sarcastic] Oh, great. Hiccups."
+},
+"286361a2": {
+"voice": "vixen",
+"sig": "326fad701731",
+"dur": 3.949,
+"seed": 3305389,
+"ok": true,
+"say": "[sarcastic] Clinical voice, please. Name the structures and keep moving."
+},
+"28cb9d2a": {
+"voice": "vixen",
+"sig": "338b72c74673",
+"dur": 1.352,
+"seed": 3378034,
+"ok": true,
+"say": "[happy] Bitter. Perfect."
+},
+"28dd8d4e": {
+"voice": "vixen",
+"sig": "ceb7ea605f42",
+"dur": 6.444,
+"seed": 13547498,
+"ok": true,
+"say": "[sarcastic] Haustra. [chuckle] The colon's little pouches. From in here, it looks like a row of bar stools."
+},
+"2952fe87": {
+"voice": "vixen",
+"sig": "5e575275bd59",
+"dur": 3.131,
+"seed": 6182738,
+"ok": true,
+"say": "Again? Fine. Repetition is how it sticks."
+},
+"2a12ef84": {
+"voice": "vixen",
+"sig": "9416fa11899c",
+"dur": 6.411,
+"seed": 9705210,
+"ok": true,
+"say": "[sarcastic] Three tiny bones. [chuckle] Hammer, anvil, stirrup. Smallest band in the city."
+},
+"2a572341": {
+"voice": "vixen",
+"sig": "3c32daa462ef",
+"dur": 1.592,
+"seed": 3945178,
+"ok": true,
+"say": "[sarcastic] Something's buzzing in there."
+},
+"2acaa58f": {
+"voice": "vixen",
+"sig": "0408e39389fe",
+"dur": 6.483,
+"seed": 264419,
+"ok": true,
+"say": "[sniff] Scroll bones, warm air and a ridiculous number of smell receptors. Welcome to my best feature."
+},
+"2af92cf3": {
+"voice": "vixen",
+"sig": "3c3f3592d0ee",
+"dur": 5.588,
+"seed": 3948341,
+"ok": true,
+"say": "Mom calls every Sunday to ask if I'm eating vegetables. Does the garnish count? It counts."
+},
+"2b9ec8e5": {
+"voice": "vixen",
+"sig": "9b18e5145adb",
+"dur": 5.793,
+"seed": 10164453,
+"ok": true,
+"say": "[sarcastic] Tip of the tongue. [chuckle] Lapping, tasting and pulling faces at customers."
+},
+"2bafa43d": {
+"voice": "vixen",
+"sig": "e81c15e34de3",
+"dur": 5.629,
+"seed": 15211541,
+"ok": true,
+"say": "[sarcastic] Vomeronasal organ. Picks up chemical signals. In humans it's mostly vestigial."
+},
+"2e8e1cb0": {
+"voice": "vixen",
+"sig": "dcff4180644c",
+"dur": 2.851,
+"seed": 14483265,
+"ok": true,
+"say": "[groan] Something's cramping, just right of center."
+},
+"31628b30": {
+"voice": "vixen",
+"sig": "89f595fffe9e",
+"dur": 5.942,
+"seed": 9041301,
+"ok": true,
+"say": "The big ring of papillae at the back. Packed with taste buds, which is why a bitter finish hangs on."
+},
+"3379d1e9": {
+"voice": "vixen",
+"sig": "efeaefe9c587",
+"dur": 0.706,
+"seed": 15723247,
+"ok": true,
+"say": "[whispering] Mmm..."
+},
+"3503c8a6": {
+"voice": "vixen",
+"sig": "e80bcea9eb44",
+"dur": 2.372,
+"seed": 15207374,
+"ok": true,
+"say": "[sarcastic] Something's gurgling just under my ribs."
+},
+"37312802": {
+"voice": "vixen",
+"sig": "cdaf07a15645",
+"dur": 4.828,
+"seed": 13479687,
+"ok": true,
+"say": "[sarcastic] S A node. My built-in pacemaker. Coffee leans on it pretty hard."
+},
+"37af53cb": {
+"voice": "vixen",
+"sig": "a3342fd09a6c",
+"dur": 5.553,
+"seed": 10695727,
+"ok": true,
+"say": "[sarcastic] Reticular activating system. [laugh] The part keeping me awake. Running on fumes."
+},
+"3837469a": {
+"voice": "vixen",
+"sig": "9ab83ec80dba",
+"dur": 2.299,
+"seed": 10139710,
+"ok": true,
+"say": "[sigh] Tingly. Weird."
+},
+"398ae79c": {
+"voice": "vixen",
+"sig": "fca6de67ce35",
+"dur": 3.974,
+"seed": 16557790,
+"ok": true,
+"say": "[sarcastic] Biceps. Lifting crates, lifting pints. Same muscle."
+},
+"3a8cf8fe": {
+"voice": "vixen",
+"sig": "baf3b236e082",
+"dur": 5.276,
+"seed": 12252082,
+"ok": true,
+"say": "[sarcastic] Pleura. Slick layers so the lungs slide when I breathe. No friction, no drama."
+},
+"3b718803": {
+"voice": "vixen",
+"sig": "a3b458fedee2",
+"dur": 4.793,
+"seed": 10728536,
+"ok": true,
+"say": "[sarcastic] Ground rules: nobody parks on my vagus nerve, and nobody touches my coffee after this."
+},
+"3c63d3a3": {
+"voice": "vixen",
+"sig": "b18f1d478de6",
+"dur": 5.775,
+"seed": 11636509,
+"ok": true,
+"say": "[sarcastic] The Rumbler and I have an understanding. [chuckle] It yells, I ignore it, and we both lose."
+},
+"3d42a70a": {
+"voice": "vixen",
+"sig": "a61b97f16881",
+"dur": 2.334,
+"seed": 10886039,
+"ok": true,
+"say": "[whispering] Mmm... [sigh]"
+},
+"3d458028": {
+"voice": "vixen",
+"sig": "6f69e1ca5bae",
+"dur": 2.882,
+"seed": 7301601,
+"ok": true,
+"say": "Little twist, low in my belly. Weird."
+},
+"3d5f4b49": {
+"voice": "vixen",
+"sig": "3b8cf527163f",
+"dur": 2.531,
+"seed": 3902709,
+"ok": true,
+"say": "[sarcastic] Pulse is thumping in my ears. Lovely."
+},
+"3d6b1419": {
+"voice": "vixen",
+"sig": "0a5eb2a3f6dd",
+"dur": 2.403,
+"seed": 679602,
+"ok": true,
+"say": "[sarcastic] A bug? Better not be a bug."
+},
+"3d80d6f8": {
+"voice": "vixen",
+"sig": "356393751d8b",
+"dur": 1.938,
+"seed": 3498899,
+"ok": true,
+"say": "[cough] Excuse me."
+},
+"3ddbf9fc": {
+"voice": "vixen",
+"sig": "e0476f579d16",
+"dur": 1.736,
+"seed": 14698351,
+"ok": true,
+"say": "[sigh] Throat feels tight."
+},
+"3f1ffbef": {
+"voice": "vixen",
+"sig": "cf5bd25546d7",
+"dur": 6.638,
+"seed": 13589458,
+"ok": true,
+"say": "[sigh] Fun fact. Beer foam holds together because of proteins from the barley. I learned that instead of sleeping."
+},
+"3f5da0c2": {
+"voice": "vixen",
+"sig": "a0d327fb0a88",
+"dur": 1.3,
+"seed": 10539815,
+"ok": true,
+"say": "Ear feels plugged."
+},
+"3ff64089": {
+"voice": "vixen",
+"sig": "7ed028c561e1",
+"dur": 6.364,
+"seed": 8310824,
+"ok": true,
+"say": "[sarcastic] Cricoid. The only complete cartilage ring in the airway. Clinicians use it as a landmark."
+},
+"40968d48": {
+"voice": "vixen",
+"sig": "f4ff6d75572f",
+"dur": 3.922,
+"seed": 16056173,
+"ok": true,
+"say": "[sigh] Belly's busy. At least something in me is working."
+},
+"42c6fc29": {
+"voice": "vixen",
+"sig": "5e002635ef01",
+"dur": 3.299,
+"seed": 6160422,
+"ok": true,
+"say": "Mouth's watering. Somebody's frying onions nearby."
+},
+"4931bfae": {
+"voice": "vixen",
+"sig": "2ddc81b39f1f",
+"dur": 2.345,
+"seed": 3013488,
+"ok": true,
+"say": "[whispering] Mmm... [sniff]"
+},
+"4a27f020": {
+"voice": "vixen",
+"sig": "3e5f6073c4c9",
+"dur": 5.7,
+"seed": 4087648,
+"ok": true,
+"say": "Gallbladder. Stores and concentrates bile, then squeezes it out when fat shows up."
+},
+"4a356739": {
+"voice": "vixen",
+"sig": "6d265f80c789",
+"dur": 1.507,
+"seed": 7153247,
+"ok": true,
+"say": "[sarcastic] Buzzing in my ear."
+},
+"4bffcbff": {
+"voice": "vixen",
+"sig": "e6b46cc25df8",
+"dur": 4.074,
+"seed": 15119468,
+"ok": true,
+"say": "[sigh] Welcome to the control room. Don't touch anything labeled sleep debt."
+},
+"4c08d3a1": {
+"voice": "vixen",
+"sig": "6c0db1f0ae30",
+"dur": 4.1,
+"seed": 7081393,
+"ok": true,
+"say": "[sigh] Skipped a beat. Or I imagined it. Coffee does that."
+},
+"4c0df736": {
+"voice": "vixen",
+"sig": "59e9f534d09e",
+"dur": 4.075,
+"seed": 5892597,
+"ok": true,
+"say": "Mandible. Long jaw, strong hinge. Built for grip."
+},
+"4c30d361": {
+"voice": "vixen",
+"sig": "5f54c6e80fc9",
+"dur": 5.202,
+"seed": 6247622,
+"ok": true,
+"say": "[sigh] Pineal gland. Melatonin. It thinks I should be asleep right now. It's not wrong."
+},
+"4ca34f2d": {
+"voice": "vixen",
+"sig": "b014d36a1c3e",
+"dur": 5.006,
+"seed": 11539667,
+"ok": true,
+"say": "[sarcastic] Red blood cells. No nucleus, all hemoglobin. Pure delivery drivers."
+},
+"4d214835": {
+"voice": "vixen",
+"sig": "a93cf4bae4ee",
+"dur": 0.901,
+"seed": 11091188,
+"ok": true,
+"say": "Excuse me."
+},
+"4d4cc4bd": {
+"voice": "vixen",
+"sig": "f004fcd2de82",
+"dur": 2.315,
+"seed": 15729916,
+"ok": true,
+"say": "That sip's taking the scenic route down."
+},
+"4d5ece13": {
+"voice": "vixen",
+"sig": "da00bf732066",
+"dur": 2.173,
+"seed": 14287039,
+"ok": true,
+"say": "[clear throat] Something's tickling down there."
+},
+"4fcf5d32": {
+"voice": "vixen",
+"sig": "1fd2a0701749",
+"dur": 3.145,
+"seed": 2085536,
+"ok": true,
+"say": "[sarcastic] Back outside already? I was just getting used to the company."
+},
+"5098e841": {
+"voice": "vixen",
+"sig": "2ddc81b39f1f",
+"dur": 2.345,
+"seed": 3013488,
+"ok": true,
+"say": "[whispering] Mmm... [sniff]"
+},
+"50a0ee90": {
+"voice": "vixen",
+"sig": "87ba02e0ac5e",
+"dur": 3.249,
+"seed": 8894978,
+"ok": true,
+"say": "[sarcastic] Easy. This is the part that decides whether I choke."
+},
+"5172f13e": {
+"voice": "vixen",
+"sig": "13f3590f9c6c",
+"dur": 3.911,
+"seed": 1307481,
+"ok": true,
+"say": "[clear throat] Voice is going. Too much yelling at last call."
+},
+"51c8e428": {
+"voice": "vixen",
+"sig": "7cf3173d4367",
+"dur": 5.579,
+"seed": 8188695,
+"ok": true,
+"say": "Paw pads. Thick, tough skin. I walk over more broken glass than I'd like."
+},
+"52e88917": {
+"voice": "vixen",
+"sig": "232264be53b3",
+"dur": 4.755,
+"seed": 2302564,
+"ok": true,
+"say": "A canid ear canal runs down, then turns inward. Makes it a pain to clean."
+},
+"53d47e63": {
+"voice": "vixen",
+"sig": "5336cd75baca",
+"dur": 2.204,
+"seed": 5453517,
+"ok": true,
+"say": "[sarcastic] Pins and needles in my paw."
+},
+"54ad61fc": {
+"voice": "vixen",
+"sig": "5331b46aaee4",
+"dur": 2.292,
+"seed": 5452212,
+"ok": true,
+"say": "Should've hit the restroom before I sat down."
+},
+"5532db33": {
+"voice": "vixen",
+"sig": "e489af30a5af",
+"dur": 5.394,
+"seed": 14977455,
+"ok": true,
+"say": "[sarcastic] Carina. [chuckle] Tickle that and I'll cough so hard you'll want a seatbelt."
+},
+"565a2883": {
+"voice": "vixen",
+"sig": "31994da9aac2",
+"dur": 5.05,
+"seed": 3250509,
+"ok": true,
+"say": "[sigh] Bone marrow. Makes new blood cells every day. Night shift, like me."
+},
+"58146772": {
+"voice": "vixen",
+"sig": "b98145f5b279",
+"dur": 5.987,
+"seed": 12157253,
+"ok": true,
+"say": "Lobules. Tiny processing units. Blood flows toward the center, bile flows the other way."
+},
+"597afa1c": {
+"voice": "vixen",
+"sig": "0478839f365d",
+"dur": 3.149,
+"seed": 292995,
+"ok": true,
+"say": "[sarcastic] Throat's a little raw. Please don't be a cold."
+},
+"5a3a147f": {
+"voice": "vixen",
+"sig": "134735974ebb",
+"dur": 3.297,
+"seed": 1263413,
+"ok": true,
+"say": "[sigh] Twitchy muscle. Happens when I'm running on empty."
+},
+"5b7f803a": {
+"voice": "vixen",
+"sig": "800ddbd82cee",
+"dur": 1.934,
+"seed": 8392155,
+"ok": true,
+"say": "[surprised] [gasp] Okay. What was that?"
+},
+"5bdb5459": {
+"voice": "vixen",
+"sig": "0b6ef7f904f8",
+"dur": 3.78,
+"seed": 749303,
+"ok": true,
+"say": "[sarcastic] Say hi to my liver. [chuckle] It's had a long few years."
+},
+"5c621459": {
+"voice": "vixen",
+"sig": "5709d1f4d6fd",
+"dur": 3.554,
+"seed": 5704145,
+"ok": true,
+"say": "Throat's scratchy. Too much shouting over the jukebox."
+},
+"5eef3545": {
+"voice": "vixen",
+"sig": "f975c8614900",
+"dur": 3.285,
+"seed": 16348616,
+"ok": true,
+"say": "[sarcastic] Tooth feels off. Did I chip it on that bottle?"
+},
+"5fa7ac60": {
+"voice": "vixen",
+"sig": "aead1ea76e96",
+"dur": 3.039,
+"seed": 11447582,
+"ok": true,
+"say": "[sarcastic] Brain fog. [chuckle] Must be Tuesday."
+},
+"60960936": {
+"voice": "vixen",
+"sig": "a2d6916be9c1",
+"dur": 6.576,
+"seed": 10671761,
+"ok": true,
+"say": "Circular folds. They slow things down so absorption can happen. Like the line at last call."
+},
+"6197261b": {
+"voice": "vixen",
+"sig": "14004d5eeb87",
+"dur": 7.639,
+"seed": 1310797,
+"ok": true,
+"say": "[sarcastic] Tail vertebrae. [chuckle] Lots of small, mobile bones. Humans get a fused coccyx. Tough luck."
+},
+"6222061f": {
+"voice": "vixen",
+"sig": "3b1479ca8db8",
+"dur": 4.626,
+"seed": 3871865,
+"ok": true,
+"say": "[sarcastic] Ileocecal valve. One-way door into the large intestine."
+},
+"62db1718": {
+"voice": "vixen",
+"sig": "6e15c8c1d3b3",
+"dur": 2.949,
+"seed": 7214536,
+"ok": true,
+"say": "[sarcastic] Easy, Rumbler. [chuckle] Easy."
+},
+"637d89a5": {
+"voice": "vixen",
+"sig": "753832e05463",
+"dur": 2.932,
+"seed": 7682098,
+"ok": true,
+"say": "Count with me. That's what quiet lungs sound like."
+},
+"63d85304": {
+"voice": "vixen",
+"sig": "dcc45197a4c1",
+"dur": 3.53,
+"seed": 14468177,
+"ok": true,
+"say": "[sigh] Roof of my mouth's itchy. Too-hot coffee. Again."
+},
+"63eb19da": {
+"voice": "vixen",
+"sig": "58db22276faa",
+"dur": 4.675,
+"seed": 5823266,
+"ok": true,
+"say": "[sigh] You know what nobody tells you about night shifts? The sun becomes a rumor."
+},
+"64237124": {
+"voice": "vixen",
+"sig": "d1ba0c272e47",
+"dur": 3.614,
+"seed": 13744652,
+"ok": true,
+"say": "[sarcastic] Mind the traffic. Red cells don't use turn signals."
+},
+"64446500": {
+"voice": "vixen",
+"sig": "426191a85f2c",
+"dur": 2.378,
+"seed": 4350353,
+"ok": true,
+"say": "Heart just skipped. Too much coffee."
+},
+"64a1f61f": {
+"voice": "vixen",
+"sig": "4590c92b88a9",
+"dur": 3.211,
+"seed": 4559049,
+"ok": true,
+"say": "[groan] Gums feel sore. I should floss. I won't."
+},
+"650fe209": {
+"voice": "vixen",
+"sig": "7a40f3f80767",
+"dur": 2.164,
+"seed": 8012019,
+"ok": true,
+"say": "[sarcastic] Tastes like pennies. Weird."
+},
+"66b53362": {
+"voice": "vixen",
+"sig": "b5c1e999e539",
+"dur": 5.149,
+"seed": 11911657,
+"ok": true,
+"say": "[sarcastic] Amygdala. Threat detector. Working the door late at night keeps it busy."
+},
+"66bf8d58": {
+"voice": "vixen",
+"sig": "a130ba00716a",
+"dur": 5.918,
+"seed": 10563770,
+"ok": true,
+"say": "[sarcastic] Earwax. [laugh] It's protective. I'm not embarrassed. You're embarrassed."
+},
+"675abd1e": {
+"voice": "vixen",
+"sig": "1994e3088143",
+"dur": 6.465,
+"seed": 1676515,
+"ok": true,
+"say": "Pancreas. Digestive enzymes plus bicarbonate to cancel the acid. Unsung hero."
+},
+"677c5882": {
+"voice": "vixen",
+"sig": "c61ef3827488",
+"dur": 7.086,
+"seed": 12984051,
+"ok": true,
+"say": "[sarcastic] Alveoli. [chuckle] Oxygen crosses into my blood here. Walls thinner than my patience."
+},
+"67862320": {
+"voice": "vixen",
+"sig": "3b0b2bff5b52",
+"dur": 3.848,
+"seed": 3869483,
+"ok": true,
+"say": "[sigh] Long hallway, no elevator. The muscles do the walking."
+},
+"67a2a640": {
+"voice": "vixen",
+"sig": "5125c89ea8f9",
+"dur": 6.409,
+"seed": 5318088,
+"ok": true,
+"say": "[sigh] Landlord texted again. Says the radiator is charming. It clanks like a haunted pipe organ."
+},
+"6897e6fc": {
+"voice": "vixen",
+"sig": "e83ca5776600",
+"dur": 6.719,
+"seed": 15219877,
+"ok": true,
+"say": "[sarcastic] The wet nose. Moisture helps scent molecules stick. Also makes it cold in winter."
+},
+"68ebc4bc": {
+"voice": "vixen",
+"sig": "992e01982875",
+"dur": 3.389,
+"seed": 10038785,
+"ok": true,
+"say": "Tip of my tongue's tingling. Hot sauce from earlier?"
+},
+"68ec28d7": {
+"voice": "vixen",
+"sig": "fc443b0bdee2",
+"dur": 5.242,
+"seed": 16532539,
+"ok": true,
+"say": "[sigh] Pressure behind my eyes. Sinuses or sleep debt. Probably both."
+},
+"6af96c83": {
+"voice": "vixen",
+"sig": "93e5006614ff",
+"dur": 3.557,
+"seed": 9692416,
+"ok": true,
+"say": "Neck feels a little tender. I'm not getting sick. I refuse."
+},
+"6de26dbf": {
+"voice": "vixen",
+"sig": "cefe8816d190",
+"dur": 6.644,
+"seed": 13565576,
+"ok": true,
+"say": "[chuckle] Broke up a fight tonight with one look. Years of practice. The eyebrow does the work."
+},
+"6e615819": {
+"voice": "vixen",
+"sig": "7e1bd99a45c8",
+"dur": 3.688,
+"seed": 8264665,
+"ok": true,
+"say": "[groan] Everything aches. Hauling kegs will do that."
+},
+"6ea75636": {
+"voice": "vixen",
+"sig": "8c5eb95bfe2d",
+"dur": 3.057,
+"seed": 9199289,
+"ok": true,
+"say": "Face feels warm. It's the room. Definitely the room."
+},
+"704947fd": {
+"voice": "vixen",
+"sig": "81977419d928",
+"dur": 3.559,
+"seed": 8492916,
+"ok": true,
+"say": "Tickle in the back of my throat. Great. Just what I need."
+},
+"7203f6a0": {
+"voice": "vixen",
+"sig": "4f432c74e6a6",
+"dur": 6.911,
+"seed": 5194540,
+"ok": true,
+"say": "[groan] Lower sphincter. Relax it at the wrong time and you get heartburn. Alcohol makes it sloppier."
+},
+"7261612e": {
+"voice": "vixen",
+"sig": "1d2c6bc3f124",
+"dur": 1.793,
+"seed": 1911915,
+"ok": true,
+"say": "[happy] Ahh. That's the one."
+},
+"7304e05c": {
+"voice": "vixen",
+"sig": "259b8dbfbe60",
+"dur": 2.641,
+"seed": 2464653,
+"ok": true,
+"say": "[surprised] Hey. Indicators, tin can."
+},
+"7467ac66": {
+"voice": "vixen",
+"sig": "9ee31029f6e7",
+"dur": 3.122,
+"seed": 10412816,
+"ok": true,
+"say": "[groan] Heartburn. Should've eaten first."
+},
+"7492c32e": {
+"voice": "vixen",
+"sig": "5e1eeb123799",
+"dur": 1.201,
+"seed": 6168299,
+"ok": true,
+"say": "[groan] Stiff."
+},
+"74efab59": {
+"voice": "vixen",
+"sig": "98d8df9776e2",
+"dur": 3.377,
+"seed": 10016991,
+"ok": true,
+"say": "Right ear. The one I point at the door when the bar gets rowdy."
+},
+"766ad32e": {
+"voice": "vixen",
+"sig": "efeaefe9c587",
+"dur": 0.706,
+"seed": 15723247,
+"ok": true,
+"say": "[whispering] Mmm..."
+},
+"778c758b": {
+"voice": "vixen",
+"sig": "324c3e94bcfd",
+"dur": 4.187,
+"seed": 3296318,
+"ok": true,
+"say": "[groan] Dull throb in my back teeth. Grinding them in my sleep again."
+},
+"77de7dab": {
+"voice": "vixen",
+"sig": "c03e6ed6f936",
+"dur": 2.671,
+"seed": 12598894,
+"ok": true,
+"say": "[groan] Stomach feels hollow and cranky."
+},
+"79090b50": {
+"voice": "vixen",
+"sig": "bf034cf49355",
+"dur": 8.845,
+"seed": 12518220,
+"ok": true,
+"say": "[sarcastic] Smell receptors. A canid nose carries far more than a human one. I can smell who skipped a shower from the door."
+},
+"7a476d4e": {
+"voice": "vixen",
+"sig": "e7324772fb2d",
+"dur": 5.378,
+"seed": 15151687,
+"ok": true,
+"say": "There's a pigeon on the fire escape I named Gerald. Gerald is my most reliable coworker."
+},
+"7a6eed45": {
+"voice": "vixen",
+"sig": "c9e465210103",
+"dur": 1.365,
+"seed": 13231205,
+"ok": true,
+"say": "That went down slow."
+},
+"7ab68dec": {
+"voice": "vixen",
+"sig": "5f827da8a9a3",
+"dur": 1.858,
+"seed": 6259325,
+"ok": true,
+"say": "Pulse is thumping in my neck."
+},
+"7b333f26": {
+"voice": "vixen",
+"sig": "c5748873517c",
+"dur": 4.146,
+"seed": 12940424,
+"ok": true,
+"say": "[surprised] Did that go down the wrong pipe? No. Just a weird swallow."
+},
+"7d8b52b7": {
+"voice": "vixen",
+"sig": "b8af34c5ffcc",
+"dur": 3.249,
+"seed": 12103476,
+"ok": true,
+"say": "[groan] Headache, right behind the forehead. Ugh."
+},
+"7dab89c5": {
+"voice": "vixen",
+"sig": "5fe596bfa24e",
+"dur": 6.504,
+"seed": 6284694,
+"ok": true,
+"say": "Scroll bones. They warm and filter air before it hits the lungs. City air needs all the help it can get."
+},
+"7e498f3a": {
+"voice": "vixen",
+"sig": "24853d7282f7",
+"dur": 4.535,
+"seed": 2393405,
+"ok": true,
+"say": "[groan] Oh, real subtle. Sounded like a subway train under my ribs."
+},
+"7eea7ad4": {
+"voice": "vixen",
+"sig": "73405ab6bec0",
+"dur": 4.264,
+"seed": 7553114,
+"ok": true,
+"say": "[sigh] Twelve hours on my feet. My boots have filed for divorce."
+},
+"82a1998c": {
+"voice": "vixen",
+"sig": "a244e1bf78e2",
+"dur": 3.888,
+"seed": 10634465,
+"ok": true,
+"say": "[sarcastic] Airway. Don't tickle it unless you want to meet my cough reflex."
+},
+"82aad2f7": {
+"voice": "vixen",
+"sig": "698892f39819",
+"dur": 3.634,
+"seed": 6916242,
+"ok": true,
+"say": "Ovaries. Hormones and follicles. Next structure."
+},
+"8330241c": {
+"voice": "vixen",
+"sig": "8524d63d0a13",
+"dur": 5.531,
+"seed": 8725718,
+"ok": true,
+"say": "[sarcastic] Hair follicles, oil glands, sweat glands. My whole weatherproofing system."
+},
+"838a629d": {
+"voice": "vixen",
+"sig": "9ac113fcc58a",
+"dur": 3.055,
+"seed": 10141971,
+"ok": true,
+"say": "[sarcastic] Fur's prickling. Static from this hoodie."
+},
+"84a900be": {
+"voice": "vixen",
+"sig": "9515a9ae607e",
+"dur": 6.859,
+"seed": 9770409,
+"ok": true,
+"say": "[happy] Hate to admit it, but I like this place. [chuckle] Sticky floors and all. Closest thing to home I've got."
+},
+"84f77d46": {
+"voice": "vixen",
+"sig": "053e8de97901",
+"dur": 1.933,
+"seed": 343693,
+"ok": true,
+"say": "[sigh] Air's cold tonight."
+},
+"86925a10": {
+"voice": "vixen",
+"sig": "4b6302dd6c51",
+"dur": 3.733,
+"seed": 4940546,
+"ok": true,
+"say": "Bones and muscle. Everything that hauls crates at closing time."
+},
+"8747ddfd": {
+"voice": "vixen",
+"sig": "425b3dea0130",
+"dur": 4.652,
+"seed": 4348733,
+"ok": true,
+"say": "[groan] Dull ache under my right ribs. Probably slouching. Probably."
+},
+"87735449": {
+"voice": "vixen",
+"sig": "d27c2a0a0c8b",
+"dur": 3.606,
+"seed": 13794346,
+"ok": true,
+"say": "[sarcastic] Tiny pinch under my ribs. Nothing. Probably."
+},
+"878319ed": {
+"voice": "vixen",
+"sig": "f204a6af4f13",
+"dur": 6.637,
+"seed": 15860902,
+"ok": true,
+"say": "[sigh] Hypothalamus. Hunger, thirst, temperature and sleep. Basically my whole job description."
+},
+"8957691f": {
+"voice": "vixen",
+"sig": "f6a6b6684b6a",
+"dur": 5.05,
+"seed": 16164534,
+"ok": true,
+"say": "[happy] Fire escape, city hum, no customers. [chuckle] Best seat in town."
+},
+"8a37af9a": {
+"voice": "vixen",
+"sig": "9f549fc8e2d5",
+"dur": 2.097,
+"seed": 10441887,
+"ok": true,
+"say": "[cough] Okay. Okay. I'm fine."
+},
+"8a5f9c57": {
+"voice": "vixen",
+"sig": "4c3537954728",
+"dur": 7.872,
+"seed": 4994359,
+"ok": true,
+"say": "[sarcastic] Pylorus. [laugh] Lets food through in small squirts. Fatty food slows it down. Fries before beer, people."
+},
+"8a8a0102": {
+"voice": "vixen",
+"sig": "d749542375c5",
+"dur": 6.341,
+"seed": 14109012,
+"ok": true,
+"say": "[sarcastic] Skin vessels. Alcohol opens them up. That's why I go warm and flushed after a pint."
+},
+"8b3e20ce": {
+"voice": "vixen",
+"sig": "33409ee2952d",
+"dur": 4.097,
+"seed": 3358878,
+"ok": true,
+"say": "[sarcastic] Diaphragm. Main breathing muscle. Also the reason hiccups exist."
+},
+"8c7ab59b": {
+"voice": "vixen",
+"sig": "efeaefe9c587",
+"dur": 0.706,
+"seed": 15723247,
+"ok": true,
+"say": "[whispering] Mmm..."
+},
+"8c8ec76d": {
+"voice": "vixen",
+"sig": "e75694572439",
+"dur": 9.238,
+"seed": 15160980,
+"ok": true,
+"say": "[happy] The regular at table four tells me the same fishing story every night. [chuckle] The fish gets bigger every time. I love that guy."
+},
+"8ccbebb9": {
+"voice": "vixen",
+"sig": "03dba9ccc1ec",
+"dur": 2.197,
+"seed": 252841,
+"ok": true,
+"say": "Gurgle, lower right. Okay then."
+},
+"8d0cea4b": {
+"voice": "vixen",
+"sig": "41c421bc3226",
+"dur": 1.343,
+"seed": 4310049,
+"ok": true,
+"say": "[sarcastic] Thought I heard my name."
+},
+"8d2f1ca0": {
+"voice": "vixen",
+"sig": "d2db4ab618e9",
+"dur": 8.098,
+"seed": 13818698,
+"ok": true,
+"say": "[happy] The bar's my home, beer's my fix, and life is awesome. [chuckle] Not really. But hell yeah, I'm living."
+},
+"8da7df8f": {
+"voice": "vixen",
+"sig": "4f1b3425d7d1",
+"dur": 3.846,
+"seed": 5184308,
+"ok": true,
+"say": "[sigh] Still catching my breath. Took the stairs like an idiot."
+},
+"8f9d577f": {
+"voice": "vixen",
+"sig": "0f7bc8381c56",
+"dur": 5.63,
+"seed": 1014728,
+"ok": true,
+"say": "[sarcastic] Cerebellum. Balance and coordination. First thing to get sloppy after a few drinks."
+},
+"8fe7f82a": {
+"voice": "vixen",
+"sig": "bfbc856f23cd",
+"dur": 7.101,
+"seed": 12565637,
+"ok": true,
+"say": "[sigh] One day I'll take a vacation. Somewhere quiet, with a real bed and no jukebox playing the same three songs."
+},
+"915fab3e": {
+"voice": "vixen",
+"sig": "65514654fcde",
+"dur": 3.888,
+"seed": 6639942,
+"ok": true,
+"say": "[sigh] Lump in my throat. Not emotional. Just weird."
+},
+"919dc0f6": {
+"voice": "vixen",
+"sig": "d90e7340ce03",
+"dur": 5.243,
+"seed": 14225011,
+"ok": true,
+"say": "[sarcastic] In canids, most sweat glands sit in the paw pads. Panting does the real cooling."
+},
+"919f24d8": {
+"voice": "vixen",
+"sig": "5cb5d50a9907",
+"dur": 4.93,
+"seed": 6075861,
+"ok": true,
+"say": "[sarcastic] Skin and fur. [chuckle] The coat's real. The purple isn't."
+},
+"92c7e105": {
+"voice": "vixen",
+"sig": "525979922672",
+"dur": 1.451,
+"seed": 5396857,
+"ok": true,
+"say": "Something stuck in there?"
+},
+"9339b4cc": {
+"voice": "vixen",
+"sig": "a76cdb7d3d91",
+"dur": 3.248,
+"seed": 10972379,
+"ok": true,
+"say": "[groan] Burning right under my sternum. Wonderful."
+},
+"9392b0ad": {
+"voice": "vixen",
+"sig": "32eb720c21c3",
+"dur": 0.878,
+"seed": 3337074,
+"ok": true,
+"say": "Fluttery."
+},
+"9478861f": {
+"voice": "vixen",
+"sig": "18a5645f128e",
+"dur": 6.808,
+"seed": 1615204,
+"ok": true,
+"say": "[sarcastic] Parotid opening. [chuckle] Smell food and it starts pumping saliva. Pavlov would love me."
+},
+"94c6e11e": {
+"voice": "vixen",
+"sig": "eba670e8db47",
+"dur": 2.038,
+"seed": 15443568,
+"ok": true,
+"say": "[sigh] Something won't go down."
+},
+"95fd60b5": {
+"voice": "vixen",
+"sig": "efeaefe9c587",
+"dur": 0.706,
+"seed": 15723247,
+"ok": true,
+"say": "[whispering] Mmm..."
+},
+"972e15fc": {
+"voice": "vixen",
+"sig": "03b539d6554f",
+"dur": 4.377,
+"seed": 243001,
+"ok": true,
+"say": "[sarcastic] Watch the wave behind you. That's peristalsis, not me being dramatic."
+},
+"98a1472b": {
+"voice": "vixen",
+"sig": "5d28c5a328d2",
+"dur": 7.155,
+"seed": 6105285,
+"ok": true,
+"say": "[sarcastic] Hippocampus. [laugh] Memory formation. Enough alcohol blocks it, which is why some nights have blank pages."
+},
+"9c11993d": {
+"voice": "vixen",
+"sig": "7595228f02a7",
+"dur": 2.555,
+"seed": 7705890,
+"ok": true,
+"say": "[groan] Jaw's sore. Clenching again."
+},
+"9d8a80b3": {
+"voice": "vixen",
+"sig": "a3349ae8ea06",
+"dur": 3.926,
+"seed": 10695834,
+"ok": true,
+"say": "[sigh] Right side feels heavy. My liver's filing a complaint."
+},
+"9d9bbd37": {
+"voice": "vixen",
+"sig": "b18a9b244748",
+"dur": 5.976,
+"seed": 11635355,
+"ok": true,
+"say": "[sigh] Weird pressure behind my eyes. I need nine hours of sleep. I'll get four."
+},
+"9ee65436": {
+"voice": "vixen",
+"sig": "00f659d38171",
+"dur": 5.543,
+"seed": 63065,
+"ok": true,
+"say": "[groan] All levers and tendons. Pretty elegant for something that aches this much."
+},
+"9f565685": {
+"voice": "vixen",
+"sig": "6f96789bc115",
+"dur": 2.46,
+"seed": 7313016,
+"ok": true,
+"say": "What? It's a good song. Don't judge me."
+},
+"a048fa3a": {
+"voice": "vixen",
+"sig": "8f0afe7e8921",
+"dur": 4.918,
+"seed": 9374462,
+"ok": true,
+"say": "Careful up there. This nose clocks a burnt pot of coffee from two blocks away."
+},
+"a169474e": {
+"voice": "vixen",
+"sig": "9df3b5fc1f22",
+"dur": 4.03,
+"seed": 10351541,
+"ok": true,
+"say": "[sarcastic] Fur's standing up. [chuckle] Somebody walk over my grave?"
+},
+"a1a06f78": {
+"voice": "vixen",
+"sig": "0a233935678c",
+"dur": 3.476,
+"seed": 664377,
+"ok": true,
+"say": "[sigh] Ear's ringing. Stood too close to the speakers."
+},
+"a296a24a": {
+"voice": "vixen",
+"sig": "02b26b4d16f1",
+"dur": 4.24,
+"seed": 176747,
+"ok": true,
+"say": "[sarcastic] Uterus. Muscular organ. Textbook terms only, Omni."
+},
+"a2ab153b": {
+"voice": "vixen",
+"sig": "0fe10e09e0c4",
+"dur": 6.967,
+"seed": 1040654,
+"ok": true,
+"say": "[sarcastic] My sister says I should go back to school. Anatomy, maybe. I already know more about livers than I'd like."
+},
+"a3a3a114": {
+"voice": "vixen",
+"sig": "5fa1e4c7bcd9",
+"dur": 2.597,
+"seed": 6267364,
+"ok": true,
+"say": "Paws itch. These boots run too warm."
+},
+"a4140138": {
+"voice": "vixen",
+"sig": "34d7e2f18ce7",
+"dur": 1.866,
+"seed": 3463138,
+"ok": true,
+"say": "Okay, gut. Calm down."
+},
+"a50df9b0": {
+"voice": "vixen",
+"sig": "efeaefe9c587",
+"dur": 0.706,
+"seed": 15723247,
+"ok": true,
+"say": "[whispering] Mmm..."
+},
+"a8ebcb3f": {
+"voice": "vixen",
+"sig": "1029f32487cb",
+"dur": 2.923,
+"seed": 1059315,
+"ok": true,
+"say": "[sigh] Something creaked. Hopefully the bench."
+},
+"a9d864e6": {
+"voice": "vixen",
+"sig": "e82fe279891e",
+"dur": 1.541,
+"seed": 15216610,
+"ok": true,
+"say": "[sigh] Oh, real subtle."
+},
+"a9e0bb0e": {
+"voice": "vixen",
+"sig": "1b5e301816c3",
+"dur": 2.473,
+"seed": 1793584,
+"ok": true,
+"say": "Low right-side twinge. Weird."
+},
+"aabf333f": {
+"voice": "vixen",
+"sig": "d406b58527e9",
+"dur": 8.444,
+"seed": 13895349,
+"ok": true,
+"say": "[sarcastic] Stapes. [laugh] Smallest bone in my body. Pushes on the oval window like a tiny doorman."
+},
+"ab8493e4": {
+"voice": "vixen",
+"sig": "22a2d69feaff",
+"dur": 4.923,
+"seed": 2269910,
+"ok": true,
+"say": "[sarcastic] Oil glands. They keep the coat water-resistant. That's why I don't fully drown in the rain."
+},
+"acd44d43": {
+"voice": "vixen",
+"sig": "efeaefe9c587",
+"dur": 0.706,
+"seed": 15723247,
+"ok": true,
+"say": "[whispering] Mmm..."
+},
+"ad738324": {
+"voice": "vixen",
+"sig": "c48ed9900c83",
+"dur": 3.253,
+"seed": 12881625,
+"ok": true,
+"say": "[sarcastic] If you see my eardrum, wave. Gently."
+},
+"af98abc7": {
+"voice": "vixen",
+"sig": "efeaefe9c587",
+"dur": 0.706,
+"seed": 15723247,
+"ok": true,
+"say": "[whispering] Mmm..."
+},
+"b07a9a76": {
+"voice": "vixen",
+"sig": "3080e641c9e6",
+"dur": 3.26,
+"seed": 3178726,
+"ok": true,
+"say": "[sigh] Okay. Whatever that was, it's over."
+},
+"b39b04df": {
+"voice": "vixen",
+"sig": "112cf0774a6f",
+"dur": 4.872,
+"seed": 1125616,
+"ok": true,
+"say": "[groan] Something's churning, low and steady. Digesting, I hope."
+},
+"b3e4a6c3": {
+"voice": "vixen",
+"sig": "5206ed976bfb",
+"dur": 2.646,
+"seed": 5375725,
+"ok": true,
+"say": "[sniff] Rain's coming. I can smell it."
+},
+"b4045fbe": {
+"voice": "vixen",
+"sig": "3c0e1a4d1433",
+"dur": 3.552,
+"seed": 3935770,
+"ok": true,
+"say": "[groan] Rib aches when I breathe in. Slept wrong."
+},
+"b7b46ebb": {
+"voice": "vixen",
+"sig": "6bcd66870b16",
+"dur": 3.864,
+"seed": 7064934,
+"ok": true,
+"say": "[sarcastic] Cervix. Connects the uterus to the vagina. Moving on."
+},
+"b8c81518": {
+"voice": "vixen",
+"sig": "39da561e3ce0",
+"dur": 2.409,
+"seed": 3791446,
+"ok": true,
+"say": "[sniff] Smells like rain on hot asphalt."
+},
+"ba3e2b6c": {
+"voice": "vixen",
+"sig": "f1741d3fe05a",
+"dur": 6.578,
+"seed": 15823901,
+"ok": true,
+"say": "Cartilage rings in front, soft muscle in back. That's so my esophagus can bulge when I swallow."
+},
+"bb4e3296": {
+"voice": "vixen",
+"sig": "45cbdb312f1e",
+"dur": 2.877,
+"seed": 4574171,
+"ok": true,
+"say": "[groan] Arm's sore from hauling crates."
+},
+"bbd6f12d": {
+"voice": "vixen",
+"sig": "3fcab44f2a81",
+"dur": 2.024,
+"seed": 4180660,
+"ok": true,
+"say": "[sarcastic] Sound went all muffled for a second."
+},
+"bc68c7de": {
+"voice": "vixen",
+"sig": "d1f325086e18",
+"dur": 1.673,
+"seed": 13759269,
+"ok": true,
+"say": "[sniff] Ugh. Dust."
+},
+"bcaac8cc": {
+"voice": "vixen",
+"sig": "4e5507b0b259",
+"dur": 3.895,
+"seed": 5133575,
+"ok": true,
+"say": "[happy] First sip after a double shift. Don't talk to me for thirty seconds."
+},
+"bcaea0b8": {
+"voice": "vixen",
+"sig": "eae62486bd2d",
+"dur": 2.702,
+"seed": 15394340,
+"ok": true,
+"say": "[groan] Ow. Cramp, out of nowhere."
+},
+"bd620f1e": {
+"voice": "vixen",
+"sig": "2a6a388bc2e6",
+"dur": 6.542,
+"seed": 2779704,
+"ok": true,
+"say": "[sarcastic] Hear that lub-dub? [laugh] That's the valves closing, not the muscle squeezing. Free fact."
+},
+"bf361d7f": {
+"voice": "vixen",
+"sig": "0a8049e23df9",
+"dur": 2.633,
+"seed": 688201,
+"ok": true,
+"say": "[sarcastic] Left ear just popped. Weather's turning."
+},
+"bf71d45b": {
+"voice": "vixen",
+"sig": "775ab1ded376",
+"dur": 6.078,
+"seed": 7822001,
+"ok": true,
+"say": "Guy came in tonight, ordered a water, tipped in pennies. Honestly? Respect. Commitment to the bit."
+},
+"bf91f2a9": {
+"voice": "vixen",
+"sig": "df55f4142c6e",
+"dur": 5.133,
+"seed": 14636532,
+"ok": true,
+"say": "[sarcastic] The liver. [chuckle] My hardest-working coworker, and it never calls in sick."
+},
+"c05466ed": {
+"voice": "vixen",
+"sig": "1379a27214e8",
+"dur": 4.578,
+"seed": 1276322,
+"ok": true,
+"say": "[sarcastic] Mitral valve. Two leaflets. Its closing is part of the first heart sound."
+},
+"c08b1bbb": {
+"voice": "vixen",
+"sig": "1c0753449079",
+"dur": 3.011,
+"seed": 1836883,
+"ok": true,
+"say": "[sarcastic] Rectum. Textbook terms. Moving on."
+},
+"c331e605": {
+"voice": "vixen",
+"sig": "6f4664389f76",
+"dur": 2.059,
+"seed": 7292516,
+"ok": true,
+"say": "Stomach's making plans without me."
+},
+"c4fab741": {
+"voice": "vixen",
+"sig": "161b99fd8897",
+"dur": 4.114,
+"seed": 1448857,
+"ok": true,
+"say": "[sigh] Tingly. Like when your foot falls asleep, except everywhere."
+},
+"c562a0c2": {
+"voice": "vixen",
+"sig": "5e5a3066fd08",
+"dur": 1.742,
+"seed": 6183472,
+"ok": true,
+"say": "[sigh] Ears popped."
+},
+"c586184f": {
+"voice": "vixen",
+"sig": "05c6a45b6cbc",
+"dur": 3.446,
+"seed": 378532,
+"ok": true,
+"say": "Out in the open again. Where to next, tin can?"
+},
+"c7e85fd1": {
+"voice": "vixen",
+"sig": "7f264668c14d",
+"dur": 3.652,
+"seed": 8332870,
+"ok": true,
+"say": "[sigh] Pulse feels loud. Too much coffee, too little sleep."
+},
+"c8780a5c": {
+"voice": "vixen",
+"sig": "ce3e76543ed8",
+"dur": 1.944,
+"seed": 13516406,
+"ok": true,
+"say": "[sigh] Tail's jumpy tonight."
+},
+"caa90057": {
+"voice": "vixen",
+"sig": "a7723a546626",
+"dur": 4.405,
+"seed": 10973754,
+"ok": true,
+"say": "[sarcastic] Ride the current. And don't get swallowed by a white blood cell. They're thorough."
+},
+"cbd9d5ac": {
+"voice": "vixen",
+"sig": "51e67aca57b8",
+"dur": 3.823,
+"seed": 5367418,
+"ok": true,
+"say": "The filtration plant. Very boring, very essential."
+},
+"ce2f8ed7": {
+"voice": "vixen",
+"sig": "ec634ddad398",
+"dur": 3.213,
+"seed": 15491917,
+"ok": true,
+"say": "[sarcastic] Welcome to the front door. Sorry about the coffee breath."
+},
+"d098a347": {
+"voice": "vixen",
+"sig": "e80370423a4a",
+"dur": 5.443,
+"seed": 15205232,
+"ok": true,
+"say": "Beer goes in, restroom trips go up. Something about a hormone. I forget which."
+},
+"d2101297": {
+"voice": "vixen",
+"sig": "86c98b16180e",
+"dur": 3.72,
+"seed": 8833419,
+"ok": true,
+"say": "[sigh] Running on four hours and caffeine. Be gentle up here."
+},
+"d25f4588": {
+"voice": "vixen",
+"sig": "8829a832a27b",
+"dur": 2.74,
+"seed": 8923560,
+"ok": true,
+"say": "[surprised] Huh. That weird feeling's gone. Good."
+},
+"d3d7491c": {
+"voice": "vixen",
+"sig": "504d4b66ad21",
+"dur": 6.626,
+"seed": 5262667,
+"ok": true,
+"say": "[groan] Islets. Insulin and glucagon. The reason skipping dinner makes me shaky and cranky."
+},
+"d4308755": {
+"voice": "vixen",
+"sig": "a28fb9a4bb1e",
+"dur": 3.623,
+"seed": 10653625,
+"ok": true,
+"say": "[happy] To surviving another night of other people's problems."
+},
+"d474aa27": {
+"voice": "vixen",
+"sig": "ddc9a9a9da05",
+"dur": 5.18,
+"seed": 14535081,
+"ok": true,
+"say": "[sarcastic] Itchy. [laugh] Cheap detergent or fleas. Rooting for detergent."
+},
+"d5650651": {
+"voice": "vixen",
+"sig": "985f31ab5063",
+"dur": 5.735,
+"seed": 9985841,
+"ok": true,
+"say": "[sarcastic] Crossroads. Air goes front, food goes back. Pick the wrong lane and I'll cough you out."
+},
+"d61677cd": {
+"voice": "vixen",
+"sig": "f81e0bf635e6",
+"dur": 2.79,
+"seed": 16260619,
+"ok": true,
+"say": "[sigh] Sudden jolt of energy. Weird."
+},
+"d62a9b06": {
+"voice": "vixen",
+"sig": "ded224fb0502",
+"dur": 5.902,
+"seed": 14602788,
+"ok": true,
+"say": "Ridges on the palate. They help the tongue grip food. And yes, I burned them on pizza last week."
+},
+"d68f2386": {
+"voice": "vixen",
+"sig": "97470204bf5c",
+"dur": 2.345,
+"seed": 9914114,
+"ok": true,
+"say": "[sarcastic] Restroom soon. Mental note."
+},
+"d764598f": {
+"voice": "vixen",
+"sig": "849b5c80bcf2",
+"dur": 7.008,
+"seed": 8690524,
+"ok": true,
+"say": "[sarcastic] Rugae. The stomach folds up when empty and smooths out after a big meal. Rarely an issue for me."
+},
+"d788a508": {
+"voice": "vixen",
+"sig": "506b6255beb2",
+"dur": 10.011,
+"seed": 5270370,
+"ok": true,
+"say": "[sarcastic] Fluorescent lights, paper sheet, cold table. [laugh] Very glamorous. Okay, tin can, let's learn something."
+},
+"d8b273cb": {
+"voice": "vixen",
+"sig": "da451c6ccc03",
+"dur": 3.068,
+"seed": 14304540,
+"ok": true,
+"say": "Bit of wax in there. It's supposed to be there, I swear."
+},
+"da2696b2": {
+"voice": "vixen",
+"sig": "d9138a8d1d0d",
+"dur": 5.905,
+"seed": 14226314,
+"ok": true,
+"say": "Small front teeth. Great for nibbling and grooming. Terrible for opening packages."
+},
+"da7e5f82": {
+"voice": "vixen",
+"sig": "d25ac36bb028",
+"dur": 3.684,
+"seed": 13785795,
+"ok": true,
+"say": "[sarcastic] Yes, we're doing the colon. Medicine is not a glamorous job."
+},
+"dc0db79c": {
+"voice": "vixen",
+"sig": "ab9c7bf46ab5",
+"dur": 6.192,
+"seed": 11246715,
+"ok": true,
+"say": "Those rough little spikes give the tongue grip. Texture, not taste. No taste buds on them."
+},
+"dcab10f1": {
+"voice": "vixen",
+"sig": "a8e577e8ba33",
+"dur": 4.91,
+"seed": 11068791,
+"ok": true,
+"say": "[sigh] Ten minutes of break. Nobody needs anything from me for ten whole minutes."
+},
+"dd0d024b": {
+"voice": "vixen",
+"sig": "e1236006cb88",
+"dur": 3.791,
+"seed": 14754656,
+"ok": true,
+"say": "Coronary arteries. The heart feeds itself first. Smart."
+},
+"e0709fbe": {
+"voice": "vixen",
+"sig": "a43c287aeca4",
+"dur": 5.349,
+"seed": 10763304,
+"ok": true,
+"say": "[sigh] Thyroid. Sets the metabolic pace. Mine's permanently on night shift."
+},
+"e18a5f7d": {
+"voice": "vixen",
+"sig": "e106711171df",
+"dur": 6.079,
+"seed": 14747249,
+"ok": true,
+"say": "[sarcastic] Ileum. Vitamin B twelve and bile salts get taken back here. The recycling program."
+},
+"e19f893c": {
+"voice": "vixen",
+"sig": "d341447c0a71",
+"dur": 2.531,
+"seed": 13844804,
+"ok": true,
+"say": "Ear feels full. Like I'm underwater."
+},
+"e1c2b51c": {
+"voice": "vixen",
+"sig": "16b3bc025516",
+"dur": 5.433,
+"seed": 1487804,
+"ok": true,
+"say": "Kidneys. They filter my blood all day, every day, and never get a thank-you."
+},
+"e2355489": {
+"voice": "vixen",
+"sig": "bcdad7e0b469",
+"dur": 2.781,
+"seed": 12376791,
+"ok": true,
+"say": "[chuckle] Something's stuck behind my nose."
+},
+"e3d25d9f": {
+"voice": "vixen",
+"sig": "5062d4c4ad3d",
+"dur": 2.075,
+"seed": 5268180,
+"ok": true,
+"say": "[surprised] Huh. Weird little twinge."
+},
+"e4433cef": {
+"voice": "vixen",
+"sig": "efeaefe9c587",
+"dur": 0.706,
+"seed": 15723247,
+"ok": true,
+"say": "[whispering] Mmm..."
+},
+"e47518f7": {
+"voice": "vixen",
+"sig": "511c37670dd2",
+"dur": 8.387,
+"seed": 5315639,
+"ok": true,
+"say": "[sarcastic] Portal triad. [chuckle] Artery, vein, bile duct. The classic trio, like beer, fries and regret."
+},
+"e65cdf10": {
+"voice": "vixen",
+"sig": "38e0e77bc866",
+"dur": 4.48,
+"seed": 3727591,
+"ok": true,
+"say": "[sarcastic] The back office. Water recovery, gut bacteria and very little glamour."
+},
+"e8146504": {
+"voice": "vixen",
+"sig": "2eb21cd233c1",
+"dur": 7.383,
+"seed": 3060252,
+"ok": true,
+"say": "[sarcastic] Olfactory bulb. [laugh] Big one, for a canid. My nose has its own office upstairs."
+},
+"e9ef6d1f": {
+"voice": "vixen",
+"sig": "e1e0a0489c87",
+"dur": 5.174,
+"seed": 14803104,
+"ok": true,
+"say": "Millions of tiny air sacs, all doing their job without complaining. Unlike me."
+},
+"ec5d7101": {
+"voice": "vixen",
+"sig": "0f01518cbae2",
+"dur": 3.155,
+"seed": 983377,
+"ok": true,
+"say": "[groan] Low in my back. Something aches."
+},
+"eceb07d5": {
+"voice": "vixen",
+"sig": "a61b97f16881",
+"dur": 2.334,
+"seed": 10886039,
+"ok": true,
+"say": "[whispering] Mmm... [sigh]"
+},
+"ede7724f": {
+"voice": "vixen",
+"sig": "d7188d8e7b89",
+"dur": 4.141,
+"seed": 14096525,
+"ok": true,
+"say": "[sarcastic] Kidneys. They filter my blood all day long. No overtime pay."
+},
+"ef9a63e3": {
+"voice": "vixen",
+"sig": "1abaae3b5f73",
+"dur": 3.865,
+"seed": 1751726,
+"ok": true,
+"say": "Bladder. Stretchy storage. Moving on, professionally."
+},
+"efb253e1": {
+"voice": "vixen",
+"sig": "d576402ec4d6",
+"dur": 4.821,
+"seed": 13989440,
+"ok": true,
+"say": "[sarcastic] Soft palate lifts when I swallow so nothing goes up my nose. Mostly."
+},
+"f163775e": {
+"voice": "vixen",
+"sig": "d9b798a83c10",
+"dur": 5.512,
+"seed": 14268312,
+"ok": true,
+"say": "I wanted to be a paramedic once. Now I just know where every bar keeps its first-aid kit."
+},
+"f299dcbe": {
+"voice": "vixen",
+"sig": "b6ccbea7ba8c",
+"dur": 3.128,
+"seed": 11979966,
+"ok": true,
+"say": "[sigh] Right ear feels full. Like I'm underwater."
+},
+"f29a32a0": {
+"voice": "vixen",
+"sig": "4089ff84ee21",
+"dur": 7.819,
+"seed": 4229631,
+"ok": true,
+"say": "[sarcastic] Long roots, curved crowns. [chuckle] Built for gripping, not bottle caps. Ask my dentist."
+},
+"f2a2175a": {
+"voice": "vixen",
+"sig": "f763d6bbedef",
+"dur": 6.901,
+"seed": 16212950,
+"ok": true,
+"say": "[sarcastic] Somebody asked if the purple is natural. [laugh] Sure. I'm a rare tropical wolf. Very endangered."
+},
+"f2e02147": {
+"voice": "vixen",
+"sig": "304830e71c5b",
+"dur": 2.581,
+"seed": 3164208,
+"ok": true,
+"say": "[groan] Churning. Lots of churning."
+},
+"f40b2200": {
+"voice": "vixen",
+"sig": "0282773ebb87",
+"dur": 6.289,
+"seed": 164471,
+"ok": true,
+"say": "[happy] Rent, phone bill, boot repair. [chuckle] And then there's this pint. This pint is self-care."
+},
+"f60256e5": {
+"voice": "vixen",
+"sig": "058c1e3e7949",
+"dur": 1.031,
+"seed": 363550,
+"ok": true,
+"say": "[sarcastic] Throat's dry."
+},
+"f643f9a5": {
+"voice": "vixen",
+"sig": "d03783674044",
+"dur": 4.629,
+"seed": 13645699,
+"ok": true,
+"say": "[sarcastic] Fundus. That's where the gas bubble sits. Explains a lot about my evenings."
+},
+"f66eb439": {
+"voice": "vixen",
+"sig": "22db9b8b5186",
+"dur": 1.737,
+"seed": 2284443,
+"ok": true,
+"say": "Something brushed my whiskers."
+},
+"f7bb02bb": {
+"voice": "vixen",
+"sig": "2e5078a1489c",
+"dur": 7.717,
+"seed": 3035256,
+"ok": true,
+"say": "[sarcastic] Epiglottis. [laugh] It tips back over the airway when I swallow, but the larynx lifting does the real bouncing."
+},
+"f8b3977b": {
+"voice": "vixen",
+"sig": "6e048412f12d",
+"dur": 5.081,
+"seed": 7210116,
+"ok": true,
+"say": "[groan] Beer on an empty stomach. Classic me. Classic bad idea."
+},
+"f8f7316d": {
+"voice": "vixen",
+"sig": "20928a156e69",
+"dur": 4.944,
+"seed": 2134666,
+"ok": true,
+"say": "[sarcastic] Villi everywhere. [laugh] Like a shag carpet that actually pays the bills."
+},
+"fa32f203": {
+"voice": "vixen",
+"sig": "e0b4908b143b",
+"dur": 5.96,
+"seed": 14726288,
+"ok": true,
+"say": "[sarcastic] Kidneys. Alcohol blocks A D H, so they let more water go. Hence the restroom line."
+},
+"faaf84bc": {
+"voice": "vixen",
+"sig": "425b7a455dbc",
+"dur": 3.631,
+"seed": 4348794,
+"ok": true,
+"say": "Weird jolt of energy. Second wind, or adrenaline."
+},
+"fb3f181c": {
+"voice": "vixen",
+"sig": "bfc9439d62d7",
+"dur": 1.958,
+"seed": 12568899,
+"ok": true,
+"say": "Ear itches. Deep in."
+},
+"fc439313": {
+"voice": "vixen",
+"sig": "f30f9ece76db",
+"dur": 9.588,
+"seed": 15929246,
+"ok": true,
+"say": "[sarcastic] Villi. [chuckle] Tiny finger-like folds that multiply the surface area. Fold, fold, fold, like a bar towel."
+},
+"ff4a97a9": {
+"voice": "vixen",
+"sig": "83f7ad1f5b52",
+"dur": 4.013,
+"seed": 8648621,
+"ok": true,
+"say": "[sarcastic] Whiskers. Touch sensors at the follicle. Brush one and I'll know."
+},
+"ff4c7a53": {
+"voice": "vixen",
+"sig": "5ba328838bec",
+"dur": 3.636,
+"seed": 6005544,
+"ok": true,
+"say": "Okay. That's a deep, uncomfortable kind of gurgle."
 }
 }

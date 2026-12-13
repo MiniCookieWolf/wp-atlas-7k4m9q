@@ -109,8 +109,19 @@ OMNI_BUMP = r'^(Gentle deflection|Contact|Bump|Scrape|Easy|Careful|Mind the)'
 LINDA_JOKE = (r'opinions|Never fails|officially|I promise|no joke|stop churning|make up your mind|'
               r'Perks|polished, not padded|enthusiastic|rogue|beats cold coffee|wrong turn|cleaning crew')
 LINDA_RELAX = r'^(\[[a-z ]+\] )*(Finally|Kicking back|Nice and relaxed|Quiet|Okay, stomach)'
-VIXEN_TIRED = r'still have to|shift|commute|again|long night'
-VIXEN_FOND = r'favorite|flash card|colleague|Rumbler'
+# Vixen: dry, tired night-shift wolf. Wit is armour, so the default is dry, but she groans at pain and hunger, sighs
+# at fatigue, lights up over a pint and laughs at her own jokes.
+VIXEN_SOUND = ('[laugh]', '[chuckle]', '[sigh]', '[groan]', '[gasp]', '[cough]', '[clear throat]', '[sniff]')
+VIXEN_PAIN = r'^(\[[a-z ]+\] )*(Ow|Ugh|Ouch)\b|heartburn|burning|cramp|throb|headache|sore|aches?\b|stiff'
+VIXEN_HUNGRY = r'empty stomach|hungry|hollow and cranky|subway train|skipping dinner|Dinner soon|Churning'
+VIXEN_SURPRISE = r"^(\[[a-z ]+\] )*(Whoa|Wait|Huh|Hey|Okay\. What|Did that)\b"
+VIXEN_GLAD = r"Closest thing to home|Closing time's|I love that guy|It's family|pint|beer|Bitter\. Perfect|Smells like home|Best seat|living|Ahh|To surviving|First sip"
+VIXEN_JOKE = (r'favorite|flash card|colleague|tin can|Pavlov|bouncing|bar stools|no extra charge|You\'re embarrassed|'
+              r'seatbelt|Tough luck|regret|IDs at the door|doorman|smallest band|Free fact|pays the bills|The purple|'
+              r'blank pages|biting back|own office|not my patience|thinner than my patience|bar towel|Rooting for|'
+              r'drink if you were bigger|Must be Tuesday|Fries before beer|Classic me|Strict door|walk over my grave|'
+              r'Ask my dentist|pulling faces|calls in sick|long few years|Respect the medulla|Running on fumes')
+VIXEN_TIRED = r'still have to|shift|commute|long night|sleep|four hours|asleep|tired|on empty|ten whole|Long hallway'
 
 
 def _pick(text, n):
@@ -149,11 +160,31 @@ def expressive(say, voice, expression, mode='aware', notice=False, contexts=()):
             return _prefix(t, '[sarcastic]')
         return t
     if voice == 'vixen':
+        if expression == 'curious' and mode == 'aware' and re.search(r'\?$', t.strip()):
+            return t  # a real question to OMNI: plain
+        sound = next((s for s in VIXEN_SOUND if s in t), None)
+        if re.search(VIXEN_PAIN, t, re.I) and not sound:
+            return _prefix(t, '[groan]')
+        if re.search(VIXEN_HUNGRY, t, re.I):
+            return t if sound else _prefix(t, '[groan]')
+        if re.search(VIXEN_SURPRISE, t):
+            return _prefix(t, '[surprised]')
+        if mode != 'aware' and re.search(VIXEN_GLAD, t):
+            t = _prefix(t, '[happy]')
+            return t if sound or _pick(t, 3) else _suffix_first_sentence(t, '[chuckle]')
+        if re.search(VIXEN_JOKE, t, re.I) or 'Rumbler' in t:
+            if sound:
+                return _prefix(t, '[sarcastic]')
+            tag = '[laugh]' if _pick(t, 4) == 0 else '[chuckle]'
+            return _suffix_first_sentence(_prefix(t, '[sarcastic]'), tag)
         if re.search(VIXEN_TIRED, t, re.I):
-            return _prefix(t, '[sigh]')
-        if re.search(VIXEN_FOND, t, re.I):
-            return _suffix_first_sentence(_prefix(t, '[sarcastic]') if 'Rumbler' in t else t, '[chuckle]')
-        return _prefix(t, '[sarcastic]')
+            return t if sound else _prefix(t, '[sigh]')
+        if sound:
+            return t
+        if mode == 'aware':
+            return _prefix(t, '[sarcastic]') if _pick(t, 3) else t  # dry by default, sometimes just flat
+        # unaware muttering to herself: half flat, the rest dry or worn out
+        return [t, t, _prefix(t, '[sarcastic]'), _prefix(t, '[sigh]')][_pick(t, 4)]
     # linda
     if re.search(OPENER, t):
         return _prefix(t, '[surprised]')
