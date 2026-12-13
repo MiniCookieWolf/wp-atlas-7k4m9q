@@ -35,6 +35,14 @@ export const GALLERY_MODELS: GalleryModel[] = [
       'Red fox classmate and the first patient-volunteer. Rigged with scenario poses, a chewing cycle and a breathing morph.',
   },
   {
+    id: 'linda-clinic',
+    title: 'Linda · Clinical exam',
+    group: 'Characters',
+    path: 'models/linda/clinic.glb',
+    blurb:
+      'Clinical reference model with a full fur coat, built from a four-view sheet with 4K textures. Select the exam pose to inspect the supine posture.',
+  },
+  {
     id: 'vixen',
     title: 'Vixen',
     group: 'Characters',

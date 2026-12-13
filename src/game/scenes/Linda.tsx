@@ -16,6 +16,8 @@ import { LindaSandwich, sandwichGrip } from './LindaSandwich';
 import { currentMeal } from './EatingCycle';
 
 export const LINDA_GLB = assetUrl('models/linda/exterior.glb');
+// Clinical exam table: fully fur-covered Tripo model on the same skeleton (tools/build-linda-clinic.mjs).
+export const LINDA_CLINIC_GLB = assetUrl('models/linda/clinic.glb');
 
 const POSE_CLIP: Record<string, string> = {
   cafeteria: 'pose_cafeteria',
@@ -44,7 +46,7 @@ export function Linda({
   /** Called once the pose is applied (collision rebuild, region anchors from the posed skeleton). */
   onPosed?: (root: THREE.Object3D) => void;
 }) {
-  const gltf = useGLTF(LINDA_GLB, false, true);
+  const gltf = useGLTF(scenarioId === 'clinic' ? LINDA_CLINIC_GLB : LINDA_GLB, false, true);
   const root = useMemo(() => cloneSkinned(gltf.scene), [gltf.scene]);
   const mixer = useMemo(() => new THREE.AnimationMixer(root), [root]);
   const activeSystem = useSession((s) => s.activeSystem) as BodySystem | null;
@@ -72,7 +74,7 @@ export function Linda({
           m.userData.noCollide = true;
         }
       }
-      if (m.isSkinnedMesh && m.name === '_linda_body') found = m;
+      if (m.isSkinnedMesh && m.name.startsWith('_linda_body')) found = m;
     });
     return found as THREE.SkinnedMesh | null;
   }, [root]);

@@ -34,11 +34,14 @@ const entranceRay = new THREE.Ray();
 // actual surface intersection in the posed head frame, never a proxy sphere.
 function surfaceId(hit: THREE.Intersection, anatomy: AnatomyDatabase) {
   const mesh = hit.object as THREE.SkinnedMesh;
-  if ((mesh.name === '_linda_body'||mesh.name.startsWith('_vixen_body')) && mesh.isSkinnedMesh && anatomy.pinna_auricle?.zone === 'exterior') {
+  if ((mesh.name.startsWith('_linda_body')||mesh.name.startsWith('_vixen_body')) && mesh.isSkinnedMesh && anatomy.pinna_auricle?.zone === 'exterior') {
     const head = mesh.skeleton.getBoneByName('head');
     if (head) {
       const p = head.worldToLocal(hit.point.clone());
       const x = Math.abs(p.x);
+      // Linda's clinic model (tools/build-linda-clinic.mjs): its ears sit further back and a little wider.
+      if (mesh.name === '_linda_body_clinic')
+        return p.y > .23 && p.y < .43 && x > .05 && x < .215 && p.z > -.125 && p.z < .135 ? 'pinna_auricle' : resolveAnatomyId(hit.object, anatomy);
         if(mesh.name.startsWith('_vixen_body'))return p.y>.185&&x>.056&&x<.17&&p.z<.12?'pinna_auricle':resolveAnatomyId(hit.object,anatomy);
       if (p.y > .22 && p.y < .425 && x > .068 && x < .19 && p.z > -.015 && p.z < .135 &&
           (p.y > .29 || x > .155 - .87 * (p.y - .22))) return 'pinna_auricle';

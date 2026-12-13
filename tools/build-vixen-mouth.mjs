@@ -139,32 +139,113 @@ for (const side of [-1, 1]) {
   oval('parotid_duct_papilla', x, 0.21, z, 0.106, 0.087, 0.109, 18);
   oval('_duct', x - side * 0.103, 0.21, z, 0.008, 0.018, 0.021);
 }
+const clamp = T.MathUtils.clamp;
 const arch = (z) =>
   0.79 -
   0.352 * smooth(z, -0.44, 1.62) -
   0.38 * smooth(z, 1.62, 2.08) -
   0.225 * (1 - smooth(z, -1.69, -0.95));
-for (const s of [-1, 1])
-  for (const up of [-1, 1]) {
-    lower = up < 0 ? 1 : 0;
-    const neck = (z) => surface(arch(z), z, up) - up * 0.207;
-    patch('gingiva', 20, 90, (u, v) => {
-      const z = -1.47 + 3.55 * v,
-        x = arch(z),
-        a = 2 * pi * u;
-      return [
-        s * (x + 0.154 * cos(a)),
-        neck(z) + up * (0.129 + 0.16 * sin(a) + 0.014 * cos(z * 20)),
-        z,
-        0.89 + 0.11 * cos(a),
-      ];
-    });
+
+// Continuous U-shaped jaw horseshoe: side cheek arches (|t| > 0.22) join smoothly into a rounded anterior
+// incisor curve at x = 0, z = +2.02 so the front gums never pinch, split, or expose incisor roots.
+const FRONT_Z = 1.62;
+const FRONT_W = arch(FRONT_Z);
+const FRONT_REACH = 0.4;
+const REAR_SPAN = FRONT_Z - -1.47;
+const FRONT_T = 0.22;
+
+function jawPoint(t) {
+  const at = abs(t);
+  const s = t < 0 ? -1 : 1;
+  if (at <= FRONT_T) {
+    const theta = (t / FRONT_T) * (pi * 0.5);
+    return [FRONT_W * sin(theta), FRONT_Z + FRONT_REACH * cos(theta)];
+  }
+  const u = (at - FRONT_T) / (1 - FRONT_T);
+  const z = FRONT_Z - u * REAR_SPAN;
+  return [s * arch(z), z];
+}
+
+function jawFrame(t) {
+  const eps = 0.002;
+  const [x1, z1] = jawPoint(clamp(t - eps, -1, 1));
+  const [x2, z2] = jawPoint(clamp(t + eps, -1, 1));
+  const dx = x2 - x1;
+  const dz = z2 - z1;
+  const len = Math.hypot(dx, dz) || 1;
+  const tx = dx / len;
+  const tz = dz / len;
+  // Clockwise sweep from right molar (-1) -> anterior apex (0) -> left molar (+1) yields outward normal (-tz, tx).
+  const [cx, cz] = jawPoint(t);
+  return { cx, cz, nx: -tz, nz: tx };
+}
+
+function roofSurface(x, z, up) {
+  const w = profile(z).width * 0.94;
+  return surface(clamp(x, -w, w), z, up);
+}
+
+for (const up of [-1, 1]) {
+  lower = up < 0 ? 1 : 0;
+  const sideClear = up > 0 ? 0.195 : 0.165;
+  const marginAt = (x, z, t) =>
+    roofSurface(x, z, up) - up * (sideClear - 0.012 * cos(t * 28 * pi));
+
+  // Continuous horseshoe alveolar ridge (gingiva) seating cleanly into palate/vestibule/floor.
+  patch('gingiva', 24, 150, (u, v) => {
+    const t = -1 + 2 * v;
+    const { cx, cz, nx, nz } = jawFrame(t);
+    const a = 2 * pi * u;
+    const ca = cos(a);
+    const sa = sin(a);
+    const frontMix = 1 - smooth(abs(t), 0.14, 0.34);
+    const outDist = ca >= 0 ? (0.142 - 0.018 * frontMix) : (0.118 - 0.014 * frontMix);
+    const px = cx + nx * (outDist * ca);
+    const pz = cz + nz * (outDist * ca);
+    const roofY = roofSurface(px, pz, up) + up * 0.055;
+    const cuffY = marginAt(cx, cz, t);
+    const midY = (roofY + cuffY) * 0.5;
+    const halfH = Math.max(0.06, Math.abs(roofY - cuffY) * 0.5);
+    const py =
+      sa >= 0
+        ? midY + up * (halfH * sin(Math.min(pi * 0.5, a)))
+        : cuffY + up * (halfH * (1 + sa));
+    return [px, py, pz, 0.88 + 0.12 * ca];
+  });
+
+  // 6 upper + 6 lower incisors packed neatly across the rounded anterior arc ahead of the canines.
+  for (const s of [-1, 1]) {
+    for (const [idx, ti] of [0.025, 0.068, 0.115].entries()) {
+      const { cx, cz, nx, nz } = jawFrame(s * ti);
+      const sock = marginAt(cx, cz, s * ti) + up * 0.052;
+      const crownH = up > 0 ? 0.155 + idx * 0.018 : 0.135 + idx * 0.014;
+      const wSide = 0.030 + idx * 0.0035;
+      const dOut = 0.038 + idx * 0.003;
+      const tx = nz;
+      const tz = -nx;
+      patch('incisor_tooth', 16, 10, (u, v) => {
+        const a = 2 * pi * u;
+        const taper = Math.pow(1 - v ** 4, 0.38);
+        const du = wSide * cos(a) * taper;
+        const dv = dOut * sin(a) * taper;
+        return [
+          cx + tx * du + nx * dv,
+          sock - up * crownH * v,
+          cz + tz * du + nz * dv,
+          0.76 + 0.24 * smooth(v, 0, 0.45),
+        ];
+      });
+    }
+  }
+
+  for (const s of [-1, 1]) {
+    const neck = (z) => roofSurface(s * arch(z), z, up) - up * sideClear;
     // I 3/3, C 1/1, P 4/4, M 2/3 per side. P4 above and M1 below form the shears.
     function cusp(id, z, w, d, h, bend = 0, offset = 0) {
-      const base = neck(z) + up * 0.043;
+      const base = neck(z) + up * 0.055;
       patch(id, 16, 10, (u, t) => {
         const a = 2 * pi * u,
-          taper = id === 'incisor_tooth' ? Math.pow(1 - t ** 8, 0.31) : Math.pow(1 - t ** 1.8, 0.69);
+          taper = Math.pow(1 - t ** 1.8, 0.69);
         return [
           s * (arch(z) + offset + w * cos(a) * taper),
           base - up * h * t,
@@ -173,18 +254,28 @@ for (const s of [-1, 1])
         ];
       });
     }
-    for (const z of [2.024, 1.941, 1.85]) cusp('incisor_tooth', z, 0.058, 0.061, 0.176);
     const canine = up > 0 ? 1.49 : 1.664;
-    cusp('canine_tooth', canine, 0.104, 0.131, up > 0 ? 0.425 : 0.357, 0.098);
+    const [canX, canZ] = up > 0 ? [s * arch(canine), canine] : jawPoint(s * 0.203);
+    const canSock = roofSurface(canX, canZ, up) - up * (sideClear - 0.055);
+    patch('canine_tooth', 16, 10, (u, t) => {
+      const a = 2 * pi * u;
+      const taper = Math.pow(1 - t ** 1.8, 0.69);
+      return [
+        canX + s * (0.104 * cos(a) * taper),
+        canSock - up * (up > 0 ? 0.435 : 0.365) * t,
+        canZ + 0.131 * sin(a) * taper - 0.098 * t * t,
+        0.72 + 0.28 * smooth(t, 0, 0.55),
+      ];
+    });
     // A visible enamel window on the lingual face of each canine.
     patch('tooth_enamel', 10, 10, (u, v) => {
       const a = pi + (u - 0.5) * 1.45,
         t = 0.26 + 0.48 * v,
         q = Math.pow(1 - t ** 1.8, 0.69);
       return [
-        s * (arch(canine) + 0.107 * cos(a) * q),
-        neck(canine) + up * (0.043 - (up > 0 ? 0.425 : 0.357) * t),
-        canine + 0.134 * sin(a) * q - 0.098 * t * t,
+        canX + s * (0.107 * cos(a) * q),
+        canSock - up * (up > 0 ? 0.435 : 0.365) * t,
+        canZ + 0.134 * sin(a) * q - 0.098 * t * t,
       ];
     });
     for (const [i, z] of (up > 0 ? [1.09, 0.75, 0.37, -0.12] : [1.19, 0.87, 0.54, 0.194, -0.305]).entries()) {
@@ -197,6 +288,7 @@ for (const s of [-1, 1])
       for (const k of [-1, 1]) cusp('molar_tooth', z, 0.078, 0.152, 0.225 - 0.025 * k, 0, k * 0.056);
     }
   }
+}
 // Rounded tongue with a longitudinal sulcus and a raised root.
 const breadth = (z) => 0.485 * sqrt(Math.max(0, 1 - ((z + 0.1) / 1.83) ** 4));
 const dorsal = (x, z) =>

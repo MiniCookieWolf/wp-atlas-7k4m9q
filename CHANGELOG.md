@@ -2,6 +2,15 @@
 
 Find these notes in **Settings → View Changelog**.
 
+## v0.9.4 · Vixen vascular silhouette and smoother front gums
+
+2026-12-13
+
+- Rebuilt Vixen’s upper and lower front gingiva as a continuous rounded horseshoe ridge with balanced wolf incisors seated ahead of her canines, removing the front root gap and clipping.
+- Vixen’s Vascular X-ray now renders her own wolf front silhouette (pointed ears, ear cuffs, swept bangs and tail) paired with a custom wolf skeletal and visceral X-ray overlay.
+- Linda has a new clinical exam model on the exam table: a fully fur-covered sculpt with 4K textures, built from her new reference sheet. Compare it in Gallery → Linda · Clinical exam.
+- New Check for Update button in Settings, under the version number: it looks for the newest version right away, installs it and reloads the game.
+
 ## v0.9.3 · Inside Vixen’s mouth
 
 2026-12-13

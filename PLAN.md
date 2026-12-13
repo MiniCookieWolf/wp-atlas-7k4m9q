@@ -392,6 +392,8 @@ Claude is paused. Gemini takes the tasks below, in this order, and for them may 
 | [x] **C5.7** (claude) Vixen idle bar rambles (`ramble@bar` lines, `useIdleChatter` HUD hook) and a separate Voice Volume setting (user 2026-12-13) | |
 | [x] **C5.8** (claude) Gallery Eyes control: Open / Blinking / Closed for Linda (`_linda_eyelids` mesh) and Vixen (`blink` morph); fixes Linda's eyes stuck closed in Gallery (user 2026-12-13) | |
 | [x] **C5.9** (claude) Fix invisible collision wall in front of Vixen: quantized skinned meshes are now baked posed in `collision.ts` (user 2026-12-13) | |
+| [x] **C5.10** (claude) Linda clinical exam model: Tripo HD v3.5 four-view build (4K textures) from the user's sheet, bound to her skeleton (`tools/build-linda-clinic.mjs`), used only in the clinic scenario and in Gallery (user 2026-12-13) | |
+| [x] **C5.11** (claude) Settings "Check for Update" button: asks the service worker for a new build, installs it and reloads (`src/pwa/update.ts`) (user 2026-12-13) | |
 
 ### User tasks
 - [ ] **U1** Decide D1–D5 (§10)

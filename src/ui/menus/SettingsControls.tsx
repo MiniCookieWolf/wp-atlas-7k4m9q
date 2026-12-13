@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { APP_VERSION, CHANGELOG } from '../../data/changelog';
 import { useSettings, type CameraMode, type Quality } from '../../state';
+import { checkForUpdate, type UpdateResult } from '../../pwa/update';
 import { useAiHostConfig } from '../hud/askOmni';
 import { Button, Modal, Panel, Slider, Toggle, useColorBlindSafe } from '../kit';
 
@@ -9,6 +10,15 @@ const QUALITY_OPTIONS: { value: Quality; label: string }[] = [
   { value: 'medium', label: 'Medium' },
   { value: 'high', label: 'High' },
 ];
+
+const UPDATE_HINT: Record<UpdateResult | 'checking' | 'idle', string> = {
+  idle: 'Download the newest version now and reload',
+  checking: 'Looking for a newer version…',
+  updating: 'New version found. Installing and reloading…',
+  latest: `You have the newest version (v${APP_VERSION})`,
+  offline: 'Could not reach the server. Check your connection and try again',
+  unsupported: 'Reloading to fetch the newest files…',
+};
 
 const CAMERA_OPTIONS: { value: CameraMode; label: string }[] = [
   { value: 'third', label: '3rd Person' },
@@ -20,6 +30,7 @@ export function SettingsControls({ compact = false }: { compact?: boolean }) {
   const [confirmReset, setConfirmReset] = useState(false);
   const [confirmDebug, setConfirmDebug] = useState(false);
   const [showChangelog, setShowChangelog] = useState(false);
+  const [update, setUpdate] = useState<UpdateResult | 'checking' | null>(null);
   const [cbSafe, setCbSafe] = useColorBlindSafe();
   const [aiHost, setAiHost] = useAiHostConfig();
 
@@ -219,6 +230,24 @@ export function SettingsControls({ compact = false }: { compact?: boolean }) {
           </div>
           <Button variant="secondary" onClick={() => setShowChangelog((v) => !v)}>
             {showChangelog ? 'Hide Changelog' : 'View Changelog'}
+          </Button>
+        </div>
+        <div className="wp-row">
+          <div className="wp-row__label">
+            <span className="wp-row__title">Updates</span>
+            <span className="wp-row__hint" role="status" aria-live="polite">
+              {UPDATE_HINT[update ?? 'idle']}
+            </span>
+          </div>
+          <Button
+            variant="secondary"
+            disabled={update === 'checking' || update === 'updating'}
+            onClick={() => {
+              setUpdate('checking');
+              void checkForUpdate().then(setUpdate);
+            }}
+          >
+            {update === 'checking' ? 'Checking…' : update === 'updating' ? 'Updating…' : 'Check for Update'}
           </Button>
         </div>
         {showChangelog && (

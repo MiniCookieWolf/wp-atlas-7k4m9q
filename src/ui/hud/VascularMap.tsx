@@ -13,7 +13,7 @@ import {
   type Vessel,
   type Leg,
 } from './vascularRoutes';
-import { lindaOutline } from './lindaVascularSilhouette';
+import { getVascularSilhouette } from './vascularSilhouettes';
 import './vascular.css';
 
 const ids = [...new Set(vessels.map((v) => v.id))];
@@ -72,6 +72,7 @@ export function VascularMap({ anatomy }: { anatomy: AnatomyDatabase }) {
   const [zoom, setZoom] = useState(1);
   const [centre, setCentre] = useState([190, 241]);
   const [overlay, setOverlay] = useState(true);
+  const body = getVascularSilhouette(classmate);
   const touch = useRef(new Map<number, [number, number]>());
   const moved = useRef(false);
   const focus = zoom > 1 && !ready ? [bus.x, bus.y] : centre;
@@ -172,34 +173,37 @@ export function VascularMap({ anatomy }: { anatomy: AnatomyDatabase }) {
             <path fill="#d9f8ff" d="M0 0L4 2L0 4Z" />
           </marker>
           <pattern id="grid-v" width="19" height="19" patternUnits="userSpaceOnUse">
-            <path d="M19 0H0V19" stroke="#82cdf2" opacity=".1" fill="none" />
+            <path d="M19 0H0V19" stroke={body.theme.gridStroke} opacity=".1" fill="none" />
           </pattern>
           <radialGradient id="glow-v">
-            <stop stopColor="#135275" />
-            <stop offset="1" stopColor="#061523" />
+            <stop stopColor={body.theme.glowStart} />
+            <stop offset="1" stopColor={body.theme.glowEnd} />
           </radialGradient>
         </defs>
         <rect width="380" height="482" fill="url(#glow-v)" />
         <rect width="380" height="482" fill="url(#grid-v)" />
-        <g stroke="#80d5fa" strokeWidth="1.3" fill="#59bded" fillOpacity=".09" opacity=".68">
-          <path d={lindaOutline} />
+        <g stroke={body.theme.stroke} strokeWidth="1.3" fill={body.theme.fill} fillOpacity=".09" opacity=".7">
+          <path d={body.outline} data-silhouette={body.id} />
+          {body.accents && <path d={body.accents} fill="none" strokeWidth="1.15" opacity=".55" />}
           {overlay && (
-            <g fillOpacity=".23">
-              <path d="M186 144Q153 134 154 185Q182 190 186 144ZM202 143Q227 140 227 185Q203 187 202 143Z M151 196 Q172 184 200 200 L159 219Z M165 230Q193 214 213 232L207 256H168Z" />
-              <path
-                d="M190 90V266M162 261Q190 288 218 261M171 277L168 350L166 451 M209 277L212 350L214 451"
-                strokeWidth="5"
-                opacity=".36"
-                fill="none"
-              />
-              {Array.from({ length: 7 }, (_, i) => (
+            <g fillOpacity=".22">
+              {body.xray.organs.map((d, i) => (
+                <path key={i} d={d} />
+              ))}
+              {body.xray.skull && <path d={body.xray.skull} fillOpacity=".14" strokeWidth="1.25" opacity=".62" />}
+              <path d={body.xray.bones} strokeWidth="5" opacity=".36" fill="none" strokeLinecap="round" />
+              {body.xray.tailBones && (
                 <path
-                  key={i}
-                  transform={'translate(0 ' + i * 7 + ')'}
-                  d="M154 149Q171 137 190 147Q209 137 226 149"
+                  d={body.xray.tailBones}
+                  strokeWidth="3.2"
+                  strokeDasharray="4 4"
+                  opacity=".44"
                   fill="none"
-                  opacity=".52"
+                  strokeLinecap="round"
                 />
+              )}
+              {body.xray.ribs.map((d, i) => (
+                <path key={i} d={d} fill="none" opacity=".5" />
               ))}
             </g>
           )}

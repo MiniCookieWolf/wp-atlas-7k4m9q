@@ -2,6 +2,52 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-13 · claude · v0.9.4 release
+
+- At the user's request ("Push the update"), shipped v0.9.4: Gemini's Vixen vascular X-ray silhouette and front gum horseshoe, plus Claude's C5.10 Linda clinical exam model and C5.11 Check for Update button.
+- Checks: `npm run changelog -- --check`, validate-content (0 errors, 4 known warnings), typecheck, lint, test 154/154, build.
+- Left out of git as before: `.codex-attachments/`, `debug.log`, `docs/qa/dec13/**`, `assets-src/models/vixen/vixen_tripo_{raw,decoded}.glb`, `assets-src/models/vixen/previews/`. The Linda Tripo master stays git-ignored.
+
+## 2026-12-13 · claude · C5.11 Check for Update button (shipped in v0.9.4)
+
+- **Settings** — New "Updates" row under the version panel with a **Check for Update** button and a live status line: checking, new version found (installing and reloading), "You have the newest version (vX)", or offline.
+- **How** — New `src/pwa/update.ts`. `main.tsx` now calls `startServiceWorker()`, the same `registerSW({ immediate: true })` but keeping the registration and updater. `checkForUpdate()` calls `registration.update()`:
+  - If a worker is installing or waiting, it asks it to take over (`updateSW(false)`; autoUpdate already skips waiting) and reloads once, on `controllerchange` or when the worker activates (30 s cap).
+  - Without a service worker (dev server, unsupported browser) it simply reloads.
+- **Checked** on a production build (`vite preview`, new `preview-claude` entry in `.claude/launch.json`):
+  - "newest version" with nothing new;
+  - after changing the served `sw.js`, the press installed the new worker and reloaded into it, and a second check reported "newest".
+  - `tests/pwa-update.test.ts`: latest, updating with a single reload, offline. Full suite passes; tsc and eslint clean.
+- **Release notes** — Changelog line added to the unreleased v0.9.4 entry, with `npm run changelog` run: the build's prebuild check had failed because `CHANGELOG.md` lagged the v0.9.4 notes. That synced `CHANGELOG.md` with every current v0.9.4 line, Gemini's included. **Not pushed.**
+
+## 2026-12-13 · claude · C5.10 Linda clinical exam model (shipped in v0.9.4)
+
+- **Request** — The user supplied a four-view sheet of Linda (fur only, A-pose) and asked for a high-quality Tripo model with 4K textures, used in Linda's clinic level. Same approach as Codex's Vixen clinic model.
+- **Reference** — `assets-src/concept/linda/refs/linda-clinic-turnaround.jpg` (next to Vixen's clinic sheet; `refs/` is not scanned into the Gallery References tab).
+- **Tripo** (user-requested spend) — Multiview task `01a26f4f-62ad-741c-b99d-fdab30e26e67`, model `01a26f53-0cb1-72f9-a1d5-516ce2d25ddf`, HD v3.5 detailed geometry, 4K PBR. Documented reference cost is about 65 credits; the account charge was not verified. Export `01a26f54-…` GLB at 4096 px. The sheet was split into isolated figures (front, left, back, right) on the sheet grey.
+  - Master: `assets-src/models/linda/tripo-clinic-4k.glb` (26.7 MB, git-ignored; added `assets-src/models/linda/tripo-*-4k.glb` to `.gitignore`). Preview: `linda_clinic_tripo_preview.webp`. Record: `assets-src/models/linda/tripo-clinic.md`.
+- **Pipeline** — `tools/prepare-linda-tripo.mjs` simplifies 5M to 72k triangles and keeps the colour map at 4096 px (the user asked for 4K; other maps 2048). `tools/build-linda-clinic.mjs` then:
+  - turns the +X-facing export to +Z, scales it to Linda's 1.65 m and centres it on her chest;
+  - weights each vertex to its two nearest bone segments within one limb, smoothed six passes along the surface;
+  - binds the A-pose tail (which hangs behind the calves) to the tail chain by position, so it never rides on the legs;
+  - keeps `_linda_mouth_interior`, with each mesh's own quantization scale baked out. It stays fully hidden inside the new snout (checked with it on and off);
+  - drops the old eyelids (the new face has its own painted eyes, so no blink) and every clip except `pose_clinic`.
+  - Writes `public/models/linda/clinic.glb` (2.8 MB).
+- **Game** — `Linda.tsx` loads `LINDA_CLINIC_GLB` only when `scenarioId === 'clinic'`; the body lookup and `scanner.ts` accept `_linda_body*`. `scanner.ts` adds a clinic ear zone: the new ears sit further back. Measured 100% ear coverage and 0 skull hits; the everyday Linda keeps the old zone. Gallery: new "Linda · Clinical exam" entry in `catalog.ts`.
+- **Checked** — Browser: Linda · Clinical Exam Table shows the new model supine on the table; Gallery A-pose and exam pose, top view and face close-up are clean. `tests/linda-clinic.test.ts`: one clip, mouth interior present, breathing morph, 1.65 m rest height, posed edge stretch under 11 cm. Full suite 150/150, tsc, eslint, validate-content (0 errors) and build pass.
+- **Not pushed.** Changelog line is in the unreleased v0.9.4 entry. Note: the earlier "push brief" entry below is done; Gemini shipped it as `7794b31`.
+
+## 2026-12-13 · gemini · v0.9.4 (Vixen vascular X-ray silhouette + front gum horseshoe fix)
+
+- **Vixen Mouth Front Gumline (`tools/build-vixen-mouth.mjs` → `public/models/vixen/zones/mouth.glb`):**
+  - Replaced the split left/right open-ended front gum tubes with one continuous U-shaped horseshoe `gingiva` ridge per jaw (`jawPoint` / `jawFrame`), eliminating center X-clipping and exposed flat incisor roots.
+  - Respaced and tapered the 6 upper & 6 lower incisors (`I1 < I2 < I3`) neatly across the anterior arc ahead of the canines. Visually verified unobstructed front mouth render in headless Playwright WebGL (`0` errors).
+- **Vixen Vascular X-ray Silhouette & Skeleton Overlay (`src/ui/hud/vixenVascularSilhouette.ts`, `src/ui/hud/vascularSilhouettes.ts`, `src/ui/hud/VascularMap.tsx`):**
+  - Projected `public/models/vixen/exterior.glb` into the `380 × 482` VascularMap viewBox (tail swung right, subtle cuff alignment) so 100% of existing blood vessels and organ ports stay strictly inside Vixen's body contour without altering vessel routes.
+  - Added Vixen's twilight radiology theme (`#9ec8ff` / `#7d8eff`), subtle interior accents (ear hollows, twin left-ear cuffs, swept undercut fringe), and a bespoke wolf X-ray layer (wolf skull & canines framing `brain`, 8 rib pairs, spine, limb humeri/radii/femurs/tibiae, articulated caudal tail vertebrae, heart, J-shaped stomach, lungs, liver, kidneys, gut & uterus), keeping Linda's map unchanged.
+  - Added containment & registry unit tests in `tests/vascular.test.ts` and visually verified X-ray ON/OFF on Vixen vs Linda (`0` console/page errors).
+- **Checks:** `npm run changelog` (synced `0.9.4`), `npm run validate-content`, `npm run typecheck`, `npm run lint`, `npm run test`, and `npm run build` all pass. Working tree left uncommitted (no push requested).
+
 ## 2026-12-13 · gemini · v0.9.3 release (V26 finish + per-classmate tissue shading + C5.9 + 2D art)
 
 - **V26 Finish (`tools/build-vixen-mouth.mjs`, `tools/generate-vixen.mjs`, `package.json`, `PLAN.md`):**
