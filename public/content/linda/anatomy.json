@@ -2845,11 +2845,11 @@
     "latin": "Ren sinister",
     "system": "urinary",
     "zone": "urinary",
-    "function": "Retroperitoneal bean-shaped excretory organ filtering blood plasma across ~1 million nephrons to regulate extracellular fluid volume, osmolarity, acid-base balance, and arterial pressure via renin release.",
-    "funFact": "Unlike humans where the right kidney sits slightly lower due to the liver, in canids the left kidney is more pendulous and sits farther caudally.",
+    "function": "Filters plasma and regulates water, electrolytes and acid–base balance.",
+    "funFact": "This human-reference kidney lies higher than its right partner. In canids the right kidney is generally more cranial.",
     "omniLines": [
-      "Left retroperitoneal filtration unit—processes roughly twenty percent of resting cardiac output.",
-      "Houses cortical and juxtamedullary nephrons regulating electrolytes and blood pressure."
+      "Filters plasma and regulates water, electrolytes and acid–base balance.",
+      "This human-reference kidney lies higher than its right partner. In canids the right kidney is generally more cranial."
     ],
     "lindaLines": [
       "Hydration telemetry looks good—that filtration station runs nonstop around the clock."
@@ -2865,11 +2865,11 @@
     "latin": "Ren dexter",
     "system": "urinary",
     "zone": "urinary",
-    "function": "Right retroperitoneal parenchymal organ nestled in the renal impression of the liver, receiving oxygenated blood via the right renal artery and draining filtrate continuously down the right ureter.",
-    "funFact": "The right kidney's cranial pole rests directly against the caudate process of the liver, anchoring it more firmly than the left kidney.",
+    "function": "Filters plasma, regulates extracellular fluid and participates in endocrine signalling.",
+    "funFact": "The liver displaces the right kidney slightly downward in this human layout.",
     "omniLines": [
-      "Right renal unit snugly tucked behind the hepatic caudate lobe.",
-      "High-pressure glomerular capillaries feed Bowman's capsules inside this bean-shaped cortex."
+      "Filters plasma, regulates extracellular fluid and participates in endocrine signalling.",
+      "The liver displaces the right kidney slightly downward in this human layout."
     ],
     "lindaLines": [
       "Careful maneuvering near the renal arteries—that blood flow is brisk."
@@ -2885,11 +2885,11 @@
     "latin": "Cortex renalis",
     "system": "urinary",
     "zone": "urinary",
-    "function": "Outer reddish-brown renal shell packed with renal corpuscles (glomeruli and Bowman's capsules), proximal/distal convoluted tubules, and peritubular capillaries where ultrafiltration and active reabsorption begin.",
-    "funFact": "All glomeruli reside exclusively within the renal cortex, giving histological sections a speckled appearance around the radiant cortical labyrinths.",
+    "function": "Outer region containing renal corpuscles, convoluted tubules and medullary rays.",
+    "funFact": "The cortical labyrinth lies between medullary rays.",
     "omniLines": [
-      "Home to every glomerulus and convoluted tubule—filtration and bulk solute salvage start right here.",
-      "Also secretes erythropoietin (EPO) when peritubular oxygen tension drops."
+      "Outer region containing renal corpuscles, convoluted tubules and medullary rays.",
+      "The cortical labyrinth lies between medullary rays."
     ],
     "lindaLines": [
       "Think of it as the active chemical sorting deck before water concentration begins deeper inside."
@@ -2902,11 +2902,11 @@
     "latin": "Medulla renalis",
     "system": "urinary",
     "zone": "urinary",
-    "function": "Inner striated cone-shaped pyramids containing the loops of Henle, vasa recta, and collecting ducts. Its steep cortico-medullary osmotic gradient enables concentrated urine formation under ADH control.",
-    "funFact": "Each medullary pyramid tapers to a papilla projecting into a minor calyx, driven by the countercurrent multiplier of the loop of Henle.",
+    "function": "Contains tubular loops and collecting ducts that help concentrate urine.",
+    "funFact": "Human medullary pyramids end in papillae. Canid pyramids fuse into a renal crest.",
     "omniLines": [
-      "Striated medullary pyramids driving the countercurrent multiplier gradient.",
-      "Vasopressin (ADH) tunes aquaporin-2 channels in these collecting ducts to conserve water."
+      "Contains tubular loops and collecting ducts that help concentrate urine.",
+      "Human medullary pyramids end in papillae. Canid pyramids fuse into a renal crest."
     ],
     "lindaLines": [
       "Pretty neat that radial loops of tubules manage water balance down to the milliosmole."
@@ -2919,11 +2919,11 @@
     "latin": "Pelvis renalis",
     "system": "urinary",
     "zone": "urinary",
-    "function": "Funnel-shaped transitional-epithelium collecting chamber formed by converging major and minor calyces at the renal sinus, funneling urine smoothly into the proximal ureter.",
-    "funFact": "Smooth muscle pacemaker cells in the minor calyces initiate spontaneous peristaltic waves that propel filtrate distally regardless of gravity.",
+    "function": "Receives urine from major calyces and funnels it into the ureter.",
+    "funFact": "Smooth muscle waves move urine onward even against gravity.",
     "omniLines": [
-      "Transitional urothelium funnel collecting filtrate from the renal papillae into the ureter.",
-      "Caliceal pacemakers coordinate gentle peristalsis downward toward the pelvis."
+      "Receives urine from major calyces and funnels it into the ureter.",
+      "Smooth muscle waves move urine onward even against gravity."
     ],
     "lindaLines": [
       "Smooth urothelial funnel keeping pressure low around the medullary pyramids."
@@ -3121,14 +3121,14 @@
     "latin": "Urethra feminina",
     "system": "urinary",
     "zone": "urinary",
-    "function": "Fibromuscular conduit leading from the internal urethral orifice through the pelvic floor to the external urethral meatus, controlled by involuntary smooth-muscle and voluntary striated external sphincter tone.",
-    "funFact": "During sympathetic storage phase, hypogastric adrenergic input maintains internal urethral sphincter tone while pudendal somatic motor neurons guard the external sphincter.",
+    "function": "Conducts urine from bladder to vestibule. Female continence involves bladder-neck smooth muscle, the striated urethral sphincter and pelvic support.",
+    "funFact": "There is no separate ring equivalent to the male internal urethral sphincter.",
     "omniLines": [
-      "Final urinary outflow conduit guarded by sequential internal autonomic and external somatic sphincters.",
-      "Lined proximally by transitional urothelium transitioning to protective stratified squamous epithelium distally."
+      "Conducts urine from bladder to vestibule. Female continence involves bladder-neck smooth muscle, the striated urethral sphincter and pelvic support.",
+      "There is no separate ring equivalent to the male internal urethral sphincter."
     ],
     "lindaLines": [
-      "Telemetry normal—both sphincter locks holding steady."
+      "That muscle works with the tissues supporting the urethra to keep the outlet closed."
     ],
     "teleport": false,
     "minimapRegion": "pelvis"
@@ -3516,11 +3516,11 @@
     "latin": "Arteria renalis",
     "system": "circulatory",
     "zone": "bloodstream",
-    "function": "Short high-flow arterial branch off the abdominal aorta delivering roughly 20–25% of cardiac output straight into renal glomeruli for continuous blood filtration.",
-    "funFact": "High glomerular capillary pressure driven by wide afferent arterioles forces ~180 liters of filtrate daily across human-equivalent kidneys.",
+    "function": "Carries blood through segmental, interlobar, arcuate and cortical radiate arteries to the afferent arterioles.",
+    "funFact": "Afferent and efferent resistance both influence glomerular capillary pressure.",
     "omniLines": [
-      "Renal artery peeling straight off the abdominal aorta—quarter of cardiac output diverted purely for filtration.",
-      "Short, steep-pressure arterial expressway directly into the urinary tract cortex."
+      "Carries blood through segmental, interlobar, arcuate and cortical radiate arteries to the afferent arterioles.",
+      "Afferent and efferent resistance both influence glomerular capillary pressure."
     ],
     "lindaLines": [
       "That’s why staying hydrated matters—my kidneys sample a huge share of every single heartbeat."
@@ -4068,5 +4068,496 @@
     ],
     "minimapRegion": "neck",
     "teleport": true
+  },
+  "renal_segmental_artery": {
+    "name": "Segmental artery",
+    "latin": "Arteria segmentalis",
+    "system": "circulatory",
+    "zone": "renal_vessels",
+    "function": "Supplies one vascular segment of the kidney.",
+    "funFact": "Neighbouring segments have limited collateral supply.",
+    "omniLines": [
+      "Follow this branch from the renal artery into the kidney.",
+      "Neighbouring segments have limited collateral supply."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "interlobar_artery": {
+    "name": "Interlobar artery",
+    "latin": "Arteria interlobaris",
+    "system": "circulatory",
+    "zone": "renal_vessels",
+    "function": "Carries blood between adjacent medullary pyramids.",
+    "funFact": "These arteries run through the renal columns.",
+    "omniLines": [
+      "Look for the turn at the base of the pyramid.",
+      "These arteries run through the renal columns."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "arcuate_artery": {
+    "name": "Arcuate artery",
+    "latin": "Arteria arcuata",
+    "system": "circulatory",
+    "zone": "renal_vessels",
+    "function": "Arches along the corticomedullary boundary.",
+    "funFact": "Small cortical radiate arteries arise along the arch.",
+    "omniLines": [
+      "The curve marks the border between medulla and cortex.",
+      "Small cortical radiate arteries arise along the arch."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "cortical_radiate_artery": {
+    "name": "Cortical radiate artery",
+    "latin": "Arteria interlobularis",
+    "system": "circulatory",
+    "zone": "renal_vessels",
+    "function": "Distributes arterial blood into the cortex and gives off afferent arterioles.",
+    "funFact": "Interlobular artery is another name for this branch.",
+    "omniLines": [
+      "We are heading into the cortex.",
+      "Interlobular artery is another name for this branch."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "afferent_arteriole": {
+    "name": "Afferent arteriole",
+    "latin": "Arteriola glomerularis afferens",
+    "system": "circulatory",
+    "zone": "renal_vessels",
+    "function": "Delivers blood to a glomerular capillary tuft.",
+    "funFact": "Changes in arteriolar tone help stabilize glomerular filtration.",
+    "omniLines": [
+      "This is the inlet to a glomerulus.",
+      "Changes in arteriolar tone help stabilize glomerular filtration."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "efferent_arteriole": {
+    "name": "Efferent arteriole",
+    "latin": "Arteriola glomerularis efferens",
+    "system": "circulatory",
+    "zone": "renal_vessels",
+    "function": "Drains the glomerulus toward a second capillary bed.",
+    "funFact": "Juxtamedullary efferent arterioles give rise to the vasa recta.",
+    "omniLines": [
+      "Blood leaves here after some plasma water has been filtered.",
+      "Juxtamedullary efferent arterioles give rise to the vasa recta."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "glomerulus": {
+    "name": "Glomerular capillary tuft",
+    "latin": "Glomerulus",
+    "system": "circulatory",
+    "zone": "renal_vessels",
+    "function": "Filters plasma water and small solutes under pressure into the capsular space.",
+    "funFact": "Glomerular capillaries lie between two arterioles.",
+    "omniLines": [
+      "Blood cells stay in the tuft. The filtrate enters Bowman’s space.",
+      "Glomerular capillaries lie between two arterioles."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "glomerular_filtration_barrier": {
+    "name": "Glomerular filtration barrier",
+    "latin": "Barriera filtrationis glomerularis",
+    "system": "urinary",
+    "zone": "renal_vessels",
+    "function": "Fenestrated endothelium, glomerular basement membrane and podocyte slit diaphragms restrict passage of cells and large proteins.",
+    "funFact": "The real slits are much narrower than the ship. The one-way crossing is a simulation.",
+    "omniLines": [
+      "Shrink fully to phase across. Red cells and most albumin stay in the blood.",
+      "The real slits are much narrower than the ship. The one-way crossing is a simulation."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "needsReview": true
+  },
+  "podocytes": {
+    "name": "Podocytes",
+    "latin": "Podocyti",
+    "system": "urinary",
+    "zone": "renal_vessels",
+    "function": "Wrap the capillaries with interlocking foot processes separated by filtration slits.",
+    "funFact": "Slit diaphragms span the gaps between neighbouring foot processes.",
+    "omniLines": [
+      "These cells form the visceral layer of Bowman’s capsule.",
+      "Slit diaphragms span the gaps between neighbouring foot processes."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "bowman_capsule": {
+    "name": "Bowman’s capsule",
+    "latin": "Capsula glomeruli",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Collects glomerular filtrate in the space between visceral and parietal layers.",
+    "funFact": "A renal corpuscle consists of a glomerulus and its capsule.",
+    "omniLines": [
+      "This is the first space on the filtrate side.",
+      "A renal corpuscle consists of a glomerulus and its capsule."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "urinary_pole": {
+    "name": "Urinary pole",
+    "latin": "Polus urinarius",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Conducts filtrate from the capsule into the proximal tubule.",
+    "funFact": "The vascular pole is where the arterioles enter and leave.",
+    "omniLines": [
+      "The tubule begins here.",
+      "The vascular pole is where the arterioles enter and leave."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "proximal_convoluted_tubule": {
+    "name": "Proximal convoluted tubule",
+    "latin": "Pars convoluta tubuli proximalis",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Reabsorbs most filtered sodium and water and normally almost all filtered glucose.",
+    "funFact": "The brush border increases the area available for transport.",
+    "omniLines": [
+      "Look for the dense brush border.",
+      "The brush border increases the area available for transport."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "proximal_straight_tubule": {
+    "name": "Proximal straight tubule",
+    "latin": "Pars recta tubuli proximalis",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Continues reabsorption and secretion on the way to the thin limb.",
+    "funFact": "This segment is also called the thick descending limb.",
+    "omniLines": [
+      "The proximal tubule straightens toward the medulla.",
+      "This segment is also called the thick descending limb."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "loop_of_henle_descending_thin": {
+    "name": "Thin descending limb",
+    "latin": "Pars descendens tenuis ansae nephroni",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Water leaves permeable portions of this limb into the concentrated medullary interstitium.",
+    "funFact": "Long loops extend deep into the medulla.",
+    "omniLines": [
+      "Follow the thin wall down toward the hairpin.",
+      "Long loops extend deep into the medulla."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "loop_of_henle_ascending_thin": {
+    "name": "Thin ascending limb",
+    "latin": "Pars ascendens tenuis ansae nephroni",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Permits passive sodium chloride movement with little water permeability.",
+    "funFact": "A thin ascending segment is characteristic of long loops.",
+    "omniLines": [
+      "The fluid is now moving back toward the cortex.",
+      "A thin ascending segment is characteristic of long loops."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "thick_ascending_limb": {
+    "name": "Thick ascending limb",
+    "latin": "Pars recta tubuli distalis",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Reabsorbs salt through the NKCC2 cotransporter while remaining poorly permeable to water.",
+    "funFact": "Salt transport here helps generate the medullary osmotic gradient.",
+    "omniLines": [
+      "This segment dilutes tubular fluid.",
+      "Salt transport here helps generate the medullary osmotic gradient."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "macula_densa": {
+    "name": "Macula densa",
+    "latin": "Macula densa",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Senses tubular sodium chloride delivery near the vascular pole.",
+    "funFact": "Its signals influence afferent arteriolar tone and renin release.",
+    "omniLines": [
+      "These closely spaced cells are a feedback sensor.",
+      "Its signals influence afferent arteriolar tone and renin release."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "juxtaglomerular_apparatus": {
+    "name": "Juxtaglomerular apparatus",
+    "latin": "Apparatus juxtaglomerularis",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Coordinates tubular feedback and renin secretion.",
+    "funFact": "It includes macula densa, granular cells and extraglomerular mesangial cells.",
+    "omniLines": [
+      "The tubule returns near its own glomerulus here.",
+      "It includes macula densa, granular cells and extraglomerular mesangial cells."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "distal_convoluted_tubule": {
+    "name": "Distal convoluted tubule",
+    "latin": "Tubulus contortus distalis",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Fine-tunes sodium chloride and calcium reabsorption.",
+    "funFact": "Its brush border is much less prominent than in the proximal tubule.",
+    "omniLines": [
+      "Look for a smoother lumen after the ascending limb.",
+      "Its brush border is much less prominent than in the proximal tubule."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "connecting_tubule": {
+    "name": "Connecting tubule",
+    "latin": "Tubulus reuniens",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Connects the distal tubule to the collecting system and regulates electrolytes.",
+    "funFact": "Multiple nephrons ultimately share collecting ducts.",
+    "omniLines": [
+      "This is the link to the collecting duct.",
+      "Multiple nephrons ultimately share collecting ducts."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "collecting_duct": {
+    "name": "Collecting duct",
+    "latin": "Ductus colligens",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Controls final water recovery and helps regulate acid–base balance.",
+    "funFact": "Vasopressin recruits aquaporin-2 channels to principal cell membranes.",
+    "omniLines": [
+      "Intercalated cells help regulate acid–base balance.",
+      "Vasopressin recruits aquaporin-2 channels to principal cell membranes."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "papillary_duct": {
+    "name": "Papillary duct",
+    "latin": "Ductus papillaris",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Drains converging collecting ducts into a minor calyx.",
+    "funFact": "These ducts open at the perforated area on the renal papilla.",
+    "omniLines": [
+      "Urine is about to leave the collecting ducts.",
+      "These ducts open at the perforated area on the renal papilla."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "vasa_recta": {
+    "name": "Straight vessels",
+    "latin": "Vasa recta",
+    "system": "circulatory",
+    "zone": "nephron",
+    "function": "Perfuse the medulla while limiting loss of its osmotic gradient.",
+    "funFact": "Hairpin vessels act as countercurrent exchangers.",
+    "omniLines": [
+      "These vessels run beside the loop of Henle.",
+      "Hairpin vessels act as countercurrent exchangers."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "peritubular_capillaries": {
+    "name": "Peritubular capillaries",
+    "latin": "Capillaria peritubularia",
+    "system": "circulatory",
+    "zone": "nephron",
+    "function": "Receive water and solutes reabsorbed from renal tubules.",
+    "funFact": "They arise downstream of the glomerulus.",
+    "omniLines": [
+      "These small vessels return recovered substances to circulation.",
+      "They arise downstream of the glomerulus."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "renal_papilla": {
+    "name": "Renal papilla",
+    "latin": "Papilla renalis",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Delivers urine from papillary ducts into a minor calyx.",
+    "funFact": "The openings form the area cribrosa.",
+    "omniLines": [
+      "This is the tip of a medullary pyramid.",
+      "The openings form the area cribrosa."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "minor_calyx": {
+    "name": "Minor calyx",
+    "latin": "Calyx renalis minor",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Collects urine around a renal papilla.",
+    "funFact": "This model uses human calyces. Canids instead have a renal crest.",
+    "omniLines": [
+      "Follow the cup toward a major calyx.",
+      "This model uses human calyces. Canids instead have a renal crest."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "major_calyx": {
+    "name": "Major calyx",
+    "latin": "Calyx renalis major",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Channels urine from minor calyces into the renal pelvis.",
+    "funFact": "Several small cups converge into a larger channel.",
+    "omniLines": [
+      "The next chamber is the renal pelvis.",
+      "Several small cups converge into a larger channel."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "ureteropelvic_junction": {
+    "name": "Ureteropelvic junction",
+    "latin": "Junctio ureteropelvica",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Funnels urine from the renal pelvis into the ureter.",
+    "funFact": "This transition is a common site of obstruction.",
+    "omniLines": [
+      "The funnel narrows here.",
+      "This transition is a common site of obstruction."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "ureteric_orifice": {
+    "name": "Ureteric orifice",
+    "latin": "Ostium ureteris",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Admits intermittent jets of urine into the bladder.",
+    "funFact": "The oblique intramural course helps limit reflux during filling.",
+    "omniLines": [
+      "Two openings mark the upper corners of the trigone.",
+      "The oblique intramural course helps limit reflux during filling."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "detrusor_muscle": {
+    "name": "Detrusor muscle",
+    "latin": "Musculus detrusor vesicae",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Smooth muscle of the bladder wall contracts during voiding.",
+    "funFact": "Parasympathetic pelvic nerves stimulate its contraction.",
+    "omniLines": [
+      "The dome shows the muscle layer beneath the lining.",
+      "Parasympathetic pelvic nerves stimulate its contraction."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "internal_urethral_orifice": {
+    "name": "Internal urethral orifice",
+    "latin": "Ostium urethrae internum",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Connects the bladder neck to the urethra.",
+    "funFact": "It is the inferior vertex of the trigone.",
+    "omniLines": [
+      "This opening leads out of the bladder.",
+      "It is the inferior vertex of the trigone."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "external_urethral_orifice": {
+    "name": "External urethral orifice",
+    "latin": "Ostium urethrae externum",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Opens from the urethra into the vestibule.",
+    "funFact": "In human female anatomy it lies anterior to the vaginal opening.",
+    "omniLines": [
+      "This is the end of the urinary route.",
+      "In human female anatomy it lies anterior to the vaginal opening."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false
+  },
+  "lactiferous_duct": {
+    "name": "Lactiferous duct",
+    "latin": "Ductus lactifer",
+    "system": "reproductive",
+    "zone": "mammary",
+    "function": "Carries milk toward an opening on the nipple during lactation.",
+    "funFact": "The open window here is a teaching cutaway through the duct wall.",
+    "omniLines": [
+      "Lactiferous duct. Carries milk toward an opening on the nipple during lactation.",
+      "The open window here is a teaching cutaway through the duct wall."
+    ],
+    "minimapRegion": "thorax",
+    "teleport": false
+  },
+  "terminal_duct": {
+    "name": "Terminal duct",
+    "latin": "Ductulus terminalis",
+    "system": "reproductive",
+    "zone": "mammary",
+    "function": "Drains a lobule into the branching duct system.",
+    "funFact": "A terminal duct and its lobule form a functional unit.",
+    "omniLines": [
+      "Terminal duct. Drains a lobule into the branching duct system.",
+      "A terminal duct and its lobule form a functional unit."
+    ],
+    "minimapRegion": "thorax",
+    "teleport": false
+  },
+  "mammary_lobule": {
+    "name": "Mammary lobule",
+    "latin": "Lobulus glandulae mammariae",
+    "system": "reproductive",
+    "zone": "mammary",
+    "function": "Contains glandular units that produce milk during lactation.",
+    "funFact": "Myoepithelial cells contract around secretory units to help eject milk.",
+    "omniLines": [
+      "Mammary lobule. Contains glandular units that produce milk during lactation.",
+      "Myoepithelial cells contract around secretory units to help eject milk."
+    ],
+    "minimapRegion": "thorax",
+    "teleport": false
   }
 }

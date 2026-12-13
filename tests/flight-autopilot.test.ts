@@ -7,13 +7,16 @@ import {
   buildExteriorSafeTrack,
   buildSmoothZoneTrack,
   chooseObstacleAvoidDirection,
+  computeAdaptiveAutopilotScale,
   computePortalScaleTarget,
   computeSteeringStep,
   findZonePath,
   getAutopilotCruiseScale,
   getZoneNavWaypoints,
   resolveAutopilotPlan,
+  smoothSteerDirection,
 } from '../src/game/systems/autopilot';
+import { busRadius, busScaleForRadius } from '../src/game/systems/busScale';
 import { CollisionWorld } from '../src/game/systems/collision';
 import {
   applyLocalLook,
@@ -21,8 +24,10 @@ import {
   composeFreeLook,
   headingFromForward,
   orientationFromLookAt,
+  steerQuaternionStabilized,
   steerQuaternionToward,
 } from '../src/game/systems/flightOrientation';
+import { buildExteriorNodeTrack } from '../src/game/systems/navGraph';
 import { useSession } from '../src/state';
 
 const builtZones = new Set([
@@ -40,7 +45,7 @@ const builtZones = new Set([
   'heart',
   'brain',
   'bloodstream',
-  'urinary',
+  'renal_vessels','nephron','urinary',
   'musculoskeletal',
   'integumentary',
   'reproductive_tract',
@@ -263,6 +268,85 @@ describe('Autopilot multi-zone BFS, scaling & steering', () => {
     // Mid-track stays safely clear of body center (0, 0.9, 0) instead of cutting straight through Linda
     const minBodyDist = Math.min(...extArc.map((p) => p.distanceTo(new THREE.Vector3(0, 0.9, 0))));
     expect(minBodyDist).toBeGreaterThan(0.42);
+  });
+
+  it('inverts busRadius via busScaleForRadius, stabilizes roll on curves, smooths steering, and adapts scale bidirectionally', () => {
+    for (const s of [0.05, 0.15, 0.35, 0.7, 1.0]) {
+      const r = busRadius(s) / 0.016;
+      expect(busScaleForRadius(r, 0.016)).toBeCloseTo(s, 4);
+    }
+
+    // Horizon stabilization keeps up-vector upright over curved turns instead of accumulating wild roll
+    const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), 0.9);
+    const targetDir = new THREE.Vector3(1, 0, -1).normalize();
+    for (let i = 0; i < 60; i++) {
+      steerQuaternionStabilized(q, targetDir, 1 / 30, 3.0, 2.4);
+    }
+    const fwd = new THREE.Vector3();
+    const right = new THREE.Vector3();
+    const up = new THREE.Vector3();
+    basisFromQuat(q, fwd, right, up);
+    expect(fwd.distanceTo(targetDir)).toBeLessThan(0.05);
+    expect(up.y).toBeGreaterThan(0.85);
+
+    // smoothSteerDirection limits per-frame angular velocity even on 180-degree goal reversals
+    const prev = new THREE.Vector3(0, 0, -1);
+    const rev = new THREE.Vector3(0, 0, 1);
+    const stepDir = smoothSteerDirection(prev, rev, 1 / 60, 2.8, 7.0);
+    expect(prev.angleTo(stepDir)).toBeLessThanOrEqual(2.8 / 60 + 1e-4);
+
+    // Exterior orbital graph routes cleanly around a body collider AND a floating obstacle box
+    const blockerWorld = new CollisionWorld();
+    const bodyBox = new THREE.Mesh(new THREE.BoxGeometry(0.42, 1.4, 0.35), new THREE.MeshBasicMaterial());
+    bodyBox.position.set(0, 0.85, 0);
+    const tableBox = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.4), new THREE.MeshBasicMaterial());
+    tableBox.position.set(0.68, 0.85, 0);
+    blockerWorld.build([bodyBox, tableBox]);
+    const track = buildExteriorNodeTrack(new THREE.Vector3(0, 0.9, 1.0), new THREE.Vector3(0, 0.9, -0.9), {
+      anchors: [
+        { region: 'thorax', position: new THREE.Vector3(0, 1.05, 0) },
+        { region: 'head', position: new THREE.Vector3(0, 1.35, 0) },
+        { region: 'pelvis', position: new THREE.Vector3(0, 0.65, 0) },
+      ],
+      collision: blockerWorld,
+      radius: 0.04,
+      bounds: { min: [-4, 0, -4], max: [4, 3.5, 4] },
+    });
+    expect(track.length).toBeGreaterThanOrEqual(3);
+    const pts = [new THREE.Vector3(0, 0.9, 1.0), ...track.map((w) => w.pos)];
+    for (let i = 1; i < pts.length; i++) {
+      expect(blockerWorld.passageClear(pts[i - 1]!, pts[i]!, 0.035)).toBe(true);
+    }
+    blockerWorld.dispose();
+
+    // Adaptive scaling shrinks smoothly ahead of eardrum and grows back smoothly in middle ear
+    const shrinkOut = computeAdaptiveAutopilotScale({
+      zoneId: 'ear_canal_left',
+      currentScale: 0.16,
+      unit: 0.005,
+      pos: new THREE.Vector3(0, -0.2, 0.8),
+      waypoints: [new THREE.Vector3(0, -0.26, 0.22)],
+      wpIdx: 0,
+      meta: [{ pos: new THREE.Vector3(0, -0.26, 0.22), clearance: 0.175, maxScale: 0.008 }],
+      nextHopMaxBusScale: 0.01,
+      distToPortal: 0.7,
+      dt: 0.1,
+    });
+    expect(shrinkOut).not.toBeNull();
+    expect(shrinkOut!).toBeLessThan(0.16);
+
+    const growOut = computeAdaptiveAutopilotScale({
+      zoneId: 'middle_ear_left',
+      currentScale: 0.008,
+      unit: 0.005,
+      pos: new THREE.Vector3(0, -0.25, -1.2),
+      waypoints: [new THREE.Vector3(0, -0.25, -1.46)],
+      wpIdx: 0,
+      meta: [{ pos: new THREE.Vector3(0, -0.25, -1.46), clearance: 0.5, maxScale: 0.11 }],
+      dt: 0.1,
+    });
+    expect(growOut).not.toBeNull();
+    expect(growOut!).toBeGreaterThan(0.008);
   });
 });
 

@@ -515,14 +515,14 @@ export function Hud() {
           <span className="wp-hud-slider-head">
             <span>Size</span>
             <span className="wp-tabular" style={{ color: 'var(--wp-accent-scanner)' }}>
-              {formatBusLength(clampedBusScale)}
+              {formatBusLength(clampedBusScale,zoneId)}
             </span>
           </span>
           <input
             type="range"
             className="wp-slider"
             aria-label="Omnibus size"
-            aria-valuetext={formatBusLength(clampedBusScale)}
+            aria-valuetext={formatBusLength(clampedBusScale,zoneId)}
             min={sizeRange.min}
             max={sizeRange.max}
             step={0.005}

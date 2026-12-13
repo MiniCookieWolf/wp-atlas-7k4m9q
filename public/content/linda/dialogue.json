@@ -69,8 +69,8 @@
       "Metabolic headquarters ahead. Portal blood, concentrated bile, and endocrine islets share this neighborhood."
     ],
     "enterZone:urinary": [
-      "Entering the urinary tract: bilateral renal cortices, medullary pyramids, ureters, and bladder trigone.",
-      "Renal filtration route cleared. Watch the osmotic gradient sharpen from cortex to collecting papilla."
+      "Urine travels from papilla through calyces, pelvis and ureter. Look for the ureteric jets in the bladder.",
+      "Stretch signals travel to the spinal cord. Pontine coordination lets the detrusor contract while the outlet relaxes."
     ],
     "enterZone:musculoskeletal": [
       "Entering the musculoskeletal compartment: cranial sutures, thoracic rib cage, and layered skeletal muscle.",
@@ -128,6 +128,17 @@
     ],
     "enterZone:middle_ear_right": [
       "Look up for the ossicles. Follow the lower passage toward the nasopharynx. Its opening is exaggerated for exploration."
+    ],
+    "enterZone:renal_vessels": [
+      "Follow the artery into a glomerular loop. At the filter, shrink to minimum size to simulate filtration.",
+      "The ship phases across the barrier for teaching. Red cells and most albumin stay on the blood side."
+    ],
+    "enterZone:nephron": [
+      "This is the urinary space of Bowman’s capsule. Follow filtrate along a long-loop nephron.",
+      "The proximal tubule reclaims water and solutes. The collecting duct adjusts water recovery under vasopressin."
+    ],
+    "enterZone:mammary": [
+      "Mammary duct cutaway. Follow the terminal branches toward the lobules."
     ]
   },
   "classmate": {
@@ -199,8 +210,7 @@
       "Busy biochemical corner in there—don't get lost in the bile ducts."
     ],
     "enterZone:urinary": [
-      "Checking out the kidneys and bladder next? Good thing I stayed hydrated today.",
-      "Follow the ureters down cleanly—watch the trigone landmark at the base."
+      "See the two openings on the back wall? One from each ureter."
     ],
     "enterZone:reproductive_tract": [
       "Entering cleanly along the vaginal and cervical route—follow the textbook landmarks cranially to the uterine horns.",
@@ -237,6 +247,15 @@
     ],
     "enterZone:middle_ear_right": [
       "Look for the tiny chain of three bones on my right side."
+    ],
+    "enterZone:renal_vessels": [
+      "Blood in, water and small solutes across. My red cells stay on board."
+    ],
+    "enterZone:nephron": [
+      "My kidneys take back most of that water before it ever reaches the bladder."
+    ],
+    "enterZone:mammary": [
+      "Try tracing one duct all the way back to its lobule."
     ]
   },
   "classmateUnaware": {
@@ -345,8 +364,7 @@
       "*stretches upward* Always feels weirdly cozy around my upper abdomen after eating."
     ],
     "enterZone:urinary": [
-      "*glances toward the hallway* Huh—faint tug around my lower back and bladder. Probably drank enough tea for one afternoon.",
-      "*stretches her lower back* Weird mild warmth along my flanks, like I've been sitting too long."
+      "I think I’ll stretch for a minute."
     ],
     "enterZone:reproductive_tract": [
       "*adjusts how she's sitting* Just a faint, dull pelvic awareness for a second—standard low-belly baseline, nothing bothersome.",
@@ -429,8 +447,7 @@
       "*stretches one arm* Odd tiny tug on my right side—guess my gallbladder is earning its keep."
     ],
     "scanZone:urinary": [
-      "*rolls her lower back gently* Huh, subtle deep awareness around my kidneys—definitely time to refill my water bottle soon.",
-      "*shifts* Faint low pressure for half a heartbeat, then completely quiet again."
+      "That was a strange little twinge."
     ],
     "scanZone:reproductive_tract": [
       "*breathes steadily* Just a quiet, completely neutral tug deep in my pelvis—passed in a second.",
@@ -527,6 +544,24 @@
     ],
     "scanZone:middle_ear_right": [
       "A swallow usually clears that pressure."
+    ],
+    "enterZone:renal_vessels": [
+      "I think I’ll stretch for a minute."
+    ],
+    "enterZone:nephron": [
+      "I think I’ll stretch for a minute."
+    ],
+    "scanZone:renal_vessels": [
+      "That was a strange little twinge."
+    ],
+    "scanZone:nephron": [
+      "That was a strange little twinge."
+    ],
+    "enterZone:mammary": [
+      "Just taking a slow breath."
+    ],
+    "scanZone:mammary": [
+      "Everything feels quiet."
     ]
   }
 }

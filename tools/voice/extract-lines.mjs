@@ -46,7 +46,16 @@ function add(voice, speaker, text, ctx) {
   });
 }
 
-const classmates = ['linda', 'vixen'].filter((c) => existsSync(`public/content/${c}/classmate.json`));
+// Maris is a preview voice for the Gallery: dialogue.json only, no level yet (docs/classmate-maris-plan.md §12).
+const classmates = ['linda', 'vixen', 'maris'].filter((c) => existsSync(`public/content/${c}/dialogue.json`));
+// Titles for classmates without a classmate.json yet (Gallery voice archive only).
+const PREVIEW_TITLES = {
+  maris: {
+    surf: 'Coastal Shallows', lounge: 'Sunlit Beach', dive: 'Abyssal Blue', clinic: 'Empty Ocean Beach',
+    exterior: 'Exterior', mouth: 'Mouth', nasal_complex: 'Blowhole & Nasal Passages', spermaceti_organ: 'Spermaceti Organ',
+    ear_left: 'Left Ear', lungs: 'Lungs', heart: 'Heart', stomach: 'Stomachs', integumentary: 'Skin & Blubber',
+  },
+};
 const names = new Set();
 const zoneTitles = new Set();
 const targets = new Set();
@@ -57,7 +66,7 @@ const zoneTitleById = new Map();
 const partName = new Map();
 for (const id of classmates) {
   const voice = id; // each classmate has their own voice
-  const cfg = read(`public/content/${id}/classmate.json`);
+  const cfg = existsSync(`public/content/${id}/classmate.json`) ? read(`public/content/${id}/classmate.json`) : {};
   for (const sc of cfg.scenarios ?? []) scenarioTitle.set(sc.id, sc.title ?? sc.name ?? sc.id);
   for (const z of cfg.zones ?? []) {
     if (z.title) zoneTitleById.set(z.id, z.title);
@@ -69,7 +78,7 @@ for (const id of classmates) {
     targets.add(r.id);
     regions.add(r.id);
   }
-  const anatomy = read(`public/content/${id}/anatomy.json`);
+  const anatomy = existsSync(`public/content/${id}/anatomy.json`) ? read(`public/content/${id}/anatomy.json`) : {};
   for (const [aid, e] of Object.entries(anatomy)) {
     if (e.name) names.add(e.name);
     if (e.name) partName.set(aid, e.name);
@@ -124,14 +133,16 @@ console.log(`voice lines: ${out.length}`, per, `chars: ${out.reduce((n, l) => n 
 
 // --- Gallery voice archive index (public/voice/index.json): a readable title and category for every line --------
 const spaced = (id) => id.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-const zoneName = (id) => zoneTitleById.get(id) ?? spaced(id);
-const scen = (id) => (id ? scenarioTitle.get(id) ?? spaced(id) : null);
+let who = null; // classmate of the line being described, for PREVIEW_TITLES
+const zoneName = (id) => PREVIEW_TITLES[who]?.[id] ?? zoneTitleById.get(id) ?? spaced(id);
+const scen = (id) => (id ? PREVIEW_TITLES[who]?.[id] ?? scenarioTitle.get(id) ?? spaced(id) : null);
 const EVENT = {
   'scan:first': 'First scan', 'scan:repeat': 'Scanning again', 'scan:miss': 'Missed scan', bump: 'Bump',
   idle: 'Idle', ramble: 'Rambling', 'scale:shrink': 'Shrinking', 'scale:grow': 'Growing',
 };
 function describe(label) {
   const parts = label.split(':');
+  who = parts[0];
   if (parts[0] === 'notice') return { cat: 'System notices', title: EVENT[parts.slice(1).join(':')] ?? spaced(parts.slice(1).join(' ')) };
   const [, a, b, ...rest] = parts;
   const tail = [b, ...rest].join(':');

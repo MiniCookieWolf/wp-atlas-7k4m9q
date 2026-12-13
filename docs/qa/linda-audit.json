@@ -1,0 +1,1106 @@
+{
+  "mouth": {
+    "triangles": 55448,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "mouth_to_exterior",
+        "clearanceMM": 5.9393,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      },
+      {
+        "id": "mouth_to_pharynx",
+        "clearanceMM": 6.4527,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      }
+    ],
+    "contacts": [
+      "gingiva/canine_tooth",
+      "gingiva/carnassial_tooth",
+      "hard_palate/gingiva",
+      "incisor_tooth/gingiva",
+      "molar_tooth/gingiva",
+      "oral_vestibule/hard_palate",
+      "palatine_rugae/gingiva",
+      "palatine_rugae/hard_palate",
+      "parotid_duct_papilla/oral_vestibule",
+      "premolar_tooth/gingiva",
+      "tongue_apex/filiform_papillae",
+      "tongue_apex/gingiva",
+      "tongue_apex/lingual_frenulum",
+      "tongue_body/filiform_papillae",
+      "tongue_body/gingiva",
+      "tongue_body/tongue_apex",
+      "tooth_enamel/canine_tooth",
+      "tooth_enamel/carnassial_tooth",
+      "vallate_papillae/tongue_body"
+    ],
+    "sampledOverlapMM": [
+      [
+        "gingiva/canine_tooth",
+        2.24
+      ],
+      [
+        "gingiva/carnassial_tooth",
+        1.94
+      ],
+      [
+        "incisor_tooth/gingiva",
+        1.97
+      ],
+      [
+        "molar_tooth/gingiva",
+        2.25
+      ],
+      [
+        "palatine_rugae/gingiva",
+        0.51
+      ],
+      [
+        "premolar_tooth/gingiva",
+        2.28
+      ]
+    ]
+  },
+  "pharynx": {
+    "triangles": 33564,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "pharynx_to_mouth",
+        "clearanceMM": 6.4027,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      },
+      {
+        "id": "pharynx_to_nasal",
+        "clearanceMM": 6.2403,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      },
+      {
+        "id": "pharynx_to_esophagus",
+        "clearanceMM": 7.4437,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      },
+      {
+        "id": "pharynx_to_trachea",
+        "clearanceMM": 5.5063,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      },
+      {
+        "id": "pharynx_to_auditory_tube_left",
+        "clearanceMM": 0.4728,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      },
+      {
+        "id": "pharynx_to_auditory_tube_right",
+        "clearanceMM": 0.4728,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      }
+    ],
+    "contacts": [
+      "oropharynx/laryngopharynx",
+      "palatine_tonsil/oropharynx",
+      "soft_palate/oropharynx",
+      "epiglottis/laryngopharynx"
+    ],
+    "sampledOverlapMM": [
+      [
+        "palatine_tonsil/oropharynx",
+        1.29
+      ],
+      [
+        "soft_palate/oropharynx",
+        0.53
+      ]
+    ]
+  },
+  "esophagus": {
+    "triangles": 19360,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "esophagus_to_pharynx",
+        "clearanceMM": 7.471,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      },
+      {
+        "id": "esophagus_to_stomach",
+        "clearanceMM": 8.4691,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      }
+    ],
+    "contacts": [
+      "lower_esophageal_sphincter/esophageal_lumen",
+      "upper_esophageal_sphincter/esophageal_lumen"
+    ],
+    "sampledOverlapMM": []
+  },
+  "stomach": {
+    "triangles": 30960,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "stomach_to_esophagus",
+        "clearanceMM": 8.3133,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      },
+      {
+        "id": "stomach_to_small_intestine",
+        "clearanceMM": 6.8218,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      }
+    ],
+    "contacts": [
+      "pyloric_antrum/gastric_rugae",
+      "pyloric_sphincter/pyloric_antrum",
+      "stomach_body/gastric_rugae",
+      "stomach_body/pyloric_antrum",
+      "stomach_cardia/stomach_body",
+      "stomach_fundus/gastric_rugae",
+      "stomach_fundus/stomach_body",
+      "stomach_fundus/stomach_cardia"
+    ],
+    "sampledOverlapMM": []
+  },
+  "small_intestine": {
+    "triangles": 61500,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "small_intestine_to_stomach",
+        "clearanceMM": 6.9757,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      },
+      {
+        "id": "small_intestine_to_hepatobiliary",
+        "clearanceMM": 3.9877,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      },
+      {
+        "id": "small_intestine_to_large_intestine",
+        "clearanceMM": 7.4672,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      },
+      {
+        "id": "small_intestine_villi_to_bloodstream",
+        "clearanceMM": 9.5104,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      }
+    ],
+    "contacts": [
+      "intestinal_villi/duodenum",
+      "intestinal_villi/ileum",
+      "jejunum/duodenum",
+      "jejunum/ileum",
+      "jejunum/intestinal_villi",
+      "major_duodenal_papilla/duodenum",
+      "plicae_circulares/duodenum",
+      "plicae_circulares/intestinal_villi",
+      "plicae_circulares/jejunum",
+      "plicae_circulares/major_duodenal_papilla",
+      "hepatopancreatic_ampulla/major_duodenal_papilla",
+      "main_pancreatic_duct/hepatopancreatic_ampulla"
+    ],
+    "sampledOverlapMM": []
+  },
+  "large_intestine": {
+    "triangles": 42456,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "large_intestine_to_small_intestine",
+        "clearanceMM": 7.4281,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      },
+      {
+        "id": "large_intestine_to_exterior",
+        "clearanceMM": 8.4453,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      }
+    ],
+    "contacts": [
+      "cecum/ascending_colon",
+      "haustra_of_colon/ascending_colon",
+      "haustra_of_colon/cecum",
+      "ileocecal_valve/cecum",
+      "transverse_colon/ascending_colon",
+      "transverse_colon/haustra_of_colon"
+    ],
+    "sampledOverlapMM": []
+  },
+  "hepatobiliary": {
+    "triangles": 48886,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "hepatobiliary_to_small_intestine",
+        "clearanceMM": 3.9666,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      },
+      {
+        "id": "hepatobiliary_to_bloodstream",
+        "clearanceMM": 15.1424,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      }
+    ],
+    "contacts": [
+      "gallbladder/common_bile_duct",
+      "gallbladder/common_bile_duct",
+      "liver_lobes/common_bile_duct",
+      "liver_lobes/hepatic_lobule",
+      "liver_lobes/hepatic_lobule",
+      "pancreas_exocrine/common_bile_duct",
+      "pancreatic_islets/pancreas_exocrine",
+      "pancreatic_islets/pancreas_exocrine",
+      "portal_triad/hepatic_lobule",
+      "portal_triad/liver_lobes",
+      "portal_triad/common_bile_duct",
+      "portal_triad/hepatic_lobule",
+      "portal_triad/liver_lobes",
+      "portal_triad/hepatic_lobule",
+      "portal_triad/liver_lobes"
+    ],
+    "sampledOverlapMM": [
+      [
+        "gallbladder/common_bile_duct",
+        1.13
+      ],
+      [
+        "gallbladder/common_bile_duct",
+        1.62
+      ],
+      [
+        "liver_lobes/common_bile_duct",
+        2.27
+      ],
+      [
+        "pancreatic_islets/pancreas_exocrine",
+        0.62
+      ],
+      [
+        "portal_triad/hepatic_lobule",
+        0.68
+      ]
+    ]
+  },
+  "nasal_cavity": {
+    "triangles": 24744,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "nasal_to_exterior_left",
+        "clearanceMM": 4.7409,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      },
+      {
+        "id": "nasal_to_exterior_right",
+        "clearanceMM": 4.7409,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      },
+      {
+        "id": "nasal_to_pharynx",
+        "clearanceMM": 4.0629,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      },
+      {
+        "id": "nasal_to_brain",
+        "clearanceMM": 3.8845,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      }
+    ],
+    "contacts": [
+      "nasal_vestibule/nasal_septum",
+      "olfactory_epithelium/nasal_conchae",
+      "olfactory_epithelium/nasal_septum",
+      "paranasal_sinuses/nasal_conchae",
+      "paranasal_sinuses/olfactory_epithelium",
+      "rhinarium/nasal_septum",
+      "rhinarium/nasal_vestibule"
+    ],
+    "sampledOverlapMM": []
+  },
+  "trachea": {
+    "triangles": 30160,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "trachea_to_pharynx",
+        "clearanceMM": 5.5346,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      },
+      {
+        "id": "trachea_to_lungs",
+        "clearanceMM": 4.932,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      },
+      {
+        "id": "trachea_to_left_lung",
+        "clearanceMM": 4.218,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      }
+    ],
+    "contacts": [
+      "parathyroid_glands/thyroid_gland",
+      "trachea_lumen/thyroid_gland",
+      "vestibular_folds/trachea_lumen",
+      "vocal_folds/trachea_lumen",
+      "cricoid_cartilage/trachea_lumen",
+      "trachealis_muscle/trachea_lumen",
+      "trachealis_muscle/cricoid_cartilage",
+      "tracheal_cartilages/thyroid_gland",
+      "tracheal_cartilages/trachea_lumen",
+      "tracheal_cartilages/trachealis_muscle",
+      "carina_of_trachea/trachea_lumen",
+      "carina_of_trachea/trachealis_muscle",
+      "main_bronchus/carina_of_trachea"
+    ],
+    "sampledOverlapMM": [
+      [
+        "parathyroid_glands/thyroid_gland",
+        0.53
+      ]
+    ]
+  },
+  "lungs": {
+    "triangles": 28302,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "lungs_to_trachea",
+        "clearanceMM": 3.5695,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      },
+      {
+        "id": "lungs_alveoli_to_bloodstream",
+        "clearanceMM": 32.0327,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      }
+    ],
+    "contacts": [
+      "lung_lobes/alveolar_sac",
+      "lung_lobes/lobar_bronchus",
+      "mediastinal_lymph_nodes/lung_lobes",
+      "pulmonary_hilum/lung_lobes",
+      "respiratory_bronchiole/alveolar_sac",
+      "respiratory_bronchiole/lung_lobes",
+      "terminal_bronchiole/mediastinal_lymph_nodes",
+      "terminal_bronchiole/respiratory_bronchiole",
+      "thoracic_duct/lung_lobes",
+      "thymus/lung_lobes",
+      "visceral_pleura/alveolar_sac",
+      "visceral_pleura/lobar_bronchus",
+      "visceral_pleura/lung_lobes",
+      "visceral_pleura/mediastinal_lymph_nodes",
+      "visceral_pleura/pulmonary_hilum",
+      "visceral_pleura/respiratory_bronchiole",
+      "visceral_pleura/thoracic_duct",
+      "visceral_pleura/thymus"
+    ],
+    "sampledOverlapMM": [
+      [
+        "respiratory_bronchiole/alveolar_sac",
+        0.91
+      ]
+    ]
+  },
+  "heart": {
+    "triangles": 40032,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "heart_to_pulmonary",
+        "clearanceMM": 6.7559,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      },
+      {
+        "id": "heart_to_aorta",
+        "clearanceMM": 6.8852,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      },
+      {
+        "id": "heart_to_vena_cava",
+        "clearanceMM": 7.1407,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      }
+    ],
+    "contacts": [
+      "sinoatrial_node/right_atrium",
+      "atrioventricular_node/right_atrium",
+      "pectinate_muscles/right_atrium",
+      "tricuspid_valve/right_atrium",
+      "right_ventricle/right_atrium",
+      "right_ventricle/tricuspid_valve",
+      "trabeculae_carneae/right_ventricle",
+      "purkinje_fibers/trabeculae_carneae",
+      "papillary_muscles/right_ventricle",
+      "papillary_muscles/trabeculae_carneae",
+      "papillary_muscles/purkinje_fibers",
+      "chordae_tendineae/tricuspid_valve",
+      "chordae_tendineae/papillary_muscles",
+      "pulmonary_valve/right_ventricle",
+      "pulmonary_trunk/right_ventricle",
+      "pulmonary_trunk/pulmonary_valve",
+      "mitral_valve/chordae_tendineae",
+      "mitral_valve/left_atrium",
+      "left_ventricle/trabeculae_carneae",
+      "left_ventricle/papillary_muscles",
+      "left_ventricle/left_atrium",
+      "left_ventricle/mitral_valve",
+      "aortic_valve/left_ventricle",
+      "ascending_aorta/left_ventricle",
+      "ascending_aorta/aortic_valve",
+      "aortic_arch/ascending_aorta",
+      "coronary_arteries/ascending_aorta",
+      "systemic_arteriole/coronary_arteries",
+      "capillary_bed/systemic_arteriole"
+    ],
+    "sampledOverlapMM": []
+  },
+  "brain": {
+    "triangles": 24826,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "brain_to_nasal",
+        "clearanceMM": 6.1706,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      },
+      {
+        "id": "brain_bbb_to_bloodstream",
+        "clearanceMM": 5.898,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      }
+    ],
+    "contacts": [
+      "hippocampus/amygdala",
+      "midbrain/hypothalamus",
+      "olfactory_bulb/hypothalamus",
+      "parietal_lobe/frontal_lobe",
+      "parietal_lobe/occipital_lobe",
+      "pituitary_gland/hypothalamus",
+      "pons/cerebellum",
+      "pons/medulla_oblongata",
+      "pons/midbrain",
+      "reticular_activating_system/medulla_oblongata",
+      "reticular_activating_system/midbrain",
+      "reticular_activating_system/pons",
+      "spinal_cord/medulla_oblongata",
+      "temporal_lobe/blood_brain_barrier",
+      "temporal_lobe/frontal_lobe",
+      "temporal_lobe/hippocampus",
+      "temporal_lobe/occipital_lobe",
+      "temporal_lobe/parietal_lobe",
+      "ventricles_of_brain/amygdala",
+      "ventricles_of_brain/cerebellum",
+      "ventricles_of_brain/corpus_callosum",
+      "ventricles_of_brain/hippocampus",
+      "ventricles_of_brain/hypothalamus",
+      "ventricles_of_brain/medulla_oblongata",
+      "ventricles_of_brain/midbrain",
+      "ventricles_of_brain/occipital_lobe",
+      "ventricles_of_brain/parietal_lobe",
+      "ventricles_of_brain/pineal_gland",
+      "ventricles_of_brain/pons",
+      "ventricles_of_brain/reticular_activating_system",
+      "ventricles_of_brain/temporal_lobe",
+      "ventricles_of_brain/thalamus"
+    ],
+    "sampledOverlapMM": [
+      [
+        "pituitary_gland/hypothalamus",
+        0.65
+      ],
+      [
+        "reticular_activating_system/midbrain",
+        1.8
+      ],
+      [
+        "spinal_cord/medulla_oblongata",
+        3.48
+      ]
+    ]
+  },
+  "urinary": {
+    "triangles": 71560,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "urinary_to_nephron",
+        "clearanceMM": 2.6555,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      },
+      {
+        "id": "right_to_nephron",
+        "clearanceMM": 2.6583,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      },
+      {
+        "id": "urinary_to_exterior",
+        "clearanceMM": 2.428,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      }
+    ],
+    "contacts": [
+      "urinary_bladder/internal_urethral_orifice",
+      "bladder_trigone/internal_urethral_orifice",
+      "bladder_trigone/urinary_bladder",
+      "detrusor_muscle/urinary_bladder",
+      "renal_cortex/right_kidney",
+      "minor_calyx/renal_papilla",
+      "major_calyx/minor_calyx",
+      "renal_pelvis/major_calyx",
+      "ureteropelvic_junction/renal_pelvis",
+      "ureters/ureteropelvic_junction",
+      "ureteric_orifice/urinary_bladder",
+      "ureteric_orifice/bladder_trigone",
+      "ureteric_orifice/ureters",
+      "left_kidney/renal_cortex",
+      "urethra/internal_urethral_orifice",
+      "external_urethral_orifice/urethra"
+    ],
+    "sampledOverlapMM": []
+  },
+  "reproductive_tract": {
+    "triangles": 80752,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "reproductive_to_exterior",
+        "clearanceMM": 7.5603,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      },
+      {
+        "id": "reproductive_to_bloodstream",
+        "clearanceMM": 5.0251,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      }
+    ],
+    "contacts": [
+      "ovary_right/corpus_luteum",
+      "ovary_right/ovarian_follicle",
+      "ovary_right/corpus_luteum",
+      "uterine_tube_left/ovary_left",
+      "uterine_tube_left/ovary_left",
+      "uterine_tube_left/ovary_left",
+      "uterine_tube_right/ovary_right",
+      "uterus/endometrium",
+      "uterus/uterine_tube_left",
+      "uterus/uterine_tube_right",
+      "external_cervical_os/cervix_uteri",
+      "external_cervical_os/vagina",
+      "internal_cervical_os/cervix_uteri",
+      "internal_cervical_os/uterus"
+    ],
+    "sampledOverlapMM": [
+      [
+        "ovary_right/corpus_luteum",
+        1.69
+      ],
+      [
+        "ovary_right/ovarian_follicle",
+        3.62
+      ],
+      [
+        "ovary_right/corpus_luteum",
+        2.66
+      ]
+    ]
+  },
+  "musculoskeletal": {
+    "triangles": 31081,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "musculoskeletal_to_bloodstream",
+        "clearanceMM": 54.993,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      },
+      {
+        "id": "musculoskeletal_to_integumentary",
+        "clearanceMM": 148.2109,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      }
+    ],
+    "contacts": [
+      "cranium/cervical_vertebrae",
+      "intercostal_muscles/diaphragm_muscle",
+      "rectus_abdominis/diaphragm_muscle",
+      "sternum/intercostal_muscles",
+      "sternum/rectus_abdominis",
+      "temporalis_muscle/cranium",
+      "thoracic_rib_cage/intercostal_muscles"
+    ],
+    "sampledOverlapMM": []
+  },
+  "integumentary": {
+    "triangles": 9348,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "integumentary_to_exterior",
+        "clearanceMM": 2.8522,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      },
+      {
+        "id": "integumentary_to_bloodstream",
+        "clearanceMM": 2.9994,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      },
+      {
+        "id": "integumentary_to_musculoskeletal",
+        "clearanceMM": 1.7994,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      }
+    ],
+    "contacts": [
+      "digital_footpads/dermis",
+      "eccrine_sweat_gland/dermis",
+      "epidermis/eccrine_sweat_gland",
+      "hair_follicle/dermis",
+      "hair_follicle/epidermis",
+      "mystacial_vibrissae/dermis",
+      "mystacial_vibrissae/epidermis",
+      "sebaceous_gland/dermis",
+      "sebaceous_gland/hair_follicle"
+    ],
+    "sampledOverlapMM": [
+      [
+        "digital_footpads/dermis",
+        5.21
+      ],
+      [
+        "eccrine_sweat_gland/dermis",
+        7.22
+      ],
+      [
+        "epidermis/eccrine_sweat_gland",
+        1.1
+      ],
+      [
+        "hair_follicle/dermis",
+        8.36
+      ],
+      [
+        "hair_follicle/epidermis",
+        1.32
+      ],
+      [
+        "mystacial_vibrissae/dermis",
+        4
+      ],
+      [
+        "mystacial_vibrissae/epidermis",
+        0.53
+      ],
+      [
+        "sebaceous_gland/dermis",
+        5.71
+      ],
+      [
+        "sebaceous_gland/hair_follicle",
+        1.38
+      ]
+    ]
+  },
+  "bloodstream": {
+    "triangles": 12368,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "bloodstream_to_heart",
+        "clearanceMM": 1.7617,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      },
+      {
+        "id": "bloodstream_to_lungs",
+        "clearanceMM": 4.4177,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      },
+      {
+        "id": "bloodstream_to_brain",
+        "clearanceMM": 6.3726,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      },
+      {
+        "id": "bloodstream_to_hepatobiliary",
+        "clearanceMM": 4.0899,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      },
+      {
+        "id": "bloodstream_to_small_intestine",
+        "clearanceMM": 6.3364,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      },
+      {
+        "id": "bloodstream_to_renal_vessels",
+        "clearanceMM": 3.4375,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      },
+      {
+        "id": "bloodstream_to_reproductive_tract",
+        "clearanceMM": 6.3358,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      },
+      {
+        "id": "bloodstream_to_musculoskeletal",
+        "clearanceMM": 6.3369,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      },
+      {
+        "id": "bloodstream_to_integumentary",
+        "clearanceMM": 6.0923,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      }
+    ],
+    "contacts": [
+      "celiac_hepatic_artery/abdominal_aorta",
+      "cutaneous_vascular_plexus/abdominal_aorta",
+      "femoral_nutrient_artery/abdominal_aorta",
+      "hepatic_portal_vein/celiac_hepatic_artery",
+      "hepatic_vein/celiac_hepatic_artery",
+      "hepatic_vein/hepatic_portal_vein",
+      "inferior_vena_cava/abdominal_aorta",
+      "inferior_vena_cava/cutaneous_vascular_plexus",
+      "inferior_vena_cava/hepatic_vein",
+      "internal_iliac_uterine_artery/abdominal_aorta",
+      "internal_iliac_uterine_artery/femoral_nutrient_artery",
+      "internal_jugular_vein/internal_carotid_artery",
+      "pulmonary_artery_branch/inferior_vena_cava",
+      "pulmonary_vein_branch/inferior_vena_cava",
+      "pulmonary_vein_branch/pulmonary_artery_branch",
+      "renal_artery/abdominal_aorta",
+      "renal_vein/inferior_vena_cava",
+      "renal_vein/renal_artery",
+      "superior_mesenteric_artery/abdominal_aorta",
+      "superior_mesenteric_artery/hepatic_portal_vein",
+      "superior_vena_cava/inferior_vena_cava",
+      "superior_vena_cava/internal_carotid_artery",
+      "superior_vena_cava/pulmonary_artery_branch",
+      "thoracic_aorta/abdominal_aorta",
+      "thoracic_aorta/cutaneous_vascular_plexus",
+      "thoracic_aorta/inferior_vena_cava",
+      "thoracic_aorta/internal_carotid_artery",
+      "thoracic_aorta/internal_jugular_vein",
+      "thoracic_aorta/pulmonary_artery_branch",
+      "thoracic_aorta/pulmonary_vein_branch",
+      "thoracic_aorta/superior_vena_cava"
+    ],
+    "sampledOverlapMM": []
+  },
+  "ear_canal_left": {
+    "triangles": 28448,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "canal_to_exterior_left",
+        "clearanceMM": 2.4259,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      },
+      {
+        "id": "phase_eardrum_left",
+        "clearanceMM": 0.0256,
+        "phase": true,
+        "fits": false,
+        "straightSight": false
+      }
+    ],
+    "contacts": [
+      "tympanic_membrane_left/external_acoustic_meatus_left",
+      "cerumen_left/external_acoustic_meatus_left"
+    ],
+    "sampledOverlapMM": []
+  },
+  "middle_ear_left": {
+    "triangles": 16096,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "return_eardrum_left",
+        "clearanceMM": 0.0256,
+        "phase": true,
+        "fits": false,
+        "straightSight": false
+      },
+      {
+        "id": "auditory_tube_to_pharynx_left",
+        "clearanceMM": 1.1963,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      }
+    ],
+    "contacts": [
+      "auditory_tube_left/tympanic_cavity_left",
+      "incus_left/malleus_left",
+      "stapes_left/incus_left",
+      "oval_window_left/stapes_left"
+    ],
+    "sampledOverlapMM": []
+  },
+  "ear_canal_right": {
+    "triangles": 28448,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "canal_to_exterior_right",
+        "clearanceMM": 2.4259,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      },
+      {
+        "id": "phase_eardrum_right",
+        "clearanceMM": 0.0256,
+        "phase": true,
+        "fits": false,
+        "straightSight": false
+      }
+    ],
+    "contacts": [
+      "tympanic_membrane_right/external_acoustic_meatus_right",
+      "cerumen_right/external_acoustic_meatus_right"
+    ],
+    "sampledOverlapMM": []
+  },
+  "middle_ear_right": {
+    "triangles": 16096,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "return_eardrum_right",
+        "clearanceMM": 0.0256,
+        "phase": true,
+        "fits": false,
+        "straightSight": false
+      },
+      {
+        "id": "auditory_tube_to_pharynx_right",
+        "clearanceMM": 1.1963,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      }
+    ],
+    "contacts": [
+      "auditory_tube_right/tympanic_cavity_right",
+      "incus_right/malleus_right",
+      "stapes_right/incus_right",
+      "oval_window_right/stapes_right"
+    ],
+    "sampledOverlapMM": []
+  },
+  "renal_vessels": {
+    "triangles": 24200,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "renal_vessels_to_bloodstream",
+        "clearanceMM": 0.1292,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      },
+      {
+        "id": "phase_filtration",
+        "clearanceMM": 0.0199,
+        "phase": true,
+        "fits": true,
+        "straightSight": false
+      }
+    ],
+    "contacts": [
+      "renal_segmental_artery/renal_artery",
+      "interlobar_artery/renal_segmental_artery",
+      "arcuate_artery/interlobar_artery",
+      "cortical_radiate_artery/arcuate_artery",
+      "afferent_arteriole/cortical_radiate_artery",
+      "glomerulus/afferent_arteriole",
+      "glomerular_filtration_barrier/glomerulus",
+      "podocytes/glomerulus"
+    ],
+    "sampledOverlapMM": []
+  },
+  "nephron": {
+    "triangles": 51808,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "nephron_to_urinary",
+        "clearanceMM": 0.0127,
+        "phase": false,
+        "fits": true,
+        "straightSight": false
+      }
+    ],
+    "contacts": [
+      "urinary_pole/bowman_capsule",
+      "proximal_convoluted_tubule/urinary_pole",
+      "proximal_straight_tubule/proximal_convoluted_tubule",
+      "loop_of_henle_descending_thin/proximal_straight_tubule",
+      "loop_of_henle_ascending_thin/loop_of_henle_descending_thin",
+      "thick_ascending_limb/loop_of_henle_ascending_thin",
+      "macula_densa/thick_ascending_limb",
+      "distal_convoluted_tubule/macula_densa",
+      "connecting_tubule/distal_convoluted_tubule",
+      "collecting_duct/connecting_tubule",
+      "papillary_duct/collecting_duct",
+      "glomerular_filtration_barrier/bowman_capsule",
+      "peritubular_capillaries/bowman_capsule",
+      "peritubular_capillaries/glomerular_filtration_barrier",
+      "juxtaglomerular_apparatus/macula_densa",
+      "afferent_arteriole/bowman_capsule",
+      "afferent_arteriole/juxtaglomerular_apparatus"
+    ],
+    "sampledOverlapMM": []
+  },
+  "mammary": {
+    "triangles": 40320,
+    "missing": [],
+    "outside": [],
+    "portals": [
+      {
+        "id": "mammary_to_exterior",
+        "clearanceMM": 1.3281,
+        "phase": false,
+        "fits": true,
+        "straightSight": true
+      }
+    ],
+    "contacts": [
+      "terminal_duct/lactiferous_duct",
+      "mammary_lobule/terminal_duct"
+    ],
+    "sampledOverlapMM": []
+  }
+}

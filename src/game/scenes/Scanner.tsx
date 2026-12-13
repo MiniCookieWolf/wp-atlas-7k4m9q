@@ -55,7 +55,7 @@ export function Scanner({
       const session = useSession.getState();
       if (session.paused || session.photoMode || !targets.current) return;
       const unit = env?.current?.unit ?? 1;
-      const len = busLength(session.busScale) / unit;
+      const len = busLength(session.busScale,session.zoneId) / unit;
       const range = len * SCAN_RANGE_BUS_LENGTHS;
 
       const isCrosshair = ndcX === 0 && ndcY === 0;

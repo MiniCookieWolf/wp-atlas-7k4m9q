@@ -84,6 +84,25 @@ export function computeZoneLandmarkGoal(opts: {
   if (anatomyId) {
     const obj = findAnatomyObject(colliders, anatomyId);
     if (obj) {
+      // Approach the bladder wall from inside its lumen. A ray from the
+      // outside can stop the ship behind the ureter or in the pelvic cutaway.
+      if(colliders?.getObjectByName('ureteric_orifice') && opts.scan){
+        const viewpoints:Record<string,[Vec3,Vec3]>={
+          urinary_bladder:[[0,-3,-4.8],[0,-3,-11]],
+          bladder_trigone:[[0,-6,-5.9],[0,-6,-10]],
+          ureteric_orifice:[[2.7,-4.6,-6.8],[3.175,-4.58,-8.22]],
+          detrusor_muscle:[[0,7,0],[0,11,0]],
+          internal_urethral_orifice:[[0,-8.1,0],[1.6,-10,0]],
+          urethra:[[0,-14,.46],[1,-14,.46]],
+          ureters:[[8.2,51,-10],[9.3,51,-10]]
+        };
+        const target=viewpoints[anatomyId];
+        if(target){
+          const pos=new THREE.Vector3(...target[0]),aimAt=new THREE.Vector3(...target[1]);
+          const hit=castScanFromRay(pos,aimAt.clone().sub(pos).normalize(),[colliders],opts.scan.anatomy,opts.scan.length*SCAN_RANGE_BUS_LENGTHS);
+          return {pos,aimAt:hit?.anatomyId===anatomyId?hit.point:aimAt,verified:hit?.anatomyId===anatomyId};
+        }
+      }
       const box = new THREE.Box3().setFromObject(obj);
       if (!box.isEmpty()) {
         const aimAt = box.getCenter(new THREE.Vector3());

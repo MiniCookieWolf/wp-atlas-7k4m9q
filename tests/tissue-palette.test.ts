@@ -112,7 +112,9 @@ describe('tissuePalette', () => {
     };
     applyZoneXray(root, anatomy, 'digestive');
     applyZoneXray(root, anatomy, null);
-    expect((meshA.material as THREE.MeshStandardMaterial).color.getHexString()).toBe(expectedCoral.getHexString());
+    expect((meshA.material as THREE.MeshStandardMaterial).color.getHexString()).toBe(
+      expectedCoral.getHexString(),
+    );
 
     restoreClassmateTissueTone(root);
     expect(sharedMat.color.getHexString()).toBe('e88b7d');
@@ -122,4 +124,24 @@ describe('tissuePalette', () => {
     expect(shiftFogHex('#3d1d1a', vixen)).not.toBe('#3d1d1a');
     expect(shiftFogHex('#3d1d1a', resolveTissueTone('linda'))).toBe('#3d1d1a');
   });
+});
+
+it('keeps packed positions intact when tinting Vixen and restoring the scene', () => {
+  const data = new THREE.InterleavedBuffer(
+    new Float32Array([0.82, 0.31, 0.21, 0.83, 0.52, 0.37, 0.79, 0.18, 0.5, 0.9, 0.6, 0.4]),
+    6,
+  );
+  const geometry = new THREE.BufferGeometry();
+  const position = new THREE.InterleavedBufferAttribute(data, 3, 0);
+  geometry.setAttribute('position', position);
+  geometry.setAttribute('color', new THREE.InterleavedBufferAttribute(data, 3, 3));
+  const original = data.array.slice();
+  const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial());
+  applyClassmateTissueTone(mesh, resolveTissueTone('vixen'));
+  expect(data.array).toEqual(original);
+  expect(geometry.getAttribute('color').getX(0)).not.toBe(original[3]);
+  position.setX(1, 9);
+  restoreClassmateTissueTone(mesh);
+  expect(position.getX(1)).toBe(9);
+  expect(geometry.getAttribute('color').getX(0)).toBe(original[3]);
 });

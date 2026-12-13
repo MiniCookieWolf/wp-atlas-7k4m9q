@@ -25,7 +25,7 @@ export function TeleportModal({ open, onClose }: { open: boolean; onClose: () =>
 
   const scannedSet = useMemo(() => new Set(scannedList), [scannedList]);
   const discoveredSet = useMemo(() => new Set(discoveredList), [discoveredList]);
-  const isZoneUnlocked = (zId: string) => zId === 'exterior' || debugUnlockAll || discoveredSet.has(zId);
+  const isZoneUnlocked = (zId: string) => zId === 'exterior' || debugUnlockAll || (config?.zones.find(z=>z.id===zId)?.teleport!=='debug' && discoveredSet.has(zId));
 
   useEffect(() => {
     if (!open) return;

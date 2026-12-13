@@ -1,3 +1,4 @@
+import {renalCap} from '../game/systems/busScale';
 import { create } from 'zustand';
 import { useSettings, type CameraMode } from './settings';
 import { useProgress } from './progress';
@@ -290,7 +291,7 @@ export const useSession = create<SessionState>()((set, get) => ({
   selectScenario: (scenarioId) => set({ scenarioId }),
   setCameraMode: (cameraMode) => set({ cameraMode }),
   setSpeed: (v) => set({ speed: clamp01(v) }),
-  setBusScale: (v) => set({ busScale: clamp01(v) }),
+  setBusScale: (v) => set(s=>({ busScale: Math.min(clamp01(v),renalCap(s.zoneId)) })),
   setInput: (partial) => set((s) => ({ input: { ...s.input, ...partial } })),
   requestScan: () => set((s) => ({ scanRequest: s.scanRequest + 1 })),
   clearScan: () => set({ lastScan: null }),
@@ -351,6 +352,7 @@ export const useSession = create<SessionState>()((set, get) => ({
   reportScan: (lastScan) => set((s) => (lastScan ? { lastScan } : { lastScan: null, scanMisses: s.scanMisses + 1 })),
   setZone: (zoneId) => set(s => ({
     gravityOn: s.zoneId==='large_intestine' && zoneId==='exterior' && s.naturalTransit ? false : s.gravityOn,
+    busScale:Math.min(s.busScale,renalCap(zoneId)),
     zoneId, entranceHint: null, portalHint: null,
     vascularOrigin: zoneId === 'bloodstream' ? s.zoneId : s.vascularOrigin,
   })),

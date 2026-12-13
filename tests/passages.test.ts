@@ -120,8 +120,12 @@ it('connects all available zones without a direct ear shortcut', () => {
     for (const sc of c.scenarios) {
       expect(sc.entrances?.some((e) => e.to === 'pharynx')).toBe(false);
       for (const a of c.zones)
-        for (const b of c.zones)
-          expect(findZonePath(c, sc.id, a.id, b.id), sc.id + a.id + b.id).not.toBeNull();
+        for (const b of c.zones) {
+          const path = findZonePath(c, sc.id, a.id, b.id);
+          if (b.id === 'mammary' && a.id !== b.id && sc.id !== 'clinic') {
+            expect(path, 'the mammary duct is clinic-only').toBeNull();
+          } else expect(path, sc.id + a.id + b.id).not.toBeNull();
+        }
     }
   }
 });

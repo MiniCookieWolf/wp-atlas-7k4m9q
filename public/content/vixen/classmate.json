@@ -537,23 +537,6 @@
           ]
         },
         {
-          "id": "enter_pelvis",
-          "to": "reproductive_tract",
-          "position": [
-            0,
-            1.07501,
-            -0.22475
-          ],
-          "radius": 0.05,
-          "maxBusScale": 0.55,
-          "bone": "hips",
-          "boneOffset": [
-            0,
-            0.005,
-            0.18
-          ]
-        },
-        {
           "id": "enter_integumentary",
           "to": "integumentary",
           "position": [
@@ -625,6 +608,93 @@
               -0.9,
               1,
               3.36
+            ]
+          }
+        },
+        {
+          "id": "enter_urethra",
+          "bone": "hips",
+          "boneOffset": [
+            0,
+            -0.075,
+            0.084
+          ],
+          "position": [
+            0,
+            0.979,
+            -0.145
+          ],
+          "radius": 0.017,
+          "maxBusScale": 0.27,
+          "to": "urinary",
+          "arrival": {
+            "position": [
+              0,
+              2.2,
+              3.8
+            ],
+            "lookAt": [
+              0,
+              0.4,
+              0
+            ]
+          }
+        },
+        {
+          "id": "enter_vagina",
+          "bone": "hips",
+          "boneOffset": [
+            0,
+            -0.091,
+            0.04
+          ],
+          "position": [
+            0,
+            0.935,
+            -0.129
+          ],
+          "radius": 0.019,
+          "maxBusScale": 0.27,
+          "to": "reproductive_tract",
+          "arrival": {
+            "position": [
+              0,
+              -8.8,
+              1.3
+            ],
+            "lookAt": [
+              0,
+              -4.5,
+              0.5
+            ]
+          }
+        },
+        {
+          "id": "enter_mammary",
+          "bone": "chest",
+          "boneOffset": [
+            -0.077,
+            0.025,
+            0.175
+          ],
+          "position": [
+            -0.077,
+            1.075,
+            -0.52
+          ],
+          "to": "mammary",
+          "radius": 0.021,
+          "maxBusScale": 0.17,
+          "arrival": {
+            "position": [
+              0,
+              0,
+              3.8
+            ],
+            "lookAt": [
+              0,
+              0,
+              -3
             ]
           }
         }
@@ -1495,6 +1565,16 @@
           ],
           "radius": 0.45,
           "maxBusScale": 0.22
+        },
+        {
+          "id": "urinary_to_exterior",
+          "to": "exterior",
+          "position": [
+            0,
+            2.2,
+            5.2
+          ],
+          "radius": 0.48
         }
       ],
       "minimapRegion": "abdomen"
@@ -2008,6 +2088,39 @@
       ],
       "minimapRegion": "head",
       "unitScale": 0.005
+    },
+    {
+      "id": "mammary",
+      "title": "Mammary gland · duct cutaway",
+      "model": "models/linda/zones/mammary.glb",
+      "system": "reproductive",
+      "unitScale": 0.001,
+      "spawn": {
+        "position": [
+          0,
+          0,
+          3.8
+        ],
+        "lookAt": [
+          0,
+          0,
+          -3
+        ]
+      },
+      "entrances": [
+        {
+          "id": "mammary_to_exterior",
+          "to": "exterior",
+          "position": [
+            0,
+            0,
+            5.86
+          ],
+          "radius": 1.22
+        }
+      ],
+      "minimapRegion": "thorax",
+      "teleport": "debug"
     }
   ],
   "minimap": {

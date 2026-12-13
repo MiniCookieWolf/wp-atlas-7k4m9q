@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 320" role="img" aria-label="Maris body map">
+  <defs>
+    <linearGradient id="wpMarisSilhouette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c5570" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#22354a" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="wpMarisHair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7cc4b4" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="#27838c" stop-opacity="0.32" />
+    </linearGradient>
+    <linearGradient id="wpMarisSuit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#27838c" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#1d2e4a" stop-opacity="0.55" />
+    </linearGradient>
+  </defs>
+
+  <!-- Cetacean tail & wide horizontal notched flukes sweeping cleanly right -->
+  <g id="tail">
+    <path
+      d="M 116 205 C 142 214, 158 230, 166 248 L 190 250 C 186 264, 174 268, 167 264 C 165 273, 154 282, 141 284 L 154 264 C 140 250, 126 238, 114 224 Z"
+      fill="url(#wpMarisSilhouette)"
+      stroke="#7cc4b4"
+      stroke-opacity="0.68"
+      stroke-width="1.8"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M 156 254 C 166 256, 174 257, 182 254"
+      fill="none"
+      stroke="#eedfc8"
+      stroke-opacity="0.42"
+      stroke-width="1.8"
+      stroke-linecap="round"
+    />
+  </g>
+
+  <!-- Limbs (smooth slate-blue arms & plantigrade 5-toed whale feet) -->
+  <g id="limbs">
+    <!-- Right arm (viewer left) -->
+    <path
+      d="M 67 98 L 43 152 C 39 162, 47 169, 55 161 L 72 124 Z"
+      fill="url(#wpMarisSilhouette)"
+      stroke="#7cc4b4"
+      stroke-opacity="0.56"
+      stroke-width="1.8"
+    />
+    <!-- Left arm (viewer right) -->
+    <path
+      d="M 133 98 L 157 152 C 161 162, 153 169, 145 161 L 128 124 Z"
+      fill="url(#wpMarisSilhouette)"
+      stroke="#7cc4b4"
+      stroke-opacity="0.56"
+      stroke-width="1.8"
+    />
+    <!-- Right leg -->
+    <path
+      d="M 74 216 L 68 292 C 67 302, 85 304, 88 294 L 94 222 Z"
+      fill="url(#wpMarisSilhouette)"
+      stroke="#7cc4b4"
+      stroke-opacity="0.56"
+      stroke-width="1.8"
+    />
+    <!-- Left leg -->
+    <path
+      d="M 126 216 L 132 292 C 133 302, 115 304, 112 294 L 106 222 Z"
+      fill="url(#wpMarisSilhouette)"
+      stroke="#7cc4b4"
+      stroke-opacity="0.56"
+      stroke-width="1.8"
+    />
+  </g>
+
+  <!-- Pelvis -->
+  <g id="pelvis">
+    <path
+      d="M 71 190 L 129 190 L 127 220 C 115 228, 85 228, 73 220 Z"
+      fill="url(#wpMarisSuit)"
+      stroke="#7cc4b4"
+      stroke-opacity="0.65"
+      stroke-width="1.8"
+    />
+  </g>
+
+  <!-- Abdomen -->
+  <g id="abdomen">
+    <path
+      d="M 72 146 L 128 146 L 129 190 L 71 190 Z"
+      fill="url(#wpMarisSuit)"
+      stroke="#56dfcf"
+      stroke-opacity="0.62"
+      stroke-width="1.8"
+    />
+    <path
+      d="M 76 164 Q 100 156, 124 166"
+      fill="none"
+      stroke="#7cc4b4"
+      stroke-opacity="0.45"
+      stroke-width="1.6"
+      stroke-linecap="round"
+    />
+  </g>
+
+  <!-- Thorax -->
+  <g id="thorax">
+    <path
+      d="M 66 96 C 80 88, 120 88, 134 96 L 128 146 L 72 146 Z"
+      fill="url(#wpMarisSuit)"
+      stroke="#7cc4b4"
+      stroke-opacity="0.68"
+      stroke-width="1.8"
+    />
+    <path
+      d="M 94 108 C 82 110, 79 128, 92 134 Z M 106 108 C 118 110, 121 128, 108 134 Z"
+      fill="none"
+      stroke="#a5ece4"
+      stroke-opacity="0.42"
+      stroke-width="1.5"
+    />
+    <circle cx="102" cy="122" r="7" fill="none" stroke="#ff7a8a" stroke-opacity="0.6" stroke-width="1.6" />
+  </g>
+
+  <!-- Neck -->
+  <g id="neck">
+    <rect
+      x="87"
+      y="72"
+      width="26"
+      height="22"
+      rx="9"
+      fill="url(#wpMarisSilhouette)"
+      stroke="#7cc4b4"
+      stroke-opacity="0.6"
+      stroke-width="1.8"
+    />
+  </g>
+
+  <!-- Sperm Whale Head (blunt squared spermaceti box forehead, lateral shark-fin ears, layered teal hair, blowhole crown) -->
+  <g id="head">
+    <!-- Lateral shark-fin ears -->
+    <path
+      d="M 68 46 L 48 56 L 67 60 Z"
+      fill="url(#wpMarisSilhouette)"
+      stroke="#7cc4b4"
+      stroke-opacity="0.72"
+      stroke-width="1.6"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M 132 46 L 152 56 L 133 60 Z"
+      fill="url(#wpMarisSilhouette)"
+      stroke="#7cc4b4"
+      stroke-opacity="0.72"
+      stroke-width="1.6"
+      stroke-linejoin="round"
+    />
+    <!-- Layered shoulder-length ocean-teal wavy hair backdrop -->
+    <path
+      d="M 74 26 C 63 36, 58 64, 66 84 C 72 86, 77 78, 76 64 L 124 64 C 123 78, 128 86, 134 84 C 142 64, 137 36, 126 26 Q 100 18, 74 26 Z"
+      fill="url(#wpMarisHair)"
+      stroke="#7cc4b4"
+      stroke-opacity="0.78"
+      stroke-width="1.5"
+    />
+    <!-- Squared sperm-whale box head & cream-ivory jaw contour -->
+    <path
+      d="M 76 28 C 76 19, 124 19, 124 28 L 128 54 C 128 67, 116 74, 100 74 C 84 74, 72 67, 72 54 Z"
+      fill="url(#wpMarisSilhouette)"
+      stroke="#7cc4b4"
+      stroke-opacity="0.78"
+      stroke-width="1.8"
+    />
+    <!-- Left-offset dorsal blowhole slit landmark hint -->
+    <path
+      d="M 94 23 C 93 26, 97 28, 95 31"
+      fill="none"
+      stroke="#a5ece4"
+      stroke-opacity="0.75"
+      stroke-width="1.8"
+      stroke-linecap="round"
+    />
+    <!-- Wide gentle jaw smile line -->
+    <path
+      d="M 81 59 Q 100 66, 119 59"
+      fill="none"
+      stroke="#eedfc8"
+      stroke-opacity="0.62"
+      stroke-width="1.6"
+      stroke-linecap="round"
+    />
+  </g>
+</svg>

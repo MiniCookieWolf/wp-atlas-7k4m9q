@@ -1,6 +1,6 @@
 import type { DialogueExpression, DialogueSpeaker } from '../state';
 
-export type VoiceId = 'omni' | 'linda' | 'vixen';
+export type VoiceId = 'omni' | 'linda' | 'vixen' | 'maris';
 
 export interface VoiceProfile {
   baseHz: number;
@@ -57,6 +57,20 @@ export const VOICE_PROFILES: Record<VoiceId, VoiceProfile> = {
     charMs: 24,
     pitchVariance: 0.03,
   },
+  maris: {
+    // deep, calm sperm whale contralto; slow, unhurried phrasing
+    baseHz: 250,
+    minHz: 200,
+    maxHz: 330,
+    wave: 'sine',
+    overtoneWave: 'triangle',
+    overtoneRatio: 2,
+    overtoneGain: 0.2,
+    q: 2.8,
+    syllableMs: 66,
+    charMs: 34,
+    pitchVariance: 0.035,
+  },
 };
 
 export interface AnimaleseSyllable {
@@ -103,6 +117,7 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 
 export function resolveVoiceId(speaker: DialogueSpeaker, speakerName: string): VoiceId {
   if (speaker === 'omni') return 'omni';
+  if (/maris/i.test(speakerName)) return 'maris';
   return /vixen/i.test(speakerName) ? 'vixen' : 'linda';
 }
 

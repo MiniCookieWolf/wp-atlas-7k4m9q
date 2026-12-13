@@ -136,6 +136,8 @@ export function formatEntranceDestination(entrance: ZoneEntrance, config: Classm
   else if (id.startsWith('enter_ear_')) qualifier = 'External acoustic meatus';
   else if (id.includes('nostril_left')) qualifier = 'Left Nostril';
   else if (id.includes('nostril_right')) qualifier = 'Right Nostril';
+  else if (id === 'enter_urethra' || id === 'urinary_to_exterior') qualifier = 'External urethral orifice';
+  else if (id === 'enter_mammary' || id === 'mammary_to_exterior') qualifier = 'Lactiferous duct opening';
   else if (id.includes('vagina') || id.includes('pelvis') || id.includes('reproductive_to_exterior')) qualifier = 'Vaginal Orifice';
   else if (id.includes('left')) qualifier = 'Left';
   else if (id.includes('right')) qualifier = 'Right';

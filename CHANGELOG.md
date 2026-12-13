@@ -2,6 +2,32 @@
 
 Find these notes in **Settings → View Changelog**.
 
+## v0.9.9 · Smoother Autopilot, Invisible Pathing Nodes & Auto-Sizing
+
+2026-12-13
+
+- Overhauled Autopilot with clearance-verified invisible navigation node networks across every organ interior (including multi-branch hubs, ear canals, nasal passages, renal vessels, nephron, urinary, and mammary ducts) plus an exterior orbital approach network around classmates and room obstacles.
+- Replaced choppy whisker-switching and wall-bouncing turns with smooth pure-pursuit steering, horizon-stabilized attitude control, and a damped chase camera to eliminate jitter and motion sickness.
+- Added proactive bidirectional automatic bus sizing that shrinks smoothly ahead of narrow passages, eardrums, filtration barriers, and tight portals, then scales back comfortably in open chambers.
+
+## v0.9.8 · Linda’s renal route and clinical anatomy
+
+2026-12-13
+
+- Fly from the vascular map through a renal artery. Shrink fully at the glomerular filter to simulate filtration and enter a long-loop nephron.
+- Follow the collecting duct through the calyces and a moving ureter to the bladder. Watch the two ureteric jets and follow the outlet back outside.
+- In Settings, switch on pelvic anatomy or mammary glands for Linda and Vixen in the clinic. Hold Scan to find the openings even with both models hidden.
+- Follow the mammary duct cutaway to the terminal branches and lobules. Scan each structure for its function.
+- Linda’s renal route and reproductive tract, and both mammary maps, require Debug Unlock for direct teleport.
+- Warmer peach and gold tones highlight the nephron and ureters. Adjusted the fit of Linda’s lungs, skeleton, brain, thyroid and ovaries.
+- Fixed a color effect that distorted some of Vixen’s shared anatomy models.
+
+## v0.9.7 · Hear Maris in the Gallery
+
+2026-12-13
+
+- Maris has a voice: 42 voiced lines in Gallery → Voices, from beach-side chatter and quiet deep-dive murmurs to her clinic tour of blowhole, spermaceti organ, jaw-bone hearing and blubber.
+
 ## v0.9.6 · Maris wet and dry skin, plus clearer voice acting
 
 2026-12-13

@@ -1,3 +1,4 @@
+import {current as renalCurrent} from './renalMotion';
 import { currentMeal } from '../scenes/EatingCycle';
 import {buildTransit,carry,downstream,gravityStep,waveSpeed,supportTongue} from './transit';
 import type {ClassmateConfig} from '../../data/types';
@@ -17,7 +18,7 @@ import {
   composeFreeLook,
   headingFromForward,
   orientationFromLookAt,
-  steerQuaternionToward,
+  steerQuaternionStabilized,
 } from './flightOrientation';
 
 export interface FlightBounds {
@@ -48,7 +49,7 @@ export interface BusRig {
 const LOOK_RATE = 0.0045; // radians per input unit (pixels of drag)
 const TURN_RATE = 2.1; // radians/sec for continuous pitch/yaw flight stick & keyboard
 const ACCEL = 5; // velocity response (1/s)
-const AUTOPILOT_TURN_RATE = 4.2; // slerp responsiveness (1/s)
+const AUTOPILOT_TURN_RATE = 3.0; // smooth slerp responsiveness (1/s) without sudden camera whips
 const THIRD = { distance: 3.2, height: 0.9, lookAhead: 2.5, fov: 62 }; // in bus lengths
 const FIRST = { eye: new THREE.Vector3(0, 0.36, -0.2), fov: 72 }; // bus-local, in model units (1 = bus length)
 
@@ -66,6 +67,7 @@ const delta = new THREE.Vector3();
 const normal = new THREE.Vector3();
 const camWant = new THREE.Vector3();
 const camTarget = new THREE.Vector3();
+const boomDir = new THREE.Vector3();
 const camQuat = new THREE.Quaternion();
 const rollQuat = new THREE.Quaternion();
 const levelQuat = new THREE.Quaternion();
@@ -91,6 +93,9 @@ export function useFlight(
     mapTimer: 0,
     mode: '',
     snapCamera: true,
+    camBoomDist: 0,
+    camTargetSmooth: new THREE.Vector3(),
+    camUpSmooth: new THREE.Vector3(0, 1, 0),
     lastFreeLookReset: 0,
     lastLevelCount: 0,
     levelTimer: 0,
@@ -119,7 +124,7 @@ export function useFlight(
     s.roll = 0;
 
     const look = new THREE.Vector3(...targetLook).sub(b.position);
-    const len = busLength(useSession.getState().busScale) / (envRef?.current?.unit ?? 1);
+    const len = busLength(useSession.getState().busScale,useSession.getState().zoneId) / (envRef?.current?.unit ?? 1);
     const dir = travel ? new THREE.Vector3(...travel) : look;
     if (lengthsPerSecond > 0 && dir.lengthSq() > 0) s.vel.copy(dir.normalize()).multiplyScalar(lengthsPerSecond * len);
     else s.vel.set(0, 0, 0);
@@ -202,8 +207,8 @@ export function useFlight(
     const e = env?.current;
     const unit = e?.unit ?? 1;
     const box = e?.bounds ?? bounds;
-    const len = busLength(session.busScale) / unit;
-    const radius = busRadius(session.busScale) / unit;
+    const len = busLength(session.busScale,session.zoneId) / unit;
+    const radius = busRadius(session.busScale,session.zoneId) / unit;
     s.len = len;
     const manualSpeed = flightSpeed(session.speed, len, boost);
     const speed = autoActive ? Math.min(drive?.speedLimit ?? Infinity, Math.max(manualSpeed, unit===1 ? .34 : 1.15)) : manualSpeed;
@@ -212,11 +217,11 @@ export function useFlight(
       basisFromQuat(s.quat, fwd, right, shipUp);
       want.set(0, 0, 0);
     } else if (autoActive && drive?.direction && drive.direction.lengthSq() > 1e-6) {
-      steerQuaternionToward(s.quat, drive.direction, dt, AUTOPILOT_TURN_RATE);
+      steerQuaternionStabilized(s.quat, drive.direction, dt, AUTOPILOT_TURN_RATE, 2.2);
       basisFromQuat(s.quat, fwd, right, shipUp);
       want.copy(drive.direction).normalize().multiplyScalar(speed * drive.throttle);
     } else if (autoActive && drive?.aimDirection && drive.aimDirection.lengthSq() > 1e-6) {
-      steerQuaternionToward(s.quat, drive.aimDirection, dt, 7.5);
+      steerQuaternionStabilized(s.quat, drive.aimDirection, dt, 5.5, 3.0);
       if (s.camOffsetQuat.angleTo(IDENTITY_QUAT) > 1e-4) {
         s.camOffsetQuat.slerp(IDENTITY_QUAT, 1 - Math.exp(-dt * 10)).normalize();
       }
@@ -229,6 +234,7 @@ export function useFlight(
       want.multiplyScalar(speed);
     }
 
+    if(!autoActive && !session.photoMode && session.classmateId==='linda' && !session.gravityOn)renalCurrent(session.zoneId,b.position,want,manualSpeed);
     const falling=session.gravityOn&&!autoActive;
     const next=falling&&session.naturalTransit?downstream(session.zoneId):undefined;
     if(falling && session.zoneId==='mouth' && collision.ready && !e?.hold && !session.photoMode){
@@ -311,26 +317,52 @@ export function useFlight(
     camera.fov = (session.photoMode ? session.photoFov : first ? FIRST.fov : THIRD.fov) + 28 * (e?.fovKick ?? 0);
     camera.updateProjectionMatrix();
 
+    if (s.snapCamera || dt <= 0) {
+      s.camUpSmooth.copy(camUp);
+    } else {
+      const upRate = autoActive ? 6.0 : 18.0;
+      s.camUpSmooth.lerp(camUp, 1 - Math.exp(-dt * upRate));
+      if (s.camUpSmooth.lengthSq() < 1e-6) s.camUpSmooth.copy(camUp);
+      else s.camUpSmooth.normalize();
+    }
+
     if (first) {
       camWant.copy(FIRST.eye).applyQuaternion(b.quaternion).multiplyScalar(len).add(b.position);
       camera.position.copy(camWant);
-      camera.up.copy(camUp);
-      if (!autoActive && Math.abs(s.roll) > 1e-4) camera.up.applyAxisAngle(camFwd, -s.roll * 0.5);
+      if (autoActive) {
+        camera.up.copy(s.camUpSmooth);
+      } else {
+        camera.up.copy(camUp);
+        if (Math.abs(s.roll) > 1e-4) camera.up.applyAxisAngle(camFwd, -s.roll * 0.5);
+      }
       camTarget.copy(camera.position).add(camFwd);
       camera.lookAt(camTarget);
     } else {
-      camera.up.copy(camUp);
+      camera.up.copy(s.camUpSmooth);
       camWant
         .copy(b.position)
         .addScaledVector(camFwd, -THIRD.distance * len)
         .addScaledVector(camUp, THIRD.height * len);
-      // Keep the chase camera on the near side of walls/tissue.
-      if (collision.ready) {
-        const full = b.position.distanceTo(camWant);
+      boomDir.subVectors(camWant, b.position);
+      const full = boomDir.length();
+      if (full > 1e-6) boomDir.divideScalar(full);
+      else boomDir.set(0, 0, 1);
+
+      let targetBoom = full;
+      // Keep the chase camera on the near side of walls/tissue, with damped pull-in/ease-out so lumens never cause pop jitter.
+      if (collision.ready && full > 1e-6) {
         const free = collision.sweepDistance(b.position, camWant);
-        if (free < full) camWant.lerpVectors(b.position, camWant, Math.max(0, free - 0.3 * len) / full);
+        if (free < full) targetBoom = Math.max(0.45 * len, free - 0.3 * len);
       }
-      const followRate = autoActive ? 14 : 10;
+      if (s.snapCamera || dt <= 0) {
+        s.camBoomDist = targetBoom;
+      } else {
+        const boomRate = targetBoom < s.camBoomDist ? 16 : autoActive ? 3.2 : 6.0;
+        s.camBoomDist = THREE.MathUtils.lerp(s.camBoomDist, targetBoom, 1 - Math.exp(-dt * boomRate));
+      }
+      camWant.copy(b.position).addScaledVector(boomDir, s.camBoomDist);
+
+      const followRate = autoActive ? 6.5 : 10;
       if (s.snapCamera) camera.position.copy(camWant);
       else camera.position.lerp(camWant, 1 - Math.exp(-dt * followRate));
 
@@ -340,7 +372,13 @@ export function useFlight(
       } else {
         camTarget.copy(b.position).addScaledVector(camFwd, THIRD.lookAhead * len);
       }
-      camera.lookAt(camTarget);
+      if (s.snapCamera || dt <= 0) {
+        s.camTargetSmooth.copy(camTarget);
+      } else {
+        const targetRate = autoActive ? 7.5 : 22;
+        s.camTargetSmooth.lerp(camTarget, 1 - Math.exp(-dt * targetRate));
+      }
+      camera.lookAt(s.camTargetSmooth);
     }
     s.snapCamera = false;
 

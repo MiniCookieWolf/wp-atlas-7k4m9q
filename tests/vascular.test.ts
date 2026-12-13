@@ -74,4 +74,25 @@ describe('vascularSilhouettes', () => {
       }
     }
   });
+
+  it('provides unique whale X-ray and enclosed silhouette for Maris', () => {
+    const lindaBody = getVascularSilhouette('linda');
+    const marisBody = getVascularSilhouette('maris');
+    expect(marisBody.id).toBe('maris');
+    expect(marisBody.outline).not.toBe(lindaBody.outline);
+    expect(marisBody.accents).toBeTruthy();
+    expect(marisBody.xray.skull).toBeTruthy();
+    expect(marisBody.xray.tailBones).toBeTruthy();
+
+    const marisPoly = parseOutlinePoints(marisBody.outline);
+    expect(marisPoly.length).toBeGreaterThan(50);
+    for (const [key, [x, y]] of Object.entries(ports)) {
+      expect(pointInPoly(x, y, marisPoly), `maris port ${key} (${x},${y})`).toBe(true);
+    }
+    for (const v of network) {
+      for (const [x, y] of v.points) {
+        expect(pointInPoly(x, y, marisPoly), `maris vessel ${v.id} (${x},${y})`).toBe(true);
+      }
+    }
+  });
 });

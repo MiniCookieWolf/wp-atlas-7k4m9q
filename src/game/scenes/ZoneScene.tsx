@@ -1,3 +1,4 @@
+import {RenalFlow} from './RenalFlow';
 import {attachCardiac} from '../systems/cardiacMotion';
 import {animateMealSurfaces} from '../systems/lindaMealSurfaces';
 import {currentMeal, FoodPassage} from './EatingCycle';
@@ -255,8 +256,10 @@ export function ZoneScene({
       <ambientLight color={resolvedTone.ambientColor} intensity={1.24} />
       <primitive object={beamTarget} />
       <spotLight ref={headlight} target={beamTarget} color="#fff4e5"
-        intensity={headlampOn ? 3.2 : 0} angle={Math.PI / 3} penumbra={0.72} distance={6} decay={0} />
+        intensity={headlampOn ? (zone.model?.endsWith('/urinary_route.glb') ? 1.85 : 3.2) : 0} angle={Math.PI / 3} penumbra={0.72} distance={zone.model?.endsWith('/urinary_route.glb')?19:6} decay={0} />
       {scene && <primitive object={scene} />}
+      {zone.id === 'mammary' && <pointLight position={[0, 1, -3.4]} intensity={3} color="#ffdebc" distance={7} />}
+      {scene && classmateId==='linda' && (zone.id==='urinary'||zone.id==='renal_vessels'||zone.id==='nephron') && <RenalFlow id={zone.id} scene={scene} collision={collision} bus={busRoot}/>}
       {eating && ['mouth','pharynx','esophagus','stomach','small_intestine'].includes(zone.id)&&<FoodPassage zone={zone.id} liquid={scenarioId==='bar'}/>}
       {zone.id === 'mouth' && (
         <UvulaProp

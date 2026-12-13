@@ -1,0 +1,64 @@
+{
+  "classmate": {
+    "scenario:clinic": [
+      "Hello down there. Take your time, I'm in no hurry. The tide isn't either.",
+      "Oh, you're so tiny and shiny. Go ahead and look around, I'll hold still.",
+      "Ask me anything. I've always wondered what I look like from the inside."
+    ],
+    "enterZone:exterior": ["Mind the sand on my skin. It gets everywhere after a swim."],
+    "enterZone:mouth": [
+      "My lower jaw has the big teeth. The upper ones are small and mostly hidden. Look, no chewing needed.",
+      "Careful on the tongue. I swallow squid whole, so it's built for gripping, not tasting."
+    ],
+    "enterZone:nasal_complex": [
+      "That's my nose, all of it. One blowhole on top, slightly to the left. The other passage runs forward into my head.",
+      "No sense of smell in there, I'm afraid. It's all about air, pressure and sound."
+    ],
+    "enterZone:spermaceti_organ": [
+      "Inside my forehead? Go gently. That big oil chamber helps shape my clicks.",
+      "This is where my voice gets its focus. My clicks bounce through here before they leave my head."
+    ],
+    "enterZone:ear_left": [
+      "My ears hear through my jaw. Sound travels along the fat in my lower jaw to the ear bones.",
+      "The little fluff on my ears? That's just for show. The real listening happens deeper."
+    ],
+    "enterZone:lungs": [
+      "On a deep dive my lungs fold down under the pressure. My blood and muscles hold most of the oxygen.",
+      "One breath here has to last me a long time underwater."
+    ],
+    "enterZone:heart": [
+      "Listen to it slow down when I relax. On a dive it goes even slower to save oxygen.",
+      "Big heart, slow beat. It's a steady drum."
+    ],
+    "enterZone:stomach": ["I have more than one stomach chamber, a bit like my distant cousins the cows. Squid beaks pile up in here."],
+    "enterZone:integumentary": [
+      "Under my skin is a thick layer of blubber. It keeps me warm in cold water and helps me float.",
+      "My skin feels smooth when it's wet. Out here it dries a bit wrinkly."
+    ],
+    "idle": ["Mm. The surf sounds nice from here.", "Still with me, little explorer?"],
+    "bump": ["Oh! That tickled. Easy, now.", "Gentle bump. No harm done."]
+  },
+  "classmateUnaware": {
+    "scenario:surf": [
+      "Easy there, little waves... Nothing beats sun, salt spray and a good deep breath.",
+      "The water's warm today. I could float out here all afternoon."
+    ],
+    "scenario:lounge": [
+      "Warm sand, warm sun. I'm not moving for at least an hour.",
+      "Mm, something tickled near my nose. Probably sand again."
+    ],
+    "scenario:dive": [
+      "*a long, slow hum* Down past the sunlight, it's just slow heartbeats... and my clicks echoing back.",
+      "*a soft series of clicks* Quiet down here. I like it."
+    ],
+    "enterZone:mouth": ["Huh. Something stuck between my teeth? I haven't eaten since this morning."],
+    "enterZone:mouth@dive": ["*a muffled hum* Something odd in my mouth. Just the dive, I suppose."],
+    "enterZone:nasal_complex": ["My blowhole feels funny. Salt spray must have got in.", "*a misty exhale* There. That's better."],
+    "enterZone:ear_left": ["My jaw's buzzing a little. Maybe a boat passed by.", "That's an odd echo. My clicks are coming back strange."],
+    "enterZone:heart@dive": ["*slow, steady heartbeat* Mm. Everything slows down, way down here."],
+    "enterZone:stomach": ["My tummy's rumbling. That squid from breakfast, probably."],
+    "enterZone:integumentary": ["Itchy spot on my back. Must be drying out in the sun."],
+    "idle": ["Mm. Nice and quiet.", "*a slow, deep breath*"],
+    "bump": ["Oh! A little wave caught me there.", "Hm? Must have been a fish."]
+  }
+}

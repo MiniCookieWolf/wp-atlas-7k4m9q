@@ -263,14 +263,6 @@
 "ok": true,
 "say": "Brief tiny stitch tucked right under my left ribs, like I walked briskly."
 },
-"105bffd1": {
-"voice": "linda",
-"sig": "18ffb5d20004",
-"dur": 4.401,
-"seed": 1638325,
-"ok": true,
-"say": "[surprised] Weird mild warmth along my flanks, like I've been sitting too long."
-},
 "1080d9e1": {
 "voice": "linda",
 "sig": "7cade13fe28e",
@@ -334,14 +326,6 @@
 "seed": 10463631,
 "ok": true,
 "say": "Progesterone output looking steady on the endocrine readout."
-},
-"178bf709": {
-"voice": "linda",
-"sig": "5103ecb370d8",
-"dur": 5.571,
-"seed": 5309420,
-"ok": true,
-"say": "[surprised] Huh, faint tug around my lower back and bladder. Probably drank enough tea for one afternoon."
 },
 "17ae4455": {
 "voice": "linda",
@@ -950,14 +934,6 @@
 "seed": 10860341,
 "ok": true,
 "say": "Feels like flying down a ribbed tunnel all the way into my chest."
-},
-"4e9dc04f": {
-"voice": "linda",
-"sig": "bb79f09233cb",
-"dur": 5.782,
-"seed": 12286448,
-"ok": true,
-"say": "[surprised] Huh, subtle deep awareness around my kidneys, definitely time to refill my water bottle soon."
 },
 "500c0d12": {
 "voice": "linda",
@@ -1750,14 +1726,6 @@
 "seed": 8768060,
 "ok": true,
 "say": "Quick twitch right across the front of my thigh, too long without walking around."
-},
-"8f5e8113": {
-"voice": "linda",
-"sig": "38569ee46f54",
-"dur": 3.077,
-"seed": 3692190,
-"ok": true,
-"say": "[happy] Telemetry normal, both sphincter locks holding steady."
 },
 "8fc2a7a3": {
 "voice": "linda",
@@ -2614,14 +2582,6 @@
 "seed": 3350161,
 "ok": true,
 "say": "Watch the ribs rise slightly on every inhale, great shield around my lungs and heart."
-},
-"f1503d82": {
-"voice": "linda",
-"sig": "98cf9a01ac8c",
-"dur": 4.444,
-"seed": 10014618,
-"ok": true,
-"say": "Checking out the kidneys and bladder next? Good thing I stayed hydrated today."
 },
 "f1dce590": {
 "voice": "linda",
@@ -3719,14 +3679,6 @@
 "ok": true,
 "say": "[happy] Welcome to the stomach, hope the Omnibus paint job likes hydrochloric acid."
 },
-"7dca1868": {
-"voice": "linda",
-"sig": "9739d6e5c2ab",
-"dur": 3.865,
-"seed": 9910742,
-"ok": true,
-"say": "[happy] Follow the ureters down cleanly, watch the trigone landmark at the base."
-},
 "a458d843": {
 "voice": "linda",
 "sig": "36c7a923a658",
@@ -3846,14 +3798,6 @@
 "seed": 3637337,
 "ok": true,
 "say": "[happy] Into the small intestine! Lots of surface area to explore in here."
-},
-"e8fe8105": {
-"voice": "linda",
-"sig": "0d9bdd684d8e",
-"dur": 3.773,
-"seed": 891869,
-"ok": true,
-"say": "[happy] Faint low pressure for half a heartbeat, then completely quiet again."
 },
 "ec6e1980": {
 "voice": "linda",
@@ -4062,14 +4006,6 @@
 "seed": 7467462,
 "ok": true,
 "say": "Near Ascending aorta. Centre the target before scanning."
-},
-"0265cb6c": {
-"voice": "omni",
-"sig": "654b57d178ce",
-"dur": 8.487,
-"seed": 6638423,
-"ok": true,
-"say": "Entering the urinary tract: bilateral renal cortices, medullary pyramids, ureters, and bladder trigone."
 },
 "027bfe6c": {
 "voice": "omni",
@@ -10486,14 +10422,6 @@
 "seed": 8590908,
 "ok": true,
 "say": "During inspiration, increased right-sided venous return delays P two slightly, producing physiological splitting of S two."
-},
-"956195eb": {
-"voice": "omni",
-"sig": "1bb876807437",
-"dur": 7.168,
-"seed": 1816694,
-"ok": true,
-"say": "Renal filtration route cleared. Watch the osmotic gradient sharpen from cortex to collecting papilla."
 },
 "95a097e2": {
 "voice": "omni",
@@ -18742,5 +18670,1949 @@
 "seed": 7533509,
 "ok": true,
 "say": "Soft palate twitched. Dry bar air."
+},
+"0bffaa28": {
+"voice": "maris",
+"sig": "e3d873fb9fcd",
+"dur": 4.336,
+"seed": 14932083,
+"ok": true,
+"say": "Ask me anything. I've always wondered what I look like from the inside."
+},
+"0f1c2ff1": {
+"voice": "maris",
+"sig": "966c37bce567",
+"dur": 3.223,
+"seed": 9858103,
+"ok": true,
+"say": "My jaw's buzzing a little. Maybe a boat passed by."
+},
+"1389f64f": {
+"voice": "maris",
+"sig": "8ec92025430c",
+"dur": 5.359,
+"seed": 9357600,
+"ok": true,
+"say": "Easy there, little waves... Nothing beats sun, salt spray and a good deep breath."
+},
+"14928095": {
+"voice": "maris",
+"sig": "a148453e76fe",
+"dur": 5.664,
+"seed": 10569797,
+"ok": true,
+"say": "Listen to it slow down when I relax. On a dive it goes even slower to save oxygen."
+},
+"27253049": {
+"voice": "maris",
+"sig": "728f2718fd48",
+"dur": 6.169,
+"seed": 7507751,
+"ok": true,
+"say": "My ears hear through my jaw. Sound travels along the fat in my lower jaw to the ear bones."
+},
+"29ee6506": {
+"voice": "maris",
+"sig": "c903c8674be8",
+"dur": 3.636,
+"seed": 13173704,
+"ok": true,
+"say": "The water's warm today. I could float out here all afternoon."
+},
+"3464405b": {
+"voice": "maris",
+"sig": "e117831da62c",
+"dur": 2.869,
+"seed": 14751619,
+"ok": true,
+"say": "[sigh] Mm. The surf sounds nice from here."
+},
+"3777752d": {
+"voice": "maris",
+"sig": "46d9a330e055",
+"dur": 5.645,
+"seed": 4643235,
+"ok": true,
+"say": "This is where my voice gets its focus. My clicks bounce through here before they leave my head."
+},
+"3a716169": {
+"voice": "maris",
+"sig": "c6850c86c479",
+"dur": 3.778,
+"seed": 13010188,
+"ok": true,
+"say": "Itchy spot on my back. Must be drying out in the sun."
+},
+"3d0cdfa3": {
+"voice": "maris",
+"sig": "7b1a9213273b",
+"dur": 4.07,
+"seed": 8067730,
+"ok": true,
+"say": "Mind the sand on my skin. It gets everywhere after a swim."
+},
+"3d1aca16": {
+"voice": "maris",
+"sig": "766ea32fec35",
+"dur": 2.308,
+"seed": 7761571,
+"ok": true,
+"say": "[sigh] There. That's better."
+},
+"45cb866b": {
+"voice": "maris",
+"sig": "95f28374469e",
+"dur": 2.245,
+"seed": 9826947,
+"ok": true,
+"say": "[whispering] Mmm..."
+},
+"499674a8": {
+"voice": "maris",
+"sig": "e97a9043b1d6",
+"dur": 5.884,
+"seed": 15301264,
+"ok": true,
+"say": "On a deep dive my lungs fold down under the pressure. My blood and muscles hold most of the oxygen."
+},
+"4d57d1a4": {
+"voice": "maris",
+"sig": "03d17a705a3d",
+"dur": 3.883,
+"seed": 250234,
+"ok": true,
+"say": "[whispering] Mm. Everything slows down, way down here."
+},
+"5d6fc587": {
+"voice": "maris",
+"sig": "b707bfa145c3",
+"dur": 3.431,
+"seed": 11995071,
+"ok": true,
+"say": "Oh! [chuckle] A little wave caught me there."
+},
+"61004f3d": {
+"voice": "maris",
+"sig": "aa0bbd13b555",
+"dur": 5.661,
+"seed": 11144125,
+"ok": true,
+"say": "Under my skin is a thick layer of blubber. It keeps me warm in cold water and helps me float."
+},
+"61aae389": {
+"voice": "maris",
+"sig": "5e5824e85fa9",
+"dur": 1.96,
+"seed": 6182948,
+"ok": true,
+"say": "Mm. Nice and quiet."
+},
+"6b9f07a4": {
+"voice": "maris",
+"sig": "e00ed060aff2",
+"dur": 3.414,
+"seed": 14683856,
+"ok": true,
+"say": "My tummy's rumbling. That squid from breakfast, probably."
+},
+"71330fff": {
+"voice": "maris",
+"sig": "abb97a6a69a3",
+"dur": 5.772,
+"seed": 11254138,
+"ok": true,
+"say": "[whispering] Down past the sunlight, it's just slow heartbeats... and my clicks echoing back."
+},
+"772e85f6": {
+"voice": "maris",
+"sig": "0e4ebe07be7a",
+"dur": 3.264,
+"seed": 937662,
+"ok": true,
+"say": "Oh! [chuckle] That tickled. Easy, now."
+},
+"77b7fdb3": {
+"voice": "maris",
+"sig": "e1d3980c1cb8",
+"dur": 2.622,
+"seed": 14799768,
+"ok": true,
+"say": "Hm? [chuckle] Must have been a fish."
+},
+"8445e7c6": {
+"voice": "maris",
+"sig": "cfc2bbb93d96",
+"dur": 4.376,
+"seed": 13615803,
+"ok": true,
+"say": "Oh, you're so tiny and shiny. Go ahead and look around, I'll hold still."
+},
+"8793fd5f": {
+"voice": "maris",
+"sig": "86ef47042030",
+"dur": 3.069,
+"seed": 8843079,
+"ok": true,
+"say": "Gentle bump. [chuckle] No harm done."
+},
+"87dc9997": {
+"voice": "maris",
+"sig": "93531f2ed430",
+"dur": 7.824,
+"seed": 9662990,
+"ok": true,
+"say": "My lower jaw has the big teeth. [chuckle] The upper ones are small and mostly hidden. Look, no chewing needed."
+},
+"98047737": {
+"voice": "maris",
+"sig": "d96b2f0efba6",
+"dur": 4.969,
+"seed": 14256670,
+"ok": true,
+"say": "No sense of smell in there, I'm afraid. It's all about air, pressure and sound."
+},
+"9cad1a6f": {
+"voice": "maris",
+"sig": "6cd80fbe452b",
+"dur": 5.138,
+"seed": 7133199,
+"ok": true,
+"say": "Mm, something tickled near my nose. [chuckle] Probably sand again."
+},
+"9d1bbb5c": {
+"voice": "maris",
+"sig": "556a500aabed",
+"dur": 3.756,
+"seed": 5597776,
+"ok": true,
+"say": "That's an odd echo. My clicks are coming back strange."
+},
+"9f5fd476": {
+"voice": "maris",
+"sig": "0320d6432d16",
+"dur": 4.188,
+"seed": 205014,
+"ok": true,
+"say": "Hello down there. Take your time, I'm in no hurry. The tide isn't either."
+},
+"a28131bc": {
+"voice": "maris",
+"sig": "3e567d056ffd",
+"dur": 1.931,
+"seed": 4085373,
+"ok": true,
+"say": "[whispering] Quiet down here. I like it."
+},
+"a693d15d": {
+"voice": "maris",
+"sig": "ad6e07208842",
+"dur": 6.148,
+"seed": 11365895,
+"ok": true,
+"say": "The little fluff on my ears? That's just for show. The real listening happens deeper."
+},
+"b1c650da": {
+"voice": "maris",
+"sig": "0b209b6caf7a",
+"dur": 2.846,
+"seed": 729243,
+"ok": true,
+"say": "Big heart, slow beat. It's a steady drum."
+},
+"c5672d87": {
+"voice": "maris",
+"sig": "274b5ea3b09a",
+"dur": 3.044,
+"seed": 2575198,
+"ok": true,
+"say": "One breath here has to last me a long time underwater."
+},
+"c729fb52": {
+"voice": "maris",
+"sig": "208379befd16",
+"dur": 7.657,
+"seed": 2130809,
+"ok": true,
+"say": "I have more than one stomach chamber, a bit like my distant cousins the cows. Squid beaks pile up in here."
+},
+"cb63f73c": {
+"voice": "maris",
+"sig": "5cf00a3215a0",
+"dur": 4.794,
+"seed": 6090762,
+"ok": true,
+"say": "Inside my forehead? Go gently. That big oil chamber helps shape my clicks."
+},
+"cef60133": {
+"voice": "maris",
+"sig": "0d93b2223d97",
+"dur": 5.259,
+"seed": 889778,
+"ok": true,
+"say": "[sigh] Warm sand, warm sun. I'm not moving for at least an hour."
+},
+"d196065f": {
+"voice": "maris",
+"sig": "879ec264c674",
+"dur": 7.842,
+"seed": 8888002,
+"ok": true,
+"say": "That's my nose, all of it. One blowhole on top, slightly to the left. The other passage runs forward into my head."
+},
+"d56c618c": {
+"voice": "maris",
+"sig": "94874bedd371",
+"dur": 4.638,
+"seed": 9733963,
+"ok": true,
+"say": "My skin feels smooth when it's wet. Out here it dries a bit wrinkly."
+},
+"de779564": {
+"voice": "maris",
+"sig": "fec8ab7689ed",
+"dur": 5.113,
+"seed": 16697515,
+"ok": true,
+"say": "Huh. [chuckle] Something stuck between my teeth? I haven't eaten since this morning."
+},
+"e05d1fc1": {
+"voice": "maris",
+"sig": "d9d4d8b25e1a",
+"dur": 4.516,
+"seed": 14275800,
+"ok": true,
+"say": "My blowhole feels funny. [chuckle] Salt spray must have got in."
+},
+"e51388cf": {
+"voice": "maris",
+"sig": "2eab8393b354",
+"dur": 1.912,
+"seed": 3058563,
+"ok": true,
+"say": "Still with me, little explorer?"
+},
+"e588283b": {
+"voice": "maris",
+"sig": "90bf9d9bfe1b",
+"dur": 3.676,
+"seed": 9486237,
+"ok": true,
+"say": "[whispering] Something odd in my mouth. Just the dive, I suppose."
+},
+"f6ad1d9b": {
+"voice": "maris",
+"sig": "3f1686dda331",
+"dur": 6.828,
+"seed": 4134534,
+"ok": true,
+"say": "Careful on the tongue. [chuckle] I swallow squid whole, so it's built for gripping, not tasting."
+},
+"bbcdca5b": {
+"voice": "linda",
+"sig": "ff467d24b61c",
+"dur": 4.767,
+"seed": 16729725,
+"ok": true,
+"say": "[happy] That muscle works with the tissues supporting the urethra to keep the outlet closed."
+},
+"cffa90b6": {
+"voice": "linda",
+"sig": "7c02bfc3cded",
+"dur": 4.48,
+"seed": 8127167,
+"ok": true,
+"say": "See the two openings on the back wall? One from each ureter."
+},
+"09214971": {
+"voice": "linda",
+"sig": "0b0e4304413a",
+"dur": 1.621,
+"seed": 724547,
+"ok": true,
+"say": "[happy] I think I'll stretch for a minute."
+},
+"2a72122e": {
+"voice": "linda",
+"sig": "2b9f40559ad9",
+"dur": 1.742,
+"seed": 2858816,
+"ok": true,
+"say": "[happy] That was a strange little twinge."
+},
+"2f654192": {
+"voice": "linda",
+"sig": "fca185d627a0",
+"dur": 3.744,
+"seed": 16556421,
+"ok": true,
+"say": "[happy] My kidneys take back most of that water before it ever reaches the bladder."
+},
+"8bf63551": {
+"voice": "linda",
+"sig": "e8b5583bacd3",
+"dur": 4.77,
+"seed": 15250776,
+"ok": true,
+"say": "[happy] Blood in, water and small solutes across. My red cells stay on board."
+},
+"bd50df08": {
+"voice": "omni",
+"sig": "7c25e4fc4e06",
+"dur": 7.448,
+"seed": 8136164,
+"ok": true,
+"say": "Follow the artery into a glomerular loop. At the filter, shrink to minimum size to simulate filtration."
+},
+"00b4b6b3": {
+"voice": "omni",
+"sig": "8846132e1358",
+"dur": 2.625,
+"seed": 8930835,
+"ok": true,
+"say": "Arrived at proximal straight tubule."
+},
+"01146263": {
+"voice": "omni",
+"sig": "de9b2ba5771a",
+"dur": 3.947,
+"seed": 14588715,
+"ok": true,
+"say": "Distal convoluted tubule in sight. Tap Scan."
+},
+"012fc23e": {
+"voice": "omni",
+"sig": "8d9b6a253472",
+"dur": 3.091,
+"seed": 9280362,
+"ok": true,
+"say": "Urine is about to leave the collecting ducts."
+},
+"015f6d04": {
+"voice": "omni",
+"sig": "c79c83dd136f",
+"dur": 2.88,
+"seed": 13081731,
+"ok": true,
+"say": "Arrived at loop of henle ascending thin."
+},
+"01896f29": {
+"voice": "omni",
+"sig": "4fc99f918a29",
+"dur": 4.335,
+"seed": 5228959,
+"ok": true,
+"say": "Kidneys, Ureters and Bladder in sight. Tap Scan."
+},
+"01c9abdc": {
+"voice": "omni",
+"sig": "bc46d08a9957",
+"dur": 4.119,
+"seed": 12338896,
+"ok": true,
+"say": "Near Connecting tubule. Centre the target before scanning."
+},
+"02437155": {
+"voice": "omni",
+"sig": "b88f94b729c9",
+"dur": 5.341,
+"seed": 12095380,
+"ok": true,
+"say": "Near Renal vessels and glomerulus. Centre the target before scanning."
+},
+"083be4de": {
+"voice": "omni",
+"sig": "25d905c2ac7b",
+"dur": 4.259,
+"seed": 2480389,
+"ok": true,
+"say": "These ducts open at the perforated area on the renal papilla."
+},
+"09acc0dc": {
+"voice": "omni",
+"sig": "afe20c4407af",
+"dur": 1.993,
+"seed": 11526668,
+"ok": true,
+"say": "Arrived at minor calyx."
+},
+"09ea18ac": {
+"voice": "omni",
+"sig": "733263824c79",
+"dur": 3.478,
+"seed": 7549539,
+"ok": true,
+"say": "Several small cups converge into a larger channel."
+},
+"0b1ecbce": {
+"voice": "omni",
+"sig": "c8cf31a60022",
+"dur": 5.514,
+"seed": 13160241,
+"ok": true,
+"say": "Juxtamedullary efferent arterioles give rise to the vasa recta."
+},
+"0cffd9fc": {
+"voice": "omni",
+"sig": "24cc40180eb2",
+"dur": 5.009,
+"seed": 2411584,
+"ok": true,
+"say": "Near Distal convoluted tubule. Centre the target before scanning."
+},
+"0dfe9bb2": {
+"voice": "omni",
+"sig": "4f8938654bf9",
+"dur": 4.402,
+"seed": 5212472,
+"ok": true,
+"say": "Slit diaphragms span the gaps between neighbouring foot processes."
+},
+"0fff3555": {
+"voice": "omni",
+"sig": "b92ad4ca6cb2",
+"dur": 3.435,
+"seed": 12135124,
+"ok": true,
+"say": "Segmental artery in sight. Tap Scan."
+},
+"103cc28d": {
+"voice": "omni",
+"sig": "9e71b1b2fab4",
+"dur": 2.767,
+"seed": 10383793,
+"ok": true,
+"say": "This transition is a common site of obstruction."
+},
+"10bcc7b4": {
+"voice": "omni",
+"sig": "3e24c4d2a1b2",
+"dur": 5.257,
+"seed": 4072644,
+"ok": true,
+"say": "Near Mammary gland \u00b7 duct cutaway. Centre the target before scanning."
+},
+"1154e6fa": {
+"voice": "omni",
+"sig": "4dcc6d889801",
+"dur": 6.257,
+"seed": 5098605,
+"ok": true,
+"say": "Filters plasma and regulates water, electrolytes and acid, base balance."
+},
+"1257ff53": {
+"voice": "omni",
+"sig": "977730f03739",
+"dur": 3.074,
+"seed": 9926448,
+"ok": true,
+"say": "Arrived at Proximal straight tubule."
+},
+"130f68ca": {
+"voice": "omni",
+"sig": "bb24cddaf5cc",
+"dur": 6.883,
+"seed": 12264653,
+"ok": true,
+"say": "Human medullary pyramids end in papillae. Canid pyramids fuse into a renal crest."
+},
+"142f0bd0": {
+"voice": "omni",
+"sig": "5d2e8d775f5a",
+"dur": 2.588,
+"seed": 6106765,
+"ok": true,
+"say": "Arrived at Cortical radiate artery."
+},
+"1445b25b": {
+"voice": "omni",
+"sig": "32fef4e4637e",
+"dur": 4.576,
+"seed": 3342068,
+"ok": true,
+"say": "Near Efferent arteriole. Centre the target before scanning."
+},
+"14a36ebf": {
+"voice": "omni",
+"sig": "2b820fde1c83",
+"dur": 3.328,
+"seed": 2851343,
+"ok": true,
+"say": "Lactiferous duct in sight. Tap Scan."
+},
+"16aef354": {
+"voice": "omni",
+"sig": "9a0aeb4a1d61",
+"dur": 2.28,
+"seed": 10095339,
+"ok": true,
+"say": "Arrived at Podocytes."
+},
+"16cc7b73": {
+"voice": "omni",
+"sig": "52262aa1b66a",
+"dur": 2.061,
+"seed": 5383722,
+"ok": true,
+"say": "Arrived at Segmental artery."
+},
+"177073d5": {
+"voice": "omni",
+"sig": "463bd9967a85",
+"dur": 2.241,
+"seed": 4602841,
+"ok": true,
+"say": "Arrived at Thin ascending limb."
+},
+"17d3e993": {
+"voice": "omni",
+"sig": "c3e8504dff12",
+"dur": 3.509,
+"seed": 12838992,
+"ok": true,
+"say": "Bowman's capsule in sight. Tap Scan."
+},
+"1bdb30ab": {
+"voice": "omni",
+"sig": "44c963af18b5",
+"dur": 3.6,
+"seed": 4508003,
+"ok": true,
+"say": "Thin ascending limb in sight. Tap Scan."
+},
+"1bfecd30": {
+"voice": "omni",
+"sig": "22462e9cde64",
+"dur": 3.437,
+"seed": 2246190,
+"ok": true,
+"say": "Major calyx in sight. Tap Scan."
+},
+"1d87d361": {
+"voice": "omni",
+"sig": "89cacb9f479e",
+"dur": 2.931,
+"seed": 9030347,
+"ok": true,
+"say": "Arrived at Glomerular filtration barrier."
+},
+"1fcaa858": {
+"voice": "omni",
+"sig": "97f00b6c66d9",
+"dur": 2.425,
+"seed": 9957387,
+"ok": true,
+"say": "Follow the cup toward a major calyx."
+},
+"20857d8a": {
+"voice": "omni",
+"sig": "e38b653d45b7",
+"dur": 1.942,
+"seed": 14912357,
+"ok": true,
+"say": "Arrived at Arcuate artery."
+},
+"231ee8c5": {
+"voice": "omni",
+"sig": "aaceacd4c821",
+"dur": 4.978,
+"seed": 11194028,
+"ok": true,
+"say": "Near Glomerular capillary tuft. Centre the target before scanning."
+},
+"263f99c1": {
+"voice": "omni",
+"sig": "941f4bca0cdd",
+"dur": 2.548,
+"seed": 9707339,
+"ok": true,
+"say": "Arrived at Lactiferous duct."
+},
+"2763d65a": {
+"voice": "omni",
+"sig": "8ea71e5b20f7",
+"dur": 3.609,
+"seed": 9348894,
+"ok": true,
+"say": "The tubule returns near its own glomerulus here."
+},
+"27c190b3": {
+"voice": "omni",
+"sig": "b4762b6dd91f",
+"dur": 1.916,
+"seed": 11826731,
+"ok": true,
+"say": "Arrived at Mammary lobule."
+},
+"28c6c7b9": {
+"voice": "omni",
+"sig": "49529b6afa28",
+"dur": 2.955,
+"seed": 4805275,
+"ok": true,
+"say": "These vessels run beside the loop of Henle."
+},
+"2a7d24a3": {
+"voice": "omni",
+"sig": "a5c5320178ec",
+"dur": 3.649,
+"seed": 10863922,
+"ok": true,
+"say": "Interlobular artery is another name for this branch."
+},
+"2be7b179": {
+"voice": "omni",
+"sig": "c77348965d8e",
+"dur": 2.007,
+"seed": 13071176,
+"ok": true,
+"say": "Arrived at Bowman's capsule."
+},
+"2c910c2b": {
+"voice": "omni",
+"sig": "60f92a183a73",
+"dur": 1.82,
+"seed": 6355242,
+"ok": true,
+"say": "Arrived at Straight vessels."
+},
+"2c9dcbe2": {
+"voice": "omni",
+"sig": "4e99bf33120f",
+"dur": 4.158,
+"seed": 5151167,
+"ok": true,
+"say": "Near Ureteropelvic junction. Centre the target before scanning."
+},
+"2e626e35": {
+"voice": "omni",
+"sig": "14b75e4985c4",
+"dur": 3.286,
+"seed": 1357662,
+"ok": true,
+"say": "Hairpin vessels act as countercurrent exchangers."
+},
+"2fb01458": {
+"voice": "omni",
+"sig": "ffc066992abf",
+"dur": 1.704,
+"seed": 16760934,
+"ok": true,
+"say": "Arrived at terminal duct."
+},
+"303d2000": {
+"voice": "omni",
+"sig": "7d9907ac18aa",
+"dur": 2.438,
+"seed": 8231175,
+"ok": true,
+"say": "Arrived at Afferent arteriole."
+},
+"307d0672": {
+"voice": "omni",
+"sig": "0db4c083063b",
+"dur": 4.614,
+"seed": 898240,
+"ok": true,
+"say": "Near Interlobar artery. Centre the target before scanning."
+},
+"30b48654": {
+"voice": "omni",
+"sig": "29ebe0c5744e",
+"dur": 4.332,
+"seed": 2747360,
+"ok": true,
+"say": "Near Lactiferous duct. Centre the target before scanning."
+},
+"337020a9": {
+"voice": "omni",
+"sig": "323a47a43bd0",
+"dur": 4.119,
+"seed": 3291719,
+"ok": true,
+"say": "These small vessels return recovered substances to circulation."
+},
+"342ea3c1": {
+"voice": "omni",
+"sig": "63d59acdf912",
+"dur": 4.479,
+"seed": 6542746,
+"ok": true,
+"say": "In human female anatomy it lies anterior to the vaginal opening."
+},
+"348a3af0": {
+"voice": "omni",
+"sig": "e9e2bb26a1cc",
+"dur": 3.872,
+"seed": 15327931,
+"ok": true,
+"say": "Peritubular capillaries in sight. Tap Scan."
+},
+"34ed66bc": {
+"voice": "omni",
+"sig": "6a21a6a7ec88",
+"dur": 2.9,
+"seed": 6955430,
+"ok": true,
+"say": "Terminal duct in sight. Tap Scan."
+},
+"35c2c56f": {
+"voice": "omni",
+"sig": "83521e1fdc81",
+"dur": 4.85,
+"seed": 8606238,
+"ok": true,
+"say": "Near Nephron and collecting duct. Centre the target before scanning."
+},
+"3691accd": {
+"voice": "omni",
+"sig": "62733136c2dd",
+"dur": 1.977,
+"seed": 6452017,
+"ok": true,
+"say": "Arrived at renal papilla."
+},
+"38a2b83c": {
+"voice": "omni",
+"sig": "f18a260bcbbf",
+"dur": 3.822,
+"seed": 15829542,
+"ok": true,
+"say": "Near Detrusor muscle. Centre the target before scanning."
+},
+"3974d994": {
+"voice": "omni",
+"sig": "5471ac8cd1da",
+"dur": 4.954,
+"seed": 5534124,
+"ok": true,
+"say": "Near Internal urethral orifice. Centre the target before scanning."
+},
+"3bebd407": {
+"voice": "omni",
+"sig": "0b952c3de62a",
+"dur": 3.41,
+"seed": 759084,
+"ok": true,
+"say": "The brush border increases the area available for transport."
+},
+"3df9f186": {
+"voice": "omni",
+"sig": "ec1e36617aa8",
+"dur": 2.081,
+"seed": 15474230,
+"ok": true,
+"say": "Arrived at Papillary duct."
+},
+"41021223": {
+"voice": "omni",
+"sig": "5d096e338c19",
+"dur": 2.111,
+"seed": 6097262,
+"ok": true,
+"say": "This is the link to the collecting duct."
+},
+"419c8e5c": {
+"voice": "omni",
+"sig": "56ec7eb7c3d3",
+"dur": 3.801,
+"seed": 5696638,
+"ok": true,
+"say": "Nephron and collecting duct in sight. Tap Scan."
+},
+"41d46eba": {
+"voice": "omni",
+"sig": "423753adede9",
+"dur": 4.639,
+"seed": 4339539,
+"ok": true,
+"say": "Its signals influence afferent arteriolar tone and renin release."
+},
+"447148e8": {
+"voice": "omni",
+"sig": "e38e5a17490b",
+"dur": 3.409,
+"seed": 14913114,
+"ok": true,
+"say": "Afferent arteriole in sight. Tap Scan."
+},
+"448a2095": {
+"voice": "omni",
+"sig": "04f22d2e5da4",
+"dur": 3.214,
+"seed": 332060,
+"ok": true,
+"say": "Thin descending limb in sight. Tap Scan."
+},
+"44c176c5": {
+"voice": "omni",
+"sig": "c066700b0f1d",
+"dur": 3.128,
+"seed": 12609136,
+"ok": true,
+"say": "Straight vessels in sight. Tap Scan."
+},
+"45280e63": {
+"voice": "omni",
+"sig": "bdeafa86e6d4",
+"dur": 4.049,
+"seed": 12446458,
+"ok": true,
+"say": "Glomerular filtration barrier in sight. Tap Scan."
+},
+"46b46978": {
+"voice": "omni",
+"sig": "177d04ef83ef",
+"dur": 2.882,
+"seed": 1539332,
+"ok": true,
+"say": "Arrived at proximal convoluted tubule."
+},
+"472db120": {
+"voice": "omni",
+"sig": "fd01fc3d4837",
+"dur": 2.644,
+"seed": 16581116,
+"ok": true,
+"say": "Arrived at Nephron and collecting duct."
+},
+"48595d05": {
+"voice": "omni",
+"sig": "c7c65d2ed3ce",
+"dur": 3.234,
+"seed": 13092445,
+"ok": true,
+"say": "Mammary lobule in sight. Tap Scan."
+},
+"4930f7cc": {
+"voice": "omni",
+"sig": "ff9696ea8acf",
+"dur": 2.83,
+"seed": 16750230,
+"ok": true,
+"say": "Look for a smoother lumen after the ascending limb."
+},
+"49b35417": {
+"voice": "omni",
+"sig": "33a8cd17f5a7",
+"dur": 2.337,
+"seed": 3385549,
+"ok": true,
+"say": "This is the end of the urinary route."
+},
+"4bbba3ab": {
+"voice": "omni",
+"sig": "0d80b64b3cea",
+"dur": 3.725,
+"seed": 884918,
+"ok": true,
+"say": "Smooth muscle waves move urine onward even against gravity."
+},
+"4ff423d9": {
+"voice": "omni",
+"sig": "37d48d5cc6fa",
+"dur": 3.058,
+"seed": 3658893,
+"ok": true,
+"say": "Arrived at Distal convoluted tubule."
+},
+"50540785": {
+"voice": "omni",
+"sig": "727866180d1f",
+"dur": 3.065,
+"seed": 7501926,
+"ok": true,
+"say": "This is the first space on the filtrate side."
+},
+"51d7b84c": {
+"voice": "omni",
+"sig": "0ba1826b133f",
+"dur": 2.694,
+"seed": 762242,
+"ok": true,
+"say": "We are heading into the cortex."
+},
+"520330b0": {
+"voice": "omni",
+"sig": "fb706bda0cd9",
+"dur": 2.213,
+"seed": 16478315,
+"ok": true,
+"say": "Arrived at major calyx."
+},
+"522b6a54": {
+"voice": "omni",
+"sig": "eea82e300aa7",
+"dur": 5.243,
+"seed": 15640622,
+"ok": true,
+"say": "Afferent and efferent resistance both influence glomerular capillary pressure."
+},
+"52cdf1b2": {
+"voice": "omni",
+"sig": "83b34478924b",
+"dur": 2.106,
+"seed": 8631108,
+"ok": true,
+"say": "Arrived at Collecting duct."
+},
+"55072654": {
+"voice": "omni",
+"sig": "e64483602e1a",
+"dur": 2.192,
+"seed": 15090819,
+"ok": true,
+"say": "Arrived at vasa recta."
+},
+"562a3625": {
+"voice": "omni",
+"sig": "d1505c76670e",
+"dur": 5.67,
+"seed": 13717596,
+"ok": true,
+"say": "Shrink fully to phase across. Red cells and most albumin stay in the blood."
+},
+"56446817": {
+"voice": "omni",
+"sig": "9550b72a0e75",
+"dur": 4.093,
+"seed": 9785527,
+"ok": true,
+"say": "Internal urethral orifice in sight. Tap Scan."
+},
+"57fde3e9": {
+"voice": "omni",
+"sig": "78bfe1b60d8b",
+"dur": 4.148,
+"seed": 7913441,
+"ok": true,
+"say": "Near Macula densa. Centre the target before scanning."
+},
+"581b1436": {
+"voice": "omni",
+"sig": "7bba07394b61",
+"dur": 4.05,
+"seed": 8116470,
+"ok": true,
+"say": "Glomerular capillary tuft in sight. Tap Scan."
+},
+"58b6fc3a": {
+"voice": "omni",
+"sig": "834850edc8ea",
+"dur": 5.563,
+"seed": 8603728,
+"ok": true,
+"say": "It includes macula densa, granular cells and extraglomerular mesangial cells."
+},
+"59385655": {
+"voice": "omni",
+"sig": "49738d345df0",
+"dur": 8.97,
+"seed": 4813709,
+"ok": true,
+"say": "Stretch signals travel to the spinal cord. Pontine coordination lets the detrusor contract while the outlet relaxes."
+},
+"59bae321": {
+"voice": "omni",
+"sig": "2e723ba6a011",
+"dur": 5.677,
+"seed": 3043899,
+"ok": true,
+"say": "Mammary lobule. Contains glandular units that produce milk during lactation."
+},
+"5a2fa333": {
+"voice": "omni",
+"sig": "d05fa004fb92",
+"dur": 3.099,
+"seed": 13655968,
+"ok": true,
+"say": "Arrived at ureteropelvic junction."
+},
+"5a4c24a5": {
+"voice": "omni",
+"sig": "116051150927",
+"dur": 3.289,
+"seed": 1138769,
+"ok": true,
+"say": "These closely spaced cells are a feedback sensor."
+},
+"5ab778d9": {
+"voice": "omni",
+"sig": "0cac76b8275b",
+"dur": 4.329,
+"seed": 830582,
+"ok": true,
+"say": "Near Papillary duct. Centre the target before scanning."
+},
+"621228e2": {
+"voice": "omni",
+"sig": "ac9dc7579012",
+"dur": 1.877,
+"seed": 11312583,
+"ok": true,
+"say": "Arrived at mammary."
+},
+"62b9f9a8": {
+"voice": "omni",
+"sig": "c4860d5c0d97",
+"dur": 2.899,
+"seed": 12879373,
+"ok": true,
+"say": "The proximal tubule straightens toward the medulla."
+},
+"650d7edf": {
+"voice": "omni",
+"sig": "f50d4ca75b0e",
+"dur": 6.096,
+"seed": 16059724,
+"ok": true,
+"say": "Filters plasma, regulates extracellular fluid and participates in endocrine signalling."
+},
+"65c7e210": {
+"voice": "omni",
+"sig": "8008d539c037",
+"dur": 2.079,
+"seed": 8390869,
+"ok": true,
+"say": "Arrived at urinary pole."
+},
+"66ecf402": {
+"voice": "omni",
+"sig": "2acbd431b1f6",
+"dur": 2.639,
+"seed": 2804692,
+"ok": true,
+"say": "This is the inlet to a glomerulus."
+},
+"6822ab2e": {
+"voice": "omni",
+"sig": "87befb276f18",
+"dur": 5.513,
+"seed": 8904170,
+"ok": true,
+"say": "Near Kidneys, Ureters and Bladder. Centre the target before scanning."
+},
+"68eb96e0": {
+"voice": "omni",
+"sig": "df551ae796de",
+"dur": 10.306,
+"seed": 14644233,
+"ok": true,
+"say": "Conducts urine from bladder to vestibule. Female continence involves bladder-neck smooth muscle, the striated urethral sphincter and pelvic support."
+},
+"6a12d777": {
+"voice": "omni",
+"sig": "960e30bdf082",
+"dur": 3.924,
+"seed": 9834032,
+"ok": true,
+"say": "Near Urinary pole. Centre the target before scanning."
+},
+"6cd33947": {
+"voice": "omni",
+"sig": "350dd23ad5ce",
+"dur": 3.433,
+"seed": 3476946,
+"ok": true,
+"say": "Multiple nephrons ultimately share collecting ducts."
+},
+"6d5d5c30": {
+"voice": "omni",
+"sig": "0c1afafe9afa",
+"dur": 2.402,
+"seed": 793338,
+"ok": true,
+"say": "Arrived at Urinary pole."
+},
+"6df3ee21": {
+"voice": "omni",
+"sig": "4bd556b1954e",
+"dur": 3.111,
+"seed": 4969814,
+"ok": true,
+"say": "The fluid is now moving back toward the cortex."
+},
+"6eee5413": {
+"voice": "omni",
+"sig": "959a9f51608d",
+"dur": 4.703,
+"seed": 9804447,
+"ok": true,
+"say": "Changes in arteriolar tone help stabilize glomerular filtration."
+},
+"6f3843fb": {
+"voice": "omni",
+"sig": "9df7b815a55c",
+"dur": 2.43,
+"seed": 10352568,
+"ok": true,
+"say": "Arrived at Thin descending limb."
+},
+"6fe6f65f": {
+"voice": "omni",
+"sig": "eb7a5327fd24",
+"dur": 3.559,
+"seed": 15432275,
+"ok": true,
+"say": "Near Terminal duct. Centre the target before scanning."
+},
+"7070c17a": {
+"voice": "omni",
+"sig": "e938b8d8daa8",
+"dur": 3.833,
+"seed": 15284408,
+"ok": true,
+"say": "Near Mammary lobule. Centre the target before scanning."
+},
+"7204c163": {
+"voice": "omni",
+"sig": "67526bf95fc3",
+"dur": 4.629,
+"seed": 6771307,
+"ok": true,
+"say": "Terminal duct. Drains a lobule into the branching duct system."
+},
+"74827575": {
+"voice": "omni",
+"sig": "2b9440aed6a1",
+"dur": 4.005,
+"seed": 2856000,
+"ok": true,
+"say": "Near Collecting duct. Centre the target before scanning."
+},
+"74c7bc3e": {
+"voice": "omni",
+"sig": "0025b428ff9d",
+"dur": 3.435,
+"seed": 9652,
+"ok": true,
+"say": "Arcuate artery in sight. Tap Scan."
+},
+"75793a4c": {
+"voice": "omni",
+"sig": "c3dfa72c1275",
+"dur": 4.153,
+"seed": 12836775,
+"ok": true,
+"say": "Its brush border is much less prominent than in the proximal tubule."
+},
+"75d92d5f": {
+"voice": "omni",
+"sig": "b60af96cbf43",
+"dur": 4.568,
+"seed": 11930361,
+"ok": true,
+"say": "Near Peritubular capillaries. Centre the target before scanning."
+},
+"7616e88c": {
+"voice": "omni",
+"sig": "9d6af93411c3",
+"dur": 3.299,
+"seed": 10316537,
+"ok": true,
+"say": "A thin ascending segment is characteristic of long loops."
+},
+"7630ceec": {
+"voice": "omni",
+"sig": "e84e6f1e8c12",
+"dur": 3.548,
+"seed": 15224431,
+"ok": true,
+"say": "Urinary pole in sight. Tap Scan."
+},
+"764a6e7f": {
+"voice": "omni",
+"sig": "9c43484ee33b",
+"dur": 3.474,
+"seed": 10240840,
+"ok": true,
+"say": "Parasympathetic pelvic nerves stimulate its contraction."
+},
+"77389b78": {
+"voice": "omni",
+"sig": "f7ceff0022b3",
+"dur": 2.081,
+"seed": 16240383,
+"ok": true,
+"say": "Arrived at Terminal duct."
+},
+"777d6f41": {
+"voice": "omni",
+"sig": "2b3e6204fa83",
+"dur": 8.89,
+"seed": 2834018,
+"ok": true,
+"say": "The proximal tubule reclaims water and solutes. The collecting duct adjusts water recovery under vasopressin."
+},
+"783b460e": {
+"voice": "omni",
+"sig": "bb10319ebb1d",
+"dur": 2.81,
+"seed": 12259377,
+"ok": true,
+"say": "Long loops extend deep into the medulla."
+},
+"79366b37": {
+"voice": "omni",
+"sig": "67c97e937d7c",
+"dur": 4.561,
+"seed": 6801790,
+"ok": true,
+"say": "Near Ureteric orifice. Centre the target before scanning."
+},
+"7b64418e": {
+"voice": "omni",
+"sig": "6e3cbce504a4",
+"dur": 4.249,
+"seed": 7224508,
+"ok": true,
+"say": "Salt transport here helps generate the medullary osmotic gradient."
+},
+"7c6a35a5": {
+"voice": "omni",
+"sig": "291d32326cf7",
+"dur": 3.624,
+"seed": 2694450,
+"ok": true,
+"say": "Glomerular capillaries lie between two arterioles."
+},
+"7d84cee2": {
+"voice": "omni",
+"sig": "167142912dd5",
+"dur": 3.991,
+"seed": 1470786,
+"ok": true,
+"say": "Near Segmental artery. Centre the target before scanning."
+},
+"7dc84cf9": {
+"voice": "omni",
+"sig": "c4921fd63130",
+"dur": 3.454,
+"seed": 12882463,
+"ok": true,
+"say": "Thick ascending limb in sight. Tap Scan."
+},
+"7fe02cda": {
+"voice": "omni",
+"sig": "16547f2f8269",
+"dur": 5.149,
+"seed": 1463423,
+"ok": true,
+"say": "Blood cells stay in the tuft. The filtrate enters Bowman's space."
+},
+"7fefdf41": {
+"voice": "omni",
+"sig": "3569de7ff0ea",
+"dur": 3.507,
+"seed": 3500510,
+"ok": true,
+"say": "Ureteropelvic junction in sight. Tap Scan."
+},
+"80996423": {
+"voice": "omni",
+"sig": "61aff820281f",
+"dur": 3.178,
+"seed": 6402040,
+"ok": true,
+"say": "Connecting tubule in sight. Tap Scan."
+},
+"80f63aba": {
+"voice": "omni",
+"sig": "db9761f9e535",
+"dur": 4.381,
+"seed": 14391137,
+"ok": true,
+"say": "Near Thin descending limb. Centre the target before scanning."
+},
+"810628ce": {
+"voice": "omni",
+"sig": "5555a420e9ab",
+"dur": 5.278,
+"seed": 5592484,
+"ok": true,
+"say": "Near External urethral orifice. Centre the target before scanning."
+},
+"81f17286": {
+"voice": "omni",
+"sig": "e5b8bad19852",
+"dur": 2.757,
+"seed": 15055034,
+"ok": true,
+"say": "Follow the thin wall down toward the hairpin."
+},
+"832469ad": {
+"voice": "omni",
+"sig": "bd5b52fcdbe6",
+"dur": 4.217,
+"seed": 12409682,
+"ok": true,
+"say": "The open window here is a teaching cutaway through the duct wall."
+},
+"85024713": {
+"voice": "omni",
+"sig": "f090c1aff922",
+"dur": 2.154,
+"seed": 15765697,
+"ok": true,
+"say": "Arrived at mammary lobule."
+},
+"87d7bcb7": {
+"voice": "omni",
+"sig": "941017f1596d",
+"dur": 3.214,
+"seed": 9703447,
+"ok": true,
+"say": "Two openings mark the upper corners of the trigone."
+},
+"8999213d": {
+"voice": "omni",
+"sig": "085a11423db4",
+"dur": 3.026,
+"seed": 547345,
+"ok": true,
+"say": "Arrived at Juxtaglomerular apparatus."
+},
+"8a4c1e2c": {
+"voice": "omni",
+"sig": "9bf32f2e0639",
+"dur": 4.086,
+"seed": 10220335,
+"ok": true,
+"say": "Proximal convoluted tubule in sight. Tap Scan."
+},
+"8ad29597": {
+"voice": "omni",
+"sig": "489407e5df31",
+"dur": 5.635,
+"seed": 4756487,
+"ok": true,
+"say": "Lactiferous duct. Carries milk toward an opening on the nipple during lactation."
+},
+"8c1291f0": {
+"voice": "omni",
+"sig": "8fcf09b0f388",
+"dur": 4.335,
+"seed": 9424649,
+"ok": true,
+"say": "Near Thin ascending limb. Centre the target before scanning."
+},
+"8dcb2f2c": {
+"voice": "omni",
+"sig": "351459c9d85a",
+"dur": 5.528,
+"seed": 3486536,
+"ok": true,
+"say": "The real slits are much narrower than the ship. The one-way crossing is a simulation."
+},
+"8e05c3c8": {
+"voice": "omni",
+"sig": "15523543a6d0",
+"dur": 2.034,
+"seed": 1397301,
+"ok": true,
+"say": "Look for the dense brush border."
+},
+"8f0c35f1": {
+"voice": "omni",
+"sig": "622a5f4c11df",
+"dur": 3.579,
+"seed": 6433375,
+"ok": true,
+"say": "Small cortical radiate arteries arise along the arch."
+},
+"8f884e22": {
+"voice": "omni",
+"sig": "8784feb2beaf",
+"dur": 4.258,
+"seed": 8881406,
+"ok": true,
+"say": "Near Thick ascending limb. Centre the target before scanning."
+},
+"8f987d9d": {
+"voice": "omni",
+"sig": "99815df557dc",
+"dur": 2.026,
+"seed": 10060125,
+"ok": true,
+"say": "Arrived at renal vessels."
+},
+"905310d3": {
+"voice": "omni",
+"sig": "8bddf3e51736",
+"dur": 3.844,
+"seed": 9166323,
+"ok": true,
+"say": "Mammary gland \u00b7 duct cutaway in sight. Tap Scan."
+},
+"90bfe7ca": {
+"voice": "omni",
+"sig": "d66b243a6994",
+"dur": 3.02,
+"seed": 14052132,
+"ok": true,
+"say": "Arrived at Renal vessels and glomerulus."
+},
+"9408c74c": {
+"voice": "omni",
+"sig": "81fb941efa73",
+"dur": 2.576,
+"seed": 8518548,
+"ok": true,
+"say": "Podocytes in sight. Tap Scan."
+},
+"94676153": {
+"voice": "omni",
+"sig": "b0a1add36b8f",
+"dur": 4.188,
+"seed": 11575725,
+"ok": true,
+"say": "Juxtaglomerular apparatus in sight. Tap Scan."
+},
+"952d1002": {
+"voice": "omni",
+"sig": "24a1b798acea",
+"dur": 1.887,
+"seed": 2400695,
+"ok": true,
+"say": "The tubule begins here."
+},
+"96db9b12": {
+"voice": "omni",
+"sig": "b7785d8b13a0",
+"dur": 2.044,
+"seed": 12023901,
+"ok": true,
+"say": "Arrived at collecting duct."
+},
+"97417641": {
+"voice": "omni",
+"sig": "98e29d8d53ec",
+"dur": 2.979,
+"seed": 10019485,
+"ok": true,
+"say": "Arrived at glomerular filtration barrier."
+},
+"9762e2ec": {
+"voice": "omni",
+"sig": "06528c5951fd",
+"dur": 4.091,
+"seed": 414348,
+"ok": true,
+"say": "The liver displaces the right kidney slightly downward in this human layout."
+},
+"980bf01d": {
+"voice": "omni",
+"sig": "29ecd94e86d2",
+"dur": 3.144,
+"seed": 2747609,
+"ok": true,
+"say": "Arrived at juxtaglomerular apparatus."
+},
+"9839d88b": {
+"voice": "omni",
+"sig": "6ca20d8ef85e",
+"dur": 4.67,
+"seed": 7119373,
+"ok": true,
+"say": "There is no separate ring equivalent to the male internal urethral sphincter."
+},
+"98a1e07e": {
+"voice": "omni",
+"sig": "6c51442d8073",
+"dur": 2.934,
+"seed": 7098692,
+"ok": true,
+"say": "It is the inferior vertex of the trigone."
+},
+"9bc11caa": {
+"voice": "omni",
+"sig": "8b16b1738b03",
+"dur": 3.096,
+"seed": 9115313,
+"ok": true,
+"say": "Arrived at Glomerular capillary tuft."
+},
+"9c940b8b": {
+"voice": "omni",
+"sig": "b8976eb3d0da",
+"dur": 9.834,
+"seed": 12105309,
+"ok": true,
+"say": "Urine travels from papilla through calyces, pelvis and ureter. Look for the ureteric jets in the bladder."
+},
+"9f8eb35f": {
+"voice": "omni",
+"sig": "3053df33e460",
+"dur": 2.754,
+"seed": 3167199,
+"ok": true,
+"say": "Renal papilla in sight. Tap Scan."
+},
+"a09e2d3e": {
+"voice": "omni",
+"sig": "b8fa8798f1d8",
+"dur": 2.431,
+"seed": 12122759,
+"ok": true,
+"say": "Arrived at Macula densa."
+},
+"a0d67a9b": {
+"voice": "omni",
+"sig": "abd5fb6d1090",
+"dur": 2.443,
+"seed": 11261435,
+"ok": true,
+"say": "Arrived at renal segmental artery."
+},
+"a0e92522": {
+"voice": "omni",
+"sig": "9c7db5397577",
+"dur": 4.97,
+"seed": 10255797,
+"ok": true,
+"say": "Near Proximal straight tubule. Centre the target before scanning."
+},
+"a3f3cf11": {
+"voice": "omni",
+"sig": "780a5a8ea213",
+"dur": 3.753,
+"seed": 7866970,
+"ok": true,
+"say": "The curve marks the border between medulla and cortex."
+},
+"a49a5cc0": {
+"voice": "omni",
+"sig": "90dda46d1169",
+"dur": 6.086,
+"seed": 9493924,
+"ok": true,
+"say": "Outer region containing renal corpuscles, convoluted tubules and medullary rays."
+},
+"a6744c22": {
+"voice": "omni",
+"sig": "4fba73a859b0",
+"dur": 8.084,
+"seed": 5225075,
+"ok": true,
+"say": "This human-reference kidney lies higher than its right partner. In canids the right kidney is generally more cranial."
+},
+"a7a5fcbb": {
+"voice": "omni",
+"sig": "8961d1691223",
+"dur": 2.122,
+"seed": 9003473,
+"ok": true,
+"say": "Arrived at thick ascending limb."
+},
+"a97c5022": {
+"voice": "omni",
+"sig": "a9f27adf3297",
+"dur": 2.767,
+"seed": 11137658,
+"ok": true,
+"say": "This segment dilutes tubular fluid."
+},
+"a9bb3af8": {
+"voice": "omni",
+"sig": "27da3c5db983",
+"dur": 3.023,
+"seed": 2611772,
+"ok": true,
+"say": "Arrived at Peritubular capillaries."
+},
+"aa102453": {
+"voice": "omni",
+"sig": "546b4879b0d9",
+"dur": 3.064,
+"seed": 5532488,
+"ok": true,
+"say": "Neighbouring segments have limited collateral supply."
+},
+"ac7c759e": {
+"voice": "omni",
+"sig": "4cca8cea0a4f",
+"dur": 2.257,
+"seed": 5032588,
+"ok": true,
+"say": "Arrived at macula densa."
+},
+"acc96019": {
+"voice": "omni",
+"sig": "ca2d989e72e2",
+"dur": 3.939,
+"seed": 13249944,
+"ok": true,
+"say": "The oblique intramural course helps limit reflux during filling."
+},
+"ad452ebd": {
+"voice": "omni",
+"sig": "ae12a4c14dc0",
+"dur": 4.005,
+"seed": 11408036,
+"ok": true,
+"say": "Near Arcuate artery. Centre the target before scanning."
+},
+"adf31e80": {
+"voice": "omni",
+"sig": "e381bb00a41a",
+"dur": 4.343,
+"seed": 14909883,
+"ok": true,
+"say": "Contains tubular loops and collecting ducts that help concentrate urine."
+},
+"aeefa6e8": {
+"voice": "omni",
+"sig": "6162ca8d1adb",
+"dur": 3.495,
+"seed": 6390201,
+"ok": true,
+"say": "Ureteric orifice in sight. Tap Scan."
+},
+"afc7b056": {
+"voice": "omni",
+"sig": "5354798bb7fc",
+"dur": 3.41,
+"seed": 5461113,
+"ok": true,
+"say": "Macula densa in sight. Tap Scan."
+},
+"b022c31a": {
+"voice": "omni",
+"sig": "c733353d53fd",
+"dur": 5.462,
+"seed": 13054773,
+"ok": true,
+"say": "Vasopressin recruits aquaporin-2 channels to principal cell membranes."
+},
+"b142dc1d": {
+"voice": "omni",
+"sig": "aae788a5fb38",
+"dur": 2.084,
+"seed": 11200392,
+"ok": true,
+"say": "Arrived at bowman capsule."
+},
+"b33987b9": {
+"voice": "omni",
+"sig": "038d5f58e349",
+"dur": 2.888,
+"seed": 232799,
+"ok": true,
+"say": "Arrived at distal convoluted tubule."
+},
+"b397d718": {
+"voice": "omni",
+"sig": "fc0d9472c030",
+"dur": 3.095,
+"seed": 16518548,
+"ok": true,
+"say": "Arrived at Proximal convoluted tubule."
+},
+"b3ec1bd0": {
+"voice": "omni",
+"sig": "625b5362d714",
+"dur": 2.301,
+"seed": 6445907,
+"ok": true,
+"say": "Arrived at Major calyx."
+},
+"b40e9984": {
+"voice": "omni",
+"sig": "82bf0c1e0d5d",
+"dur": 5.151,
+"seed": 8568588,
+"ok": true,
+"say": "Near Glomerular filtration barrier. Centre the target before scanning."
+},
+"b6af42f9": {
+"voice": "omni",
+"sig": "0cff036e380b",
+"dur": 2.573,
+"seed": 851715,
+"ok": true,
+"say": "Arrived at Connecting tubule."
+},
+"b74982d1": {
+"voice": "omni",
+"sig": "bbad2583e7b8",
+"dur": 2.867,
+"seed": 12299557,
+"ok": true,
+"say": "Arrived at Internal urethral orifice."
+},
+"b760f95f": {
+"voice": "omni",
+"sig": "b0cb9280a67e",
+"dur": 3.055,
+"seed": 11586450,
+"ok": true,
+"say": "Arrived at External urethral orifice."
+},
+"b7611eab": {
+"voice": "omni",
+"sig": "dec79097f588",
+"dur": 2.244,
+"seed": 14600080,
+"ok": true,
+"say": "Arrived at interlobar artery."
+},
+"b774444c": {
+"voice": "omni",
+"sig": "5167cab408cc",
+"dur": 3.206,
+"seed": 5334986,
+"ok": true,
+"say": "Efferent arteriole in sight. Tap Scan."
+},
+"b9dfd849": {
+"voice": "omni",
+"sig": "32077f67b498",
+"dur": 4.154,
+"seed": 3278719,
+"ok": true,
+"say": "Proximal straight tubule in sight. Tap Scan."
+},
+"bb3b474a": {
+"voice": "omni",
+"sig": "547a709386b6",
+"dur": 6.461,
+"seed": 5536368,
+"ok": true,
+"say": "The ship phases across the barrier for teaching. Red cells and most albumin stay on the blood side."
+},
+"bc324181": {
+"voice": "omni",
+"sig": "869cdf784b21",
+"dur": 1.958,
+"seed": 8821983,
+"ok": true,
+"say": "The funnel narrows here."
+},
+"bcbb003e": {
+"voice": "omni",
+"sig": "c457e5342236",
+"dur": 3.407,
+"seed": 12867557,
+"ok": true,
+"say": "Blood leaves here after some plasma water has been filtered."
+},
+"bcf7e33c": {
+"voice": "omni",
+"sig": "17500bdcccd7",
+"dur": 3.919,
+"seed": 1527819,
+"ok": true,
+"say": "Near Bowman's capsule. Centre the target before scanning."
+},
+"be2997cf": {
+"voice": "omni",
+"sig": "05c06e87752c",
+"dur": 3.728,
+"seed": 376942,
+"ok": true,
+"say": "Arrived at Kidneys, Ureters and Bladder."
+},
+"bfb6575c": {
+"voice": "omni",
+"sig": "5737062690a2",
+"dur": 3.078,
+"seed": 5715718,
+"ok": true,
+"say": "Minor calyx in sight. Tap Scan."
+},
+"c04723db": {
+"voice": "omni",
+"sig": "29f42ab628d7",
+"dur": 3.118,
+"seed": 2749482,
+"ok": true,
+"say": "Detrusor muscle in sight. Tap Scan."
+},
+"c324bb90": {
+"voice": "omni",
+"sig": "44775a7a8da3",
+"dur": 3.394,
+"seed": 4487002,
+"ok": true,
+"say": "Follow this branch from the renal artery into the kidney."
+},
+"c36c1419": {
+"voice": "omni",
+"sig": "4d2e480b84c2",
+"dur": 3.548,
+"seed": 5058120,
+"ok": true,
+"say": "Interlobar artery in sight. Tap Scan."
+},
+"c3d030fc": {
+"voice": "omni",
+"sig": "b59c7c637c21",
+"dur": 2.366,
+"seed": 11902076,
+"ok": true,
+"say": "Arrived at Efferent arteriole."
+},
+"c45dd59a": {
+"voice": "omni",
+"sig": "dfb54f7585f4",
+"dur": 4.287,
+"seed": 14660943,
+"ok": true,
+"say": "Near Straight vessels. Centre the target before scanning."
+},
+"c54beccb": {
+"voice": "omni",
+"sig": "5e240bd80234",
+"dur": 2.072,
+"seed": 6169611,
+"ok": true,
+"say": "Arrived at Interlobar artery."
+},
+"ca1838f2": {
+"voice": "omni",
+"sig": "0cc5c8b144c6",
+"dur": 2.809,
+"seed": 837064,
+"ok": true,
+"say": "The dome shows the muscle layer beneath the lining."
+},
+"ca4b333b": {
+"voice": "omni",
+"sig": "6341a642e46d",
+"dur": 3.067,
+"seed": 6504870,
+"ok": true,
+"say": "The openings form the area cribrosa."
+},
+"cb552279": {
+"voice": "omni",
+"sig": "08a0ad8a2c1b",
+"dur": 3.415,
+"seed": 565421,
+"ok": true,
+"say": "Arrived at Mammary gland \u00b7 duct cutaway."
+},
+"cc243fa1": {
+"voice": "omni",
+"sig": "10e12272e8d7",
+"dur": 2.124,
+"seed": 1106210,
+"ok": true,
+"say": "Arrived at lactiferous duct."
+},
+"cc6f6c51": {
+"voice": "omni",
+"sig": "1f7990594593",
+"dur": 2.193,
+"seed": 2062736,
+"ok": true,
+"say": "Arrived at Detrusor muscle."
+},
+"ce4101d7": {
+"voice": "omni",
+"sig": "f106520fdabe",
+"dur": 4.03,
+"seed": 15795794,
+"ok": true,
+"say": "Near Afferent arteriole. Centre the target before scanning."
 }
 }

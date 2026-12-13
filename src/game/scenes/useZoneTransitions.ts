@@ -167,7 +167,7 @@ export function useZoneTransitions(opts: {
       let candidate = found.hit;
       // Inside interiors, open sleeves lead straight out of geometry; auto-shrink to fit portal if oversized.
       if (!candidate && isInterior && found.tooBig && (found.tooBig.maxBusScale??1)<=.01) {
-        nextPortalHint = 'Tympanic membrane · shrink to minimum size to phase through';
+        nextPortalHint = found.tooBig.id==='phase_filtration'?'Filtration barrier · shrink fully to simulate filtration. Blood cells stay behind.':'Tympanic membrane · shrink to minimum size to phase through';
       } else if (!candidate && isInterior && found.tooBig) {
         session.setBusScale(Math.max(0.02, (found.tooBig.maxBusScale ?? 0.25) * 0.92));
         candidate = found.tooBig;

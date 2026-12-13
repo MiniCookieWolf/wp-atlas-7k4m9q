@@ -1,4 +1,5 @@
 import { lindaOutline } from './lindaVascularSilhouette';
+import { marisAccents, marisOutline } from './marisVascularSilhouette';
 import { vixenAccents, vixenOutline } from './vixenVascularSilhouette';
 
 export interface VascularSilhouetteTheme {
@@ -18,7 +19,7 @@ export interface VascularXrayLayer {
 }
 
 export interface VascularSilhouette {
-  id: 'linda' | 'vixen';
+  id: 'linda' | 'vixen' | 'maris';
   outline: string;
   accents?: string;
   theme: VascularSilhouetteTheme;
@@ -86,9 +87,49 @@ const VIXEN_SILHOUETTE: VascularSilhouette = {
   },
 };
 
+const MARIS_SILHOUETTE: VascularSilhouette = {
+  id: 'maris',
+  outline: marisOutline,
+  accents: marisAccents,
+  theme: {
+    stroke: '#6ce0ea',
+    fill: '#38b8cc',
+    glowStart: '#0f3d56',
+    glowEnd: '#04121e',
+    gridStroke: '#73d8e8',
+  },
+  xray: {
+    // Spermaceti acoustic organ & high-myoglobin visceral core (non-lobed lungs, heart, liver, stomach, kidneys, gut & pelvis)
+    organs: [
+      'M166 42Q190 32 214 42L211 66Q190 70 169 66Z',
+      'M186 144Q154 137 156 184Q182 188 186 144Z M199 144Q224 141 223 184Q201 186 199 144Z',
+      'M188 162C198 161 204 172 197 183C189 187 181 180 181 170C181 164 184 162 188 162Z',
+      'M153 196Q174 185 198 199L161 218Z',
+      'M198 196C214 194 222 208 214 218C206 224 196 216 200 206Z',
+      'M161 213C168 213 170 227 161 228C156 227 156 214 161 213Z M215 212C222 212 222 226 215 227C209 226 209 213 215 212Z',
+      'M166 231Q191 218 213 232L207 255H168Z M190 259C198 259 197 274 190 276C183 274 182 259 190 259Z',
+    ],
+    // Asymmetric sperm-whale supracranial basin, isolated tympanoperiotic ear complex, and toothed mandible
+    skull:
+      'M158 58C155 34 225 34 222 58Q226 84 205 102H175Q154 84 158 58Z M170 76A4.5 4 0 1 1 179 76A4.5 4 0 1 1 170 76 M201 76A4.5 4 0 1 1 210 76A4.5 4 0 1 1 201 76 M174 92Q190 99 206 92',
+    // Cetacean spine, pelvic vestige + iliac crest, broad arm bones, and femur/tibia rays
+    bones:
+      'M190 105V266 M187 136Q166 135 151 149L122 206L84 276 M193 136Q214 135 229 149L258 206L296 276 M161 258Q190 286 219 258 M168 276L166 356L164 452 M212 276L214 356L216 452',
+    // Caudal vertebrae extending into horizontal fluke spans
+    tailBones: 'M195 268Q234 294 272 328Q302 346 336 334 M272 328Q294 352 302 368',
+    // 7 flexible collapsible whale rib pairs
+    ribs: Array.from(
+      { length: 7 },
+      (_, i) =>
+        `M${155 + Math.max(0, i - 3) * 1.6} ${146 + i * 7}Q172 ${136 + i * 7} 190 ${145 + i * 7}Q208 ${136 + i * 7} ${225 - Math.max(0, i - 3) * 1.6} ${146 + i * 7}`,
+    ),
+  },
+};
+
 const SILHOUETTES: Readonly<Record<string, VascularSilhouette>> = {
   linda: LINDA_SILHOUETTE,
   vixen: VIXEN_SILHOUETTE,
+  maris: MARIS_SILHOUETTE,
 };
 
 /** Return the silhouette contour, radiology tint theme, and X-ray skeleton/organ overlay for `classmateId`. */

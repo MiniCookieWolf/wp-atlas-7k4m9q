@@ -29,7 +29,7 @@ export const BUILT_ZONES: ReadonlySet<string> = new Set([
   'heart',
   'brain',
   'bloodstream',
-  'urinary',
+  'renal_vessels','nephron','urinary','mammary',
   'musculoskeletal',
   'integumentary',
   'reproductive_tract','ear_canal_left','ear_canal_right','middle_ear_left','middle_ear_right',
@@ -64,7 +64,7 @@ export function useTeleport(opts: {
       const progress = useProgress.getState();
 
       if (plan.kind === 'zone') {
-        if (!debugUnlockAll && !progress.isZoneDiscovered(classmateId, plan.zoneId)) {
+        if (!debugUnlockAll && (config.zones.find(z=>z.id===plan.zoneId)?.teleport==='debug'||!progress.isZoneDiscovered(classmateId, plan.zoneId))) {
           return fail('undiscovered');
         }
         const sameZone = plan.zoneId === session.zoneId;
@@ -78,8 +78,8 @@ export function useTeleport(opts: {
           if (z) {
             if (sameZone && plan.anatomyId) {
               const unit = zoneUnit(config, plan.zoneId);
-              const len = busLength(session.busScale) / unit;
-              const rad = busRadius(session.busScale) / unit;
+              const len = busLength(session.busScale,session.zoneId) / unit;
+              const rad = busRadius(session.busScale,session.zoneId) / unit;
               const goal = computeZoneLandmarkGoal({
                 colliders: colliders.current,
                 collision,

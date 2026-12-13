@@ -22,7 +22,7 @@ const zone = (id: string, title: string, blurb: string): GalleryModel => ({
   id: `zone-${id}`,
   title,
   group: 'Interior zones',
-  path: `models/linda/zones/${id}.glb`,
+  path: `models/linda/zones/${id}${['brain','trachea','lungs','musculoskeletal','reproductive_tract'].includes(id)?'_fit':''}.glb`,
   blurb,
   doubleSided: true,
 });
@@ -129,7 +129,10 @@ export const GALLERY_MODELS: GalleryModel[] = [
   zone('small_intestine', 'Small intestine', 'Duodenum to ileum, villi and ducts.'),
   zone('large_intestine', 'Large intestine', 'Caecum, colon and haustra.'),
   zone('hepatobiliary', 'Liver and biliary tree', 'Liver, gallbladder and bile ducts.'),
-  zone('urinary', 'Urinary tract', 'Kidneys, ureters and bladder.'),
+  zone('renal_vessels','Renal vessels','Arterial branches and the glomerular filter.'),
+  zone('mammary','Mammary gland','A duct cutaway, terminal branches and lobules.'),
+  zone('nephron','Nephron','Follow the tubular loop into a collecting duct.'),
+  zone('urinary_route','Urinary tract','Paired kidneys, open ureters, bladder and urethra.'),
   zone('reproductive_tract', 'Reproductive tract', 'Clinical textbook-level internal reproductive anatomy.'),
   zone('musculoskeletal', 'Musculoskeletal', 'Skeleton and major muscle groups.'),
   zone('integumentary', 'Integumentary', 'Skin layers, follicles, whiskers and pawpads.'),
@@ -151,7 +154,7 @@ export interface GalleryRef {
 
 export interface VoiceEntry {
   k: string; // clip key
-  v: 'omni' | 'linda' | 'vixen';
+  v: 'omni' | 'linda' | 'vixen' | 'maris';
   t: string; // subtitle text
   e: string; // expression
   c: string; // category
@@ -193,6 +196,15 @@ export const VOICE_CAST: {
     portrait: 'ui/portraits/vixen-warm.webp',
     art: 'gallery/refs/vixen/cutout/vixen-front.webp',
     accent: '#b58cff',
+  },
+  {
+    id: 'maris',
+    name: 'Maris',
+    role: 'Sperm whale · preview voice',
+    voice: 'Deep, calm contralto; warm and unhurried, softly amused.',
+    portrait: 'ui/portraits/maris-warm.webp',
+    art: 'gallery/refs/maris/cutout/maris-front.webp',
+    accent: '#3fb8c9',
   },
 ];
 

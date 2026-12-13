@@ -1,8 +1,16 @@
-import {RIGHT_HEART,LEFT_HEART} from './cardiacRoute';
-// Pure Autopilot route planning, centerline waypoints, dynamic sizing, and multi-ray obstacle avoidance (no React).
+import { RIGHT_HEART } from './cardiacRoute';
+// Pure Autopilot route planning, clearance-verified invisible node paths, adaptive sizing, and smooth steering (no React).
 import * as THREE from 'three';
 import type { AnatomyDatabase, ClassmateConfig, ScenarioId, Vec3, ZoneEntrance } from '../../data/types';
+import { busLength, busScaleForRadius } from './busScale';
 import type { CollisionWorld } from './collision';
+import {
+  buildExteriorNodeTrack,
+  findZoneGraphPath,
+  smoothVerifiedPath,
+  type NavWaypoint,
+} from './navGraph';
+import type { RegionAnchor } from './regions';
 import { planTeleport } from './teleport';
 import { entrancesOf } from './zones';
 
@@ -68,7 +76,10 @@ const ZONE_CRUISE_SCALES: Record<string, number> = {
   heart: 0.16,
   brain: 0.16,
   bloodstream: 0.16,
-  urinary: 0.18,
+  renal_vessels: 0.084,
+  nephron: 0.049,
+  urinary: 0.22,
+  mammary: 0.12,
   musculoskeletal: 0.28,
   integumentary: 0.18,
   reproductive_tract: 0.18,
@@ -90,10 +101,19 @@ export const ZONE_RAILS: Record<string, Vec3[]> = {
    [0,1.35,1.4],[-.125,.015,-.114],[0,-.79,.075],[0,-1.29,.307],[0,-1.7,.45],
   ],
   esophagus: [
-    [0.04, 2.2, -0.15],
-    [-0.1, 0.5, 0.7],
-    [-0.35, -4.0, 0.3],
-    [-0.82, -8.5, -1.4],
+    [0.05, 3.05, -0.24],
+    [-0.045, 2.0, 0.3],
+    [-0.103, 1.0, 0.766],
+    [-0.108, 0.0, 0.99],
+    [-0.09, -1.5, 1.205],
+    [-0.065, -3.0, 1.16],
+    [-0.07, -4.0, 0.991],
+    [-0.104, -5.0, 0.712],
+    [-0.189, -6.0, 0.312],
+    [-0.33, -7.0, -0.192],
+    [-0.512, -8.0, -0.735],
+    [-0.701, -8.5, -1.158],
+    [-0.91, -9.19, -1.63],
   ],
   stomach: [
     [-.21,1.68,.22],[-.45,1.57,-.53],[-.97,1.36,-1.59],[-1.02,.18,-1.63],
@@ -165,8 +185,9 @@ export const ZONE_RAILS: Record<string, Vec3[]> = {
   ],
   musculoskeletal: [
     [0, 3.0, 8.2],
+    [0, 2.8, 7.6],
+    [-0.8, 2.2, 6.2],
     [0, 2.4, 5.2],
-    [0, 1.2, 2.0],
   ],
   integumentary: [
     [0, 1.6, 4.8],
@@ -213,83 +234,175 @@ export function getAutopilotCruiseScale(
   return THREE.MathUtils.clamp(target, 0, 1);
 }
 
+export interface AdaptiveScaleOptions {
+  zoneId: string;
+  currentScale: number;
+  unit: number;
+  pos: THREE.Vector3;
+  waypoints: THREE.Vector3[];
+  wpIdx: number;
+  meta?: ReadonlyArray<NavWaypoint>;
+  collision?: CollisionWorld;
+  nextHopMaxBusScale?: number;
+  distToPortal?: number;
+  dt: number;
+  wallRubbing?: boolean;
+}
+
+const tmpScaleProbe = new THREE.Vector3();
+
+/**
+ * Proactive bidirectional `busScale` adaptation along upcoming invisible navigation nodes:
+ * shrinks smoothly ahead of narrow lumens/portals and scales back up comfortably in open chambers,
+ * with asymmetric damping and deadband hysteresis to eliminate scale oscillation.
+ */
+export function computeAdaptiveAutopilotScale(opts: AdaptiveScaleOptions): number | null {
+  const {
+    zoneId,
+    currentScale,
+    unit,
+    pos,
+    waypoints,
+    wpIdx,
+    meta,
+    collision,
+    nextHopMaxBusScale,
+    distToPortal,
+    dt,
+    wallRubbing = false,
+  } = opts;
+  if (dt <= 0) return null;
+
+  const isExterior = zoneId === 'exterior';
+  const len = busLength(currentScale,zoneId) / Math.max(unit, 1e-5);
+  const probeLimit = isExterior ? 0.65 : 1.2;
+
+  let minClearance = probeLimit;
+  if (collision?.ready) {
+    minClearance = Math.min(minClearance, collision.clearance(pos, probeLimit));
+    const lookMax = isExterior ? Math.max(0.65, 5 * len) : Math.max(0.55, Math.min(2.4, 6 * len));
+    let walked = 0;
+    let cursor = pos;
+    for (let i = Math.max(0, wpIdx); i < waypoints.length && walked < lookMax; i++) {
+      const wp = waypoints[i]!;
+      if (meta?.[i]?.membrane) break;
+      const seg = cursor.distanceTo(wp);
+      if (seg > 1e-4) {
+        const take = Math.min(seg, lookMax - walked);
+        tmpScaleProbe.copy(cursor).lerp(wp, take / seg);
+        minClearance = Math.min(minClearance, collision.clearance(tmpScaleProbe, probeLimit));
+        walked += take;
+      }
+      if (meta?.[i]?.clearance !== undefined) {
+        minClearance = Math.min(minClearance, meta[i]!.clearance!);
+      }
+      cursor = wp;
+    }
+  } else if (meta) {
+    for (let i = Math.max(0, wpIdx); i < Math.min(waypoints.length, wpIdx + 3); i++) {
+      if (meta[i]?.clearance !== undefined) {
+        minClearance = Math.min(minClearance, meta[i]!.clearance!);
+      }
+    }
+  }
+
+  // Clearance scale leaves ~66% radial margin around the sphere hull for comfortable turns and chase cam room.
+  const clearanceScale = collision?.ready || meta ? busScaleForRadius(minClearance * 0.34, unit,zoneId) : 1;
+
+  let target = isExterior
+    ? Math.min(Math.max(currentScale, 0.55), 0.85)
+    : (ZONE_CRUISE_SCALES[zoneId] ?? 0.2);
+
+  if (!isExterior || minClearance < 0.32) {
+    target = Math.min(target, clearanceScale);
+  }
+
+  if (meta) {
+    for (let i = Math.max(0, wpIdx); i < Math.min(waypoints.length, wpIdx + 4); i++) {
+      if (meta[i]?.maxScale !== undefined) {
+        target = Math.min(target, meta[i]!.maxScale!);
+      }
+    }
+  }
+
+  if (nextHopMaxBusScale !== undefined) {
+    const portalLimit = nextHopMaxBusScale <= 0.01 ? 0.008 : nextHopMaxBusScale * 0.85;
+    const approachThreshold = isExterior ? 1.4 : nextHopMaxBusScale <= 0.01 ? 2.4 : Infinity;
+    if (distToPortal === undefined || distToPortal <= approachThreshold) {
+      target = Math.min(target, portalLimit);
+    }
+  }
+
+  if (wallRubbing) {
+    target = Math.min(target, isExterior ? 0.35 : 0.11);
+  }
+
+  const minFloor = nextHopMaxBusScale !== undefined && nextHopMaxBusScale <= 0.01 ? 0.006 : 0.04;
+  target = THREE.MathUtils.clamp(target, minFloor, 1);
+
+  if (target < currentScale - 0.003) {
+    return THREE.MathUtils.lerp(currentScale, target, 1 - Math.exp(-dt * 5.0));
+  }
+
+  const growDeadband = Math.min(0.025, Math.max(0.004, currentScale * 0.2));
+  if (
+    target > currentScale + growDeadband &&
+    !wallRubbing &&
+    clearanceScale > currentScale + growDeadband * 1.4
+  ) {
+    return THREE.MathUtils.lerp(currentScale, target, 1 - Math.exp(-dt * 1.4));
+  }
+
+  return null;
+}
+
+const tmpSmoothPrev = new THREE.Vector3();
+const tmpSmoothWant = new THREE.Vector3();
+const tmpSmoothAxis = new THREE.Vector3();
+
+/**
+ * Rate-limited exponential angular smoothing on desired world-space steering direction,
+ * guaranteeing zero frame-to-frame whisker flip-flops or sudden heading jerks.
+ */
+export function smoothSteerDirection(
+  prevDir: THREE.Vector3 | null,
+  desiredDir: THREE.Vector3,
+  dt: number,
+  maxAngularRate = 2.8,
+  smoothRate = 7.0,
+): THREE.Vector3 {
+  if (desiredDir.lengthSq() < 1e-10) {
+    return prevDir && prevDir.lengthSq() > 1e-10 ? prevDir.clone().normalize() : new THREE.Vector3(0, 0, -1);
+  }
+  tmpSmoothWant.copy(desiredDir).normalize();
+  if (!prevDir || prevDir.lengthSq() < 1e-10 || dt <= 0) {
+    return tmpSmoothWant.clone();
+  }
+  tmpSmoothPrev.copy(prevDir).normalize();
+  const dot = THREE.MathUtils.clamp(tmpSmoothPrev.dot(tmpSmoothWant), -1, 1);
+  const angle = Math.acos(dot);
+  if (angle < 1e-5) return tmpSmoothWant.clone();
+
+  const maxStep = Math.min(angle * (1 - Math.exp(-dt * smoothRate)), maxAngularRate * dt);
+  if (angle > Math.PI - 1e-4) {
+    const ref = Math.abs(tmpSmoothPrev.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
+    tmpSmoothAxis.crossVectors(tmpSmoothPrev, ref).normalize();
+  } else {
+    tmpSmoothAxis.crossVectors(tmpSmoothPrev, tmpSmoothWant).normalize();
+  }
+  return tmpSmoothPrev.clone().applyAxisAngle(tmpSmoothAxis, maxStep).normalize();
+}
+
 /**
  * Compute ordered open-lumen centerline waypoints from `fromPos` to `goalPos` inside `zoneId`
- * (handles both forward and reverse traversal so Autopilot routes around septa, palates, and curves).
+ * (handles multi-branch hubs, septa, and reverse traversal via clearance-verified node graphs).
  */
 export function getZoneNavWaypoints(zoneId: string, fromPos: THREE.Vector3, goalPos: THREE.Vector3): THREE.Vector3[] {
-  if (zoneId === 'nasal_cavity') {
-    const leftRail = [
-      new THREE.Vector3(-0.42, 0.05, 2.0),
-      new THREE.Vector3(-0.4, 0.02, 1.15),
-      new THREE.Vector3(-0.4, -0.02, 0.0),
-      new THREE.Vector3(-0.36, -0.08, -1.35),
-      new THREE.Vector3(0, -0.1, -1.85),
-    ];
-    const rightRail = [
-      new THREE.Vector3(0.42, 0.05, 2.0),
-      new THREE.Vector3(0.4, 0.02, 1.15),
-      new THREE.Vector3(0.4, -0.02, 0.0),
-      new THREE.Vector3(0.36, -0.08, -1.35),
-      new THREE.Vector3(0, -0.1, -1.85),
-    ];
-    // If crossing laterally across the nasal septum anteriorly, route cleanly through the open posterior choanae!
-    if (fromPos.x * goalPos.x < -0.02 && Math.max(fromPos.z, goalPos.z) > -1.3) {
-      const firstSide = fromPos.x < 0 ? leftRail : rightRail;
-      const secondSide = goalPos.x < 0 ? leftRail : rightRail;
-      const pA = getRailSlice(firstSide, fromPos, firstSide[4]!);
-      const pB = getRailSlice(secondSide, secondSide[4]!, goalPos);
-      return [...pA, ...pB, goalPos.clone()];
-    }
-    const chosen = fromPos.x < -0.05 || goalPos.x < -0.05 ? leftRail : rightRail;
-    return [...getRailSlice(chosen, fromPos, goalPos), goalPos.clone()];
-  }
-
-  const side=zoneId.endsWith('_left')?1:-1;
-  const rail:Vec3[]|undefined= zoneId.startsWith('ear_canal_')?
-   [[side*.9,4,3.4],[side*.9,2,3.4],[side*.85,1.35,3.37],[side*.64,.38,3.1],[side*.32,.04,2.45],[0,0,1.2],[0,-.26,.04]]:
-   zoneId.startsWith('middle_ear_')?[[0,-.26,-.04],[0,-.26,-.55],[0,-.25,-1.46],[-side*.12,-.12,-2.2],[-side*.45,-.48,-2.72],[-side*.73,-.79,-3.19],[-side*1.02,-1.06,-4.38],[-side*1.2,-1.2,-5.5]]:
-   zoneId==='heart'&&fromPos.x>0 ? LEFT_HEART:ZONE_RAILS[zoneId];
-  if (!rail || rail.length === 0) return [goalPos.clone()];
-
-  const pts = rail.map((p) => new THREE.Vector3(p[0], p[1], p[2]));
-  return [...getRailSlice(pts, fromPos, goalPos), goalPos.clone()];
-}
-
-function getRailSlice(pts: THREE.Vector3[], fromPos: THREE.Vector3, goalPos: THREE.Vector3): THREE.Vector3[] {
-  let startIdx = 0;
-  let endIdx = 0;
-  let bestStart = Infinity;
-  let bestEnd = Infinity;
-  for (let i = 0; i < pts.length; i++) {
-    const ds = pts[i]!.distanceToSquared(fromPos);
-    if (ds < bestStart) {
-      bestStart = ds;
-      startIdx = i;
-    }
-    const de = pts[i]!.distanceToSquared(goalPos);
-    if (de < bestEnd) {
-      bestEnd = de;
-      endIdx = i;
-    }
-  }
-
-  const out: THREE.Vector3[] = [];
-  const step = startIdx <= endIdx ? 1 : -1;
-  for (let i = startIdx; ; i += step) {
-    const p = pts[i]!;
-    // Skip waypoints too close to start or practically identical to goal
-    if (p.distanceTo(fromPos) > 0.35 && p.distanceTo(goalPos) > 0.4) {
-      out.push(p);
-    }
-    if (i === endIdx) break;
-  }
-  return out;
+  return findZoneGraphPath(zoneId, fromPos, goalPos).map((w) => w.pos);
 }
 
 /**
- * Sample a smooth centripetal Catmull-Rom invisible rail track along `zoneId`'s open lumen from
- * `fromPos` to `goalPos`, eliminating sharp corners and wall-scraping transitions.
+ * Build a corner-filleted invisible navigation track along `zoneId`'s verified node graph from `fromPos` to `goalPos`.
  */
 export function buildSmoothZoneTrack(
   zoneId: string,
@@ -297,26 +410,13 @@ export function buildSmoothZoneTrack(
   goalPos: THREE.Vector3,
   stepDist = 0.38,
 ): THREE.Vector3[] {
-  const raw = getZoneNavWaypoints(zoneId, fromPos, goalPos);
-  const ctrl: THREE.Vector3[] = [fromPos.clone()];
-  for (const p of raw) {
-    if (p.distanceTo(ctrl[ctrl.length - 1]!) > 0.08) ctrl.push(p.clone());
-  }
-  if (ctrl.length < 2) return [goalPos.clone()];
-  if (ctrl.length === 2) return [goalPos.clone()];
-  const curve = new THREE.CatmullRomCurve3(ctrl, false, 'centripetal', 0.5);
-  const len = curve.getLength();
-  const segments = Math.min(48, Math.max(4, Math.ceil(len / Math.max(stepDist, 0.15))));
-  const pts: THREE.Vector3[] = [];
-  for (let i = 1; i <= segments; i++) {
-    pts.push(curve.getPoint(i / segments));
-  }
-  return pts;
+  const graphPath = findZoneGraphPath(zoneId, fromPos, goalPos);
+  return smoothVerifiedPath(graphPath, fromPos, undefined, 0.03, Math.max(stepDist, 0.38)).map((w) => w.pos);
 }
 
 /**
  * Build a smooth curved flight track in exterior space that arcs cleanly around `bodyCentre`
- * whenever a direct flight chord from `fromPos` to `goalPos` would intersect Linda's body.
+ * whenever a direct flight chord from `fromPos` to `goalPos` would intersect the classmate's body.
  */
 export function buildExteriorSafeTrack(
   fromPos: THREE.Vector3,
@@ -325,41 +425,16 @@ export function buildExteriorSafeTrack(
   clearance = 0.48,
 ): THREE.Vector3[] {
   if (!bodyCentre) return [goalPos.clone()];
-  const seg = goalPos.clone().sub(fromPos);
-  const segLenSq = seg.lengthSq();
-  if (segLenSq < 1e-6) return [goalPos.clone()];
-
-  const toBody = bodyCentre.clone().sub(fromPos);
-  const t = THREE.MathUtils.clamp(toBody.dot(seg) / segLenSq, 0, 1);
-  // Skip arc diversion only when practically adjacent to the portal itself
-  if (t > 0.92 && fromPos.distanceTo(goalPos) < clearance) {
-    return [goalPos.clone()];
-  }
-  const closest = fromPos.clone().addScaledVector(seg, t);
-  const segDir = seg.clone().normalize();
-  const radial = closest.clone().sub(bodyCentre);
-  // Force lateral component orthogonal to travel axis so head-on chords never fold back through bodyCentre.
-  radial.addScaledVector(segDir, -radial.dot(segDir));
-  const dist = closest.distanceTo(bodyCentre);
-  if (dist >= clearance) return [goalPos.clone()];
-
-  if (radial.lengthSq() < 1e-4) {
-    const up = new THREE.Vector3(0, 1, 0);
-    radial.crossVectors(segDir, Math.abs(segDir.y) < 0.9 ? up : new THREE.Vector3(0, 0, 1));
-    radial.y += 0.25;
-  }
-  radial.normalize();
-
-  const arcR = clearance + 0.18;
-  const p1 = bodyCentre.clone().addScaledVector(radial, arcR).addScaledVector(segDir, -clearance * 0.45);
-  const p2 = bodyCentre.clone().addScaledVector(radial, arcR).addScaledVector(segDir, clearance * 0.45);
-  if (p1.y < 0.25) p1.y = 0.35;
-  if (p2.y < 0.25) p2.y = 0.35;
-
-  const curve = new THREE.CatmullRomCurve3([fromPos.clone(), p1, p2, goalPos.clone()], false, 'centripetal', 0.5);
-  const out: THREE.Vector3[] = [];
-  for (let i = 1; i <= 12; i++) out.push(curve.getPoint(i / 12));
-  return out;
+  const syntheticAnchors: RegionAnchor[] = [
+    {
+      region: 'torso',
+      position: bodyCentre.clone(),
+    },
+  ];
+  return buildExteriorNodeTrack(fromPos, goalPos, {
+    anchors: syntheticAnchors,
+    orbitRadius: Math.max(clearance + 0.18, 0.62),
+  }).map((w) => w.pos);
 }
 
 /**

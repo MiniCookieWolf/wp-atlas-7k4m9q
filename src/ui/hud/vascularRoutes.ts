@@ -6,7 +6,7 @@ type Point=[number,number];
 export const ports:Record<string,[number,number,string]>={
  brain:[190,65,'Brain'],heart:[184,174,'Heart'],lungs:[213,161,'Lungs'],
  integumentary:[122,201,'Skin'],hepatobiliary:[170,206,'Liver'],
- small_intestine:[179,238,'Intestine'],urinary:[215,220,'Kidneys'],
+ small_intestine:[179,238,'Intestine'],renal_vessels:[215,220,'Kidneys'],
  reproductive_tract:[190,266,'Uterus'],musculoskeletal:[209,322,'Muscle']
 };
 export const nodes:Record<string,Point>={
@@ -85,7 +85,7 @@ for(const s of [-1,1]){
  link('cutaneous_vascular_plexus',C,arm,'integumentary',[[129,186]]);
  link('cutaneous_vascular_plexus',C,'integumentary',cub,[[125,208]]);
  }
- const kidney=s===1?'urinary':'rightKidney';
+ const kidney=s===1?'renal_vessels':'rightKidney';
  link('renal_artery',A,'renal',kidney,[[x(16),s===1?218:216]]);
  link('renal_vein',V,kidney,'kidneyReturn',[[x(18),227]]);
  const iliac=at('iliac',15,255),fem=at('fem',23,277),knee=at('knee',23,355),

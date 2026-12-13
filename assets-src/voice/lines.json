@@ -161,6 +161,18 @@
   ]
  },
  {
+  "key": "09214971",
+  "voice": "linda",
+  "text": "I think I’ll stretch for a minute.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "linda:unaware:enterZone:urinary",
+   "linda:unaware:enterZone:renal_vessels",
+   "linda:unaware:enterZone:nephron"
+  ]
+ },
+ {
   "key": "092d221f",
   "voice": "linda",
   "text": "End of the digestive line! Time to flip the Omnibus around or teleport back up.",
@@ -251,16 +263,6 @@
   ]
  },
  {
-  "key": "105bffd1",
-  "voice": "linda",
-  "text": "*stretches her lower back* Weird mild warmth along my flanks, like I've been sitting too long.",
-  "expression": "curious",
-  "mode": "unaware",
-  "contexts": [
-   "linda:unaware:enterZone:urinary"
-  ]
- },
- {
   "key": "1080d9e1",
   "voice": "linda",
   "text": "Real foxes actually pack four lobes on the right side—including a small accessory lobe tucked beneath the heart.",
@@ -278,6 +280,16 @@
   "mode": "unaware",
   "contexts": [
    "linda:unaware:enterZone:lungs"
+  ]
+ },
+ {
+  "key": "119535aa",
+  "voice": "linda",
+  "text": "Try tracing one duct all the way back to its lobule.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "linda:aware:enterZone:mammary"
   ]
  },
  {
@@ -398,16 +410,6 @@
   "mode": "aware",
   "contexts": [
    "linda:corpus_luteum:aware"
-  ]
- },
- {
-  "key": "178bf709",
-  "voice": "linda",
-  "text": "*glances toward the hallway* Huh—faint tug around my lower back and bladder. Probably drank enough tea for one afternoon.",
-  "expression": "curious",
-  "mode": "unaware",
-  "contexts": [
-   "linda:unaware:enterZone:urinary"
   ]
  },
  {
@@ -701,6 +703,16 @@
   ]
  },
  {
+  "key": "25063ba3",
+  "voice": "linda",
+  "text": "Just taking a slow breath.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "linda:unaware:enterZone:mammary"
+  ]
+ },
+ {
   "key": "2514bcf8",
   "voice": "linda",
   "text": "*yawns softly* Faint sluggish rumble tracking straight across my lower belly.",
@@ -778,6 +790,18 @@
   "mode": "aware",
   "contexts": [
    "linda:pulmonary_valve:aware"
+  ]
+ },
+ {
+  "key": "2a72122e",
+  "voice": "linda",
+  "text": "That was a strange little twinge.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "linda:unaware:scanZone:urinary",
+   "linda:unaware:scanZone:renal_vessels",
+   "linda:unaware:scanZone:nephron"
   ]
  },
  {
@@ -878,6 +902,16 @@
   "mode": "unaware",
   "contexts": [
    "linda:cervical_vertebrae:sensation"
+  ]
+ },
+ {
+  "key": "2f654192",
+  "voice": "linda",
+  "text": "My kidneys take back most of that water before it ever reaches the bladder.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "linda:aware:enterZone:nephron"
   ]
  },
  {
@@ -1550,16 +1584,6 @@
   "mode": "unaware",
   "contexts": [
    "linda:unaware:enterZone:mouth@cafeteria"
-  ]
- },
- {
-  "key": "4e9dc04f",
-  "voice": "linda",
-  "text": "*rolls her lower back gently* Huh, subtle deep awareness around my kidneys—definitely time to refill my water bottle soon.",
-  "expression": "curious",
-  "mode": "unaware",
-  "contexts": [
-   "linda:unaware:scanZone:urinary"
   ]
  },
  {
@@ -2455,16 +2479,6 @@
   ]
  },
  {
-  "key": "7dca1868",
-  "voice": "linda",
-  "text": "Follow the ureters down cleanly—watch the trigone landmark at the base.",
-  "expression": "warm",
-  "mode": "aware",
-  "contexts": [
-   "linda:aware:enterZone:urinary"
-  ]
- },
- {
   "key": "7e334eb7",
   "voice": "linda",
   "text": "Outer shield doing heavy defensive work at the cellular scale.",
@@ -2815,6 +2829,16 @@
   ]
  },
  {
+  "key": "8bf63551",
+  "voice": "linda",
+  "text": "Blood in, water and small solutes across. My red cells stay on board.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "linda:aware:enterZone:renal_vessels"
+  ]
+ },
+ {
   "key": "8bf6dcf5",
   "voice": "linda",
   "text": "*raises an eyebrow* Huh, felt my pulse throb in one tiny spot and vanish.",
@@ -2882,16 +2906,6 @@
   "mode": "unaware",
   "contexts": [
    "linda:unaware:enterZone:musculoskeletal"
-  ]
- },
- {
-  "key": "8f5e8113",
-  "voice": "linda",
-  "text": "Telemetry normal—both sphincter locks holding steady.",
-  "expression": "curious",
-  "mode": "aware",
-  "contexts": [
-   "linda:urethra:aware"
   ]
  },
  {
@@ -3618,6 +3632,16 @@
   ]
  },
  {
+  "key": "bbcdca5b",
+  "voice": "linda",
+  "text": "That muscle works with the tissues supporting the urethra to keep the outlet closed.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "linda:urethra:aware"
+  ]
+ },
+ {
   "key": "bbefd228",
   "voice": "linda",
   "text": "Watch the plicae—it's like a spiral maze lined with velvet villi.",
@@ -3957,6 +3981,16 @@
   "mode": "aware",
   "contexts": [
    "linda:thymus:aware"
+  ]
+ },
+ {
+  "key": "cffa90b6",
+  "voice": "linda",
+  "text": "See the two openings on the back wall? One from each ureter.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "linda:aware:enterZone:urinary"
   ]
  },
  {
@@ -4460,13 +4494,13 @@
   ]
  },
  {
-  "key": "e8fe8105",
+  "key": "e99bed05",
   "voice": "linda",
-  "text": "*shifts* Faint low pressure for half a heartbeat, then completely quiet again.",
+  "text": "Everything feels quiet.",
   "expression": "warm",
   "mode": "unaware",
   "contexts": [
-   "linda:unaware:scanZone:urinary"
+   "linda:unaware:scanZone:mammary"
   ]
  },
  {
@@ -4638,16 +4672,6 @@
   "mode": "aware",
   "contexts": [
    "linda:aware:scenario:cafeteria"
-  ]
- },
- {
-  "key": "f1503d82",
-  "voice": "linda",
-  "text": "Checking out the kidneys and bladder next? Good thing I stayed hydrated today.",
-  "expression": "curious",
-  "mode": "aware",
-  "contexts": [
-   "linda:aware:enterZone:urinary"
   ]
  },
  {
@@ -4873,6 +4897,426 @@
   ]
  },
  {
+  "key": "0bffaa28",
+  "voice": "maris",
+  "text": "Ask me anything. I've always wondered what I look like from the inside.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "maris:aware:scenario:clinic"
+  ]
+ },
+ {
+  "key": "0f1c2ff1",
+  "voice": "maris",
+  "text": "My jaw's buzzing a little. Maybe a boat passed by.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "maris:unaware:enterZone:ear_left"
+  ]
+ },
+ {
+  "key": "1389f64f",
+  "voice": "maris",
+  "text": "Easy there, little waves... Nothing beats sun, salt spray and a good deep breath.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "maris:unaware:scenario:surf"
+  ]
+ },
+ {
+  "key": "14928095",
+  "voice": "maris",
+  "text": "Listen to it slow down when I relax. On a dive it goes even slower to save oxygen.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "maris:aware:enterZone:heart"
+  ]
+ },
+ {
+  "key": "27253049",
+  "voice": "maris",
+  "text": "My ears hear through my jaw. Sound travels along the fat in my lower jaw to the ear bones.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "maris:aware:enterZone:ear_left"
+  ]
+ },
+ {
+  "key": "29ee6506",
+  "voice": "maris",
+  "text": "The water's warm today. I could float out here all afternoon.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "maris:unaware:scenario:surf"
+  ]
+ },
+ {
+  "key": "3464405b",
+  "voice": "maris",
+  "text": "Mm. The surf sounds nice from here.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "maris:aware:idle"
+  ]
+ },
+ {
+  "key": "3777752d",
+  "voice": "maris",
+  "text": "This is where my voice gets its focus. My clicks bounce through here before they leave my head.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "maris:aware:enterZone:spermaceti_organ"
+  ]
+ },
+ {
+  "key": "3a716169",
+  "voice": "maris",
+  "text": "Itchy spot on my back. Must be drying out in the sun.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "maris:unaware:enterZone:integumentary"
+  ]
+ },
+ {
+  "key": "3d0cdfa3",
+  "voice": "maris",
+  "text": "Mind the sand on my skin. It gets everywhere after a swim.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "maris:aware:enterZone:exterior"
+  ]
+ },
+ {
+  "key": "3d1aca16",
+  "voice": "maris",
+  "text": "*a misty exhale* There. That's better.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "maris:unaware:enterZone:nasal_complex"
+  ]
+ },
+ {
+  "key": "45cb866b",
+  "voice": "maris",
+  "text": "*a slow, deep breath*",
+  "expression": "sleepy",
+  "mode": "unaware",
+  "contexts": [
+   "maris:unaware:idle"
+  ]
+ },
+ {
+  "key": "499674a8",
+  "voice": "maris",
+  "text": "On a deep dive my lungs fold down under the pressure. My blood and muscles hold most of the oxygen.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "maris:aware:enterZone:lungs"
+  ]
+ },
+ {
+  "key": "4d57d1a4",
+  "voice": "maris",
+  "text": "*slow, steady heartbeat* Mm. Everything slows down, way down here.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "maris:unaware:enterZone:heart@dive"
+  ]
+ },
+ {
+  "key": "5d6fc587",
+  "voice": "maris",
+  "text": "Oh! A little wave caught me there.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "maris:unaware:bump"
+  ]
+ },
+ {
+  "key": "61004f3d",
+  "voice": "maris",
+  "text": "Under my skin is a thick layer of blubber. It keeps me warm in cold water and helps me float.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "maris:aware:enterZone:integumentary"
+  ]
+ },
+ {
+  "key": "61aae389",
+  "voice": "maris",
+  "text": "Mm. Nice and quiet.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "maris:unaware:idle"
+  ]
+ },
+ {
+  "key": "6b9f07a4",
+  "voice": "maris",
+  "text": "My tummy's rumbling. That squid from breakfast, probably.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "maris:unaware:enterZone:stomach"
+  ]
+ },
+ {
+  "key": "71330fff",
+  "voice": "maris",
+  "text": "*a long, slow hum* Down past the sunlight, it's just slow heartbeats... and my clicks echoing back.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "maris:unaware:scenario:dive"
+  ]
+ },
+ {
+  "key": "772e85f6",
+  "voice": "maris",
+  "text": "Oh! That tickled. Easy, now.",
+  "expression": "teasing",
+  "mode": "aware",
+  "contexts": [
+   "maris:aware:bump"
+  ]
+ },
+ {
+  "key": "77b7fdb3",
+  "voice": "maris",
+  "text": "Hm? Must have been a fish.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "maris:unaware:bump"
+  ]
+ },
+ {
+  "key": "8445e7c6",
+  "voice": "maris",
+  "text": "Oh, you're so tiny and shiny. Go ahead and look around, I'll hold still.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "maris:aware:scenario:clinic"
+  ]
+ },
+ {
+  "key": "8793fd5f",
+  "voice": "maris",
+  "text": "Gentle bump. No harm done.",
+  "expression": "teasing",
+  "mode": "aware",
+  "contexts": [
+   "maris:aware:bump"
+  ]
+ },
+ {
+  "key": "87dc9997",
+  "voice": "maris",
+  "text": "My lower jaw has the big teeth. The upper ones are small and mostly hidden. Look, no chewing needed.",
+  "expression": "teasing",
+  "mode": "aware",
+  "contexts": [
+   "maris:aware:enterZone:mouth"
+  ]
+ },
+ {
+  "key": "98047737",
+  "voice": "maris",
+  "text": "No sense of smell in there, I'm afraid. It's all about air, pressure and sound.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "maris:aware:enterZone:nasal_complex"
+  ]
+ },
+ {
+  "key": "9cad1a6f",
+  "voice": "maris",
+  "text": "Mm, something tickled near my nose. Probably sand again.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "maris:unaware:scenario:lounge"
+  ]
+ },
+ {
+  "key": "9d1bbb5c",
+  "voice": "maris",
+  "text": "That's an odd echo. My clicks are coming back strange.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "maris:unaware:enterZone:ear_left"
+  ]
+ },
+ {
+  "key": "9f5fd476",
+  "voice": "maris",
+  "text": "Hello down there. Take your time, I'm in no hurry. The tide isn't either.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "maris:aware:scenario:clinic"
+  ]
+ },
+ {
+  "key": "a28131bc",
+  "voice": "maris",
+  "text": "*a soft series of clicks* Quiet down here. I like it.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "maris:unaware:scenario:dive"
+  ]
+ },
+ {
+  "key": "a693d15d",
+  "voice": "maris",
+  "text": "The little fluff on my ears? That's just for show. The real listening happens deeper.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "maris:aware:enterZone:ear_left"
+  ]
+ },
+ {
+  "key": "b1c650da",
+  "voice": "maris",
+  "text": "Big heart, slow beat. It's a steady drum.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "maris:aware:enterZone:heart"
+  ]
+ },
+ {
+  "key": "c5672d87",
+  "voice": "maris",
+  "text": "One breath here has to last me a long time underwater.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "maris:aware:enterZone:lungs"
+  ]
+ },
+ {
+  "key": "c729fb52",
+  "voice": "maris",
+  "text": "I have more than one stomach chamber, a bit like my distant cousins the cows. Squid beaks pile up in here.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "maris:aware:enterZone:stomach"
+  ]
+ },
+ {
+  "key": "cb63f73c",
+  "voice": "maris",
+  "text": "Inside my forehead? Go gently. That big oil chamber helps shape my clicks.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "maris:aware:enterZone:spermaceti_organ"
+  ]
+ },
+ {
+  "key": "cef60133",
+  "voice": "maris",
+  "text": "Warm sand, warm sun. I'm not moving for at least an hour.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "maris:unaware:scenario:lounge"
+  ]
+ },
+ {
+  "key": "d196065f",
+  "voice": "maris",
+  "text": "That's my nose, all of it. One blowhole on top, slightly to the left. The other passage runs forward into my head.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "maris:aware:enterZone:nasal_complex"
+  ]
+ },
+ {
+  "key": "d56c618c",
+  "voice": "maris",
+  "text": "My skin feels smooth when it's wet. Out here it dries a bit wrinkly.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "maris:aware:enterZone:integumentary"
+  ]
+ },
+ {
+  "key": "de779564",
+  "voice": "maris",
+  "text": "Huh. Something stuck between my teeth? I haven't eaten since this morning.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "maris:unaware:enterZone:mouth"
+  ]
+ },
+ {
+  "key": "e05d1fc1",
+  "voice": "maris",
+  "text": "My blowhole feels funny. Salt spray must have got in.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "maris:unaware:enterZone:nasal_complex"
+  ]
+ },
+ {
+  "key": "e51388cf",
+  "voice": "maris",
+  "text": "Still with me, little explorer?",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "maris:aware:idle"
+  ]
+ },
+ {
+  "key": "e588283b",
+  "voice": "maris",
+  "text": "*a muffled hum* Something odd in my mouth. Just the dive, I suppose.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "maris:unaware:enterZone:mouth@dive"
+  ]
+ },
+ {
+  "key": "f6ad1d9b",
+  "voice": "maris",
+  "text": "Careful on the tongue. I swallow squid whole, so it's built for gripping, not tasting.",
+  "expression": "teasing",
+  "mode": "aware",
+  "contexts": [
+   "maris:aware:enterZone:mouth"
+  ]
+ },
+ {
   "key": "003d93f0",
   "voice": "omni",
   "text": "Arrived at Capillary bed.",
@@ -4904,6 +5348,56 @@
   ]
  },
  {
+  "key": "00b4b6b3",
+  "voice": "omni",
+  "text": "Arrived at proximal straight tubule.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
+  "key": "01146263",
+  "voice": "omni",
+  "text": "Distal convoluted tubule in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "012fc23e",
+  "voice": "omni",
+  "text": "Urine is about to leave the collecting ducts.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:papillary_duct:omni"
+  ]
+ },
+ {
+  "key": "015f6d04",
+  "voice": "omni",
+  "text": "Arrived at loop of henle ascending thin.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
+  "key": "01896f29",
+  "voice": "omni",
+  "text": "Kidneys, Ureters & Bladder in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "01b9fb0e",
   "voice": "omni",
   "text": "Upper fourth premolar shearing past lower first molar. Nature's trauma shears, conveniently self-sharpening.",
@@ -4922,6 +5416,16 @@
   "mode": "host",
   "contexts": [
    "vixen:esophageal_lumen:omni@bar"
+  ]
+ },
+ {
+  "key": "01c9abdc",
+  "voice": "omni",
+  "text": "Near Connecting tubule. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -4965,9 +5469,9 @@
   ]
  },
  {
-  "key": "0250cc44",
+  "key": "02437155",
   "voice": "omni",
-  "text": "Near Ascending aorta. Centre the target before scanning.",
+  "text": "Near Renal vessels & glomerulus. Centre the target before scanning.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -4975,13 +5479,13 @@
   ]
  },
  {
-  "key": "0265cb6c",
+  "key": "0250cc44",
   "voice": "omni",
-  "text": "Entering the urinary tract: bilateral renal cortices, medullary pyramids, ureters, and bladder trigone.",
+  "text": "Near Ascending aorta. Centre the target before scanning.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
-   "linda:omni:enterZone:urinary"
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -5300,6 +5804,16 @@
   ]
  },
  {
+  "key": "083be4de",
+  "voice": "omni",
+  "text": "These ducts open at the perforated area on the renal papilla.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:papillary_duct:omni"
+  ]
+ },
+ {
   "key": "085621af",
   "voice": "omni",
   "text": "Arrived at internal jugular vein.",
@@ -5381,6 +5895,16 @@
   ]
  },
  {
+  "key": "09acc0dc",
+  "voice": "omni",
+  "text": "Arrived at minor calyx.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
   "key": "09e3938b",
   "voice": "omni",
   "text": "Nasal septum in sight. Tap Scan.",
@@ -5398,6 +5922,16 @@
   "mode": "host",
   "contexts": [
    "vixen:omni:enterZone:pharynx"
+  ]
+ },
+ {
+  "key": "09ea18ac",
+  "voice": "omni",
+  "text": "Several small cups converge into a larger channel.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:major_calyx:omni"
   ]
  },
  {
@@ -5460,6 +5994,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "0b1ecbce",
+  "voice": "omni",
+  "text": "Juxtamedullary efferent arterioles give rise to the vasa recta.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:efferent_arteriole:omni"
   ]
  },
  {
@@ -5580,6 +6124,16 @@
   ]
  },
  {
+  "key": "0cffd9fc",
+  "voice": "omni",
+  "text": "Near Distal convoluted tubule. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "0d4eefaa",
   "voice": "omni",
   "text": "Right ventricle in sight. Tap Scan.",
@@ -5619,6 +6173,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "0dfe9bb2",
+  "voice": "omni",
+  "text": "Slit diaphragms span the gaps between neighbouring foot processes.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:podocytes:omni"
   ]
  },
  {
@@ -5702,6 +6266,16 @@
   ]
  },
  {
+  "key": "0fff3555",
+  "voice": "omni",
+  "text": "Segmental artery in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "10007b7e",
   "voice": "omni",
   "text": "External cervical os in sight. Tap Scan.",
@@ -5709,6 +6283,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "103cc28d",
+  "voice": "omni",
+  "text": "This transition is a common site of obstruction.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:ureteropelvic_junction:omni"
   ]
  },
  {
@@ -5745,6 +6329,16 @@
   "key": "10ab00ad",
   "voice": "omni",
   "text": "Arrived at Tympanic cavity (left).",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "10bcc7b4",
+  "voice": "omni",
+  "text": "Near Mammary gland · duct cutaway. Centre the target before scanning.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -5792,6 +6386,16 @@
   ]
  },
  {
+  "key": "1154e6fa",
+  "voice": "omni",
+  "text": "Filters plasma and regulates water, electrolytes and acid–base balance.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:left_kidney:omni"
+  ]
+ },
+ {
   "key": "11ae1ff2",
   "voice": "omni",
   "text": "Near Main pancreatic duct. Centre the target before scanning.",
@@ -5836,6 +6440,16 @@
   "key": "121dffe0",
   "voice": "omni",
   "text": "Near Auditory tube (Eustachian tube) (left). Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "1257ff53",
+  "voice": "omni",
+  "text": "Arrived at Proximal straight tubule.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -5916,6 +6530,16 @@
   ]
  },
  {
+  "key": "130f68ca",
+  "voice": "omni",
+  "text": "Human medullary pyramids end in papillae. Canid pyramids fuse into a renal crest.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:renal_medulla:omni"
+  ]
+ },
+ {
   "key": "1336a6c4",
   "voice": "omni",
   "text": "Interior not mapped yet. Parked outside the pelvis.",
@@ -5977,14 +6601,33 @@
   ]
  },
  {
+  "key": "142f0bd0",
+  "voice": "omni",
+  "text": "Arrived at Cortical radiate artery.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "14442233",
   "voice": "omni",
   "text": "Home to every glomerulus and convoluted tubule—filtration and bulk solute salvage start right here.",
   "expression": "scanning",
   "mode": "host",
   "contexts": [
-   "linda:renal_cortex:omni",
    "vixen:renal_cortex:omni"
+  ]
+ },
+ {
+  "key": "1445b25b",
+  "voice": "omni",
+  "text": "Near Efferent arteriole. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -6033,6 +6676,16 @@
   "key": "148efb0c",
   "voice": "omni",
   "text": "Parathyroid glands in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "14a36ebf",
+  "voice": "omni",
+  "text": "Lactiferous duct in sight. Tap Scan.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -6213,6 +6866,16 @@
   ]
  },
  {
+  "key": "16aef354",
+  "voice": "omni",
+  "text": "Arrived at Podocytes.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "16b9f206",
   "voice": "omni",
   "text": "Arrived at hepatic vein.",
@@ -6220,6 +6883,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "16cc7b73",
+  "voice": "omni",
+  "text": "Arrived at Segmental artery.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -6283,6 +6956,16 @@
   ]
  },
  {
+  "key": "177073d5",
+  "voice": "omni",
+  "text": "Arrived at Thin ascending limb.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "1777e344",
   "voice": "omni",
   "text": "Broad occlusal surfaces built for mechanical comminution before swallowing.",
@@ -6333,6 +7016,16 @@
   "contexts": [
    "linda:inferior_vena_cava:omni",
    "vixen:inferior_vena_cava:omni"
+  ]
+ },
+ {
+  "key": "17d3e993",
+  "voice": "omni",
+  "text": "Bowman’s capsule in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -6467,6 +7160,16 @@
   ]
  },
  {
+  "key": "1bdb30ab",
+  "voice": "omni",
+  "text": "Thin ascending limb in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "1be09348",
   "voice": "omni",
   "text": "Arrived at rectum.",
@@ -6474,6 +7177,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "1bfecd30",
+  "voice": "omni",
+  "text": "Major calyx in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -6504,6 +7217,16 @@
   "mode": "host",
   "contexts": [
    "linda:omni:enterZone:musculoskeletal"
+  ]
+ },
+ {
+  "key": "1d87d361",
+  "voice": "omni",
+  "text": "Arrived at Glomerular filtration barrier.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -6672,6 +7395,16 @@
   ]
  },
  {
+  "key": "1fcaa858",
+  "voice": "omni",
+  "text": "Follow the cup toward a major calyx.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:minor_calyx:omni"
+  ]
+ },
+ {
   "key": "1fd4fe0d",
   "voice": "omni",
   "text": "Near Stapes (left). Centre the target before scanning.",
@@ -6750,6 +7483,16 @@
   "key": "207130ec",
   "voice": "omni",
   "text": "Arrived at Reticular activating system (ascending arousal).",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "20857d8a",
+  "voice": "omni",
+  "text": "Arrived at Arcuate artery.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -6963,13 +7706,22 @@
   ]
  },
  {
+  "key": "231ee8c5",
+  "voice": "omni",
+  "text": "Near Glomerular capillary tuft. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "2329f335",
   "voice": "omni",
   "text": "Caliceal pacemakers coordinate gentle peristalsis downward toward the pelvis.",
   "expression": "scanning",
   "mode": "host",
   "contexts": [
-   "linda:renal_pelvis:omni",
    "vixen:renal_pelvis:omni"
   ]
  },
@@ -7160,6 +7912,16 @@
   ]
  },
  {
+  "key": "263f99c1",
+  "voice": "omni",
+  "text": "Arrived at Lactiferous duct.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "26582703",
   "voice": "omni",
   "text": "Arrived at left atrium.",
@@ -7196,7 +7958,6 @@
   "expression": "scanning",
   "mode": "host",
   "contexts": [
-   "linda:right_kidney:omni",
    "vixen:right_kidney:omni"
   ]
  },
@@ -7254,9 +8015,29 @@
   ]
  },
  {
+  "key": "2763d65a",
+  "voice": "omni",
+  "text": "The tubule returns near its own glomerulus here.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:juxtaglomerular_apparatus:omni"
+  ]
+ },
+ {
   "key": "27b7289e",
   "voice": "omni",
   "text": "Arrived at Abdominal aorta.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "27c190b3",
+  "voice": "omni",
+  "text": "Arrived at Mammary lobule.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -7351,6 +8132,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "28c6c7b9",
+  "voice": "omni",
+  "text": "These vessels run beside the loop of Henle.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:vasa_recta:omni"
   ]
  },
  {
@@ -7469,6 +8260,16 @@
   ]
  },
  {
+  "key": "2a7d24a3",
+  "voice": "omni",
+  "text": "Interlobular artery is another name for this branch.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:cortical_radiate_artery:omni"
+  ]
+ },
+ {
   "key": "2a9b9b86",
   "voice": "omni",
   "text": "Dynamic mucosal lining rich in coiled endometrial glands and spiral arterioles.",
@@ -7562,6 +8363,16 @@
   ]
  },
  {
+  "key": "2be7b179",
+  "voice": "omni",
+  "text": "Arrived at Bowman’s capsule.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "2c0969bd",
   "voice": "omni",
   "text": "Near Olfactory bulb. Centre the target before scanning.",
@@ -7629,8 +8440,27 @@
   "expression": "scanning",
   "mode": "host",
   "contexts": [
-   "linda:renal_artery:omni",
    "vixen:renal_artery:omni"
+  ]
+ },
+ {
+  "key": "2c910c2b",
+  "voice": "omni",
+  "text": "Arrived at Straight vessels.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "2c9dcbe2",
+  "voice": "omni",
+  "text": "Near Ureteropelvic junction. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -7727,6 +8557,16 @@
   ]
  },
  {
+  "key": "2e626e35",
+  "voice": "omni",
+  "text": "Hairpin vessels act as countercurrent exchangers.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:vasa_recta:omni"
+  ]
+ },
+ {
   "key": "2e99b617",
   "voice": "omni",
   "text": "Pulmonary trunk and arteries in sight. Tap Scan.",
@@ -7768,6 +8608,16 @@
   ]
  },
  {
+  "key": "2fb01458",
+  "voice": "omni",
+  "text": "Arrived at terminal duct.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
   "key": "2fc3bc19",
   "voice": "omni",
   "text": "Collapsed H-shaped fibromuscular canal seated cleanly between urethra anteriorly and rectum posteriorly.",
@@ -7776,6 +8626,16 @@
   "contexts": [
    "linda:vagina:omni",
    "vixen:vagina:omni"
+  ]
+ },
+ {
+  "key": "303d2000",
+  "voice": "omni",
+  "text": "Arrived at Afferent arteriole.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -7819,6 +8679,16 @@
   ]
  },
  {
+  "key": "307d0672",
+  "voice": "omni",
+  "text": "Near Interlobar artery. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "309f6825",
   "voice": "omni",
   "text": "Twelve rib pairs in classic human anatomy versus thirteen pairs in Vulpes vulpes.",
@@ -7838,6 +8708,16 @@
   "contexts": [
    "linda:chordae_tendineae:omni",
    "vixen:chordae_tendineae:omni"
+  ]
+ },
+ {
+  "key": "30b48654",
+  "voice": "omni",
+  "text": "Near Lactiferous duct. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -7975,6 +8855,16 @@
   ]
  },
  {
+  "key": "337020a9",
+  "voice": "omni",
+  "text": "These small vessels return recovered substances to circulation.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:peritubular_capillaries:omni"
+  ]
+ },
+ {
   "key": "33746101",
   "voice": "omni",
   "text": "Temporalis muscle in sight. Tap Scan.",
@@ -8025,6 +8915,16 @@
   ]
  },
  {
+  "key": "342ea3c1",
+  "voice": "omni",
+  "text": "In human female anatomy it lies anterior to the vaginal opening.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:external_urethral_orifice:omni"
+  ]
+ },
+ {
   "key": "346c4a7c",
   "voice": "omni",
   "text": "Pectinate refers to their comb-like arrangement.",
@@ -8043,6 +8943,16 @@
   "mode": "host",
   "contexts": [
    "linda:pons:omni@sleeping"
+  ]
+ },
+ {
+  "key": "348a3af0",
+  "voice": "omni",
+  "text": "Peritubular capillaries in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -8073,6 +8983,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "34ed66bc",
+  "voice": "omni",
+  "text": "Terminal duct in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -8114,6 +9034,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "35c2c56f",
+  "voice": "omni",
+  "text": "Near Nephron & collecting duct. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -8196,6 +9126,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "3691accd",
+  "voice": "omni",
+  "text": "Arrived at renal papilla.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
   ]
  },
  {
@@ -8312,6 +9252,16 @@
   ]
  },
  {
+  "key": "38a2b83c",
+  "voice": "omni",
+  "text": "Near Detrusor muscle. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "38aa7c0b",
   "voice": "omni",
   "text": "Right uterine tube (fallopian tube) in sight. Tap Scan.",
@@ -8392,6 +9342,16 @@
   "mode": "host",
   "contexts": [
    "vixen:omni:enterZone:small_intestine"
+  ]
+ },
+ {
+  "key": "3974d994",
+  "voice": "omni",
+  "text": "Near Internal urethral orifice. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -8546,6 +9506,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "3bebd407",
+  "voice": "omni",
+  "text": "The brush border increases the area available for transport.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:proximal_convoluted_tubule:omni"
   ]
  },
  {
@@ -8704,6 +9674,16 @@
   "key": "3d98f448",
   "voice": "omni",
   "text": "Arrived at Eccrine (merocrine) sweat gland.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "3df9f186",
+  "voice": "omni",
+  "text": "Arrived at Papillary duct.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -8998,6 +9978,16 @@
   ]
  },
  {
+  "key": "41021223",
+  "voice": "omni",
+  "text": "This is the link to the collecting duct.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:connecting_tubule:omni"
+  ]
+ },
+ {
   "key": "410c27b5",
   "voice": "omni",
   "text": "Near Lips. Centre the target before scanning.",
@@ -9070,6 +10060,16 @@
   ]
  },
  {
+  "key": "419c8e5c",
+  "voice": "omni",
+  "text": "Nephron & collecting duct in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "41d13327",
   "voice": "omni",
   "text": "Near Rectum. Centre the target before scanning.",
@@ -9077,6 +10077,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "41d46eba",
+  "voice": "omni",
+  "text": "Its signals influence afferent arteriolar tone and renin release.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:macula_densa:omni"
   ]
  },
  {
@@ -9233,6 +10243,16 @@
   ]
  },
  {
+  "key": "447148e8",
+  "voice": "omni",
+  "text": "Afferent arteriole in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "447cdb5e",
   "voice": "omni",
   "text": "Arrived at sinoatrial node.",
@@ -9240,6 +10260,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "448a2095",
+  "voice": "omni",
+  "text": "Thin descending limb in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -9274,6 +10304,16 @@
   ]
  },
  {
+  "key": "44c176c5",
+  "voice": "omni",
+  "text": "Straight vessels in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "450497bc",
   "voice": "omni",
   "text": "Arrived at mandible.",
@@ -9291,6 +10331,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "45280e63",
+  "voice": "omni",
+  "text": "Glomerular filtration barrier in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -9341,6 +10391,26 @@
   "mode": "host",
   "contexts": [
    "linda:hypothalamus:omni@sleeping"
+  ]
+ },
+ {
+  "key": "46b46978",
+  "voice": "omni",
+  "text": "Arrived at proximal convoluted tubule.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
+  "key": "472db120",
+  "voice": "omni",
+  "text": "Arrived at Nephron & collecting duct.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -9404,6 +10474,16 @@
   ]
  },
  {
+  "key": "48595d05",
+  "voice": "omni",
+  "text": "Mammary lobule in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "48b39ec6",
   "voice": "omni",
   "text": "Renal vein in sight. Tap Scan.",
@@ -9459,6 +10539,16 @@
   ]
  },
  {
+  "key": "4930f7cc",
+  "voice": "omni",
+  "text": "Look for a smoother lumen after the ascending limb.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:distal_convoluted_tubule:omni"
+  ]
+ },
+ {
   "key": "495731a4",
   "voice": "omni",
   "text": "Pelvic module active. Ascend past rugae, cervical plicae palmatae, and uterine horn toward the fimbriae and ovaries.",
@@ -9486,6 +10576,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "49b35417",
+  "voice": "omni",
+  "text": "This is the end of the urinary route.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:external_urethral_orifice:omni"
   ]
  },
  {
@@ -9630,6 +10730,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "4bbba3ab",
+  "voice": "omni",
+  "text": "Smooth muscle waves move urine onward even against gravity.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:renal_pelvis:omni"
   ]
  },
  {
@@ -10013,6 +11123,16 @@
   ]
  },
  {
+  "key": "4ff423d9",
+  "voice": "omni",
+  "text": "Arrived at Distal convoluted tubule.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "502588a6",
   "voice": "omni",
   "text": "Arrived at portal triad.",
@@ -10051,6 +11171,16 @@
   "contexts": [
    "linda:common_bile_duct:omni",
    "vixen:common_bile_duct:omni"
+  ]
+ },
+ {
+  "key": "50540785",
+  "voice": "omni",
+  "text": "This is the first space on the filtrate side.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:bowman_capsule:omni"
   ]
  },
  {
@@ -10179,6 +11309,16 @@
   ]
  },
  {
+  "key": "51d7b84c",
+  "voice": "omni",
+  "text": "We are heading into the cortex.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:cortical_radiate_artery:omni"
+  ]
+ },
+ {
   "key": "51ecdd7e",
   "voice": "omni",
   "text": "Canine tooth in sight. Tap Scan.",
@@ -10186,6 +11326,26 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "520330b0",
+  "voice": "omni",
+  "text": "Arrived at major calyx.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
+  "key": "522b6a54",
+  "voice": "omni",
+  "text": "Afferent and efferent resistance both influence glomerular capillary pressure.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:renal_artery:omni"
   ]
  },
  {
@@ -10205,8 +11365,17 @@
   "expression": "scanning",
   "mode": "host",
   "contexts": [
-   "linda:left_kidney:omni",
    "vixen:left_kidney:omni"
+  ]
+ },
+ {
+  "key": "52cdf1b2",
+  "voice": "omni",
+  "text": "Arrived at Collecting duct.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -10299,6 +11468,16 @@
   "contexts": [
    "linda:cricoid_cartilage:omni",
    "vixen:cricoid_cartilage:omni"
+  ]
+ },
+ {
+  "key": "55072654",
+  "voice": "omni",
+  "text": "Arrived at vasa recta.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
   ]
  },
  {
@@ -10406,6 +11585,16 @@
   ]
  },
  {
+  "key": "562a3625",
+  "voice": "omni",
+  "text": "Shrink fully to phase across. Red cells and most albumin stay in the blood.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:glomerular_filtration_barrier:omni"
+  ]
+ },
+ {
   "key": "56421e3f",
   "voice": "omni",
   "text": "Arrived at oral velum.",
@@ -10413,6 +11602,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "56446817",
+  "voice": "omni",
+  "text": "Internal urethral orifice in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -10548,9 +11747,29 @@
   ]
  },
  {
+  "key": "57fde3e9",
+  "voice": "omni",
+  "text": "Near Macula densa. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "57ffb4f1",
   "voice": "omni",
   "text": "Near Canine tooth. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "581b1436",
+  "voice": "omni",
+  "text": "Glomerular capillary tuft in sight. Tap Scan.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -10577,6 +11796,16 @@
   "contexts": [
    "linda:ascending_colon:omni",
    "vixen:ascending_colon:omni"
+  ]
+ },
+ {
+  "key": "58b6fc3a",
+  "voice": "omni",
+  "text": "It includes macula densa, granular cells and extraglomerular mesangial cells.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:juxtaglomerular_apparatus:omni"
   ]
  },
  {
@@ -10607,6 +11836,16 @@
   "mode": "host",
   "contexts": [
    "notice:milestone"
+  ]
+ },
+ {
+  "key": "59385655",
+  "voice": "omni",
+  "text": "Stretch signals travel to the spinal cord. Pontine coordination lets the detrusor contract while the outlet relaxes.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "linda:omni:enterZone:urinary"
   ]
  },
  {
@@ -10641,6 +11880,17 @@
   ]
  },
  {
+  "key": "59bae321",
+  "voice": "omni",
+  "text": "Mammary lobule. Contains glandular units that produce milk during lactation.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:mammary_lobule:omni",
+   "vixen:mammary_lobule:omni"
+  ]
+ },
+ {
   "key": "59d4d147",
   "voice": "omni",
   "text": "In the liver, alcohol dehydrogenase converts ethanol to acetaldehyde. Aldehyde dehydrogenase then converts acetaldehyde to acetate.",
@@ -10668,6 +11918,26 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "5a2fa333",
+  "voice": "omni",
+  "text": "Arrived at ureteropelvic junction.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
+  "key": "5a4c24a5",
+  "voice": "omni",
+  "text": "These closely spaced cells are a feedback sensor.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:macula_densa:omni"
   ]
  },
  {
@@ -10709,6 +11979,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "5ab778d9",
+  "voice": "omni",
+  "text": "Near Papillary duct. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -11154,6 +12434,16 @@
   ]
  },
  {
+  "key": "621228e2",
+  "voice": "omni",
+  "text": "Arrived at mammary.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
   "key": "6262970b",
   "voice": "omni",
   "text": "Hepatocytes regenerate remarkably well, though I still advise against testing that capacity.",
@@ -11204,6 +12494,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "62b9f9a8",
+  "voice": "omni",
+  "text": "The proximal tubule straightens toward the medulla.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:proximal_straight_tubule:omni"
   ]
  },
  {
@@ -11301,6 +12601,16 @@
   ]
  },
  {
+  "key": "650d7edf",
+  "voice": "omni",
+  "text": "Filters plasma, regulates extracellular fluid and participates in endocrine signalling.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:right_kidney:omni"
+  ]
+ },
+ {
   "key": "653b4212",
   "voice": "omni",
   "text": "Arrived at Right kidney.",
@@ -11329,6 +12639,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "65c7e210",
+  "voice": "omni",
+  "text": "Arrived at urinary pole.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
   ]
  },
  {
@@ -11422,6 +12742,16 @@
   ]
  },
  {
+  "key": "66ecf402",
+  "voice": "omni",
+  "text": "This is the inlet to a glomerulus.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:afferent_arteriole:omni"
+  ]
+ },
+ {
   "key": "66eec5f6",
   "voice": "omni",
   "text": "Arrived at haustra of colon.",
@@ -11497,6 +12827,16 @@
   ]
  },
  {
+  "key": "6822ab2e",
+  "voice": "omni",
+  "text": "Near Kidneys, Ureters & Bladder. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "6833afb7",
   "voice": "omni",
   "text": "Near Pulmonary artery (deoxygenated outflow). Centre the target before scanning.",
@@ -11529,6 +12869,16 @@
   ]
  },
  {
+  "key": "68eb96e0",
+  "voice": "omni",
+  "text": "Conducts urine from bladder to vestibule. Female continence involves bladder-neck smooth muscle, the striated urethral sphincter and pelvic support.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:urethra:omni"
+  ]
+ },
+ {
   "key": "691e12e5",
   "voice": "omni",
   "text": "Midbrain (mesencephalon) in sight. Tap Scan.",
@@ -11553,6 +12903,16 @@
   "key": "69895ac6",
   "voice": "omni",
   "text": "Tympanic membrane (left) in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "6a12d777",
+  "voice": "omni",
+  "text": "Near Urinary pole. Centre the target before scanning.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -11705,6 +13065,16 @@
   ]
  },
  {
+  "key": "6cd33947",
+  "voice": "omni",
+  "text": "Multiple nephrons ultimately share collecting ducts.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:connecting_tubule:omni"
+  ]
+ },
+ {
   "key": "6d1204d8",
   "voice": "omni",
   "text": "Entering the large intestine. Water reclamation and commensal anaerobic fermentation ahead.",
@@ -11712,6 +13082,16 @@
   "mode": "host",
   "contexts": [
    "linda:omni:enterZone:large_intestine"
+  ]
+ },
+ {
+  "key": "6d5d5c30",
+  "voice": "omni",
+  "text": "Arrived at Urinary pole.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -11723,6 +13103,16 @@
   "contexts": [
    "linda:nasopharynx:omni",
    "vixen:nasopharynx:omni"
+  ]
+ },
+ {
+  "key": "6df3ee21",
+  "voice": "omni",
+  "text": "The fluid is now moving back toward the cortex.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:loop_of_henle_ascending_thin:omni"
   ]
  },
  {
@@ -11775,6 +13165,26 @@
   "contexts": [
    "linda:spleen:omni",
    "vixen:spleen:omni"
+  ]
+ },
+ {
+  "key": "6eee5413",
+  "voice": "omni",
+  "text": "Changes in arteriolar tone help stabilize glomerular filtration.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:afferent_arteriole:omni"
+  ]
+ },
+ {
+  "key": "6f3843fb",
+  "voice": "omni",
+  "text": "Arrived at Thin descending limb.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -11840,6 +13250,16 @@
   ]
  },
  {
+  "key": "6fe6f65f",
+  "voice": "omni",
+  "text": "Near Terminal duct. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "7037510d",
   "voice": "omni",
   "text": "The round window membrane is also called the secondary tympanic membrane.",
@@ -11856,6 +13276,16 @@
   "key": "7064374a",
   "voice": "omni",
   "text": "Frontal lobe in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "7070c17a",
+  "voice": "omni",
+  "text": "Near Mammary lobule. Centre the target before scanning.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -11985,6 +13415,17 @@
   ]
  },
  {
+  "key": "7204c163",
+  "voice": "omni",
+  "text": "Terminal duct. Drains a lobule into the branching duct system.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:terminal_duct:omni",
+   "vixen:terminal_duct:omni"
+  ]
+ },
+ {
   "key": "72140c54",
   "voice": "omni",
   "text": "Haustra and teniae coli in sight. Tap Scan.",
@@ -12109,6 +13550,16 @@
   ]
  },
  {
+  "key": "74827575",
+  "voice": "omni",
+  "text": "Near Collecting duct. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "749042b3",
   "voice": "omni",
   "text": "Follow the portal supply to the liver.",
@@ -12122,6 +13573,16 @@
   "key": "74bbf100",
   "voice": "omni",
   "text": "Near Trachealis muscle. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "74c7bc3e",
+  "voice": "omni",
+  "text": "Arcuate artery in sight. Tap Scan.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -12181,6 +13642,16 @@
   ]
  },
  {
+  "key": "75793a4c",
+  "voice": "omni",
+  "text": "Its brush border is much less prominent than in the proximal tubule.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:distal_convoluted_tubule:omni"
+  ]
+ },
+ {
   "key": "75c5958d",
   "voice": "omni",
   "text": "Sharp-wave ripples active during NREM sleep, replaying daytime spatial and factual traces to the neocortex.",
@@ -12201,6 +13672,16 @@
   ]
  },
  {
+  "key": "75d92d5f",
+  "voice": "omni",
+  "text": "Near Peritubular capillaries. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "75fc09e5",
   "voice": "omni",
   "text": "Entering the oral cavity. Watch for heterodont canid dentition—forty-two adult teeth, including shearing carnassials.",
@@ -12208,6 +13689,36 @@
   "mode": "host",
   "contexts": [
    "linda:omni:enterZone:mouth"
+  ]
+ },
+ {
+  "key": "7616e88c",
+  "voice": "omni",
+  "text": "A thin ascending segment is characteristic of long loops.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:loop_of_henle_ascending_thin:omni"
+  ]
+ },
+ {
+  "key": "7630ceec",
+  "voice": "omni",
+  "text": "Urinary pole in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "764a6e7f",
+  "voice": "omni",
+  "text": "Parasympathetic pelvic nerves stimulate its contraction.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:detrusor_muscle:omni"
   ]
  },
  {
@@ -12238,6 +13749,26 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "77389b78",
+  "voice": "omni",
+  "text": "Arrived at Terminal duct.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "777d6f41",
+  "voice": "omni",
+  "text": "The proximal tubule reclaims water and solutes. The collecting duct adjusts water recovery under vasopressin.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "linda:omni:enterZone:nephron"
   ]
  },
  {
@@ -12291,6 +13822,16 @@
   ]
  },
  {
+  "key": "783b460e",
+  "voice": "omni",
+  "text": "Long loops extend deep into the medulla.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:loop_of_henle_descending_thin:omni"
+  ]
+ },
+ {
   "key": "78c116f5",
   "voice": "omni",
   "text": "Internal carotid ascent—gatekeeper of the cerebral circulation and the blood–brain barrier.",
@@ -12320,6 +13861,16 @@
   "mode": "host",
   "contexts": [
    "vixen:omni:scenario:clinic"
+  ]
+ },
+ {
+  "key": "79366b37",
+  "voice": "omni",
+  "text": "Near Ureteric orifice. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -12448,13 +13999,22 @@
   ]
  },
  {
+  "key": "7b64418e",
+  "voice": "omni",
+  "text": "Salt transport here helps generate the medullary osmotic gradient.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:thick_ascending_limb:omni"
+  ]
+ },
+ {
   "key": "7b765959",
   "voice": "omni",
   "text": "Final urinary outflow conduit guarded by sequential internal autonomic and external somatic sphincters.",
   "expression": "scanning",
   "mode": "host",
   "contexts": [
-   "linda:urethra:omni",
    "vixen:urethra:omni"
   ]
  },
@@ -12476,6 +14036,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "7c6a35a5",
+  "voice": "omni",
+  "text": "Glomerular capillaries lie between two arterioles.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:glomerulus:omni"
   ]
  },
  {
@@ -12531,6 +14101,16 @@
   ]
  },
  {
+  "key": "7d84cee2",
+  "voice": "omni",
+  "text": "Near Segmental artery. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "7d89a791",
   "voice": "omni",
   "text": "Milestone: 52% anatomy discovered! Next Classmate slot unlocked on the Roster!",
@@ -12538,6 +14118,16 @@
   "mode": "host",
   "contexts": [
    "notice:milestone"
+  ]
+ },
+ {
+  "key": "7dc84cf9",
+  "voice": "omni",
+  "text": "Thick ascending limb in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -12701,6 +14291,26 @@
   ]
  },
  {
+  "key": "7fe02cda",
+  "voice": "omni",
+  "text": "Blood cells stay in the tuft. The filtrate enters Bowman’s space.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:glomerulus:omni"
+  ]
+ },
+ {
+  "key": "7fefdf41",
+  "voice": "omni",
+  "text": "Ureteropelvic junction in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "804be3e5",
   "voice": "omni",
   "text": "Venous sinuses inside the skull empty cleanly down this deep cervical channel.",
@@ -12712,6 +14322,16 @@
   ]
  },
  {
+  "key": "80996423",
+  "voice": "omni",
+  "text": "Connecting tubule in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "80cb61e7",
   "voice": "omni",
   "text": "An efficient structural ceiling keeping respiration and mastication on separate floors.",
@@ -12720,6 +14340,26 @@
   "contexts": [
    "linda:hard_palate:omni",
    "vixen:hard_palate:omni"
+  ]
+ },
+ {
+  "key": "80f63aba",
+  "voice": "omni",
+  "text": "Near Thin descending limb. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "810628ce",
+  "voice": "omni",
+  "text": "Near External urethral orifice. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -12794,6 +14434,16 @@
   ]
  },
  {
+  "key": "81f17286",
+  "voice": "omni",
+  "text": "Follow the thin wall down toward the hairpin.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:loop_of_henle_descending_thin:omni"
+  ]
+ },
+ {
   "key": "81f55ee8",
   "voice": "omni",
   "text": "Pick a main bronchus cleanly; hovering on the ridge is impolite.",
@@ -12832,6 +14482,17 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "832469ad",
+  "voice": "omni",
+  "text": "The open window here is a teaching cutaway through the duct wall.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:lactiferous_duct:omni",
+   "vixen:lactiferous_duct:omni"
   ]
  },
  {
@@ -12966,6 +14627,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "85024713",
+  "voice": "omni",
+  "text": "Arrived at mammary lobule.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
   ]
  },
  {
@@ -13120,6 +14791,16 @@
   ]
  },
  {
+  "key": "87d7bcb7",
+  "voice": "omni",
+  "text": "Two openings mark the upper corners of the trigone.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:ureteric_orifice:omni"
+  ]
+ },
+ {
   "key": "87f98eb0",
   "voice": "omni",
   "text": "Aerodynamic intake manifold: alar geometry separates incoming sniff plumes from outgoing exhaust.",
@@ -13252,6 +14933,16 @@
   ]
  },
  {
+  "key": "8999213d",
+  "voice": "omni",
+  "text": "Arrived at Juxtaglomerular apparatus.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "89b16b4f",
   "voice": "omni",
   "text": "Arrived at Internal jugular vein.",
@@ -13280,6 +14971,16 @@
   "contexts": [
    "linda:esophageal_lumen:omni",
    "vixen:esophageal_lumen:omni"
+  ]
+ },
+ {
+  "key": "8a4c1e2c",
+  "voice": "omni",
+  "text": "Proximal convoluted tubule in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -13332,6 +15033,17 @@
   "contexts": [
    "linda:premolar_tooth:omni",
    "vixen:premolar_tooth:omni"
+  ]
+ },
+ {
+  "key": "8ad29597",
+  "voice": "omni",
+  "text": "Lactiferous duct. Carries milk toward an opening on the nipple during lactation.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:lactiferous_duct:omni",
+   "vixen:lactiferous_duct:omni"
   ]
  },
  {
@@ -13411,6 +15123,16 @@
   "key": "8be9b380",
   "voice": "omni",
   "text": "Parotid duct papilla in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "8c1291f0",
+  "voice": "omni",
+  "text": "Near Thin ascending limb. Centre the target before scanning.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -13502,6 +15224,26 @@
   ]
  },
  {
+  "key": "8dcb2f2c",
+  "voice": "omni",
+  "text": "The real slits are much narrower than the ship. The one-way crossing is a simulation.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:glomerular_filtration_barrier:omni"
+  ]
+ },
+ {
+  "key": "8e05c3c8",
+  "voice": "omni",
+  "text": "Look for the dense brush border.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:proximal_convoluted_tubule:omni"
+  ]
+ },
+ {
   "key": "8e0d5759",
   "voice": "omni",
   "text": "The hepatopancreatic ampulla: bile and pancreatic zymogens arriving at the exact same intersection.",
@@ -13574,6 +15316,16 @@
   ]
  },
  {
+  "key": "8f0c35f1",
+  "voice": "omni",
+  "text": "Small cortical radiate arteries arise along the arch.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:arcuate_artery:omni"
+  ]
+ },
+ {
   "key": "8f1d1a41",
   "voice": "omni",
   "text": "Near Erythrocytes (red blood cells). Centre the target before scanning.",
@@ -13614,6 +15366,16 @@
   ]
  },
  {
+  "key": "8f884e22",
+  "voice": "omni",
+  "text": "Near Thick ascending limb. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "8f8fed59",
   "voice": "omni",
   "text": "T8, T10, T12: caval opening, esophageal hiatus, and aortic hiatus, neatly spaced from front to back.",
@@ -13632,6 +15394,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "8f987d9d",
+  "voice": "omni",
+  "text": "Arrived at renal vessels.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
   ]
  },
  {
@@ -13705,6 +15477,16 @@
   ]
  },
  {
+  "key": "905310d3",
+  "voice": "omni",
+  "text": "Mammary gland · duct cutaway in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "908a7aeb",
   "voice": "omni",
   "text": "Oral Cavity · Vixen in sight. Tap Scan.",
@@ -13733,6 +15515,16 @@
   "contexts": [
    "linda:cricoid_cartilage:omni",
    "vixen:cricoid_cartilage:omni"
+  ]
+ },
+ {
+  "key": "90bfe7ca",
+  "voice": "omni",
+  "text": "Arrived at Renal vessels & glomerulus.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -13984,6 +15776,16 @@
   ]
  },
  {
+  "key": "9408c74c",
+  "voice": "omni",
+  "text": "Podocytes in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "94436fe8",
   "voice": "omni",
   "text": "Arrived at Lower esophageal sphincter.",
@@ -14005,6 +15807,16 @@
   ]
  },
  {
+  "key": "94676153",
+  "voice": "omni",
+  "text": "Juxtaglomerular apparatus in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "94785c0f",
   "voice": "omni",
   "text": "During inspiration, increased right-sided venous return delays P2 slightly—producing physiological splitting of S2.",
@@ -14016,13 +15828,13 @@
   ]
  },
  {
-  "key": "956195eb",
+  "key": "952d1002",
   "voice": "omni",
-  "text": "Renal filtration route cleared. Watch the osmotic gradient sharpen from cortex to collecting papilla.",
-  "expression": "deadpan",
+  "text": "The tubule begins here.",
+  "expression": "scanning",
   "mode": "host",
   "contexts": [
-   "linda:omni:enterZone:urinary"
+   "linda:urinary_pole:omni"
   ]
  },
  {
@@ -14136,6 +15948,16 @@
   ]
  },
  {
+  "key": "96db9b12",
+  "voice": "omni",
+  "text": "Arrived at collecting duct.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
   "key": "96f38577",
   "voice": "omni",
   "text": "Near Cerebral ventricles and CSF. Centre the target before scanning.",
@@ -14154,6 +15976,26 @@
   "contexts": [
    "linda:plicae_circulares:omni",
    "vixen:plicae_circulares:omni"
+  ]
+ },
+ {
+  "key": "97417641",
+  "voice": "omni",
+  "text": "Arrived at glomerular filtration barrier.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
+  "key": "9762e2ec",
+  "voice": "omni",
+  "text": "The liver displaces the right kidney slightly downward in this human layout.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:right_kidney:omni"
   ]
  },
  {
@@ -14198,14 +16040,33 @@
   ]
  },
  {
+  "key": "980bf01d",
+  "voice": "omni",
+  "text": "Arrived at juxtaglomerular apparatus.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
   "key": "980f5d64",
   "voice": "omni",
   "text": "Also secretes erythropoietin (EPO) when peritubular oxygen tension drops.",
   "expression": "scanning",
   "mode": "host",
   "contexts": [
-   "linda:renal_cortex:omni",
    "vixen:renal_cortex:omni"
+  ]
+ },
+ {
+  "key": "9839d88b",
+  "voice": "omni",
+  "text": "There is no separate ring equivalent to the male internal urethral sphincter.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:urethra:omni"
   ]
  },
  {
@@ -14226,6 +16087,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "98a1e07e",
+  "voice": "omni",
+  "text": "It is the inferior vertex of the trigone.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:internal_urethral_orifice:omni"
   ]
  },
  {
@@ -14382,6 +16253,16 @@
   ]
  },
  {
+  "key": "9bc11caa",
+  "voice": "omni",
+  "text": "Arrived at Glomerular capillary tuft.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "9bc1630a",
   "voice": "omni",
   "text": "Main lymphatic interstate carrying dietary chylomicrons and systemic lymph back into the subclavian vein.",
@@ -14401,6 +16282,16 @@
   "contexts": [
    "linda:internal_iliac_uterine_artery:omni",
    "vixen:internal_iliac_uterine_artery:omni"
+  ]
+ },
+ {
+  "key": "9c940b8b",
+  "voice": "omni",
+  "text": "Urine travels from papilla through calyces, pelvis and ureter. Look for the ureteric jets in the bladder.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "linda:omni:enterZone:urinary"
   ]
  },
  {
@@ -14638,6 +16529,16 @@
   ]
  },
  {
+  "key": "9f8eb35f",
+  "voice": "omni",
+  "text": "Renal papilla in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "9f95f498",
   "voice": "omni",
   "text": "Bronchopulmonary segments: independent airways and arterial trees packaged for modular resilience.",
@@ -14721,6 +16622,16 @@
   ]
  },
  {
+  "key": "a09e2d3e",
+  "voice": "omni",
+  "text": "Arrived at Macula densa.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "a0a9ea7b",
   "voice": "omni",
   "text": "Circular folds (plicae circulares) in sight. Tap Scan.",
@@ -14734,6 +16645,26 @@
   "key": "a0c2a3aa",
   "voice": "omni",
   "text": "Near Temporalis muscle. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "a0d67a9b",
+  "voice": "omni",
+  "text": "Arrived at renal segmental artery.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
+  "key": "a0e92522",
+  "voice": "omni",
+  "text": "Near Proximal straight tubule. Centre the target before scanning.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -14915,6 +16846,16 @@
   ]
  },
  {
+  "key": "a3f3cf11",
+  "voice": "omni",
+  "text": "The curve marks the border between medulla and cortex.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:arcuate_artery:omni"
+  ]
+ },
+ {
   "key": "a3ff9af9",
   "voice": "omni",
   "text": "Near Frontal lobe. Centre the target before scanning.",
@@ -14943,6 +16884,16 @@
   "contexts": [
    "linda:tongue_body:omni",
    "vixen:tongue_body:omni"
+  ]
+ },
+ {
+  "key": "a49a5cc0",
+  "voice": "omni",
+  "text": "Outer region containing renal corpuscles, convoluted tubules and medullary rays.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:renal_cortex:omni"
   ]
  },
  {
@@ -15067,6 +17018,16 @@
   ]
  },
  {
+  "key": "a6744c22",
+  "voice": "omni",
+  "text": "This human-reference kidney lies higher than its right partner. In canids the right kidney is generally more cranial.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:left_kidney:omni"
+  ]
+ },
+ {
   "key": "a6ccc901",
   "voice": "omni",
   "text": "Near head. Centre the target before scanning.",
@@ -15104,6 +17065,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "a7a5fcbb",
+  "voice": "omni",
+  "text": "Arrived at thick ascending limb.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
   ]
  },
  {
@@ -15209,6 +17180,16 @@
   ]
  },
  {
+  "key": "a97c5022",
+  "voice": "omni",
+  "text": "This segment dilutes tubular fluid.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:thick_ascending_limb:omni"
+  ]
+ },
+ {
   "key": "a9b58a70",
   "voice": "omni",
   "text": "Relaxed orbicularis oris tone while Linda sleeps.",
@@ -15216,6 +17197,16 @@
   "mode": "host",
   "contexts": [
    "linda:lips:omni@sleeping"
+  ]
+ },
+ {
+  "key": "a9bb3af8",
+  "voice": "omni",
+  "text": "Arrived at Peritubular capillaries.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -15236,6 +17227,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "aa102453",
+  "voice": "omni",
+  "text": "Neighbouring segments have limited collateral supply.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:renal_segmental_artery:omni"
   ]
  },
  {
@@ -15379,7 +17380,6 @@
   "expression": "scanning",
   "mode": "host",
   "contexts": [
-   "linda:urethra:omni",
    "vixen:urethra:omni"
   ]
  },
@@ -15392,6 +17392,16 @@
   "contexts": [
    "linda:premolar_tooth:omni",
    "vixen:premolar_tooth:omni"
+  ]
+ },
+ {
+  "key": "ac7c759e",
+  "voice": "omni",
+  "text": "Arrived at macula densa.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
   ]
  },
  {
@@ -15425,6 +17435,16 @@
   ]
  },
  {
+  "key": "acc96019",
+  "voice": "omni",
+  "text": "The oblique intramural course helps limit reflux during filling.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:ureteric_orifice:omni"
+  ]
+ },
+ {
   "key": "acd1b6a3",
   "voice": "omni",
   "text": "Arrived at temporalis muscle.",
@@ -15432,6 +17452,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "ad452ebd",
+  "voice": "omni",
+  "text": "Near Arcuate artery. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -15462,6 +17492,16 @@
   "mode": "host",
   "contexts": [
    "linda:alveolar_sac:omni@cafeteria"
+  ]
+ },
+ {
+  "key": "adf31e80",
+  "voice": "omni",
+  "text": "Contains tubular loops and collecting ducts that help concentrate urine.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:renal_medulla:omni"
   ]
  },
  {
@@ -15511,7 +17551,6 @@
   "expression": "scanning",
   "mode": "host",
   "contexts": [
-   "linda:renal_artery:omni",
    "vixen:renal_artery:omni"
   ]
  },
@@ -15519,6 +17558,16 @@
   "key": "ae7f20d8",
   "voice": "omni",
   "text": "Arrived at Epiglottis.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "aeefa6e8",
+  "voice": "omni",
+  "text": "Ureteric orifice in sight. Tap Scan.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -15608,6 +17657,16 @@
   ]
  },
  {
+  "key": "afc7b056",
+  "voice": "omni",
+  "text": "Macula densa in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "afcabf8c",
   "voice": "omni",
   "text": "Arrived at urinary bladder.",
@@ -15635,6 +17694,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "b022c31a",
+  "voice": "omni",
+  "text": "Vasopressin recruits aquaporin-2 channels to principal cell membranes.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:collecting_duct:omni"
   ]
  },
  {
@@ -15716,6 +17785,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "b142dc1d",
+  "voice": "omni",
+  "text": "Arrived at bowman capsule.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
   ]
  },
  {
@@ -15823,6 +17902,16 @@
   ]
  },
  {
+  "key": "b33987b9",
+  "voice": "omni",
+  "text": "Arrived at distal convoluted tubule.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
   "key": "b33d8368",
   "voice": "omni",
   "text": "Arrived at Rectum.",
@@ -15865,6 +17954,16 @@
   ]
  },
  {
+  "key": "b397d718",
+  "voice": "omni",
+  "text": "Arrived at Proximal convoluted tubule.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "b3b1d192",
   "voice": "omni",
   "text": "Arrived at ureters.",
@@ -15895,9 +17994,29 @@
   ]
  },
  {
+  "key": "b3ec1bd0",
+  "voice": "omni",
+  "text": "Arrived at Major calyx.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "b4087862",
   "voice": "omni",
   "text": "Parietal lobe in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "b40e9984",
+  "voice": "omni",
+  "text": "Near Glomerular filtration barrier. Centre the target before scanning.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -16081,6 +18200,16 @@
   ]
  },
  {
+  "key": "b6af42f9",
+  "voice": "omni",
+  "text": "Arrived at Connecting tubule.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "b6cb13ea",
   "voice": "omni",
   "text": "The handle is a landmark visible through the tympanic membrane.",
@@ -16134,9 +18263,49 @@
   ]
  },
  {
+  "key": "b74982d1",
+  "voice": "omni",
+  "text": "Arrived at Internal urethral orifice.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "b7544caa",
   "voice": "omni",
   "text": "Near Soft palate · oral surface. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "b760f95f",
+  "voice": "omni",
+  "text": "Arrived at External urethral orifice.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "b7611eab",
+  "voice": "omni",
+  "text": "Arrived at interlobar artery.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
+  "key": "b774444c",
+  "voice": "omni",
+  "text": "Efferent arteriole in sight. Tap Scan.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -16310,6 +18479,16 @@
   ]
  },
  {
+  "key": "b9dfd849",
+  "voice": "omni",
+  "text": "Proximal straight tubule in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "b9e72b52",
   "voice": "omni",
   "text": "Cerumen is normally transported outward along the canal.",
@@ -16436,6 +18615,16 @@
   ]
  },
  {
+  "key": "bb3b474a",
+  "voice": "omni",
+  "text": "The ship phases across the barrier for teaching. Red cells and most albumin stay on the blood side.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "linda:omni:enterZone:renal_vessels"
+  ]
+ },
+ {
   "key": "bb5f3098",
   "voice": "omni",
   "text": "Positioned directly anterior to the esophagus—a favorite acoustic window for transesophageal ultrasound.",
@@ -16490,9 +18679,39 @@
   ]
  },
  {
+  "key": "bc324181",
+  "voice": "omni",
+  "text": "The funnel narrows here.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:ureteropelvic_junction:omni"
+  ]
+ },
+ {
   "key": "bca4994a",
   "voice": "omni",
   "text": "Near Cricoid cartilage. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "bcbb003e",
+  "voice": "omni",
+  "text": "Blood leaves here after some plasma water has been filtered.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:efferent_arteriole:omni"
+  ]
+ },
+ {
+  "key": "bcf7e33c",
+  "voice": "omni",
+  "text": "Near Bowman’s capsule. Centre the target before scanning.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -16507,6 +18726,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "bd50df08",
+  "voice": "omni",
+  "text": "Follow the artery into a glomerular loop. At the filter, shrink to minimum size to simulate filtration.",
+  "expression": "alert",
+  "mode": "host",
+  "contexts": [
+   "linda:omni:enterZone:renal_vessels"
   ]
  },
  {
@@ -16547,6 +18776,16 @@
   "mode": "host",
   "contexts": [
    "vixen:cecum:omni"
+  ]
+ },
+ {
+  "key": "be2997cf",
+  "voice": "omni",
+  "text": "Arrived at Kidneys, Ureters & Bladder.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -16623,6 +18862,16 @@
   ]
  },
  {
+  "key": "bfb6575c",
+  "voice": "omni",
+  "text": "Minor calyx in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "bfdbdee9",
   "voice": "omni",
   "text": "Arrived at Skeleton & Musculature.",
@@ -16657,6 +18906,16 @@
   "key": "bff5ba9e",
   "voice": "omni",
   "text": "Tricuspid valve (right atrioventricular valve) in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "c04723db",
+  "voice": "omni",
+  "text": "Detrusor muscle in sight. Tap Scan.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -16819,6 +19078,16 @@
   ]
  },
  {
+  "key": "c324bb90",
+  "voice": "omni",
+  "text": "Follow this branch from the renal artery into the kidney.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:renal_segmental_artery:omni"
+  ]
+ },
+ {
   "key": "c3417dee",
   "voice": "omni",
   "text": "Near Thyroid gland. Centre the target before scanning.",
@@ -16829,9 +19098,29 @@
   ]
  },
  {
+  "key": "c36c1419",
+  "voice": "omni",
+  "text": "Interlobar artery in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "c383a9d9",
   "voice": "omni",
   "text": "limbs in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "c3d030fc",
+  "voice": "omni",
+  "text": "Arrived at Efferent arteriole.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -16880,6 +19169,16 @@
   ]
  },
  {
+  "key": "c45dd59a",
+  "voice": "omni",
+  "text": "Near Straight vessels. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "c49e0aae",
   "voice": "omni",
   "text": "Near Midbrain (mesencephalon). Centre the target before scanning.",
@@ -16898,6 +19197,16 @@
   "contexts": [
    "linda:mediastinal_lymph_nodes:omni",
    "vixen:mediastinal_lymph_nodes:omni"
+  ]
+ },
+ {
+  "key": "c54beccb",
+  "voice": "omni",
+  "text": "Arrived at Interlobar artery.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -16969,7 +19278,6 @@
   "expression": "scanning",
   "mode": "host",
   "contexts": [
-   "linda:left_kidney:omni",
    "vixen:left_kidney:omni"
   ]
  },
@@ -17209,6 +19517,26 @@
   ]
  },
  {
+  "key": "ca1838f2",
+  "voice": "omni",
+  "text": "The dome shows the muscle layer beneath the lining.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:detrusor_muscle:omni"
+  ]
+ },
+ {
+  "key": "ca4b333b",
+  "voice": "omni",
+  "text": "The openings form the area cribrosa.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:renal_papilla:omni"
+  ]
+ },
+ {
   "key": "ca5a9a11",
   "voice": "omni",
   "text": "Arrived at oral vestibule.",
@@ -17253,6 +19581,16 @@
   "key": "cb18bf32",
   "voice": "omni",
   "text": "Near Hypothalamus. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "cb552279",
+  "voice": "omni",
+  "text": "Arrived at Mammary gland · duct cutaway.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -17341,6 +19679,26 @@
   "contexts": [
    "linda:stomach_body:omni",
    "vixen:stomach_body:omni"
+  ]
+ },
+ {
+  "key": "cc243fa1",
+  "voice": "omni",
+  "text": "Arrived at lactiferous duct.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
+  "key": "cc6f6c51",
+  "voice": "omni",
+  "text": "Arrived at Detrusor muscle.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -17457,6 +19815,16 @@
   ]
  },
  {
+  "key": "ce4101d7",
+  "voice": "omni",
+  "text": "Near Afferent arteriole. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "ce42556b",
   "voice": "omni",
   "text": "Substantially enlarged in canid neuroanatomy—glomerular sorting hubs sitting straight atop the cribriform plate.",
@@ -17464,6 +19832,16 @@
   "mode": "host",
   "contexts": [
    "vixen:olfactory_bulb:omni"
+  ]
+ },
+ {
+  "key": "ce52546f",
+  "voice": "omni",
+  "text": "Near Major calyx. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -17528,6 +19906,16 @@
   ]
  },
  {
+  "key": "cedf66e3",
+  "voice": "omni",
+  "text": "Arrived at glomerulus.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
   "key": "cf04b82d",
   "voice": "omni",
   "text": "Near Tricuspid valve (right atrioventricular valve). Centre the target before scanning.",
@@ -17535,6 +19923,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "cf1d81b0",
+  "voice": "omni",
+  "text": "Arrived at cortical radiate artery.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
   ]
  },
  {
@@ -17590,6 +19988,16 @@
   ]
  },
  {
+  "key": "d00e597c",
+  "voice": "omni",
+  "text": "Arrived at Minor calyx.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "d01ea21f",
   "voice": "omni",
   "text": "The main pancreatic duct is also called the duct of Wirsung.",
@@ -17641,6 +20049,16 @@
   ]
  },
  {
+  "key": "d0aee208",
+  "voice": "omni",
+  "text": "Near Renal papilla. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "d0be180e",
   "voice": "omni",
   "text": "Arrived at Foliate papillae.",
@@ -17658,6 +20076,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "d0e18ae0",
+  "voice": "omni",
+  "text": "Arrived at Ureteric orifice.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -17740,6 +20168,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "d27532dc",
+  "voice": "omni",
+  "text": "Arrived at efferent arteriole.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
   ]
  },
  {
@@ -17863,6 +20301,26 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "d462711a",
+  "voice": "omni",
+  "text": "Arrived at loop of henle descending thin.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
+  "key": "d4719c9d",
+  "voice": "omni",
+  "text": "This opening leads out of the bladder.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:internal_urethral_orifice:omni"
   ]
  },
  {
@@ -18080,6 +20538,16 @@
   ]
  },
  {
+  "key": "d6671a36",
+  "voice": "omni",
+  "text": "The vascular pole is where the arterioles enter and leave.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:urinary_pole:omni"
+  ]
+ },
+ {
   "key": "d670629f",
   "voice": "omni",
   "text": "Arrived at Palatine tonsil.",
@@ -18097,6 +20565,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "d68edf3c",
+  "voice": "omni",
+  "text": "Cortical radiate artery in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -18119,6 +20597,36 @@
   "contexts": [
    "linda:digital_footpads:omni",
    "vixen:digital_footpads:omni"
+  ]
+ },
+ {
+  "key": "d6d49234",
+  "voice": "omni",
+  "text": "Arrived at podocytes.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
+  "key": "d6d99748",
+  "voice": "omni",
+  "text": "The next chamber is the renal pelvis.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:major_calyx:omni"
+  ]
+ },
+ {
+  "key": "d6dbf97a",
+  "voice": "omni",
+  "text": "A renal corpuscle consists of a glomerulus and its capsule.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:bowman_capsule:omni"
   ]
  },
  {
@@ -18174,6 +20682,16 @@
   ]
  },
  {
+  "key": "d7945a89",
+  "voice": "omni",
+  "text": "This is the tip of a medullary pyramid.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:renal_papilla:omni"
+  ]
+ },
+ {
   "key": "d7b059e5",
   "voice": "omni",
   "text": "Arrived at External acoustic meatus (left).",
@@ -18181,6 +20699,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "d82cadfb",
+  "voice": "omni",
+  "text": "They arise downstream of the glomerulus.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:peritubular_capillaries:omni"
   ]
  },
  {
@@ -18319,6 +20847,16 @@
   ]
  },
  {
+  "key": "d9f3343f",
+  "voice": "omni",
+  "text": "Arrived at external urethral orifice.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
   "key": "da1a2ffa",
   "voice": "omni",
   "text": "Major duodenal papilla in sight. Tap Scan.",
@@ -18337,6 +20875,17 @@
   "contexts": [
    "linda:hepatic_lobule:omni",
    "vixen:hepatic_lobule:omni"
+  ]
+ },
+ {
+  "key": "da381952",
+  "voice": "omni",
+  "text": "Mammary duct cutaway. Follow the terminal branches toward the lobules.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "linda:omni:enterZone:mammary",
+   "vixen:omni:enterZone:mammary"
   ]
  },
  {
@@ -18390,6 +20939,16 @@
   "contexts": [
    "linda:biceps_brachii:omni",
    "vixen:biceps_brachii:omni"
+  ]
+ },
+ {
+  "key": "db97b81a",
+  "voice": "omni",
+  "text": "Collecting duct in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -18453,6 +21012,16 @@
   ]
  },
  {
+  "key": "dcfb7741",
+  "voice": "omni",
+  "text": "External urethral orifice in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "dd0d484d",
   "voice": "omni",
   "text": "Arrived at spinal cord.",
@@ -18505,6 +21074,26 @@
   ]
  },
  {
+  "key": "de202d13",
+  "voice": "omni",
+  "text": "Near Minor calyx. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "de2c9e81",
+  "voice": "omni",
+  "text": "Carries blood through segmental, interlobar, arcuate and cortical radiate arteries to the afferent arterioles.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:renal_artery:omni"
+  ]
+ },
+ {
   "key": "de331645",
   "voice": "omni",
   "text": "Arrived at uterine tube left.",
@@ -18512,6 +21101,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "de555ce8",
+  "voice": "omni",
+  "text": "Near Juxtaglomerular apparatus. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -18532,6 +21131,17 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "df4276b5",
+  "voice": "omni",
+  "text": "Myoepithelial cells contract around secretory units to help eject milk.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:mammary_lobule:omni",
+   "vixen:mammary_lobule:omni"
   ]
  },
  {
@@ -18621,6 +21231,16 @@
   "key": "e07f0bbe",
   "voice": "omni",
   "text": "Arrived at intercostal muscles.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
+  "key": "e081b931",
+  "voice": "omni",
+  "text": "Arrived at detrusor muscle.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -18796,6 +21416,16 @@
   ]
  },
  {
+  "key": "e3609160",
+  "voice": "omni",
+  "text": "Arrived at afferent arteriole.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
   "key": "e3b62c83",
   "voice": "omni",
   "text": "Two vessels carrying blood in, one ductule carrying bile out. Tidy countercurrent plumbing.",
@@ -18898,6 +21528,16 @@
   ]
  },
  {
+  "key": "e592a783",
+  "voice": "omni",
+  "text": "This segment is also called the thick descending limb.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:proximal_straight_tubule:omni"
+  ]
+ },
+ {
   "key": "e59d61f6",
   "voice": "omni",
   "text": "Arrived at nasal conchae.",
@@ -18961,6 +21601,26 @@
   ]
  },
  {
+  "key": "e718b96a",
+  "voice": "omni",
+  "text": "Arrived at arcuate artery.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
+  "key": "e7288e50",
+  "voice": "omni",
+  "text": "This is the urinary space of Bowman’s capsule. Follow filtrate along a long-loop nephron.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "linda:omni:enterZone:nephron"
+  ]
+ },
+ {
   "key": "e761cd73",
   "voice": "omni",
   "text": "Near Reticular activating system (ascending arousal). Centre the target before scanning.",
@@ -18987,7 +21647,6 @@
   "expression": "scanning",
   "mode": "host",
   "contexts": [
-   "linda:renal_pelvis:omni",
    "vixen:renal_pelvis:omni"
   ]
  },
@@ -18999,6 +21658,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "e80188db",
+  "voice": "omni",
+  "text": "Arrived at Thick ascending limb.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -19028,8 +21697,17 @@
   "expression": "scanning",
   "mode": "host",
   "contexts": [
-   "linda:right_kidney:omni",
    "vixen:right_kidney:omni"
+  ]
+ },
+ {
+  "key": "e8360431",
+  "voice": "omni",
+  "text": "Arrived at internal urethral orifice.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
   ]
  },
  {
@@ -19125,6 +21803,16 @@
   ]
  },
  {
+  "key": "e94ed358",
+  "voice": "omni",
+  "text": "Arrived at peritubular capillaries.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
   "key": "e970882e",
   "voice": "omni",
   "text": "Colonic lumen reached. Transit slows markedly here while colonocytes recover fluids and electrolytes.",
@@ -19142,6 +21830,26 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "e9d5e4e6",
+  "voice": "omni",
+  "text": "Arrived at papillary duct.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
+  "key": "e9dbdbc0",
+  "voice": "omni",
+  "text": "Arrived at ureteric orifice.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
   ]
  },
  {
@@ -19321,9 +22029,30 @@
   ]
  },
  {
+  "key": "ebdadfd5",
+  "voice": "omni",
+  "text": "A terminal duct and its lobule form a functional unit.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:terminal_duct:omni",
+   "vixen:terminal_duct:omni"
+  ]
+ },
+ {
   "key": "ebeecb55",
   "voice": "omni",
   "text": "Internal carotid artery & blood–brain barrier route in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "ec4f32f2",
+  "voice": "omni",
+  "text": "Renal vessels & glomerulus in sight. Tap Scan.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -19348,6 +22077,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "ec8366bf",
+  "voice": "omni",
+  "text": "Near Proximal convoluted tubule. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -19400,6 +22139,26 @@
   "contexts": [
    "linda:thoracic_aorta:omni",
    "vixen:thoracic_aorta:omni"
+  ]
+ },
+ {
+  "key": "ed275fc5",
+  "voice": "omni",
+  "text": "Receives urine from major calyces and funnels it into the ureter.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:renal_pelvis:omni"
+  ]
+ },
+ {
+  "key": "ed2bcdb2",
+  "voice": "omni",
+  "text": "Papillary duct in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -19521,7 +22280,6 @@
   "expression": "scanning",
   "mode": "host",
   "contexts": [
-   "linda:renal_medulla:omni",
    "vixen:renal_medulla:omni"
   ]
  },
@@ -19543,6 +22301,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "ef13e81a",
+  "voice": "omni",
+  "text": "Intercalated cells help regulate acid–base balance.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:collecting_duct:omni"
   ]
  },
  {
@@ -19730,6 +22498,16 @@
   ]
  },
  {
+  "key": "f2467b7d",
+  "voice": "omni",
+  "text": "These cells form the visceral layer of Bowman’s capsule.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:podocytes:omni"
+  ]
+ },
+ {
   "key": "f25c19fd",
   "voice": "omni",
   "text": "Arrived at chordae tendineae.",
@@ -19812,6 +22590,16 @@
   ]
  },
  {
+  "key": "f3edffde",
+  "voice": "omni",
+  "text": "These arteries run through the renal columns.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:interlobar_artery:omni"
+  ]
+ },
+ {
   "key": "f3fb8237",
   "voice": "omni",
   "text": "Pulmonary valve in sight. Tap Scan.",
@@ -19841,6 +22629,16 @@
   "contexts": [
    "linda:diaphragm_muscle:omni",
    "vixen:diaphragm_muscle:omni"
+  ]
+ },
+ {
+  "key": "f450db30",
+  "voice": "omni",
+  "text": "Arrived at nephron.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
   ]
  },
  {
@@ -20078,6 +22876,16 @@
   ]
  },
  {
+  "key": "f7f42a87",
+  "voice": "omni",
+  "text": "Near Cortical radiate artery. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "f889504e",
   "voice": "omni",
   "text": "Simple columnar epithelium with microvilli actively pumping out salt and water to concentrate bile salts.",
@@ -20152,6 +22960,16 @@
   ]
  },
  {
+  "key": "f9a8dbe5",
+  "voice": "omni",
+  "text": "Look for the turn at the base of the pyramid.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:interlobar_artery:omni"
+  ]
+ },
+ {
   "key": "f9a9f33f",
   "voice": "omni",
   "text": "Posterior crushing basins: forty-two adult teeth in total for Vulpes vulpes, ten ahead of the human curriculum.",
@@ -20194,6 +23012,16 @@
   ]
  },
  {
+  "key": "fa408cbe",
+  "voice": "omni",
+  "text": "This model uses human calyces. Canids instead have a renal crest.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:minor_calyx:omni"
+  ]
+ },
+ {
   "key": "fa5bbc4c",
   "voice": "omni",
   "text": "Follow the tongue toward the pharynx.",
@@ -20214,13 +23042,32 @@
   ]
  },
  {
+  "key": "fa9215d9",
+  "voice": "omni",
+  "text": "Arrived at connecting tubule.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
+  "key": "fafdf6c3",
+  "voice": "omni",
+  "text": "Near Podocytes. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "fb0351ff",
   "voice": "omni",
   "text": "Vasopressin (ADH) tunes aquaporin-2 channels in these collecting ducts to conserve water.",
   "expression": "scanning",
   "mode": "host",
   "contexts": [
-   "linda:renal_medulla:omni",
    "vixen:renal_medulla:omni"
   ]
  },
@@ -20347,6 +23194,16 @@
   ]
  },
  {
+  "key": "fc017606",
+  "voice": "omni",
+  "text": "The cortical labyrinth lies between medullary rays.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:renal_cortex:omni"
+  ]
+ },
+ {
   "key": "fc1b2f2c",
   "voice": "omni",
   "text": "Arrived at hepatic portal vein.",
@@ -20409,6 +23266,16 @@
   ]
  },
  {
+  "key": "fdcc12ed",
+  "voice": "omni",
+  "text": "Arrived at Renal papilla.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "fdcf56b6",
   "voice": "omni",
   "text": "Body of the tongue in sight. Tap Scan.",
@@ -20422,6 +23289,16 @@
   "key": "fdd4bfcd",
   "voice": "omni",
   "text": "Near Vestibular folds (false vocal folds). Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "fde511d3",
+  "voice": "omni",
+  "text": "Arrived at Ureteropelvic junction.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -21485,6 +24362,16 @@
   ]
  },
  {
+  "key": "3a05dbfc",
+  "voice": "vixen",
+  "text": "A branching duct system. I can follow that on the monitor.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:mammary"
+  ]
+ },
+ {
   "key": "3a8cf8fe",
   "voice": "vixen",
   "text": "Pleura. Slick layers so the lungs slide when I breathe. No friction, no drama.",
@@ -21915,6 +24802,16 @@
   "mode": "unaware",
   "contexts": [
    "vixen:palatine_tonsil:sensation"
+  ]
+ },
+ {
+  "key": "59def599",
+  "voice": "vixen",
+  "text": "Everything feels quiet.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:mammary"
   ]
  },
  {
@@ -23182,6 +26079,16 @@
   "mode": "aware",
   "contexts": [
    "vixen:aware:enterZone:heart"
+  ]
+ },
+ {
+  "key": "be3dd9a7",
+  "voice": "vixen",
+  "text": "Just taking a slow breath.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:mammary"
   ]
  },
  {

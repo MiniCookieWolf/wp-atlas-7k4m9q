@@ -1,672 +1,810 @@
 {
- "esophagus": {
-  "unitScale": 0.02,
-  "spawn": {
-   "position": [
-    -0.106,
-    0.908,
-    0.735
-   ],
-   "lookAt": [
-    -0.078,
-    -2.6,
-    1.198
-   ]
+  "esophagus": {
+    "unitScale": 0.02,
+    "spawn": {
+      "position": [
+        -0.106,
+        0.908,
+        0.735
+      ],
+      "lookAt": [
+        -0.078,
+        -2.6,
+        1.198
+      ]
+    },
+    "entrances": {
+      "esophagus_to_pharynx": {
+        "position": [
+          0.046,
+          3.054,
+          -0.238
+        ],
+        "radius": 0.4
+      },
+      "esophagus_to_stomach": {
+        "position": [
+          -0.905,
+          -9.187,
+          -1.631
+        ],
+        "radius": 0.45
+      }
+    },
+    "tris": 19360,
+    "length_units": 14.25
   },
-  "entrances": {
-   "esophagus_to_pharynx": {
-    "position": [
-     0.046,
-     3.054,
-     -0.238
-    ],
-    "radius": 0.4
-   },
-   "esophagus_to_stomach": {
-    "position": [
-     -0.905,
-     -9.187,
-     -1.631
-    ],
-    "radius": 0.45
-   }
+  "_es_sleeve_dir_gltf": [
+    -0.249,
+    -0.781,
+    -0.573
+  ],
+  "stomach": {
+    "unitScale": 0.02,
+    "spawn": {
+      "position": [
+        -0.626,
+        0.76,
+        -0.548
+      ],
+      "lookAt": [
+        -0.89,
+        -0.25,
+        -1.422
+      ]
+    },
+    "entrances": {
+      "stomach_to_esophagus": {
+        "position": [
+          -0.145,
+          1.914,
+          0.367
+        ],
+        "radius": 0.4
+      },
+      "stomach_to_small_intestine": {
+        "position": [
+          1.145,
+          -0.74,
+          -1.139
+        ],
+        "radius": 0.4
+      }
+    },
+    "tris": 30960,
+    "real_cm": {
+      "cardia_to_pylorus": 4.6
+    }
   },
-  "tris": 19360,
-  "length_units": 14.25
- },
- "_es_sleeve_dir_gltf": [
-  -0.249,
-  -0.781,
-  -0.573
- ],
- "stomach": {
-  "unitScale": 0.02,
-  "spawn": {
-   "position": [
-    -0.626,
-    0.76,
-    -0.548
-   ],
-   "lookAt": [
-    -0.89,
-    -0.25,
-    -1.422
-   ]
+  "mouth": {
+    "unitScale": 0.016,
+    "spawn": {
+      "position": [
+        0,
+        0.1,
+        1.8
+      ],
+      "lookAt": [
+        0,
+        0,
+        -1.5
+      ]
+    },
+    "entrances": {
+      "mouth_to_exterior": {
+        "position": [
+          0,
+          0.1,
+          2.5
+        ],
+        "radius": 0.45
+      },
+      "mouth_to_pharynx": {
+        "position": [
+          0,
+          0.05,
+          -2.4
+        ],
+        "radius": 0.5
+      }
+    },
+    "tris": 55448,
+    "teeth": 42
   },
-  "entrances": {
-   "stomach_to_esophagus": {
-    "position": [
-     -0.145,
-     1.914,
-     0.367
-    ],
-    "radius": 0.4
-   },
-   "stomach_to_small_intestine": {
-    "position": [
-     1.145,
-     -0.74,
-     -1.139
-    ],
-    "radius": 0.4
-   }
+  "pharynx": {
+    "unitScale": 0.016,
+    "spawn": {
+      "position": [
+        0,
+        1.2,
+        0.9
+      ],
+      "lookAt": [
+        0,
+        -0.4,
+        -0.2
+      ]
+    },
+    "entrances": {
+      "pharynx_to_mouth": {
+        "position": [
+          0,
+          1.35,
+          1.4
+        ],
+        "radius": 0.45
+      },
+      "pharynx_to_nasal": {
+        "position": [
+          0,
+          2.1,
+          0.6
+        ],
+        "radius": 0.4
+      },
+      "pharynx_to_esophagus": {
+        "position": [
+          0,
+          -1.9,
+          -0.45
+        ],
+        "radius": 0.4
+      },
+      "pharynx_to_trachea": {
+        "position": [
+          0,
+          -1.7,
+          0.45
+        ],
+        "radius": 0.32
+      }
+    },
+    "tris": 31916
   },
-  "tris": 30960,
-  "real_cm": {
-   "cardia_to_pylorus": 4.6
+  "small_intestine": {
+    "unitScale": 0.02,
+    "spawn": {
+      "position": [
+        0.286,
+        1.872,
+        0.178
+      ],
+      "lookAt": [
+        1.364,
+        0.615,
+        -0.009
+      ]
+    },
+    "entrances": {
+      "small_intestine_to_stomach": {
+        "position": [
+          -1.805,
+          1.794,
+          0.406
+        ],
+        "radius": 0.3
+      },
+      "small_intestine_to_hepatobiliary": {
+        "position": [
+          0.077,
+          -0.047,
+          -0.779
+        ],
+        "radius": 0.18
+      },
+      "small_intestine_to_large_intestine": {
+        "position": [
+          1.7,
+          -2.905,
+          4.187
+        ],
+        "radius": 0.32
+      }
+    },
+    "axes": {
+      "pylorus_out": [
+        -1,
+        0.013,
+        -0.013
+      ],
+      "ileocecal_out": [
+        0,
+        -1,
+        0.025
+      ],
+      "biliary_out": [
+        -0.849,
+        0.097,
+        -0.519
+      ]
+    },
+    "tris": 60504,
+    "path_units": 28.13,
+    "folds": 84
+  },
+  "large_intestine": {
+    "unitScale": 0.02,
+    "spawn": {
+      "position": [
+        1.6,
+        -0.549,
+        0.048
+      ],
+      "lookAt": [
+        1.644,
+        1.549,
+        0.149
+      ]
+    },
+    "entrances": {
+      "large_intestine_to_small_intestine": {
+        "position": [
+          -0.361,
+          -1.464,
+          0.397
+        ],
+        "radius": 0.32
+      },
+      "large_intestine_to_exterior": {
+        "position": [
+          -0.158,
+          -5.713,
+          -1.06
+        ],
+        "radius": 0.4
+      }
+    },
+    "axes": {
+      "ileocecal_out": [
+        -0.981,
+        -0.007,
+        0.196
+      ]
+    },
+    "tris": 42456,
+    "path_units": 20.27
+  },
+  "hepatobiliary": {
+    "unitScale": 0.012,
+    "spawn": {
+      "position": [
+        0.3,
+        2,
+        2.4
+      ],
+      "lookAt": [
+        -1.6,
+        4.475,
+        0.3
+      ]
+    },
+    "entrances": {
+      "hepatobiliary_to_small_intestine": {
+        "position": [
+          0.298,
+          -4.1,
+          0.902
+        ],
+        "radius": 0.25
+      }
+    },
+    "axes": {
+      "duodenal_out": [
+        0.005,
+        -1,
+        -0.005
+      ]
+    },
+    "tris": 48886
+  },
+  "reproductive_tract": {
+    "unitScale": 0.01,
+    "spawn": {
+      "position": [
+        0,
+        -8.8,
+        1.3
+      ],
+      "lookAt": [
+        0,
+        -4.5,
+        0.5
+      ]
+    },
+    "entrances": {},
+    "tris": 68880
+  },
+  "nasal_cavity": {
+    "unitScale": 0.016,
+    "spawn": {
+      "position": [
+        0.42,
+        0.05,
+        1.5
+      ],
+      "lookAt": [
+        0.36,
+        0,
+        -1.5
+      ]
+    },
+    "entrances": {
+      "nasal_to_exterior_left": {
+        "position": [
+          -0.42,
+          0.05,
+          2.2
+        ],
+        "radius": 0.34
+      },
+      "nasal_to_exterior_right": {
+        "position": [
+          0.42,
+          0.05,
+          2.2
+        ],
+        "radius": 0.34
+      },
+      "nasal_to_pharynx": {
+        "position": [
+          0,
+          -0.1,
+          -2
+        ],
+        "radius": 0.42
+      },
+      "nasal_to_brain": {
+        "position": [
+          0.38,
+          0.35,
+          -0.2
+        ],
+        "radius": 0.35,
+        "maxBusScale": 0.25
+      }
+    },
+    "tris": 24744
+  },
+  "trachea": {
+    "spawn": {
+      "position": [
+        0,
+        2.1,
+        1.35
+      ],
+      "lookAt": [
+        0,
+        -1.2,
+        -0.1
+      ]
+    },
+    "entrances": [
+      {
+        "id": "trachea_to_pharynx",
+        "to": "pharynx",
+        "position": [
+          0,
+          2.85,
+          0.1
+        ],
+        "radius": 0.38
+      },
+      {
+        "id": "trachea_to_lungs",
+        "to": "lungs",
+        "position": [
+          0,
+          -2.55,
+          0
+        ],
+        "radius": 0.42,
+        "maxBusScale": 0.22
+      }
+    ],
+    "unitScale": 0.016
+  },
+  "lungs": {
+    "spawn": {
+      "position": [
+        0,
+        1,
+        3.6
+      ],
+      "lookAt": [
+        0,
+        0.1,
+        0.2
+      ]
+    },
+    "entrances": [
+      {
+        "id": "lungs_to_trachea",
+        "to": "trachea",
+        "position": [
+          0,
+          4.4,
+          0.4
+        ],
+        "radius": 0.45
+      },
+      {
+        "id": "lungs_to_heart",
+        "to": "heart",
+        "position": [
+          -0.6,
+          -0.6,
+          2.8
+        ],
+        "radius": 0.42,
+        "maxBusScale": 0.2
+      },
+      {
+        "id": "lungs_to_exterior",
+        "to": "exterior",
+        "position": [
+          0,
+          2.6,
+          4.4
+        ],
+        "radius": 0.45
+      }
+    ],
+    "unitScale": 0.02
+  },
+  "heart": {
+    "spawn": {
+      "position": [
+        0,
+        0.8,
+        3.8
+      ],
+      "lookAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    "entrances": [
+      {
+        "id": "heart_to_lungs",
+        "to": "lungs",
+        "position": [
+          0,
+          1.8,
+          4.6
+        ],
+        "radius": 0.45
+      },
+      {
+        "id": "heart_to_exterior",
+        "to": "exterior",
+        "position": [
+          0,
+          3.6,
+          3.2
+        ],
+        "radius": 0.45
+      }
+    ],
+    "unitScale": 0.015
+  },
+  "brain": {
+    "spawn": {
+      "position": [
+        0,
+        0.6,
+        -4.2
+      ],
+      "lookAt": [
+        0,
+        0.4,
+        0
+      ]
+    },
+    "entrances": [
+      {
+        "id": "brain_to_nasal",
+        "to": "nasal_cavity",
+        "position": [
+          0,
+          -0.5,
+          -4.9
+        ],
+        "radius": 0.45
+      },
+      {
+        "id": "brain_to_exterior",
+        "to": "exterior",
+        "position": [
+          0,
+          3.2,
+          -3.8
+        ],
+        "radius": 0.45
+      }
+    ],
+    "unitScale": 0.015
+  },
+  "urinary": {
+    "unitScale": 0.004,
+    "spawn": {
+      "position": [
+        16.3,
+        61.13,
+        -10
+      ],
+      "lookAt": [
+        13,
+        60,
+        -10
+      ]
+    },
+    "entrances": [
+      {
+        "id": "urinary_to_nephron",
+        "to": "nephron",
+        "position": [
+          17.81,
+          61.91,
+          -10
+        ],
+        "radius": 0.56,
+        "maxBusScale": 0.24,
+        "arrival": {
+          "position": [
+            6,
+            -16,
+            1
+          ],
+          "lookAt": [
+            6,
+            -13,
+            1
+          ]
+        }
+      },
+      {
+        "id": "right_to_nephron",
+        "to": "nephron",
+        "position": [
+          -17.81,
+          57.91,
+          -10
+        ],
+        "radius": 0.56,
+        "maxBusScale": 0.24,
+        "arrival": {
+          "position": [
+            6,
+            -16,
+            1
+          ],
+          "lookAt": [
+            6,
+            -13,
+            1
+          ]
+        }
+      },
+      {
+        "id": "urinary_to_exterior",
+        "to": "exterior",
+        "position": [
+          0,
+          -20.08,
+          2.73
+        ],
+        "radius": 0.59,
+        "maxBusScale": 0.27
+      }
+    ]
+  },
+  "musculoskeletal": {
+    "spawn": {
+      "position": [
+        0,
+        2.8,
+        7.6
+      ],
+      "lookAt": [
+        0,
+        1.8,
+        0.5
+      ]
+    },
+    "entrances": [
+      {
+        "id": "musculoskeletal_to_exterior",
+        "to": "exterior",
+        "position": [
+          0,
+          3.2,
+          8.6
+        ],
+        "radius": 0.75
+      }
+    ],
+    "unitScale": 0.045
+  },
+  "integumentary": {
+    "spawn": {
+      "position": [
+        0,
+        1.2,
+        4.4
+      ],
+      "lookAt": [
+        0,
+        0.2,
+        0.2
+      ]
+    },
+    "entrances": [
+      {
+        "id": "integumentary_to_exterior",
+        "to": "exterior",
+        "position": [
+          0,
+          1.8,
+          5.4
+        ],
+        "radius": 0.52
+      }
+    ],
+    "unitScale": 0.006
+  },
+  "bloodstream": {
+    "unitScale": 0.025,
+    "spawn": {
+      "position": [
+        0,
+        1.2,
+        1.65
+      ],
+      "lookAt": [
+        0,
+        1.8,
+        0
+      ]
+    },
+    "entrances": {
+      "bloodstream_to_heart": [
+        0,
+        3,
+        0.32
+      ],
+      "bloodstream_to_lungs": [
+        2.4,
+        1.9,
+        0.2
+      ],
+      "bloodstream_to_brain": [
+        0,
+        5.8,
+        -0.1
+      ],
+      "bloodstream_to_hepatobiliary": [
+        -2.3,
+        -0.6,
+        0.1
+      ],
+      "bloodstream_to_small_intestine": [
+        -2.4,
+        -1.9,
+        0.2
+      ],
+      "bloodstream_to_urinary": [
+        2.3,
+        -1.9,
+        0.1
+      ],
+      "bloodstream_to_reproductive_tract": [
+        -1.6,
+        -4.1,
+        0.2
+      ],
+      "bloodstream_to_musculoskeletal": [
+        1.9,
+        -4.2,
+        0.15
+      ],
+      "bloodstream_to_integumentary": [
+        -2.5,
+        0.8,
+        0.3
+      ]
+    },
+    "tris": 12368
+  },
+  "renal_vessels": {
+    "unitScale": 0.0001,
+    "spawn": {
+      "position": [
+        0,
+        0,
+        4
+      ],
+      "lookAt": [
+        0,
+        0,
+        1
+      ]
+    },
+    "entrances": [
+      {
+        "id": "renal_vessels_to_bloodstream",
+        "to": "bloodstream",
+        "position": [
+          0,
+          0,
+          5.85
+        ],
+        "radius": 0.66,
+        "maxBusScale": 0.18
+      },
+      {
+        "id": "phase_filtration",
+        "to": "nephron",
+        "position": [
+          2,
+          15,
+          -13.62
+        ],
+        "radius": 0.32,
+        "maxBusScale": 0.01,
+        "arrival": {
+          "position": [
+            -8,
+            7,
+            2
+          ],
+          "lookAt": [
+            -8,
+            7,
+            -2
+          ]
+        }
+      }
+    ]
+  },
+  "nephron": {
+    "unitScale": 0.00001,
+    "spawn": {
+      "position": [
+        -8,
+        7,
+        2
+      ],
+      "lookAt": [
+        -8,
+        7,
+        -2
+      ]
+    },
+    "entrances": [
+      {
+        "id": "nephron_to_urinary",
+        "to": "urinary",
+        "position": [
+          6,
+          -17.62,
+          1
+        ],
+        "radius": 0.69,
+        "maxBusScale": 0.09,
+        "arrival": {
+          "position": [
+            16.3,
+            61.13,
+            -10
+          ],
+          "lookAt": [
+            13,
+            60,
+            -10
+          ]
+        }
+      }
+    ]
   }
- },
- "mouth": {
-  "unitScale": 0.016,
-  "spawn": {
-   "position": [
-    0.0,
-    0.1,
-    1.8
-   ],
-   "lookAt": [
-    0.0,
-    0.0,
-    -1.5
-   ]
-  },
-  "entrances": {
-   "mouth_to_exterior": {
-    "position": [
-     0,
-     0.1,
-     2.5
-    ],
-    "radius": 0.45
-   },
-   "mouth_to_pharynx": {
-    "position": [
-     0,
-     0.05,
-     -2.4
-    ],
-    "radius": 0.5
-   }
-  },
-  "tris": 55448,
-  "teeth": 42
- },
- "pharynx": {
-  "unitScale": 0.016,
-  "spawn": {
-   "position": [
-    0.0,
-    1.2,
-    0.9
-   ],
-   "lookAt": [
-    0.0,
-    -0.4,
-    -0.2
-   ]
-  },
-  "entrances": {
-   "pharynx_to_mouth": {
-    "position": [
-     0.0,
-     1.35,
-     1.4
-    ],
-    "radius": 0.45
-   },
-   "pharynx_to_nasal": {
-    "position": [
-     0.0,
-     2.1,
-     0.6
-    ],
-    "radius": 0.4
-   },
-   "pharynx_to_esophagus": {
-    "position": [
-     0.0,
-     -1.9,
-     -0.45
-    ],
-    "radius": 0.4
-   },
-   "pharynx_to_trachea": {
-    "position": [
-     0.0,
-     -1.7,
-     0.45
-    ],
-    "radius": 0.32
-   }
-  },
-  "tris": 31916
- },
- "small_intestine": {
-  "unitScale": 0.02,
-  "spawn": {
-   "position": [
-    0.286,
-    1.872,
-    0.178
-   ],
-   "lookAt": [
-    1.364,
-    0.615,
-    -0.009
-   ]
-  },
-  "entrances": {
-   "small_intestine_to_stomach": {
-    "position": [
-     -1.805,
-     1.794,
-     0.406
-    ],
-    "radius": 0.3
-   },
-   "small_intestine_to_hepatobiliary": {
-    "position": [
-     0.077,
-     -0.047,
-     -0.779
-    ],
-    "radius": 0.18
-   },
-   "small_intestine_to_large_intestine": {
-    "position": [
-     1.7,
-     -2.905,
-     4.187
-    ],
-    "radius": 0.32
-   }
-  },
-  "axes": {
-   "pylorus_out": [
-    -1.0,
-    0.013,
-    -0.013
-   ],
-   "ileocecal_out": [
-    0.0,
-    -1.0,
-    0.025
-   ],
-   "biliary_out": [
-    -0.849,
-    0.097,
-    -0.519
-   ]
-  },
-  "tris": 60504,
-  "path_units": 28.13,
-  "folds": 84
- },
- "large_intestine": {
-  "unitScale": 0.02,
-  "spawn": {
-   "position": [
-    1.6,
-    -0.549,
-    0.048
-   ],
-   "lookAt": [
-    1.644,
-    1.549,
-    0.149
-   ]
-  },
-  "entrances": {
-   "large_intestine_to_small_intestine": {
-    "position": [
-     -0.361,
-     -1.464,
-     0.397
-    ],
-    "radius": 0.32
-   },
-   "large_intestine_to_exterior": {
-    "position": [
-     -0.158,
-     -5.713,
-     -1.06
-    ],
-    "radius": 0.4
-   }
-  },
-  "axes": {
-   "ileocecal_out": [
-    -0.981,
-    -0.007,
-    0.196
-   ]
-  },
-  "tris": 42456,
-  "path_units": 20.27
- },
- "hepatobiliary": {
-  "unitScale": 0.012,
-  "spawn": {
-   "position": [
-    0.3,
-    2.0,
-    2.4
-   ],
-   "lookAt": [
-    -1.6,
-    4.475,
-    0.3
-   ]
-  },
-  "entrances": {
-   "hepatobiliary_to_small_intestine": {
-    "position": [
-     0.298,
-     -4.1,
-     0.902
-    ],
-    "radius": 0.25
-   }
-  },
-  "axes": {
-   "duodenal_out": [
-    0.005,
-    -1.0,
-    -0.005
-   ]
-  },
-  "tris": 48886
- },
- "reproductive_tract": {
-  "unitScale": 0.01,
-  "spawn": {
-   "position": [
-    0.0,
-    -8.8,
-    1.3
-   ],
-   "lookAt": [
-    0.0,
-    -4.5,
-    0.5
-   ]
-  },
-  "entrances": {},
-  "tris": 68880
- },
- "nasal_cavity": {
-  "unitScale": 0.016,
-  "spawn": {
-   "position": [
-    0.42,
-    0.05,
-    1.5
-   ],
-   "lookAt": [
-    0.36,
-    0.0,
-    -1.5
-   ]
-  },
-  "entrances": {
-   "nasal_to_exterior_left": {
-    "position": [
-     -0.42,
-     0.05,
-     2.2
-    ],
-    "radius": 0.34
-   },
-   "nasal_to_exterior_right": {
-    "position": [
-     0.42,
-     0.05,
-     2.2
-    ],
-    "radius": 0.34
-   },
-   "nasal_to_pharynx": {
-    "position": [
-     0,
-     -0.1,
-     -2.0
-    ],
-    "radius": 0.42
-   },
-   "nasal_to_brain": {
-    "position": [
-     0.38,
-     0.35,
-     -0.2
-    ],
-    "radius": 0.35,
-    "maxBusScale": 0.25
-   }
-  },
-  "tris": 24744
- },
- "trachea": {
-  "spawn": {
-   "position": [
-    0.0,
-    2.1,
-    1.35
-   ],
-   "lookAt": [
-    0.0,
-    -1.2,
-    -0.1
-   ]
-  },
-  "entrances": [
-   {
-    "id": "trachea_to_pharynx",
-    "to": "pharynx",
-    "position": [
-     0.0,
-     2.85,
-     0.1
-    ],
-    "radius": 0.38
-   },
-   {
-    "id": "trachea_to_lungs",
-    "to": "lungs",
-    "position": [
-     0.0,
-     -2.55,
-     0.0
-    ],
-    "radius": 0.42,
-    "maxBusScale": 0.22
-   }
-  ],
-  "unitScale": 0.016
- },
- "lungs": {
-  "spawn": {
-   "position": [
-    0.0,
-    1.0,
-    3.6
-   ],
-   "lookAt": [
-    0.0,
-    0.1,
-    0.2
-   ]
-  },
-  "entrances": [
-   {
-    "id": "lungs_to_trachea",
-    "to": "trachea",
-    "position": [
-     0.0,
-     4.4,
-     0.4
-    ],
-    "radius": 0.45
-   },
-   {
-    "id": "lungs_to_heart",
-    "to": "heart",
-    "position": [
-     -0.6,
-     -0.6,
-     2.8
-    ],
-    "radius": 0.42,
-    "maxBusScale": 0.2
-   },
-   {
-    "id": "lungs_to_exterior",
-    "to": "exterior",
-    "position": [
-     0.0,
-     2.6,
-     4.4
-    ],
-    "radius": 0.45
-   }
-  ],
-  "unitScale": 0.02
- },
- "heart": {
-  "spawn": {
-   "position": [
-    0.0,
-    0.8,
-    3.8
-   ],
-   "lookAt": [
-    0.0,
-    0.0,
-    0.0
-   ]
-  },
-  "entrances": [
-   {
-    "id": "heart_to_lungs",
-    "to": "lungs",
-    "position": [
-     0.0,
-     1.8,
-     4.6
-    ],
-    "radius": 0.45
-   },
-   {
-    "id": "heart_to_exterior",
-    "to": "exterior",
-    "position": [
-     0.0,
-     3.6,
-     3.2
-    ],
-    "radius": 0.45
-   }
-  ],
-  "unitScale": 0.015
- },
- "brain": {
-  "spawn": {
-   "position": [
-    0.0,
-    0.6,
-    -4.2
-   ],
-   "lookAt": [
-    0.0,
-    0.4,
-    0.0
-   ]
-  },
-  "entrances": [
-   {
-    "id": "brain_to_nasal",
-    "to": "nasal_cavity",
-    "position": [
-     0.0,
-     -0.5,
-     -4.9
-    ],
-    "radius": 0.45
-   },
-   {
-    "id": "brain_to_exterior",
-    "to": "exterior",
-    "position": [
-     0.0,
-     3.2,
-     -3.8
-    ],
-    "radius": 0.45
-   }
-  ],
-  "unitScale": 0.015
- },
- "urinary": {
-  "spawn": {
-   "position": [
-    0.0,
-    2.2,
-    3.8
-   ],
-   "lookAt": [
-    0.0,
-    0.4,
-    0.0
-   ]
-  },
-  "entrances": [
-   {
-    "id": "urinary_to_exterior",
-    "to": "exterior",
-    "position": [
-     0.0,
-     2.8,
-     4.8
-    ],
-    "radius": 0.5
-   }
-  ],
-  "unitScale": 0.018
- },
- "musculoskeletal": {
-  "spawn": {
-   "position": [
-    0.0,
-    2.8,
-    7.6
-   ],
-   "lookAt": [
-    0.0,
-    1.8,
-    0.5
-   ]
-  },
-  "entrances": [
-   {
-    "id": "musculoskeletal_to_exterior",
-    "to": "exterior",
-    "position": [
-     0.0,
-     3.2,
-     8.6
-    ],
-    "radius": 0.75
-   }
-  ],
-  "unitScale": 0.045
- },
- "integumentary": {
-  "spawn": {
-   "position": [
-    0.0,
-    1.2,
-    4.4
-   ],
-   "lookAt": [
-    0.0,
-    0.2,
-    0.2
-   ]
-  },
-  "entrances": [
-   {
-    "id": "integumentary_to_exterior",
-    "to": "exterior",
-    "position": [
-     0.0,
-     1.8,
-     5.4
-    ],
-    "radius": 0.52
-   }
-  ],
-  "unitScale": 0.006
- },
- "bloodstream": {
-  "unitScale": 0.025,
-  "spawn": {
-   "position": [
-    0.0,
-    1.2,
-    1.65
-   ],
-   "lookAt": [
-    0.0,
-    1.8,
-    0.0
-   ]
-  },
-  "entrances": {
-   "bloodstream_to_heart": [
-    0.0,
-    3.0,
-    0.32
-   ],
-   "bloodstream_to_lungs": [
-    2.4,
-    1.9,
-    0.2
-   ],
-   "bloodstream_to_brain": [
-    0.0,
-    5.8,
-    -0.1
-   ],
-   "bloodstream_to_hepatobiliary": [
-    -2.3,
-    -0.6,
-    0.1
-   ],
-   "bloodstream_to_small_intestine": [
-    -2.4,
-    -1.9,
-    0.2
-   ],
-   "bloodstream_to_urinary": [
-    2.3,
-    -1.9,
-    0.1
-   ],
-   "bloodstream_to_reproductive_tract": [
-    -1.6,
-    -4.1,
-    0.2
-   ],
-   "bloodstream_to_musculoskeletal": [
-    1.9,
-    -4.2,
-    0.15
-   ],
-   "bloodstream_to_integumentary": [
-    -2.5,
-    0.8,
-    0.3
-   ]
-  },
-  "tris": 12368
- }
 }

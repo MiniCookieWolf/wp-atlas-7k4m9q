@@ -45,7 +45,7 @@ export function AtlasModal({ open, onClose }: { open: boolean; onClose: () => vo
 
   const scannedSet = useMemo(() => new Set(scannedList), [scannedList]);
   const discoveredSet = useMemo(() => new Set(discoveredList), [discoveredList]);
-  const isZoneUnlocked = (zId: string) => zId === 'exterior' || debugUnlockAll || discoveredSet.has(zId);
+  const isZoneUnlocked = (zId: string) => zId === 'exterior' || debugUnlockAll || (config?.zones.find(z=>z.id===zId)?.teleport!=='debug' && discoveredSet.has(zId));
 
   useEffect(() => {
     if (!open) return;
@@ -499,7 +499,7 @@ export function AtlasModal({ open, onClose }: { open: boolean; onClose: () => vo
 
           {tab === 'tours' && anatomy && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              {GUIDED_TOURS.map((tour) => {
+              {GUIDED_TOURS.filter(t=>t.id!=='renal_route'||classmateId==='linda').map((tour) => {
                 const done = tour.stops.filter((id) => scannedSet.has(id)).length;
                 const sysMeta = SYSTEM_META[tour.system];
                 return (

@@ -16,6 +16,8 @@ export interface SettingsValues {
   textScale: number; // 1 = 100%
   uiScale: number; // 0.65..1.25 HUD control scaling
   showCrosshair: boolean;
+  clinicPelvis: boolean;
+  clinicMammary: boolean;
   hideBusInCleanView: boolean;
   /** Debug toggle: bypasses discovery lock on Instant Teleport, 10% Clinical Exam Table, and 50% classmate unlock. */
   debugUnlockAll: boolean;
@@ -36,6 +38,8 @@ export const defaultSettings: SettingsValues = {
   textScale: 1,
   uiScale: 1,
   showCrosshair: true,
+  clinicPelvis: false,
+  clinicMammary: false,
   hideBusInCleanView: false,
   debugUnlockAll: false,
 };

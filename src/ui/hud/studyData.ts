@@ -11,6 +11,13 @@ export interface GuidedTour {
 
 export const GUIDED_TOURS: GuidedTour[] = [
   {
+    id:'renal_route',
+    title:'Blood to urine',
+    subtitle:'Follow glomerular filtration, tubular transport and urinary drainage in Linda.',
+    system:'urinary',
+    stops:['renal_segmental_artery','afferent_arteriole','glomerulus','bowman_capsule','proximal_convoluted_tubule','loop_of_henle_descending_thin','thick_ascending_limb','distal_convoluted_tubule','collecting_duct','papillary_duct','renal_papilla','renal_pelvis','ureters','urinary_bladder','urethra'],
+  },
+  {
     id: 'swallow_gastric',
     title: 'Swallow & Gastric Transit',
     subtitle: 'Mastication to gastric churning (Cafeteria route)',

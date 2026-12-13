@@ -99,6 +99,44 @@ export function steerQuaternionToward(
   return current.slerp(tmpTargetQuat, alpha).normalize();
 }
 
+const tmpLevelFwd = new THREE.Vector3();
+const tmpLevelX = new THREE.Vector3();
+const tmpLevelY = new THREE.Vector3();
+const tmpLevelZ = new THREE.Vector3();
+const tmpLevelMat = new THREE.Matrix4();
+const tmpLevelQuat = new THREE.Quaternion();
+
+/**
+ * Smoothly steer `current` toward `desiredDir` while gently aligning ship-up toward world-up
+ * whenever pitch is away from vertical poles, preventing nausea-inducing roll drift over long curves.
+ */
+export function steerQuaternionStabilized(
+  current: THREE.Quaternion,
+  desiredDir: THREE.Vector3,
+  dt: number,
+  turnRate: number,
+  levelRate = 2.4,
+): THREE.Quaternion {
+  if (desiredDir.lengthSq() < 1e-10 || dt <= 0) return current;
+  steerQuaternionToward(current, desiredDir, dt, turnRate);
+  tmpLevelFwd.copy(LOCAL_FWD).applyQuaternion(current).normalize();
+  const absY = Math.abs(tmpLevelFwd.y);
+  if (absY < 0.92 && levelRate > 0) {
+    tmpLevelZ.copy(tmpLevelFwd).negate();
+    tmpLevelX.crossVectors(WORLD_UP, tmpLevelZ);
+    if (tmpLevelX.lengthSq() > 1e-8) {
+      tmpLevelX.normalize();
+      tmpLevelY.crossVectors(tmpLevelZ, tmpLevelX).normalize();
+      tmpLevelMat.makeBasis(tmpLevelX, tmpLevelY, tmpLevelZ);
+      tmpLevelQuat.setFromRotationMatrix(tmpLevelMat).normalize();
+      const horizonWeight = THREE.MathUtils.smoothstep(0.92 - absY, 0, 0.25);
+      const levelAlpha = 1 - Math.exp(-dt * levelRate * horizonWeight);
+      current.slerp(tmpLevelQuat, levelAlpha).normalize();
+    }
+  }
+  return current;
+}
+
 /** Combine ship orientation and camera free-look offset (`shipQuat * camOffsetQuat`). */
 export function composeFreeLook(
   shipQuat: THREE.Quaternion,

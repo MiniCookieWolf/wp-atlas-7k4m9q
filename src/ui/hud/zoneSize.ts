@@ -24,7 +24,8 @@ export const ZONE_SCALE_LIMITS: Record<string, ZoneScaleRange> = {
   nasal_cavity: { min: 0, max: 0.3 }, // 500 µm – 3.2 mm
   hepatobiliary: { min: 0, max: 0.25 }, // 500 µm – 2.4 mm
   lungs: { min: 0, max: 0.25 }, // 500 µm – 2.4 mm
-  urinary: { min: 0, max: 0.35 }, // 500 µm – 4.4 mm
+  nephron:{min:0,max:.09}, renal_vessels:{min:0,max:.15},
+  urinary: { min: 0, max: 0.29 }, // 500 µm – 4.4 mm
   musculoskeletal: { min: 0, max: 0.5 }, // 500 µm – 1.1 cm
   integumentary: { min: 0, max: 0.3 }, // 500 µm – 3.2 mm
   reproductive_tract: { min: 0, max: 0.3 }, // 500 µm – 3.2 mm
@@ -51,8 +52,8 @@ export function getZoneDefaultSpeed(zoneId: string): number | null {
 }
 
 /** Format a size slider value (`0..1`) as real-world Omnibus length in `cm`, `mm`, or `µm`. */
-export function formatBusLength(slider: number): string {
-  const meters = busLength(slider);
+export function formatBusLength(slider: number,zoneId?:string): string {
+  const meters = busLength(slider,zoneId);
   if (meters >= 0.01) return `${(meters * 100).toFixed(1)} cm`;
   if (meters >= 0.001) return `${(meters * 1000).toFixed(1)} mm`;
   return `${Math.round(meters * 1_000_000)} µm`;

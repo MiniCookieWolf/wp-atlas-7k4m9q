@@ -15,7 +15,7 @@ const endOffset = new THREE.Vector3();
 
 function isSoftOrCutawayMesh(m: THREE.Mesh): boolean {
   if (m.name === 'intestinal_villi' || m.name.startsWith('intestinal_villi_')) return true;
-  if (m.name.includes('barrier')) return false;
+  if (m.name.startsWith('loop_of_henle_') || m.name==='bowman_capsule' || m.name.includes('barrier')) return false;
   const mat = Array.isArray(m.material) ? m.material[0] : m.material;
   return Boolean(mat && mat.transparent && mat.opacity < 0.85);
 }

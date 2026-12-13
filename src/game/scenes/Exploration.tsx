@@ -1,3 +1,4 @@
+import { ClinicAnatomy } from './ClinicAnatomy';
 import {MealClock} from './EatingCycle';
 import {CardiacHud} from '../../ui/hud/CardiacHud';
 import {VixenWorld} from './VixenPreview';
@@ -250,7 +251,7 @@ function World({
       <MealClock liquid={scenario.id==='bar'}/>
       <PerfTelemetry quality={quality} />
       <color attach="background" args={[activeFogColor]} />
-      {zone && <fog attach="fog" args={[activeFogColor, preset.fogNear, preset.fogFar]} />}
+      {zone && <fog attach="fog" args={[activeFogColor, zone.model?.endsWith('/urinary_route.glb') ? 10 : preset.fogNear, zone.model?.endsWith('/urinary_route.glb') ? 32 : preset.fogFar]} />}
       <hemisphereLight args={['#fff4e0', '#5a4a6a', zone ? 0.35 : 0.9]} />
       <directionalLight
         key={preset.shadowMapSize /* new shadow map size needs a fresh light */}
@@ -300,6 +301,7 @@ function World({
         )}
       </group>
       <Omnibus rootRef={root} exteriorRef={exterior} cockpitRef={cockpit} />
+      {zoneId === 'exterior' && scenario.id === 'clinic' && scenario.entrances && <ClinicAnatomy entrances={scenario.entrances} bones={characterBones} />}
       <EntranceBeacons config={config} scenarioId={scenario.id} zoneId={zoneId} characterBones={characterBones} />
       <PartHighlightController root={colliders} anatomy={anatomy} />
       <Scanner

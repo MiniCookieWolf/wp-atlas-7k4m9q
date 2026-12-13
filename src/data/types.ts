@@ -98,6 +98,7 @@ export interface ZoneEntrance {
 }
 
 export interface ZoneConfig {
+  teleport?: 'debug';
   id: string;
   title: string;
   model?: string; // GLB path under public/

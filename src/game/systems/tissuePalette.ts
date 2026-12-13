@@ -219,7 +219,19 @@ export function applyClassmateTissueTone(root: THREE.Object3D, tone: ResolvedTis
       }
     }
 
-    const vcol = mesh.geometry?.getAttribute?.('color');
+    let vcol = mesh.geometry?.getAttribute?.('color');
+    // GLB may pack color bytes alongside position and normal floats. Never
+    // tint the whole shared array or restore a stale snapshot over live geometry.
+    if (vcol instanceof THREE.InterleavedBufferAttribute) {
+      const { array, count, itemSize, data, offset, normalized } = vcol;
+      const packed = array.slice(0, count * itemSize);
+      for (let i = 0; i < count; i++) {
+        const start = i * data.stride + offset;
+        packed.set(array.subarray(start, start + itemSize), i * itemSize);
+      }
+      vcol = new THREE.BufferAttribute(packed, itemSize, normalized);
+      mesh.geometry.setAttribute('color', vcol);
+    }
     if (vcol && (vcol.itemSize === 3 || vcol.itemSize === 4)) {
       const gud = mesh.geometry.userData as GeometryTissueUserData;
       const arr = vcol.array as Float32Array | Uint8Array | Uint16Array;

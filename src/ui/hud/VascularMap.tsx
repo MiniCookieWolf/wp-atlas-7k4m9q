@@ -1,5 +1,5 @@
 import { leftHeartTarget } from '../../game/systems/cardiacRoute';
-import { useEffect, useState, useRef } from 'react';
+import { useCallback, useEffect, useState, useRef } from 'react';
 import type { AnatomyDatabase } from '../../data/types';
 import { useProgress, useSession } from '../../state';
 import {
@@ -39,12 +39,19 @@ function location(start: string, legs: Leg[], progress: number) {
 }
 
 export function VascularMap({ anatomy }: { anatomy: AnatomyDatabase }) {
+  const target = useSession((s) => (s.autopilot?.phase === 'flying' ? s.autopilot.target : ''));
+  return <VascularTrip key={target} anatomy={anatomy} />;
+}
+function VascularTrip({ anatomy }: { anatomy: AnatomyDatabase }) {
   const origin = useSession((s) => s.vascularOrigin);
   const paused = useSession((s) => s.paused);
   const ap = useSession((s) => s.autopilot);
   const classmate = useSession((s) => s.classmateId) ?? 'linda';
-  const start = nodes[origin] ? origin : 'heart';
-  const next = ap?.phase === 'flying' ? ap.zonePath[ap.zonePath.indexOf('bloodstream') + 1] : undefined;
+  const start = origin === 'urinary' ? 'renal_vessels' : nodes[origin] ? origin : 'heart';
+  const destination = useCallback((port: string) =>
+    port === 'renal_vessels' && classmate !== 'linda' ? 'urinary' : port,[classmate]);
+  const hop = ap?.phase === 'flying' ? ap.zonePath[ap.zonePath.indexOf('bloodstream') + 1] : undefined;
+  const next = hop === 'urinary' ? 'renal_vessels' : hop;
   const autoId =
     ap?.phase === 'flying' && ap.destinationZone === 'bloodstream' && ids.includes(ap.target)
       ? ap.target
@@ -107,9 +114,9 @@ export function VascularMap({ anatomy }: { anatomy: AnatomyDatabase }) {
   useEffect(() => {
     if (!ready || paused || ap?.phase !== 'flying') return;
     const s = useSession.getState();
-    if (next === id && ports[id]) exitVascularMap(id, at, s.setZone);
+    if (next === id && ports[id]) exitVascularMap(destination(id), at, s.setZone);
     else s.reportAutopilot({ ...ap, phase: 'arrived', reason: part ? 'scan-ready' : undefined });
-  }, [ready, paused, ap, next, id, part, at]);
+  }, [ready, paused, ap, next, id, part, at, destination]);
 
   return (
     <section className="vascular" aria-label="Bloodstream navigation">
@@ -190,7 +197,9 @@ export function VascularMap({ anatomy }: { anatomy: AnatomyDatabase }) {
               {body.xray.organs.map((d, i) => (
                 <path key={i} d={d} />
               ))}
-              {body.xray.skull && <path d={body.xray.skull} fillOpacity=".14" strokeWidth="1.25" opacity=".62" />}
+              {body.xray.skull && (
+                <path d={body.xray.skull} fillOpacity=".14" strokeWidth="1.25" opacity=".62" />
+              )}
               <path d={body.xray.bones} strokeWidth="5" opacity=".36" fill="none" strokeLinecap="round" />
               {body.xray.tailBones && (
                 <path
@@ -350,7 +359,7 @@ export function VascularMap({ anatomy }: { anatomy: AnatomyDatabase }) {
               return;
             }
             if (port) {
-              exitVascularMap(id, at, useSession.getState().setZone);
+              exitVascularMap(destination(id), at, useSession.getState().setZone);
               return;
             }
             if (part) useProgress.getState().markScanned(classmate, id);

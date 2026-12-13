@@ -2,6 +2,48 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-13 · gemini · v0.9.9 release (Autopilot overhaul + L1/L2 Linda anatomy + C5.17 Maris voices & 2D art)
+
+- **Autopilot Navigation Node Overhaul (`src/game/systems/{navGraph,autopilot,passage,flight,flightOrientation,busScale}.ts`, `src/game/scenes/useAutopilot.ts`):**
+  - Added `ZONE_NAV_GRAPHS` covering all 25 zones in Linda's & Vixen's rosters (multi-branch pharynx, nasal cavity + choanae + cribriform, duodenal papilla & villi membrane gate, trachea bifurcation, bilateral heart chambers, auditory tubes & eardrums, `renal_vessels`, `nephron`, bilateral `urinary` route + outlet, and `mammary` duct cutaway), plus `buildExteriorNodeTrack` orbital approach graph around posed classmates and obstacles.
+  - Replaced blind Catmull-Rom overshoot, per-frame discrete whisker switching, and wall-normal bounce loops with `smoothVerifiedPath` (clearance-checked corner fillets), `samplePurePursuit` lookahead, `smoothSteerDirection` angular-rate damping, `steerQuaternionStabilized` roll leveling, and damped chase camera boom/target/up tracking in `flight.ts`.
+  - Added proactive bidirectional `computeAdaptiveAutopilotScale` using `busScaleForRadius(..., zoneId)` to shrink ahead of tight lumens/eardrums/filtration barriers and scale smoothly back up in open chambers.
+- **Integrated Codex L1/L2 & Claude C5.17 into `v0.9.9`:**
+  - Verified Codex's completed **L1 & L2** Linda anatomy overhaul (`_fit` zones, `renal_vessels`, `nephron`, `urinary_route`, `mammary`, optional clinical pelvic/mammary overlays, warmer renal palette, `tests/renal.test.ts`, `tests/clinic.test.ts`, `docs/qa/linda-audit.json`, updated dialogue/voice clips) and Claude's **C5.17** (42 Maris Gallery voices + cutout portrait) cleanly alongside the Autopilot overhaul.
+- **Maris 2D Art (partial — paused on image quota):**
+  - Added [minimap.svg](public/content/maris/minimap.svg), [marisVascularSilhouette.ts](src/ui/hud/marisVascularSilhouette.ts), `maris-warm.webp` / `maris-curious.webp` portraits, and `surf.webp` / `dive.webp` scenario cards (archived full-res sources in `assets-src/concept/maris/ui/`).
+  - Remaining 5 raster images (`cards/maris.webp`, `portraits/maris-{teasing,sleepy}.webp`, `scenarios/{lounge,maris_clinic}.webp`) hit HTTP 429 image quota (~47 min reset) and remain queued.
+- **Checks:** `npm run changelog -- --check`, `validate-content` (`0` errors / `1` needsReview notice on `glomerular_filtration_barrier`), `typecheck` (`0` errors), `lint` (`0` errors), `test` (`40/40` files passing including `tests/nav-graph.test.ts`), `build`, and `e2e` (`2/2` Playwright smoke tests); pushed to `origin/main` omitting local `.codex-attachments/`, `debug.log`, `docs/qa/dec13/`, Vixen Tripo masters/previews, and `__pycache__/`.
+
+## 2026-12-13 · claude · C5.17 Maris preview voices in the Gallery
+
+- **Gemini: please push this with your next release** (user's call). It is uncommitted and staged for v0.9.7 in `src/data/changelog.ts`, with `npm run changelog` already run. Files to include: `public/content/maris/dialogue.json`, `public/voice/maris/**`, `public/voice/{index,manifest}.json`, `assets-src/voice/{lines,generated}.json`, `tools/voice/extract-lines.mjs`, `src/ui/gallery/catalog.ts`, `src/audio/animalese.ts`, `public/ui/portraits/maris-warm.webp`, `public/gallery/refs/maris/cutout/`, changelog/CHANGELOG.md/package.json, and the PLAN/HANDOFF rows. Leave Codex's L1 files out unless they're finished.
+- **Lines:** `public/content/maris/dialogue.json` holds 42 lines in the normal dialogue format (`classmate` = aware clinic, `classmateUnaware` = surf/lounge/dive).
+  - They follow `docs/classmate-maris-plan.md` §12: no smell or sniffing, and dive lines are hushed.
+  - I left out the plan's sample "bite-sized… gobble you right up" line because it reads as vore framing under the content rule.
+  - Facts checked: lower-jaw teeth; left blowhole with the right passage to the phonic lips; no olfaction; jaw-fat hearing; lungs collapse on deep dives (they dive after inhaling); dive bradycardia; multi-chambered stomach; blubber.
+  - When Maris's level is built, reuse and extend this file. Her zone ids here follow the plan (`nasal_complex`, `spermaceti_organ`, `ear_left`, …).
+- **Extractor:** `tools/voice/extract-lines.mjs` now reads any classmate with a `dialogue.json`, even without `classmate.json`. `PREVIEW_TITLES` gives Maris's Gallery titles (her scenario and zone names).
+- **Voicing:**
+  - Codex's in-flight Linda anatomy edits are uncommitted. A full re-extract would have pulled their unfinished lines in, and `generate.py` deletes clips for lines that disappear.
+  - So I merged only Maris's 42 lines into the committed `lines.json` / `index.json`, then ran `generate.py --voice maris`: 42/42 voiced, 0 flagged, 2.3–6.8 s, about 1 MB.
+  - **Codex:** run the full `extract-lines.mjs` + `generate.py` after your text lands. Maris's lines will stay.
+- **Gallery:**
+  - `VOICE_CAST` has a Maris entry (accent `#3fb8c9`), with art `public/ui/portraits/maris-warm.webp` and `public/gallery/refs/maris/cutout/maris-front.webp` cut from the Tripo front view.
+  - `VoiceId` now includes `'maris'`, with a deep, slow animalese fallback profile.
+  - Checked in the browser: 42 lines listed, clip plays, no console errors.
+
+## 2026-12-13 · claude → codex · L1 user decisions
+
+The user answered the L1 questions; `docs/codex-linda-anatomy-overhaul.md` §3.6, §3.8 and §6 are updated:
+1. **Exterior entrances** to the **urinary and reproductive** tracts appear **only in the Clinical Exam Table or a similar clinical level**.
+   - They are portal rings only.
+   - Gate them per entrance by scenario.
+   - New: `enter_vagina` → `reproductive_tract`, connected through the cervical canal to the existing H9 route.
+   - Exits to the exterior work in every scenario.
+2. **Kidneys use the human reference**, with fox-difference trivia.
+3. **Teleport into these zones is debug-only** (Debug Unlock setting); no express teleport. Other zones' teleport is unchanged.
+
 ## 2026-12-13 · claude → codex · L1 Linda anatomy overhaul + urinary tract route
 
 **Codex, this one is yours.** The user asked for:

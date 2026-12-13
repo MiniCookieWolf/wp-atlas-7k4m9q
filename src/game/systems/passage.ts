@@ -1,6 +1,7 @@
 import { Vector3 as V } from 'three';
 import type { CollisionWorld } from './collision';
 import type { FlightBounds } from './flight';
+import type { NavWaypoint } from './navGraph';
 
 type Sample = { p: V; cost: number; score: number; parent?: Sample };
 type Field = Pick<CollisionWorld, 'clearance' | 'passageClear'>;
@@ -126,6 +127,8 @@ export interface RouteTrack {
   idx: number;
   waypoints: V[];
   finalPos: V;
+  meta?: NavWaypoint[];
+  smoothedDir?: V | null;
   nav?: {
     watch: ProgressWatch;
     search?: ReturnType<typeof routeAround>;
@@ -153,9 +156,10 @@ export function followPassage(
     recoveries: 0,
   });
   const pts = track.waypoints;
-  // Only look ahead around a bend if the entire chord is clear.
+  // Only look ahead around a bend if the entire chord is clear; never skip past a membrane gate.
   let advanced = false;
   while (track.idx < pts.length - 1) {
+    if (track.meta?.[track.idx]?.membrane) break;
     const d = pos.distanceTo(pts[track.idx]!);
     if (
       d > Math.max(radius * 1.6, 0.035) &&
@@ -188,7 +192,7 @@ export function followPassage(
   }
   if (stage || (!nav.search && nav.lastProbe <= 0)) {
     nav.lastProbe = 0.45;
-    if (stage || !field.passageClear(pos, target, radius)) {
+    if (!track.meta?.[track.idx]?.membrane && (stage || !field.passageClear(pos, target, radius))) {
       const n = stage === 2 ? 9 : 4;
       let i = Math.min(pts.length - 1, track.idx + n);
       for (; i > track.idx && field.clearance(pts[i]!, radius) < radius; i--) {
@@ -203,7 +207,15 @@ export function followPassage(
     if (result.done) {
       nav.search = undefined;
       if (result.value && field.passageClear(pos, result.value[0]!, radius)) {
-        pts.splice(track.idx, nav.through - track.idx + 1, ...result.value);
+        const replaced = nav.through - track.idx + 1;
+        pts.splice(track.idx, replaced, ...result.value);
+        if (track.meta) {
+          track.meta.splice(
+            track.idx,
+            replaced,
+            ...result.value.map((p) => ({ pos: p.clone() })),
+          );
+        }
         // Preserve stalled time. Replanning alone is not actual progress.
         nav.watch.best = Math.min(nav.watch.best, pos.distanceTo(pts[track.idx]!));
       }

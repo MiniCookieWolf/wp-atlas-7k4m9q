@@ -143,6 +143,18 @@ export function SettingsControls({ compact = false }: { compact?: boolean }) {
           onChange={(next) => settings.set({ showCrosshair: next })}
         />
         <Toggle
+          label="Clinic · Pelvic anatomy"
+          hint="Show the vestibule and separate urinary and reproductive openings on the exam table."
+          checked={settings.clinicPelvis}
+          onChange={(clinicPelvis) => settings.set({ clinicPelvis })}
+        />
+        <Toggle
+          label="Clinic · Mammary glands"
+          hint="Show paired duct and lobule cutaways. Hold Scan to locate the duct entrance even with models hidden."
+          checked={settings.clinicMammary}
+          onChange={(clinicMammary) => settings.set({ clinicMammary })}
+        />
+        <Toggle
           label="Hide Omnibus in Hide UI mode"
           hint="Also hide the Omnibus exterior and cockpit when UI is hidden"
           checked={settings.hideBusInCleanView}

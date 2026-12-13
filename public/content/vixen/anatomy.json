@@ -3492,5 +3492,47 @@
     "sensationLines": [
       "*swallows* Soft palate twitched. Dry bar air."
     ]
+  },
+  "lactiferous_duct": {
+    "name": "Lactiferous duct",
+    "latin": "Ductus lactifer",
+    "system": "reproductive",
+    "zone": "mammary",
+    "function": "Carries milk toward an opening on the nipple during lactation.",
+    "funFact": "The open window here is a teaching cutaway through the duct wall.",
+    "omniLines": [
+      "Lactiferous duct. Carries milk toward an opening on the nipple during lactation.",
+      "The open window here is a teaching cutaway through the duct wall."
+    ],
+    "minimapRegion": "thorax",
+    "teleport": false
+  },
+  "terminal_duct": {
+    "name": "Terminal duct",
+    "latin": "Ductulus terminalis",
+    "system": "reproductive",
+    "zone": "mammary",
+    "function": "Drains a lobule into the branching duct system.",
+    "funFact": "A terminal duct and its lobule form a functional unit.",
+    "omniLines": [
+      "Terminal duct. Drains a lobule into the branching duct system.",
+      "A terminal duct and its lobule form a functional unit."
+    ],
+    "minimapRegion": "thorax",
+    "teleport": false
+  },
+  "mammary_lobule": {
+    "name": "Mammary lobule",
+    "latin": "Lobulus glandulae mammariae",
+    "system": "reproductive",
+    "zone": "mammary",
+    "function": "Contains glandular units that produce milk during lactation.",
+    "funFact": "Myoepithelial cells contract around secretory units to help eject milk.",
+    "omniLines": [
+      "Mammary lobule. Contains glandular units that produce milk during lactation.",
+      "Myoepithelial cells contract around secretory units to help eject milk."
+    ],
+    "minimapRegion": "thorax",
+    "teleport": false
   }
 }
