@@ -8,10 +8,10 @@
       "cardImage": "ui/cards/linda.webp"
     },
     {
-      "id": "coming_soon_1",
+      "id": "vixen",
       "displayName": "Vixen",
-      "species": "Street Wolf (Canis lupus) · Unlocks at 50% Linda Discovery (Phase 3)",
-      "locked": true,
+      "species": "Street Wolf (Canis lupus)",
+      "locked": false,
       "unlockAfter": {
         "classmateId": "linda",
         "percent": 50

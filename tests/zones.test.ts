@@ -223,7 +223,8 @@ describe('zone graph', () => {
     const earR = clinicList.find((e) => e.id === 'enter_ear_right')!;
     expect(findEntrance(v(...earL.position), 0.4, clinicList, null).hit?.id).toBe('enter_ear_left');
     expect(findEntrance(v(...earR.position), 0.4, clinicList, null).hit?.id).toBe('enter_ear_right');
-    expect(findEntrance(v(...earL.position), 0.4, clinicList, null).hit?.to).toBe('pharynx');
+    expect(findEntrance(v(...earL.position), 0.4, clinicList, null).hit?.to).toBe('ear_canal_left');
+    expect(findEntrance(v(...earR.position), 0.4, clinicList, null).hit?.to).toBe('ear_canal_right');
 
     const rear = arrival(linda, 'cafeteria', 'large_intestine', 'exterior', () => ({ position: [0, 1, 1] }));
     expect(rear).toEqual(rearExteriorArrival('cafeteria'));

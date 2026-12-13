@@ -1,7 +1,7 @@
 # Build the `integumentary` magnified cutaneous & canid specialty structures zone.
-# Scannable meshes (8/8 in anatomy.json):
+# Scannable meshes (7/7 in anatomy.json):
 #   epidermis, dermis, hair_follicle, sebaceous_gland, eccrine_sweat_gland,
-#   mystacial_vibrissae, pinna_auricle, digital_footpads
+#   mystacial_vibrissae, digital_footpads
 import sys
 import math
 from mathutils import Vector
@@ -20,7 +20,6 @@ M = {
     'sebaceous': material('ig_sebaceous', '#F2D27E', 0.28),
     'sweat': material('ig_sweat', '#8CD2E5', 0.22),
     'vibrissa': material('ig_vibrissa', '#9C2A3B', 0.32),
-    'pinna': material('ig_pinna', '#D67D54', 0.44),
     'pad': material('ig_footpad', '#4A4346', 0.48),
     'shell': material('ig_shell', '#2A1C17', 0.72),
     'ring': material('ig_portal_ring', '#FFF0B8', 0.2, emit='#FFD27A', emit_strength=1.4),
@@ -79,15 +78,7 @@ mesh_object('mystacial_vibrissae',
                        lambda s, a: 'vb', cap_start=True, cap_end=True)['vb'],
             M['vibrissa'], col, smooth=True)
 
-# 2) Elastic-cartilage triangular fox pinna_auricle
-pn_bm = bmesh.new()
-bmesh.ops.create_cone(pn_bm, cap_ends=True, cap_tris=False, segments=18, radius1=0.95, radius2=0.14, depth=2.1)
-cp = G(3.4, 0.9, 0.9)
-for v in pn_bm.verts:
-    v.co = Vector((v.co.x * 0.95, v.co.y * 0.35, v.co.z)) + cp
-mesh_object('pinna_auricle', pn_bm, M['pinna'], col, smooth=True)
-
-# 3) Keratinized fibro-adipose digital_footpads cushion
+# 2) Keratinized fibro-adipose digital_footpads cushion
 add_sphere_part('digital_footpads', (2.8, -1.1, 1.6), (1.05, 0.55, 0.85), M['pad'], col)
 
 SPN = [0.0, 1.2, 4.4]

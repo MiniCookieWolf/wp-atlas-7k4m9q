@@ -56,6 +56,8 @@ export function validateClassmateConfig(data: unknown, where = 'classmate.json')
         if (e.bone !== undefined && !isStr(e.bone)) err(`${at}.entrances[${j}].bone must be a non-empty string`);
         if (e.boneOffset !== undefined && !isVec3(e.boneOffset))
           err(`${at}.entrances[${j}].boneOffset must be [x,y,z]`);
+          if (e.arrival !== undefined && (!isObj(e.arrival) || !isVec3(e.arrival.position) || !isVec3(e.arrival.lookAt)))
+            err(`${at}.entrances[${j}].arrival needs position and lookAt`);
       }
     });
   };

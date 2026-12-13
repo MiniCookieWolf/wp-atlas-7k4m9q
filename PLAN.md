@@ -267,6 +267,14 @@ Linda is a **hybrid**: the torso and limbs use generalized mammal/human-like org
 
 ## 9. Roadmap: two parallel tracks
 
+- [x] **V17 (codex)** Navigation recovery and validated paths.
+- [x] **V18 (codex, geometry)** Cervical and duodenal passages.
+- [x] **V19 (codex, hearing)** Ear anatomy, scanning and transit.
+- [x] **V20 (codex, cardiac)** Heart reconstruction and physiology.
+- [x] **V21 (codex, circulation)** Anatomical vascular atlas.
+- [x] **V22 (codex, eating)** Linda's synchronized eating cycle.
+- [x] **V23 (codex, Vixen)** Playable classmate, scenario integration and seamless 2D eyes on the head surface.
+
 - [x] **V16 (codex)** Publish the v0.8.0 changelog and handoff on GitHub.
 - [x] **V15 (codex)** Consolidate the V1–V14 release status, verification and remaining work for Gemini.
 - [x] **V14 (codex)** Backfill the in-game changelog and keep release notes current for every game update.
@@ -374,6 +382,8 @@ Claude is paused. Gemini takes the tasks below, in this order, and for them may 
 |---|---|
 | [x] **C5.1** (gemini) Optional LLM "Ask OMNI anything" (§4.6) with a proxy | [x] **G5.1** (gemini) Quiz / badge / guided-tour UI and content |
 | [x] **C5.2** (gemini) Tooling for adding classmates fast | [~] **G5.2** (gemini; written spec done in `docs/classmate-design-next.md`, concept art awaits user species choice + credit OK) Next classmate design (concept, personality, scenarios) |
+| [x] **C5.3** (claude) Voice acting: every Comms line voiced locally with Chatterbox Turbo (distinct OMNI / Linda / Vixen timbres, expression-aware delivery), classmate voice slightly muffled inside interior zones; Animalese stays as the fallback. Ships with the next update (user 2026-12-13) | |
+| [x] **C5.4** (claude) Gallery in the main menu: 3D model viewer (orbit/pan/zoom, auto-spin, animation clips with scrubber, idle morphs, wireframe, X-ray, lighting presets), reference-art browser with zoom lightbox and prompts, and an ornate per-character Voice-Over archive for every voiced line (user 2026-12-13) | |
 
 ### User tasks
 - [ ] **U1** Decide D1–D5 (§10)

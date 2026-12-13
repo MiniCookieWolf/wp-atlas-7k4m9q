@@ -1,3 +1,6 @@
+import {MealClock} from './EatingCycle';
+import {CardiacHud} from '../../ui/hud/CardiacHud';
+import {VixenWorld} from './VixenPreview';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { VascularMap } from '../../ui/hud/VascularMap';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -237,6 +240,7 @@ function World({
 
   return (
     <>
+      {(scenario.id==='cafeteria'||scenario.id==='bar')&&<MealClock liquid={scenario.id==='bar'}/>}
       <PerfTelemetry quality={quality} />
       <color attach="background" args={[zone ? zoneFog(zone.system) : '#1d2440']} />
       {zone && <fog attach="fog" args={[zoneFog(zone.system), preset.fogNear, preset.fogFar]} />}
@@ -262,6 +266,7 @@ function World({
       <group ref={colliders}>
         {/* The exterior stays mounted (instant return through the mouth), hidden while inside a zone. */}
         <group visible={!zone}>
+          {classmateId==='vixen' ? <Suspense fallback={null}><VixenWorld scenario={scenario} onPosed={onLindaPosed} onReady={onRoomReady}/></Suspense> : <>
           <RoomScene scenario={scenario} onReady={onRoomReady} />
           <Suspense fallback={null}>
             <Linda
@@ -270,12 +275,12 @@ function World({
               busRoot={root}
               onPosed={onLindaPosed}
             />
-          </Suspense>
+          </Suspense></>}
         </group>
         {zone && (
           <ZoneScene
             collision={collision}
-            key={zone.id}
+            key={zone.id} heartRateBpm={scenario.heartRateBpm}
             zone={zone}
             scenarioId={scenario.id}
             library={library}
@@ -341,7 +346,7 @@ export default function Exploration() {
           toneMappingExposure: preset.toneMappingExposure,
         }}
       >
-        <World
+        <World key={classmateId+scenarioId}
           scenario={scenario}
           classmateId={classmateId}
           config={loaded?.config ?? null}
@@ -349,7 +354,7 @@ export default function Exploration() {
           dialogue={loaded?.dialogue}
         />
       </Canvas>
-      {vascular && loaded ? <VascularMap anatomy={loaded.anatomy} /> : <ExplorationHud />}
+      {vascular && loaded ? <VascularMap anatomy={loaded.anatomy} /> : <><ExplorationHud /><CardiacHud /></>}
     </div>
   );
 }

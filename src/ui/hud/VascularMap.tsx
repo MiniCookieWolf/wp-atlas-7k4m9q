@@ -1,14 +1,24 @@
+import { leftHeartTarget } from '../../game/systems/cardiacRoute';
 import { useEffect, useState, useRef } from 'react';
 import type { AnatomyDatabase } from '../../data/types';
 import { useProgress, useSession } from '../../state';
-import { colors, ports, nodes, route, toVessel, vessels, type Leg } from './vascularRoutes';
+import {
+  colors,
+  ports,
+  nodes,
+  route,
+  itinerary,
+  exitVascularMap,
+  network as vessels,
+  type Vessel,
+  type Leg,
+} from './vascularRoutes';
+import { lindaOutline } from './lindaVascularSilhouette';
 import './vascular.css';
 
 const ids = [...new Set(vessels.map((v) => v.id))];
 const moveTime = (n: number) => Math.min(4500, 650 + n * 350);
-function itinerary(start: string, id: string) {
-  return ports[id] ? route(start, id) : toVessel(start, id);
-}
+
 function location(start: string, legs: Leg[], progress: number) {
   const point = nodes[start]!;
   if (!legs.length) return { x: point[0], y: point[1], angle: 0, id: '' };
@@ -33,12 +43,22 @@ export function VascularMap({ anatomy }: { anatomy: AnatomyDatabase }) {
   const paused = useSession((s) => s.paused);
   const ap = useSession((s) => s.autopilot);
   const classmate = useSession((s) => s.classmateId) ?? 'linda';
-  const start = ports[origin] ? origin : 'heart';
+  const start = nodes[origin] ? origin : 'heart';
   const next = ap?.phase === 'flying' ? ap.zonePath[ap.zonePath.indexOf('bloodstream') + 1] : undefined;
   const autoId =
-    ap?.phase === 'flying' && ids.includes(ap.target) ? ap.target : next && ports[next] ? next : '';
-  const initial = autoId || start;
-  const [trip, setTrip] = useState(() => ({ from: start, id: initial, legs: itinerary(start, initial) }));
+    ap?.phase === 'flying' && ap.destinationZone === 'bloodstream' && ids.includes(ap.target)
+      ? ap.target
+      : next && ports[next]
+        ? next
+        : '';
+  const initial = autoId || (start === 'leftHeart' ? 'heart' : start);
+  const [trip, setTrip] = useState(() => {
+    const initialRoute =
+      initial === 'heart' && ap?.phase === 'flying' && ap.target !== 'heart'
+        ? route(start, leftHeartTarget(ap.target) ? 'leftHeart' : 'heart')
+        : itinerary(start, initial);
+    return { from: start, id: initial, legs: initialRoute };
+  });
   const [progress, setProgress] = useState(trip.legs.length ? 0 : 1);
   const [note, setNote] = useState(false);
   const elapsed = useRef(0);
@@ -47,13 +67,24 @@ export function VascularMap({ anatomy }: { anatomy: AnatomyDatabase }) {
   const at = last ? (last.reverse ? last.vessel.from : last.vessel.to) : from;
   const ready = progress >= 1;
   const bus = location(from, legs, progress);
-  const part = anatomy[id];
+  const detail = vessels.find((v) => v.id === id)?.note;
+  const part = detail ? undefined : anatomy[id];
+  const [zoom, setZoom] = useState(1);
+  const [centre, setCentre] = useState([190, 241]);
+  const [overlay, setOverlay] = useState(true);
+  const touch = useRef(new Map<number, [number, number]>());
+  const moved = useRef(false);
+  const focus = zoom > 1 && !ready ? [bus.x, bus.y] : centre;
+  const cx = Math.min(380 - 190 / zoom, Math.max(190 / zoom, focus[0]!));
+  const cy = Math.min(482 - 241 / zoom, Math.max(241 / zoom, focus[1]!));
+  const changeZoom = (v: number) => setZoom(Math.max(1, Math.min(6, v)));
+  const label = (key: string) => anatomy[key]?.name ?? key.replaceAll('_', ' ');
   const port = ports[id];
-  const select = (target: string) => {
+  const select = (target: string, exact?: Vessel) => {
     if (!ready || paused) return;
     useSession.getState().cancelAutopilot();
     setNote(false);
-    const path = itinerary(at, target);
+    const path = itinerary(at, target, exact);
     elapsed.current = 0;
     setProgress(path.length ? 0 : 1);
     setTrip({ from: at, id: target, legs: path });
@@ -75,9 +106,9 @@ export function VascularMap({ anatomy }: { anatomy: AnatomyDatabase }) {
   useEffect(() => {
     if (!ready || paused || ap?.phase !== 'flying') return;
     const s = useSession.getState();
-    if (next === id && ports[id]) s.setZone(id);
+    if (next === id && ports[id]) exitVascularMap(id, at, s.setZone);
     else s.reportAutopilot({ ...ap, phase: 'arrived', reason: part ? 'scan-ready' : undefined });
-  }, [ready, paused, ap, next, id, part]);
+  }, [ready, paused, ap, next, id, part, at]);
 
   return (
     <section className="vascular" aria-label="Bloodstream navigation">
@@ -91,8 +122,55 @@ export function VascularMap({ anatomy }: { anatomy: AnatomyDatabase }) {
         </button>
         <button onClick={() => useSession.getState().goTo('menu')}>Menu</button>
       </header>
-      <svg viewBox="0 0 380 482" aria-label="Schematic vascular network with Omnibus position">
+      <svg
+        viewBox={[cx - 190 / zoom, cy - 241 / zoom, 380 / zoom, 482 / zoom].join(' ')}
+        style={{ touchAction: 'none' }}
+        onWheel={(e) => changeZoom(zoom * Math.exp(-e.deltaY * 0.002))}
+        onPointerDown={(e) => {
+          if (!touch.current.size) moved.current = false;
+          touch.current.set(e.pointerId, [e.clientX, e.clientY]);
+        }}
+        onPointerMove={(e) => {
+          const pts = touch.current,
+            prev = pts.get(e.pointerId);
+          if (!prev) return;
+          const dx = e.clientX - prev[0],
+            dy = e.clientY - prev[1];
+          if (!moved.current && Math.hypot(dx, dy) < 4) return;
+          moved.current = true;
+          e.currentTarget.setPointerCapture(e.pointerId);
+          const other = [...pts].find(([key]) => key !== e.pointerId)?.[1];
+          if (other) {
+            const dist = (x: number, y: number) => Math.max(1, Math.hypot(x - other[0], y - other[1]));
+            changeZoom((zoom * dist(e.clientX, e.clientY)) / dist(...prev));
+          } else {
+            const scale = 1 / (e.currentTarget.getScreenCTM()?.a ?? 1);
+            setCentre([cx - dx * scale, cy - dy * scale]);
+          }
+          pts.set(e.pointerId, [e.clientX, e.clientY]);
+        }}
+        onPointerUp={(e) => touch.current.delete(e.pointerId)}
+        onPointerCancel={(e) => touch.current.delete(e.pointerId)}
+        onClickCapture={(e) => {
+          if (moved.current) {
+            e.stopPropagation();
+            moved.current = false;
+          }
+        }}
+        aria-label="Schematic vascular network with Omnibus position"
+      >
         <defs>
+          <marker
+            id="flowArrow"
+            markerUnits="userSpaceOnUse"
+            markerWidth="4"
+            markerHeight="4"
+            refX="3"
+            refY="2"
+            orient="auto"
+          >
+            <path fill="#d9f8ff" d="M0 0L4 2L0 4Z" />
+          </marker>
           <pattern id="grid-v" width="19" height="19" patternUnits="userSpaceOnUse">
             <path d="M19 0H0V19" stroke="#82cdf2" opacity=".1" fill="none" />
           </pattern>
@@ -104,26 +182,27 @@ export function VascularMap({ anatomy }: { anatomy: AnatomyDatabase }) {
         <rect width="380" height="482" fill="url(#glow-v)" />
         <rect width="380" height="482" fill="url(#grid-v)" />
         <g stroke="#80d5fa" strokeWidth="1.3" fill="#59bded" fillOpacity=".09" opacity=".68">
-          <path d="M158 64 L147 13 176 27 Q190 19 204 27 L233 13 222 64 Q224 76 206 85 L211 98 Q288 86 307 147 L338 296 312 303 269 176 Q243 237 268 308 L284 466 231 468 190 349 149 468 96 466 112 308 Q137 237 111 176 L68 303 42 296 73 147 Q92 86 169 98 L174 85 Q156 75 158 64Z" />
-          <path d="M184 104Q122 80 111 173Q113 212 178 180ZM207 104Q263 77 272 171Q273 211 211 182Z" />
-          <path d="M96 217 Q157 191 199 220 Q184 261 100 259Z M135 268Q207 249 232 282L224 331Q142 338 135 310Z" />
-          {Array.from({ length: 8 }, (_, i) => (
-            <path
-              key={i}
-              transform={`translate(0 ${i * 11})`}
-              d="M120 132 Q153 106 189 121Q225 106 260 132"
-              fill="none"
-              strokeWidth="3"
-              opacity=".35"
-            />
-          ))}
-          <path
-            d="M190 86V340M127 319Q190 379 253 319M134 361L114 460M246 361L266 460"
-            strokeWidth="8"
-            strokeDasharray="6 2"
-            opacity=".28"
-            fill="none"
-          />
+          <path d={lindaOutline} />
+          {overlay && (
+            <g fillOpacity=".23">
+              <path d="M186 144Q153 134 154 185Q182 190 186 144ZM202 143Q227 140 227 185Q203 187 202 143Z M151 196 Q172 184 200 200 L159 219Z M165 230Q193 214 213 232L207 256H168Z" />
+              <path
+                d="M190 90V266M162 261Q190 288 218 261M171 277L168 350L166 451 M209 277L212 350L214 451"
+                strokeWidth="5"
+                opacity=".36"
+                fill="none"
+              />
+              {Array.from({ length: 7 }, (_, i) => (
+                <path
+                  key={i}
+                  transform={'translate(0 ' + i * 7 + ')'}
+                  d="M154 149Q171 137 190 147Q209 137 226 149"
+                  fill="none"
+                  opacity=".52"
+                />
+              ))}
+            </g>
+          )}
         </g>
         {vessels.map((v, i) => {
           const points = v.points.join(' ');
@@ -131,28 +210,32 @@ export function VascularMap({ anatomy }: { anatomy: AnatomyDatabase }) {
           return (
             <g
               key={i}
-              onClick={() => select(v.id)}
+              onClick={() => select(v.id, v)}
               style={{ cursor: 'pointer' }}
               fill="none"
               strokeLinecap="round"
               strokeLinejoin="round"
             >
-              <title>{anatomy[v.id]?.name}</title>
+              <title>{label(v.id)}</title>
               <polyline
                 points={points}
                 stroke={active ? '#fff2ac' : colors[v.type]}
                 opacity={active ? 0.75 : 0.18}
-                strokeWidth="11"
+                strokeWidth={active ? 4 : 2.6}
               />
-              <polyline points={points} stroke={colors[v.type]} strokeWidth={active ? 6 : 4} />
-              <polyline points={points} stroke="white" strokeWidth="1" opacity=".52" />
-              <polyline points={points} stroke="transparent" strokeWidth="13" />
+              <polyline
+                points={points}
+                stroke={active ? '#ffd34a' : colors[v.type]}
+                strokeWidth={active ? 2.2 : 1.6}
+              />
+              <polyline points={points} stroke="none" markerEnd="url(#flowArrow)" opacity=".75" />
+              <polyline points={points} stroke="transparent" strokeWidth="4" />
             </g>
           );
         })}
         {Object.entries(ports).map(([key, [x, y, title]]) => {
           const tx = x > 190 ? 330 : 50;
-          const ty = key === 'brain' ? 45 : key === 'heart' ? 80 : key === 'integumentary' ? 171 : y;
+          const ty = [42, 116, 112, 162, 206, 252, 218, 300, 333][Object.keys(ports).indexOf(key)]!;
           return (
             <g key={key} onClick={() => select(key)} style={{ cursor: 'pointer' }}>
               <path d={`M${x} ${y}L${tx} ${ty}`} stroke="#bceeff" strokeDasharray="2 3" opacity=".6" />
@@ -179,7 +262,10 @@ export function VascularMap({ anatomy }: { anatomy: AnatomyDatabase }) {
             </g>
           );
         })}
-        <g pointerEvents="none" transform={`translate(${bus.x},${bus.y}) rotate(${bus.angle})`}>
+        <g
+          pointerEvents="none"
+          transform={`translate(${bus.x},${bus.y}) rotate(${bus.angle}) scale(${0.85 / Math.sqrt(zoom)})`}
+        >
           <circle r="17" fill="#ffce44" opacity=".23" />
           <path d="M-10 0L-16 -6V6Z" fill="#ffb132" stroke="#281703" />
           <rect
@@ -188,7 +274,7 @@ export function VascularMap({ anatomy }: { anatomy: AnatomyDatabase }) {
             width="24"
             height="14"
             rx="6"
-            fill="#ffbd34"
+            fill="#5ce8f7"
             stroke="#fff6c8"
             strokeWidth="1.6"
           />
@@ -199,6 +285,26 @@ export function VascularMap({ anatomy }: { anatomy: AnatomyDatabase }) {
         </g>
       </svg>
       <aside>
+        <div style={{ display: 'flex', gap: 5, justifyContent: 'center' }}>
+          <button aria-label="Zoom out" onClick={() => changeZoom(zoom / 1.5)}>
+            −
+          </button>
+          <button
+            onClick={() => {
+              changeZoom(1);
+              setCentre([190, 241]);
+            }}
+          >
+            Fit
+          </button>
+          <button aria-label="Zoom in" onClick={() => changeZoom(zoom * 1.5)}>
+            +
+          </button>
+          <button onClick={() => setCentre([bus.x, bus.y])}>Bus</button>
+          <button aria-pressed={overlay} onClick={() => setOverlay(!overlay)}>
+            X-ray
+          </button>
+        </div>
         <div className="v-key">
           {Object.values(colors).map((c, i) => (
             <span key={c}>
@@ -206,7 +312,9 @@ export function VascularMap({ anatomy }: { anatomy: AnatomyDatabase }) {
             </span>
           ))}
         </div>
-        <small>SCHEMATIC · {paused ? 'PAUSED' : ready ? 'SELECT A VESSEL OR ORGAN' : 'IN TRANSIT'}</small>
+        <small>
+          ARROWS SHOW FLOW · {paused ? 'PAUSED' : ready ? 'SELECT A VESSEL OR ORGAN' : 'IN TRANSIT'}
+        </small>
         <select
           aria-label="Vessel or destination"
           disabled={!ready || paused}
@@ -223,12 +331,12 @@ export function VascularMap({ anatomy }: { anatomy: AnatomyDatabase }) {
           <optgroup label="Vessels">
             {ids.map((key) => (
               <option key={key} value={key}>
-                {anatomy[key]?.name ?? key}
+                {label(key)}
               </option>
             ))}
           </optgroup>
         </select>
-        {note && part && <div className="v-note">{part.function}</div>}
+        {note && (part || detail) && <div className="v-note">{detail ?? part?.function}</div>}
         <button
           className="v-action"
           disabled={paused}
@@ -238,16 +346,16 @@ export function VascularMap({ anatomy }: { anatomy: AnatomyDatabase }) {
               return;
             }
             if (port) {
-              useSession.getState().setZone(id);
+              exitVascularMap(id, at, useSession.getState().setZone);
               return;
             }
-            useProgress.getState().markScanned(classmate, id);
+            if (part) useProgress.getState().markScanned(classmate, id);
             setNote(!note);
           }}
         >
           {!ready ? 'Finish ride' : port ? 'Enter ' + port[2] : note ? 'Close notes' : 'Scan vessel'}
         </button>
-        {!ready && <div>{anatomy[bus.id]?.name}</div>}
+        {!ready && <div>{label(bus.id)}</div>}
       </aside>
     </section>
   );

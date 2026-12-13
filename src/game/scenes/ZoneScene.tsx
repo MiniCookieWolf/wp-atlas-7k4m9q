@@ -1,3 +1,6 @@
+import {attachCardiac} from '../systems/cardiacMotion';
+import {animateMealSurfaces} from '../systems/lindaMealSurfaces';
+import {currentMeal, FoodPassage} from './EatingCycle';
 // C3.1 Interior zone scene: the zone's GLB from the ZoneLibrary, or a placeholder tunnel while its model isn't built.
 // Lit by a soft fill plus the Omnibus headlight (interiors have no sun).
 import { useFrame } from '@react-three/fiber';
@@ -138,7 +141,7 @@ const EMPTY_ANATOMY: AnatomyDatabase = {};
 export function ZoneScene({
   collision,
   zone,
-  scenarioId = 'couch',
+  scenarioId = 'couch',heartRateBpm=68,
   library,
   busRoot,
   onReady,
@@ -147,7 +150,7 @@ export function ZoneScene({
 }: {
   zone: ZoneConfig;
   collision: CollisionWorld;
-  scenarioId?: string;
+  scenarioId?: string;heartRateBpm?:number;
   library: ZoneLibrary;
   busRoot: RefObject<THREE.Group | null>;
   /** Called once the zone's geometry is in the scene (collision rebuild, flight bounds). */
@@ -162,6 +165,14 @@ export function ZoneScene({
   const loaded = library.scene(zone.id);
   const placeholder = useMemo(() => (status === 'missing' ? buildPlaceholderZone(zone) : null), [status, zone]);
   const scene = loaded ?? placeholder;
+  const eating=scenarioId==='cafeteria'||scenarioId==='bar';
+  const mealRef=useRef<ReturnType<typeof animateMealSurfaces>|null>(null);
+  useLayoutEffect(()=>{
+   if(!scene||!eating||!['mouth','pharynx','trachea','esophagus'].includes(zone.id))return;
+   const handle=animateMealSurfaces(scene,zone.id,()=>collision.refit());
+   mealRef.current=handle;
+   return ()=>{handle.dispose();mealRef.current=null};
+  },[scene,eating,zone.id,collision]);
   const periRef = useRef<PeristalsisHandle | null>(null);
 
   useEffect(() => {
@@ -169,13 +180,14 @@ export function ZoneScene({
   }, [scene, onReady]);
   useLayoutEffect(() => {
     if (!scene) return;
-    const handle = attachPeristalsis(scene, getPeristalsisParams(zone.id, scenarioId), () => collision.refit());
+    if(mealRef.current)return;
+    const handle = zone.id==="heart"?attachCardiac(scene,heartRateBpm,()=>collision.refit()):attachPeristalsis(scene, getPeristalsisParams(zone.id, scenarioId), () => collision.refit());
     periRef.current = handle;
     return () => {
       handle.dispose();
       periRef.current = null;
     };
-  }, [scene, zone.id, scenarioId, collision]);
+  }, [scene, zone.id, scenarioId, collision,heartRateBpm]);
   useEffect(() => {
     if (!scene) return;
     applyZoneXray(scene, anatomy, activeSystem);
@@ -194,10 +206,18 @@ export function ZoneScene({
   const headlight = useRef<THREE.SpotLight>(null);
   const beamTarget = useMemo(() => new THREE.Object3D(), []);
   const elapsed = useRef(0);
-  useFrame((_, dt) => {
+  useFrame(({scene:world}, dt) => {
     if (useSession.getState().paused) return;
     elapsed.current += Math.min(dt, .05);
     periRef.current?.update(elapsed.current);
+    mealRef.current?.update(currentMeal(world));
+    if(scene && (zone.id.startsWith('middle_ear')||zone.id.startsWith('ear_canal'))){
+      const osc=Math.sin(elapsed.current*21);
+      for(const child of scene.children){
+        if(/tympanic_membrane|drum_back|malleus|incus|stapes/.test(child.name))child.position.z=osc*(child.name.includes('stapes')?.002:.006);
+        if(child.name.startsWith('auditory_tube'))child.scale.x=1+.025*(eating?currentMeal(world).swallow:0);
+      }
+    }
   }, -2);
   useFrame(() => {
     const b = busRoot.current;
@@ -208,14 +228,15 @@ export function ZoneScene({
     }
   });
 
-  const tint = zoneTint(zone.system);
+
   return (
     <>
-      <ambientLight color={tint} intensity={0.75} />
+      <ambientLight color="#fff1e9" intensity={1.24} />
       <primitive object={beamTarget} />
       <spotLight ref={headlight} target={beamTarget} color="#fff4e5"
-        intensity={headlampOn ? 1.75 : 0} angle={Math.PI / 3} penumbra={0.72} distance={6} decay={0} />
+        intensity={headlampOn ? 3.2 : 0} angle={Math.PI / 3} penumbra={0.72} distance={6} decay={0} />
       {scene && <primitive object={scene} />}
+      {eating && ['mouth','pharynx','esophagus','stomach','small_intestine'].includes(zone.id)&&<FoodPassage zone={zone.id} liquid={scenarioId==='bar'}/>}
       {zone.id === 'mouth' && (
         <UvulaProp
           position={[0, 0.56, -1.62]}

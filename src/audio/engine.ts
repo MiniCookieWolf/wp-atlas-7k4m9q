@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useSession, useSettings, type SettingsValues } from '../state';
 import type { AnimaleseSyllable } from './animalese';
+import { cardiacStore } from '../game/systems/cardiacClock';
 
 export interface AudioParams {
   bpm: number;
@@ -88,6 +89,7 @@ export class WanderpawAudioEngine {
   private whooshFilter: BiquadFilterNode | null = null;
   private noiseSource: AudioBufferSourceNode | null = null;
   private heartPhase = 0;
+  private lastCardiac: {s1:number;s2:number}|null=null;
   private breathPhase = 0;
   private unlocked = false;
 
@@ -100,6 +102,12 @@ export class WanderpawAudioEngine {
       void ctx.resume().catch(() => {});
     }
     return true;
+  }
+
+  /** The unlocked, running context for voice-acting playback (src/audio/voice.ts), or null before a user gesture. */
+  voiceContext(): AudioContext | null {
+    const ctx = this.ensureContext();
+    return ctx && ctx.state === 'running' ? ctx : null;
   }
 
   private ensureContext(): AudioContext | null {
@@ -166,7 +174,7 @@ export class WanderpawAudioEngine {
     }
   }
 
-  private triggerHeartbeat(level: number): void {
+  private triggerHeartbeat(level: number, sound?:'S1'|'S2'): void {
     const ctx = this.ctx;
     const dest = this.ambienceGain;
     if (!ctx || !dest || ctx.state !== 'running' || level <= 0.005) return;
@@ -190,8 +198,8 @@ export class WanderpawAudioEngine {
     };
 
     // Lub + dub systolic/diastolic signature.
-    pulse(now, 64, 36, 0.085, level);
-    pulse(now + 0.21, 78, 44, 0.065, level * 0.72);
+    if(sound!=='S2') pulse(now, 64, 36, 0.085, level);
+    if(sound!=='S1') pulse(now + (sound ? 0 : 0.21), 78, 44, 0.065, level * 0.72);
   }
 
   /** Advance heartbeat & breathing ambience cleanly per frame. */
@@ -210,10 +218,20 @@ export class WanderpawAudioEngine {
     }
 
     const safeDt = Math.min(Math.max(dt, 0), 0.1);
-    this.heartPhase += (safeDt * params.bpm) / 60;
-    if (this.heartPhase >= 1) {
-      this.heartPhase %= 1;
-      this.triggerHeartbeat(params.heartGain);
+    const cardiac = cardiacStore.getState();
+    if (cardiac.bpm) {
+      // Frame crossings keep both sounds aligned when slowing or pausing a beat.
+      if (this.lastCardiac && cardiac.s1 > this.lastCardiac.s1) this.triggerHeartbeat(params.heartGain, 'S1');
+      if (this.lastCardiac && cardiac.s2 > this.lastCardiac.s2) this.triggerHeartbeat(params.heartGain, 'S2');
+      this.lastCardiac = cardiac;
+      this.heartPhase = cardiac.phase;
+    } else {
+      this.lastCardiac = null;
+      this.heartPhase += (safeDt * params.bpm) / 60;
+      if (this.heartPhase >= 1) {
+        this.heartPhase %= 1;
+        this.triggerHeartbeat(params.heartGain);
+      }
     }
 
     this.breathPhase = (this.breathPhase + (safeDt * params.breathsPerMin) / 60) % 1;

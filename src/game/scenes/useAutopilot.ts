@@ -1,3 +1,6 @@
+import {HEART_GATES, leftHeartTarget} from '../systems/cardiacRoute';
+import {cardiacStore} from '../systems/cardiacClock';
+import { followPassage, type RouteTrack } from '../systems/passage';
 // Autopilot scene controller: plans multi-zone portal routes, follows open-lumen centerline rails,
 // runs multi-ray obstacle avoidance, dynamically tunes busScale for narrow passages, and prevents ping-ponging.
 import { castScan, castScanFromRay, chaseScanRay, SCAN_RANGE_BUS_LENGTHS } from '../systems/scanner';
@@ -44,7 +47,7 @@ export function useAutopilot(opts: {
 }) {
   const { config, anatomy, scenarioId, anchors, characterBones, collision, colliders, busRoot, spawn, place, env, drive } = opts;
   const activePlan = useRef<AutopilotPlan | null>(null);
-  const cachedGoal = useRef<{
+  const cachedGoal = useRef<RouteTrack & {
     zone: string;
     target: string;
     finalPos: THREE.Vector3;
@@ -143,7 +146,7 @@ export function useAutopilot(opts: {
     }
 
     const session = useSession.getState();
-    if (session.paused) return;
+    if (session.paused || session.photoMode) return;
 
     if (!session.autopilot || session.autopilot.phase !== 'flying') {
       activePlan.current = null;
@@ -192,6 +195,19 @@ export function useAutopilot(opts: {
       return;
     }
 
+    if(session.zoneId==='heart'){
+      // No route crosses the septum. Leave via the appropriate outflow and
+      // return through the pulmonary or systemic side of the vascular map.
+      const left=b.position.x>0;
+      const opposite=plan.destZone==='heart'&&plan.anatomyId && leftHeartTarget(plan.anatomyId)!==left;
+      if(opposite||hops.length){
+        const entrance=config.zones.find(z=>z.id==='heart')?.entrances?.find(e=>e.id===(left?'heart_to_aorta':'heart_to_pulmonary'));
+        if(entrance)hops[0]={fromZone:'heart',toZone:'bloodstream',entrance};
+        if(opposite && session.autopilot.zonePath.join('/')!=='heart/bloodstream/heart'){
+          session.reportAutopilot({...session.autopilot,zonePath:['heart','bloodstream','heart']});
+        }
+      }
+    }
     const wallRubbing = drive.current.wallHitAge < 0.45;
     const wallNormal = drive.current.wallHitAge < 0.35 ? drive.current.lastWallNormal : null;
     const unit = env.current?.unit ?? 1;
@@ -199,6 +215,55 @@ export function useAutopilot(opts: {
     const radius = busRadius(session.busScale) / unit;
     const curFwd = b.getWorldDirection(fwdTmp).negate().normalize();
 
+    const navigate = (cg: RouteTrack) => {
+      if (!collision.ready) {
+        drive.current.direction = null;
+        drive.current.throttle = 0;
+        return true;
+      }
+      if(session.zoneId==='heart'){
+        const c=cardiacStore.getState();
+        const next=cg.waypoints[cg.idx]!;
+        for(const gate of HEART_GATES){
+          const [x,,z]=gate.position;
+          const forward=gate.kind==='av'?-1:1;
+          const pre=-b.position.y*forward;
+          if(Math.hypot(b.position.x-x,b.position.z-z)>.45||pre<.03||pre>.29||next.y*forward<b.position.y*forward)continue;
+          if(c[gate.kind]<.76){
+            drive.current.direction=null;
+            drive.current.throttle=0;
+            drive.current.aimDirection=new THREE.Vector3(0,forward,0);
+            if(session.autopilot?.guidance!=='waiting')session.reportAutopilot({...session.autopilot!,guidance:'waiting'});
+            return true;
+          }
+        }
+      }
+      const result = followPassage(cg,collision,b.position,radius,env.current.bounds,Math.min(rawDt,.22),session.zoneId!=='heart' && !session.zoneId.includes('ear_'));
+      if (result.failed) {
+        drive.current.active=false;
+        activePlan.current=null;
+        session.reportAutopilot({...session.autopilot!,phase:'unreachable',guidance:undefined,reason:'no-path'});
+        return true;
+      }
+      const guidance=result.landing?'phasing':result.guidance;
+      const previous=session.autopilot!.guidance;
+      if(guidance!==previous && (guidance || previous==='phasing'||previous==='rerouting'||previous==='waiting')){
+        session.reportAutopilot({...session.autopilot!,guidance});
+      }
+      if(result.landing){
+        drive.current.phaseStep=true;
+        drive.current.direction=null;
+        drive.current.throttle=0;
+        drive.current.wallHitAge=Infinity;
+        place(result.landing.toArray(),result.facing.toArray());
+        return true;
+      }
+      if(result.shrink && session.busScale>0){
+        session.setBusScale(Math.max(0,session.busScale-dt*.13));
+      }
+      drive.current.speedLimit=Math.max(3*len,7*b.position.distanceTo(cg.waypoints[cg.idx]!));
+      return false;
+    };
     if (hops.length > 0) {
       const nextHop = hops[0]!;
       drive.current.targetNextZone = nextHop.toZone;
@@ -245,14 +310,11 @@ export function useAutopilot(opts: {
       }
 
       const cg = cachedGoal.current;
-      const lookahead = session.zoneId === 'exterior' ? Math.max(0.18, 2.2 * len) : Math.max(0.32, 2.0 * len);
-      while (cg.idx < cg.waypoints.length - 1 && b.position.distanceTo(cg.waypoints[cg.idx]!) <= lookahead) {
-        cg.idx += 1;
-      }
+      if (navigate(cg)) return;
       const subGoal = cg.waypoints[Math.min(cg.idx, cg.waypoints.length - 1)]!;
 
       const isFinalSubGoal = cg.idx === cg.waypoints.length - 1;
-      const arrivalRadius = isFinalSubGoal ? Math.max(nextHop.entrance.radius * 0.25, 0.01) : 0.2;
+      const arrivalRadius = isFinalSubGoal ? Math.max(nextHop.entrance.radius * 0.25, 0.01) : radius;
       const slowdownDist = isFinalSubGoal ? Math.max(nextHop.entrance.radius * 2.2, 0.25) : 0;
       const step = computeSteeringStep(b.position, subGoal, arrivalRadius, slowdownDist, wallNormal);
 
@@ -379,10 +441,7 @@ export function useAutopilot(opts: {
     }
 
     const cg = cachedGoal.current;
-    const lookahead = session.zoneId === 'exterior' ? Math.max(0.18, 2.2 * len) : Math.max(0.32, 2.0 * len);
-    while (cg.idx < cg.waypoints.length - 1 && b.position.distanceTo(cg.waypoints[cg.idx]!) <= lookahead) {
-      cg.idx += 1;
-    }
+    if (!cg.retried && cg.aimTimer===0 && navigate(cg)) return;
     const subGoal = cg.waypoints[Math.min(cg.idx, cg.waypoints.length - 1)]!;
 
     const isFinalSubGoal = cg.idx === cg.waypoints.length - 1;
@@ -390,7 +449,7 @@ export function useAutopilot(opts: {
       ? plan.destZone === 'exterior'
         ? Math.max(1.4 * len, 0.06)
         : Math.max(1.8 * len, 0.14)
-      : 0.22;
+      : radius;
     if (isFinalSubGoal && cg.verified && cg.aimAt && !cg.retried) {
       arrivalRadius = Math.min(arrivalRadius, cg.finalPos.distanceTo(cg.aimAt) * .2);
     }
@@ -403,6 +462,7 @@ export function useAutopilot(opts: {
     const distanceLengths = Math.ceil(lengths / quantum) * quantum;
     const guide = (guidance: 'approach' | 'aiming' | 'avoiding') => {
       const ap = session.autopilot;
+      if (ap?.guidance==='phasing'||ap?.guidance==='rerouting'||cg.nav?.phase||cg.nav?.search) return;
       if (ap && (ap.guidance !== guidance || ap.distanceLengths !== distanceLengths))
         session.reportAutopilot({ ...ap, guidance, distanceLengths });
     };

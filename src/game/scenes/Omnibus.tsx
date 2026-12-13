@@ -65,6 +65,7 @@ export function Omnibus({
   cockpitRef: React.Ref<THREE.Group>;
 }) {
   const headlampOn = useSession((s) => s.headlampOn);
+  const phasing = useSession(s=>s.autopilot?.guidance==='phasing'&&s.autopilot.phase==='flying');
   const interior = useSession((s) => s.zoneId !== 'exterior');
 
   return (
@@ -73,6 +74,10 @@ export function Omnibus({
         <pointLight position={[0, 0.05, -0.6]} color="#fff3d6" intensity={headlampOn ? 0.55 : 0} distance={2.4} decay={2} />
       )}
       <group ref={exteriorRef}>
+        {phasing && <mesh scale={[.36,.37,.62]}>
+          <sphereGeometry args={[1,20,12]} />
+          <meshBasicMaterial color="#64f6ff" transparent opacity={.45} wireframe depthWrite={false} />
+        </mesh>}
         {OMNIBUS_EXTERIOR_GLB ? (
           <Suspense fallback={<OmnibusPlaceholderExterior />}>
             <ExteriorModel url={OMNIBUS_EXTERIOR_GLB} />

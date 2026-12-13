@@ -44,7 +44,7 @@ describe('Discovery progression, debug override & milestone thresholds', () => {
     const clinic = config.scenarios.find((s) => s.id === 'clinic');
     expect(clinic?.unlockAtPercent).toBe(10);
 
-    const c2 = roster.classmates.find((c) => c.id === 'coming_soon_1');
+    const c2 = roster.classmates.find((c) => c.id === 'vixen');
     expect(c2?.unlockAfter).toEqual({ classmateId: 'linda', percent: 50 });
 
     const parts: Record<string, BodySystem> = {};
@@ -95,7 +95,7 @@ describe('Discovery progression, debug override & milestone thresholds', () => {
       expect(partsInBuilt.length, `system=${sys}`).toBeGreaterThan(0);
     }
 
-    const vixen = roster.classmates.find((c) => c.id === 'coming_soon_1');
+    const vixen = roster.classmates.find((c) => c.id === 'vixen');
     expect(vixen?.displayName).toBe('Vixen');
     expect(vixen?.unlockAfter).toEqual({ classmateId: 'linda', percent: 50 });
   });

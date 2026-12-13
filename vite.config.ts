@@ -39,6 +39,26 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,json,glb,ktx2,png,webp,woff2,mp3,ogg}'],
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
+        // Voice acting (~2k clips) is cached on first play instead of in the install-time precache.
+        globIgnores: ['**/voice/**', '**/gallery/**'],
+        runtimeCaching: [
+          {
+            // the clip list changes when lines are re-voiced: prefer the network copy
+            urlPattern: ({ url }) => /\/voice\/(manifest|index)\.json$/.test(url.pathname),
+            handler: 'NetworkFirst',
+            options: { cacheName: 'wp-voice-manifest' },
+          },
+          {
+            urlPattern: ({ url }) => url.pathname.includes('/gallery/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'wp-gallery', expiration: { maxEntries: 200 } },
+          },
+          {
+            urlPattern: ({ url }) => url.pathname.includes('/voice/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'wp-voice', expiration: { maxEntries: 3000 } },
+          },
+        ],
       },
     }),
   ],

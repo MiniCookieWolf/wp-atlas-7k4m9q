@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { loadClassmate } from '../../data/loader';
-import type { BodySystem, ClassmateConfig, ScenarioConfig } from '../../data/types';
+import { discoveryPercent } from './vixenAccess';
+import type { ClassmateConfig, ScenarioConfig } from '../../data/types';
 import { useProgress, useSession, useSettings } from '../../state';
 import { Button, Card, LoadingSplash, ScreenShell } from '../kit';
 
@@ -32,8 +33,7 @@ export function ScenarioSelectScreen() {
   const classmateId = useSession((s) => s.classmateId) ?? 'linda';
   const selectScenario = useSession((s) => s.selectScenario);
   const goTo = useSession((s) => s.goTo);
-  const completion = useProgress((p) => p.completion);
-  const registerParts = useProgress((p) => p.registerParts);
+  const discoveryPct = useProgress((p) => discoveryPercent(p.completion(classmateId)));
   const debugUnlockAll = useSettings((s) => s.debugUnlockAll);
 
   const [config, setConfig] = useState<ClassmateConfig | null>(null);
@@ -44,23 +44,20 @@ export function ScenarioSelectScreen() {
     loadClassmate(classmateId)
       .then((loaded) => {
         if (!active) return;
-        const parts: Record<string, BodySystem> = {};
-        for (const [id, entry] of Object.entries(loaded.anatomy)) parts[id] = entry.system;
-        registerParts(classmateId, parts);
         setConfig(loaded.config);
         setScenarios(loaded.config.scenarios);
       })
       .catch(() => {
         if (!active) return;
-        setScenarios(FALLBACK_SCENARIOS);
+        setScenarios(classmateId==='linda'?FALLBACK_SCENARIOS:[]);
       });
     return () => {
       active = false;
     };
-  }, [classmateId, registerParts]);
+  }, [classmateId]);
 
   const displayName = config?.displayName ?? classmateId.charAt(0).toUpperCase() + classmateId.slice(1);
-  const discoveryPct = Math.round(completion(classmateId) * 100);
+
 
   return (
     <ScreenShell
@@ -69,6 +66,8 @@ export function ScenarioSelectScreen() {
     >
       {scenarios === null ? (
         <LoadingSplash message="Loading physiological scenarios…" />
+      ) : !scenarios.length ? (
+        <p role="alert">Could not load {displayName}’s scenarios. Return to the roster and retry.</p>
       ) : (
         <div className="wp-grid">
           {scenarios.map((sc) => {

@@ -199,7 +199,8 @@ export function useFlight(
     const len = busLength(session.busScale) / unit;
     const radius = busRadius(session.busScale) / unit;
     s.len = len;
-    const speed = flightSpeed(session.speed, len, boost);
+    const manualSpeed = flightSpeed(session.speed, len, boost);
+    const speed = autoActive ? Math.min(drive?.speedLimit ?? Infinity, Math.max(manualSpeed, unit===1 ? .34 : 1.15)) : manualSpeed;
 
     if (session.photoMode) {
       basisFromQuat(s.quat, fwd, right, shipUp);
@@ -222,7 +223,7 @@ export function useFlight(
       want.multiplyScalar(speed);
     }
 
-    s.vel.lerp(want, 1 - Math.exp(-dt * ACCEL));
+    s.vel.lerp(want, 1 - Math.exp(-dt * (autoActive ? 13 : ACCEL)));
     // Brake at the observation point. Residual cruise speed can carry the nose
     // through a thin landmark before the scanner has turned toward it.
     if (autoActive && drive?.aimDirection) s.vel.set(0, 0, 0);

@@ -32,7 +32,7 @@ export const BUILT_ZONES: ReadonlySet<string> = new Set([
   'urinary',
   'musculoskeletal',
   'integumentary',
-  'reproductive_tract',
+  'reproductive_tract','ear_canal_left','ear_canal_right','middle_ear_left','middle_ear_right',
 ]);
 
 const toVec3 = (v: THREE.Vector3): Vec3 => [v.x, v.y, v.z];

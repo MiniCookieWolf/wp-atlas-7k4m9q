@@ -46,11 +46,14 @@
 | Audio Asset | Usage | Source URL | Author | License | Notes |
 |---|---|---|---|---|---|
 | Procedural Web Audio Synthesizer (`src/audio/engine.ts`) | Scenario/zone-paced heartbeat (`lub-dub`) and breathing ambience, scanner hit/miss chime, zone-transition whoosh SFX | In-repo (`src/audio/engine.ts`) | Wanderpaw Omnibus project code | Project license | Zero external audio samples or third-party licenses needed; synthesized offline in-browser via Web Audio API |
+| **Voice acting** (`public/voice/{omni,linda,vixen}/*.mp3`, 1,916 clips, 42.9 MB, `C5.3`) | Every Comms line spoken by OMNI, Linda and Vixen | Generated locally with `assets-src/voice/scripts/generate.py` | AI-generated: Wanderpaw Omnibus project (Gemini, Claude and ChatGPT collaboration) | Project | Voiced with **Chatterbox Turbo** (Resemble AI, MIT licence; clips carry Resemble's inaudible Perth watermark). No real person's voice was cloned. |
+| Voice reference timbres (`assets-src/voice/refs/*.wav`, not shipped) | Character timbres that Chatterbox Turbo clones | Generated locally with `assets-src/voice/scripts/make_refs.py` | AI-generated: Wanderpaw Omnibus project | Project | OMNI and Linda references come from **Kokoro-82M** stock voices (hexgrad, Apache-2.0), re-rendered by Chatterbox Turbo. Vixen's reference (`refs/vixen.wav`) is a Chatterbox Turbo master take built from user-supplied material that the user confirmed is AI-generated project material (2026-12-13). |
 
 ---
 
 ## 5. Original Project Assets & AI-Generated References
 
+- **Project-wide (user statement, 2026-12-13):** All voice and visual assets in Wanderpaw Omnibus are AI-generated, made in collaboration between Gemini, Claude and ChatGPT for the user. The exceptions are the third-party packs and references credited in sections 1 and 2.
 - **Concept Art, Portraits & Texture References (`assets-src/concept/**`, `assets-src/textures/**`, `public/ui/portraits/**`):** Generated with Gemini API (`gemini-nano-banana-2.1`, `gemini-3-pro-image`, `gemini-3.1-flash-image`) with exact prompts and parameters logged in matching `.md` sidecars (`PLAN.md §7.3`).
 - **3D Models (`public/models/linda/exterior.glb`, `public/models/omnibus/cockpit.glb`, interior zones):** Original project assets built via Tripo Studio (from approved concept art) + Blender cleanup/rigging/modeling, documented in `assets-src/models/**`.
 - **Content & UI (`public/content/**`, `src/ui/**`):** Original Wanderpaw Omnibus IP.

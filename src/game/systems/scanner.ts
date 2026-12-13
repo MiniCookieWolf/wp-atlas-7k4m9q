@@ -30,6 +30,23 @@ const entranceSphere = new THREE.Sphere();
 const entranceHitPt = new THREE.Vector3();
 const entranceRay = new THREE.Ray();
 
+// Linda's pinnae are part of the single skinned body mesh. Classify the
+// actual surface intersection in the posed head frame, never a proxy sphere.
+function surfaceId(hit: THREE.Intersection, anatomy: AnatomyDatabase) {
+  const mesh = hit.object as THREE.SkinnedMesh;
+  if ((mesh.name === '_linda_body'||mesh.name.startsWith('_vixen_body')) && mesh.isSkinnedMesh && anatomy.pinna_auricle?.zone === 'exterior') {
+    const head = mesh.skeleton.getBoneByName('head');
+    if (head) {
+      const p = head.worldToLocal(hit.point.clone());
+      const x = Math.abs(p.x);
+        if(mesh.name.startsWith('_vixen_body'))return p.y>.185&&x>.056&&x<.17&&p.z<.12?'pinna_auricle':resolveAnatomyId(hit.object,anatomy);
+      if (p.y > .22 && p.y < .425 && x > .068 && x < .19 && p.z > -.015 && p.z < .135 &&
+          (p.y > .29 || x > .155 - .87 * (p.y - .22))) return 'pinna_auricle';
+    }
+  }
+  return resolveAnatomyId(hit.object, anatomy);
+}
+
 /**
  * Cast from `origin` along unit `direction` against `roots`.
  * Used in 3rd-person view so outer walls blocking the trailing camera cannot hide landmarks directly ahead of the bus.
@@ -45,7 +62,7 @@ export function castScanFromRay(
   raycaster.far = maxDistance;
   for (const hit of raycaster.intersectObjects(roots, true)) {
     if (!isVisible(hit.object)) continue;
-    return { anatomyId: resolveAnatomyId(hit.object, anatomy), distance: hit.distance, point: hit.point.clone() };
+    return { anatomyId: surfaceId(hit, anatomy), distance: hit.distance, point: hit.point.clone() };
   }
   return null;
 }
@@ -67,7 +84,7 @@ export function castScan(
   raycaster.far = maxDistance;
   for (const hit of raycaster.intersectObjects(roots, true)) {
     if (!isVisible(hit.object)) continue;
-    return { anatomyId: resolveAnatomyId(hit.object, anatomy), distance: hit.distance, point: hit.point.clone() };
+    return { anatomyId: surfaceId(hit, anatomy), distance: hit.distance, point: hit.point.clone() };
   }
   return null;
 }
@@ -85,7 +102,10 @@ export function castEntranceScan(
   let best: { entrance: ZoneEntrance; distance: number } | null = null;
   for (const entrance of entrances) {
     entranceSphere.center.set(entrance.position[0], entrance.position[1], entrance.position[2]);
-    entranceSphere.radius = Math.max(entrance.radius * 1.45, 0.045);
+    // Keep the margins of the pinna and intact drum available for anatomy scans.
+    entranceSphere.radius = /^(enter_ear_|phase_eardrum_|return_eardrum_)/.test(entrance.id)
+      ? entrance.radius * .65
+      : Math.max(entrance.radius * 1.45, 0.045);
     if (entranceRay.intersectSphere(entranceSphere, entranceHitPt)) {
       const distance = origin.distanceTo(entranceHitPt);
       if (distance <= maxDistance && (!best || distance < best.distance)) {
@@ -108,8 +128,9 @@ export function formatEntranceDestination(entrance: ZoneEntrance, config: Classm
   else if (id.includes('alveoli')) qualifier = 'Alveolar Capillary';
   else if (id.includes('bbb') || (id.includes('brain') && id.includes('bloodstream'))) qualifier = 'Blood–Brain Barrier';
   else if ((id.includes('nasal') && id.includes('brain')) || id.includes('cribriform')) qualifier = 'Cribriform Plate';
-  else if (id.includes('ear_left')) qualifier = 'Left Auditory Tube';
-  else if (id.includes('ear_right')) qualifier = 'Right Auditory Tube';
+  else if (id.includes('eardrum_')) qualifier = 'Simulated phase crossing · size slider ≤1%';
+  else if (id.includes('auditory_tube')) qualifier = id.endsWith('_left') ? 'Left auditory tube' : 'Right auditory tube';
+  else if (id.startsWith('enter_ear_')) qualifier = 'External acoustic meatus';
   else if (id.includes('nostril_left')) qualifier = 'Left Nostril';
   else if (id.includes('nostril_right')) qualifier = 'Right Nostril';
   else if (id.includes('vagina') || id.includes('pelvis') || id.includes('reproductive_to_exterior')) qualifier = 'Vaginal Orifice';

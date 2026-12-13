@@ -12,6 +12,8 @@ import { useSession } from '../../state';
 import { ANIMATED_BONES, applyBoneOffsets, computeLindaProceduralOffsets } from '../systems/lindaAnimation';
 import { applyExteriorXray } from '../systems/xray';
 import { UvulaProp } from './UvulaProp';
+import { LindaSandwich, sandwichGrip } from './LindaSandwich';
+import { currentMeal } from './EatingCycle';
 
 export const LINDA_GLB = assetUrl('models/linda/exterior.glb');
 
@@ -21,7 +23,6 @@ const POSE_CLIP: Record<string, string> = {
   sleeping: 'pose_sleeping',
   clinic: 'pose_clinic',
 };
-const CHEWS_PER_SECOND = 1.3; // mastication cycle ~1–1.5 Hz
 
 // The Blender exporter keys every bone in every action, so split by bone: poses never drive the jaw, chew only does.
 const isJawTrack = (t: THREE.KeyframeTrack) => t.name.startsWith('jaw.');
@@ -49,6 +50,9 @@ export function Linda({
   const activeSystem = useSession((s) => s.activeSystem) as BodySystem | null;
   const headBoneRef = useRef<THREE.Object3D | null>(null);
   const eyelidsRef = useRef<THREE.Object3D | null>(null);
+  const prop=useRef<THREE.Group>(null);
+  const grip=useRef<ReturnType<typeof sandwichGrip>>(undefined);
+  const jaw=useRef<THREE.AnimationAction|null>(null);
   const animBonesRef = useRef<Map<string, { bone: THREE.Object3D; baseQuat: THREE.Quaternion }>>(new Map());
 
   useEffect(() => {
@@ -79,8 +83,10 @@ export function Linda({
     const poseSrc = THREE.AnimationClip.findByName(gltf.animations, POSE_CLIP[scenarioId] ?? 'pose_couch');
     if (poseSrc) mixer.clipAction(subClip(poseSrc, (t) => !isJawTrack(t))).play();
     const chewSrc = THREE.AnimationClip.findByName(gltf.animations, 'chew');
-    if (chewSrc && scenarioId === 'cafeteria')
-      mixer.clipAction(subClip(chewSrc, isJawTrack)).setEffectiveTimeScale(CHEWS_PER_SECOND).play();
+    if (chewSrc && scenarioId === 'cafeteria') {
+      jaw.current=mixer.clipAction(subClip(chewSrc, isJawTrack)).play();
+      jaw.current.paused=true;
+    }
 
     const eyelids = root.getObjectByName('_linda_eyelids') ?? null;
     eyelidsRef.current = eyelids;
@@ -90,6 +96,7 @@ export function Linda({
 
     mixer.update(0);
     root.updateMatrixWorld(true);
+    if (scenarioId==='cafeteria') grip.current=sandwichGrip(root);
 
     // Capture posed base quaternions before procedural offsets run
     const boneMap = new Map<string, { bone: THREE.Object3D; baseQuat: THREE.Quaternion }>();
@@ -109,15 +116,29 @@ export function Linda({
     });
     onPosed?.(root);
     return () => {
+      grip.current?.reset();
+      grip.current=undefined;
+      jaw.current=null;
       mixer.stopAllAction();
     };
   }, [gltf.animations, mixer, root, scenarioId, onPosed]);
 
-  useFrame(({ clock }, dt) => {
+  useFrame(({ clock,scene }, dt) => {
+    const meal=scenarioId==='cafeteria'?currentMeal(scene):undefined;
+    if (meal && jaw.current) jaw.current.time=Math.acos(1-2*meal.jaw)/(2*Math.PI);
     mixer.update(dt);
 
-    const frame = computeLindaProceduralOffsets(scenarioId, clock.elapsedTime, breathsPerMinute);
+    const time=meal?.seconds??clock.elapsedTime;
+    const frame = computeLindaProceduralOffsets(scenarioId, time, breathsPerMinute);
+    if(meal){
+      const head=frame.bones.head!;
+      head.rx=.016*Math.sin(time*.8)+.119*meal.look+.052*meal.lift+.028*meal.jaw-.036*meal.swallow;
+      head.ry+=.092*meal.look;
+      head.rz+=.017*meal.lateral;
+      frame.bones.neck!.rx+=.052*meal.lift-.061*meal.protect;
+    }
     applyBoneOffsets(animBonesRef.current, frame.bones);
+    if(meal&&prop.current)grip.current?.update(prop.current,meal);
     if (eyelidsRef.current) eyelidsRef.current.visible = frame.blinkClosed;
 
     if (body?.morphTargetInfluences && breatheIndex >= 0) {
@@ -129,6 +150,7 @@ export function Linda({
   return (
     <>
       <primitive object={root} />
+      {scenarioId==='cafeteria'&&<LindaSandwich prop={prop}/>}
       <UvulaProp
         length={0.015}
         tipRadius={0.0038}

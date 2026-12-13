@@ -7,6 +7,7 @@ import {
   resolveVoiceId,
   shouldTriggerSyllable,
 } from '../../audio';
+import { voicePlayer } from '../../audio/voice';
 import { assetUrl } from '../../data/loader';
 import { useSession, useSettings, type DialogueMessage } from '../../state';
 import { EXPRESSION_LABELS } from './dialogueFeed';
@@ -16,6 +17,10 @@ interface DialogueChatProps {
 }
 
 const MAX_PENDING_QUEUE = 2;
+/** Longest wait for a voice clip before typing starts with Animalese chirps instead. */
+const VOICE_WAIT_MS = 700;
+/** Voice state of the active line: still loading, unvoiced (Animalese), or the clip length in ms. */
+type VoiceState = 'pending' | number;
 
 function prefersReducedMotion(): boolean {
   return (
@@ -92,6 +97,7 @@ export function DialogueChat({ hidden = false }: DialogueChatProps) {
   const [revealedChars, setRevealedChars] = useState(0);
   const [logsOpen, setLogsOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
+  const [voice, setVoice] = useState<VoiceState>(0);
 
   const queueRef = useRef<DialogueMessage[]>([]);
   const activeMsgRef = useRef<DialogueMessage | null>(null);
@@ -149,12 +155,43 @@ export function DialogueChat({ hidden = false }: DialogueChatProps) {
 
   const activeMask = useMemo(() => (activeMsg ? buildStageMask(activeMsg.text) : []), [activeMsg]);
 
+  // Voice acting: speak the active line (src/audio/voice.ts). Typing waits briefly for the clip, then follows its pace.
+  useEffect(() => {
+    if (!activeMsg) {
+      voicePlayer.stop();
+      return;
+    }
+    let live = true;
+    const start = setTimeout(() => live && setVoice('pending'), 0);
+    const giveUp = setTimeout(() => {
+      if (!live) return;
+      live = false;
+      voicePlayer.stop();
+      setVoice(0);
+    }, VOICE_WAIT_MS);
+    void voicePlayer.speak(resolveVoiceId(activeMsg.speaker, activeMsg.speakerName), activeMsg.text).then((sec) => {
+      if (!live) return;
+      live = false;
+      clearTimeout(giveUp);
+      setVoice(sec ? sec * 1000 : 0);
+    });
+    return () => {
+      live = false;
+      clearTimeout(start);
+      clearTimeout(giveUp);
+    };
+  }, [activeMsg]);
+  useEffect(() => () => voicePlayer.stop(), []);
+
   // Typewriter reveal with punctuation pauses, Animalese gibberish chirps, and auto-collapse into compact Comms pill.
   useEffect(() => {
     if (!activeMsg) return;
 
     const totalLen = activeMsg.text.length;
     const reduced = prefersReducedMotion();
+
+    if (voice === 'pending') return;
+    const voicedMs = voice > 0 ? voice : 0;
 
     if (reduced && revealedChars < totalLen) {
       const t = setTimeout(() => setRevealedChars(totalLen), 0);
@@ -164,11 +201,14 @@ export function DialogueChat({ hidden = false }: DialogueChatProps) {
     if (revealedChars < totalLen) {
       const voiceId = resolveVoiceId(activeMsg.speaker, activeMsg.speakerName);
       const inStage = activeMask[revealedChars] ?? false;
-      const delay = computeCharDelayMs(activeMsg.text, revealedChars, voiceId, inStage);
+      // Voiced: spread the reveal over ~90% of the clip so the subtitle finishes just before the voice does.
+      const delay = voicedMs
+        ? Math.max(8, (voicedMs * 0.9) / Math.max(1, totalLen))
+        : computeCharDelayMs(activeMsg.text, revealedChars, voiceId, inStage);
       const idx = revealedChars;
 
       const t = setTimeout(() => {
-        if (!hidden && subtitles && !logsOpenRef.current) {
+        if (!voicedMs && !hidden && subtitles && !logsOpenRef.current) {
           const nowMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
           if (shouldTriggerSyllable(activeMsg.text[idx] ?? '', idx, nowMs - lastChirpAtRef.current)) {
             const plan = computeSyllablePlan({
@@ -189,7 +229,8 @@ export function DialogueChat({ hidden = false }: DialogueChatProps) {
       return () => clearTimeout(t);
     }
 
-    const holdMs = queueRef.current.length > 0 ? 1800 : 3800;
+    // Hold the finished line; a voiced line always gets to finish speaking.
+    const holdMs = Math.max(queueRef.current.length > 0 ? 1800 : 3800, reduced ? voicedMs + 500 : voicedMs * 0.1 + 600);
     const holdTimer = setTimeout(() => {
       const next = queueRef.current.shift() ?? null;
       activeMsgRef.current = next;
@@ -197,7 +238,7 @@ export function DialogueChat({ hidden = false }: DialogueChatProps) {
       setRevealedChars(next && reduced ? next.text.length : 0);
     }, holdMs);
     return () => clearTimeout(holdTimer);
-  }, [activeMsg, activeMask, revealedChars, hidden, subtitles]);
+  }, [activeMsg, activeMask, revealedChars, hidden, subtitles, voice]);
 
   // Close Comms Logs modal on Escape.
   useEffect(() => {

@@ -1,0 +1,38 @@
+{
+  "omni": {
+    "scenario:bar": ["Night shift over. Watch the rim, then follow a swallow from the mouth to the stomach."],
+    "scenario:alley": ["Between meals, waves of muscle activity sweep the digestive tract. Vixen calls this the Rumbler."],
+    "scenario:nap_bench": ["Resting profile. Watch one full breath and compare its timing with the heartbeat."],
+    "scenario:clinic": ["Clinical examination. Vixen is awake and ready for questions."],
+    "enterZone:mouth": ["Follow the tongue toward the pharynx."],
+    "enterZone:pharynx": ["The airway lies in front of the esophageal inlet. Follow swallowed material behind it."],
+    "enterZone:esophagus": ["Watch the wall contract behind the swallow."],
+    "enterZone:stomach": ["A muscular mixing chamber. Our next stop is the pylorus."],
+    "enterZone:heart": ["Check the phase display. The valves open in response to pressure differences."],
+    "enterZone:bloodstream": ["Arrows indicate blood flow. The Omnibus can travel in either direction."],
+    "enterZone:small_intestine": ["Most of the surface for absorption is here, folded into a surprisingly compact space."],
+    "enterZone:hepatobiliary": ["Follow the portal supply to the liver."],
+    "scan:first": ["Recorded in the Field Atlas."],
+    "scan:repeat": ["Retrieving your previous observation."]
+  },
+  "classmate": {
+    "scenario:clinic": ["All right, OMNI. Try to get my good side. Anatomically speaking."],
+    "enterZone:heart": ["See the valves shut before the ventricles eject? Watch the timing."],
+    "enterZone:stomach": ["Welcome to the Rumbler. It has strong opinions about my shifts."],
+    "scan:first": ["One down. What did you find?"],
+    "scan:repeat": ["Worth another look."]
+  },
+  "classmateUnaware": {
+    "scenario:alley": ["Quiet street. Loud stomach. Typical."],
+    "scenario:bar": ["Long shift. I might just sit here a minute."],
+    "scenario:nap_bench": ["Mmm… five more minutes."],
+    "enterZone:mouth@bar": ["Foam on my nose again."],
+    "enterZone:stomach@alley": ["I hear you, Rumbler. Dinner soon."],
+    "scanZone:stomach": ["That better be my stomach and not the plumbing."],
+    "scanZone:small_intestine": ["I should probably pack a proper dinner."],
+    "scanZone:mouth@bar": ["Still a little bitter."],
+    "scanZone:heart": ["Finally getting a chance to catch my breath."],
+    "scanSystem:digestive@nap_bench": ["Mmm…"],
+    "bump": ["Drafty in here."]
+  }
+}

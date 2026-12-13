@@ -666,6 +666,9 @@ export function Hud() {
             </div>
             <div className="wp-flight-progress">
               {autopilot.guidance === 'aiming' ? 'Aligning scanner'
+                : autopilot.guidance === 'phasing' ? 'OMNI · Phase assistance active'
+                : autopilot.guidance === 'rerouting' ? 'Finding a clear passage'
+                : autopilot.guidance === 'waiting' ? 'Waiting for valve'
                 : autopilot.guidance === 'avoiding' ? 'Avoiding obstacle'
                 : nextZone ? `Next · ${nextZone.replace(/_/g, ' ')}`
                 : autopilot.distanceLengths !== undefined

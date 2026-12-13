@@ -92,6 +92,8 @@ export interface ZoneEntrance {
   radius: number;
   /** Bus must be at or below this busScale (0..1) to enter. */
   maxBusScale?: number;
+  /** Optional destination-local landing for curved or asymmetric passages. */
+  arrival?: { position: Vec3; lookAt: Vec3 };
 }
 
 export interface ZoneConfig {

@@ -1,0 +1,2014 @@
+{
+  "id": "vixen",
+  "displayName": "Vixen",
+  "species": "Street Wolf (Canis lupus)",
+  "personality": "Night shift regular. Dry wit, sharp ears and a stomach she calls the Rumbler.",
+  "scenarios": [
+    {
+      "id": "bar",
+      "title": "Night Bar",
+      "description": "Follow a sip from the mouth to the stomach, then trace absorption and liver metabolism.",
+      "heartRateBpm": 78,
+      "breathsPerMinute": 16,
+      "busSpawn": {
+        "position": [
+          0.14,
+          1.09,
+          1.09
+        ],
+        "lookAt": [
+          -0.04,
+          0.993,
+          0.17
+        ]
+      },
+      "poseModel": "models/vixen/exterior.glb",
+      "ambientAnimation": "pose_bar",
+      "entrances": [
+        {
+          "id": "enter_mouth",
+          "to": "mouth",
+          "position": [
+            -0.03243,
+            0.91126,
+            0.26004
+          ],
+          "radius": 0.033,
+          "maxBusScale": 0.68,
+          "bone": "head",
+          "boneOffset": [
+            0,
+            0.006,
+            0.17
+          ]
+        },
+        {
+          "id": "enter_nostril_left",
+          "to": "nasal_cavity",
+          "position": [
+            -0.0172,
+            0.94458,
+            0.28565
+          ],
+          "radius": 0.012,
+          "maxBusScale": 0.52,
+          "bone": "head",
+          "boneOffset": [
+            0.014,
+            0.047,
+            0.181
+          ]
+        },
+        {
+          "id": "enter_nostril_right",
+          "to": "nasal_cavity",
+          "position": [
+            -0.04518,
+            0.94488,
+            0.2866
+          ],
+          "radius": 0.012,
+          "maxBusScale": 0.52,
+          "bone": "head",
+          "boneOffset": [
+            -0.014,
+            0.047,
+            0.181
+          ]
+        },
+        {
+          "id": "enter_integumentary",
+          "to": "integumentary",
+          "position": [
+            0.06882,
+            0.74593,
+            0.14823
+          ],
+          "radius": 0.045,
+          "maxBusScale": 0.42,
+          "bone": "chest",
+          "boneOffset": [
+            0.09,
+            0.074,
+            0.119
+          ]
+        },
+        {
+          "id": "enter_ear_left",
+          "to": "ear_canal_left",
+          "position": [
+            0.07339,
+            1.16227,
+            0.20456
+          ],
+          "radius": 0.041,
+          "maxBusScale": 0.4,
+          "bone": "head",
+          "boneOffset": [
+            0.105,
+            0.218,
+            0.024
+          ],
+          "arrival": {
+            "position": [
+              0.9,
+              3.05,
+              3.4
+            ],
+            "lookAt": [
+              0.9,
+              1,
+              3.36
+            ]
+          }
+        },
+        {
+          "id": "enter_ear_right",
+          "to": "ear_canal_right",
+          "position": [
+            -0.13647,
+            1.16449,
+            0.21171
+          ],
+          "radius": 0.041,
+          "maxBusScale": 0.4,
+          "bone": "head",
+          "boneOffset": [
+            -0.105,
+            0.218,
+            0.024
+          ],
+          "arrival": {
+            "position": [
+              -0.9,
+              3.05,
+              3.4
+            ],
+            "lookAt": [
+              -0.9,
+              1,
+              3.36
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "alley",
+      "title": "Back-Alley Fire Escape",
+      "description": "Between shifts and meals. Investigate fasting motility and listen to the Rumbler.",
+      "heartRateBpm": 74,
+      "breathsPerMinute": 15,
+      "busSpawn": {
+        "position": [
+          -0.26,
+          1.04,
+          1.06
+        ],
+        "lookAt": [
+          0,
+          0.96,
+          0.09
+        ]
+      },
+      "poseModel": "models/vixen/exterior.glb",
+      "ambientAnimation": "pose_alley",
+      "entrances": [
+        {
+          "id": "enter_mouth",
+          "to": "mouth",
+          "position": [
+            -0.00101,
+            0.98574,
+            0.19198
+          ],
+          "radius": 0.033,
+          "maxBusScale": 0.68,
+          "bone": "head",
+          "boneOffset": [
+            0,
+            0.006,
+            0.17
+          ]
+        },
+        {
+          "id": "enter_nostril_left",
+          "to": "nasal_cavity",
+          "position": [
+            0.00671,
+            1.02769,
+            0.20535
+          ],
+          "radius": 0.012,
+          "maxBusScale": 0.52,
+          "bone": "head",
+          "boneOffset": [
+            0.014,
+            0.047,
+            0.181
+          ]
+        },
+        {
+          "id": "enter_nostril_right",
+          "to": "nasal_cavity",
+          "position": [
+            -0.021,
+            1.02389,
+            0.20394
+          ],
+          "radius": 0.012,
+          "maxBusScale": 0.52,
+          "bone": "head",
+          "boneOffset": [
+            -0.014,
+            0.047,
+            0.181
+          ]
+        },
+        {
+          "id": "enter_integumentary",
+          "to": "integumentary",
+          "position": [
+            0.10708,
+            0.77432,
+            0.1188
+          ],
+          "radius": 0.045,
+          "maxBusScale": 0.42,
+          "bone": "chest",
+          "boneOffset": [
+            0.09,
+            0.074,
+            0.119
+          ]
+        },
+        {
+          "id": "enter_ear_left",
+          "to": "ear_canal_left",
+          "position": [
+            0.08014,
+            1.21676,
+            0.06034
+          ],
+          "radius": 0.041,
+          "maxBusScale": 0.4,
+          "bone": "head",
+          "boneOffset": [
+            0.105,
+            0.218,
+            0.024
+          ],
+          "arrival": {
+            "position": [
+              0.9,
+              3.05,
+              3.4
+            ],
+            "lookAt": [
+              0.9,
+              1,
+              3.36
+            ]
+          }
+        },
+        {
+          "id": "enter_ear_right",
+          "to": "ear_canal_right",
+          "position": [
+            -0.12765,
+            1.18826,
+            0.04974
+          ],
+          "radius": 0.041,
+          "maxBusScale": 0.4,
+          "bone": "head",
+          "boneOffset": [
+            -0.105,
+            0.218,
+            0.024
+          ],
+          "arrival": {
+            "position": [
+              -0.9,
+              3.05,
+              3.4
+            ],
+            "lookAt": [
+              -0.9,
+              1,
+              3.36
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "nap_bench",
+      "title": "Bench Nap",
+      "description": "Trace a slower breath from the nose to the alveoli while Vixen sleeps.",
+      "heartRateBpm": 56,
+      "breathsPerMinute": 10,
+      "busSpawn": {
+        "position": [
+          0.58,
+          0.96,
+          1.25
+        ],
+        "lookAt": [
+          0.75,
+          0.66,
+          0.15
+        ]
+      },
+      "poseModel": "models/vixen/exterior.glb",
+      "ambientAnimation": "pose_nap",
+      "entrances": [
+        {
+          "id": "enter_mouth",
+          "to": "mouth",
+          "position": [
+            0.75729,
+            0.66918,
+            0.29352
+          ],
+          "radius": 0.033,
+          "maxBusScale": 0.68,
+          "bone": "head",
+          "boneOffset": [
+            0,
+            0.006,
+            0.17
+          ]
+        },
+        {
+          "id": "enter_nostril_left",
+          "to": "nasal_cavity",
+          "position": [
+            0.78606,
+            0.65029,
+            0.32205
+          ],
+          "radius": 0.012,
+          "maxBusScale": 0.52,
+          "bone": "head",
+          "boneOffset": [
+            0.014,
+            0.047,
+            0.181
+          ]
+        },
+        {
+          "id": "enter_nostril_right",
+          "to": "nasal_cavity",
+          "position": [
+            0.78904,
+            0.67808,
+            0.3237
+          ],
+          "radius": 0.012,
+          "maxBusScale": 0.52,
+          "bone": "head",
+          "boneOffset": [
+            -0.014,
+            0.047,
+            0.181
+          ]
+        },
+        {
+          "id": "enter_integumentary",
+          "to": "integumentary",
+          "position": [
+            0.60553,
+            0.57991,
+            0.16936
+          ],
+          "radius": 0.045,
+          "maxBusScale": 0.42,
+          "bone": "chest",
+          "boneOffset": [
+            0.09,
+            0.074,
+            0.119
+          ]
+        },
+        {
+          "id": "enter_ear_left",
+          "to": "ear_canal_left",
+          "position": [
+            1.00093,
+            0.53913,
+            0.26164
+          ],
+          "radius": 0.041,
+          "maxBusScale": 0.4,
+          "bone": "head",
+          "boneOffset": [
+            0.105,
+            0.218,
+            0.024
+          ],
+          "arrival": {
+            "position": [
+              0.9,
+              3.05,
+              3.4
+            ],
+            "lookAt": [
+              0.9,
+              1,
+              3.36
+            ]
+          }
+        },
+        {
+          "id": "enter_ear_right",
+          "to": "ear_canal_right",
+          "position": [
+            1.02331,
+            0.74757,
+            0.27406
+          ],
+          "radius": 0.041,
+          "maxBusScale": 0.4,
+          "bone": "head",
+          "boneOffset": [
+            -0.105,
+            0.218,
+            0.024
+          ],
+          "arrival": {
+            "position": [
+              -0.9,
+              3.05,
+              3.4
+            ],
+            "lookAt": [
+              -0.9,
+              1,
+              3.36
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "clinic",
+      "title": "Clinical Exam Table",
+      "description": "Compare systems on a clothed, supine volunteer. Vixen joins OMNI for the discussion.",
+      "heartRateBpm": 66,
+      "breathsPerMinute": 12,
+      "busSpawn": {
+        "position": [
+          0.46,
+          1.56,
+          0.03
+        ],
+        "lookAt": [
+          0,
+          0.98,
+          -0.7
+        ]
+      },
+      "poseModel": "models/vixen/exterior.glb",
+      "ambientAnimation": "pose_clinic",
+      "entrances": [
+        {
+          "id": "enter_mouth",
+          "to": "mouth",
+          "position": [
+            0,
+            1.07768,
+            -0.7793
+          ],
+          "radius": 0.033,
+          "maxBusScale": 0.68,
+          "bone": "head",
+          "boneOffset": [
+            0,
+            0.006,
+            0.17
+          ]
+        },
+        {
+          "id": "enter_nostril_left",
+          "to": "nasal_cavity",
+          "position": [
+            0.014,
+            1.08796,
+            -0.82049
+          ],
+          "radius": 0.012,
+          "maxBusScale": 0.52,
+          "bone": "head",
+          "boneOffset": [
+            0.014,
+            0.047,
+            0.181
+          ]
+        },
+        {
+          "id": "enter_nostril_right",
+          "to": "nasal_cavity",
+          "position": [
+            -0.014,
+            1.08796,
+            -0.82049
+          ],
+          "radius": 0.012,
+          "maxBusScale": 0.52,
+          "bone": "head",
+          "boneOffset": [
+            -0.014,
+            0.047,
+            0.181
+          ]
+        },
+        {
+          "id": "enter_pelvis",
+          "to": "reproductive_tract",
+          "position": [
+            0,
+            1.07501,
+            -0.22475
+          ],
+          "radius": 0.05,
+          "maxBusScale": 0.55,
+          "bone": "hips",
+          "boneOffset": [
+            0,
+            0.005,
+            0.18
+          ]
+        },
+        {
+          "id": "enter_integumentary",
+          "to": "integumentary",
+          "position": [
+            0.09,
+            1.02085,
+            -0.56135
+          ],
+          "radius": 0.045,
+          "maxBusScale": 0.42,
+          "bone": "chest",
+          "boneOffset": [
+            0.09,
+            0.074,
+            0.119
+          ]
+        },
+        {
+          "id": "enter_ear_left",
+          "to": "ear_canal_left",
+          "position": [
+            0.105,
+            0.92798,
+            -0.98871
+          ],
+          "radius": 0.041,
+          "maxBusScale": 0.4,
+          "bone": "head",
+          "boneOffset": [
+            0.105,
+            0.218,
+            0.024
+          ],
+          "arrival": {
+            "position": [
+              0.9,
+              3.05,
+              3.4
+            ],
+            "lookAt": [
+              0.9,
+              1,
+              3.36
+            ]
+          }
+        },
+        {
+          "id": "enter_ear_right",
+          "to": "ear_canal_right",
+          "position": [
+            -0.105,
+            0.92798,
+            -0.98871
+          ],
+          "radius": 0.041,
+          "maxBusScale": 0.4,
+          "bone": "head",
+          "boneOffset": [
+            -0.105,
+            0.218,
+            0.024
+          ],
+          "arrival": {
+            "position": [
+              -0.9,
+              3.05,
+              3.4
+            ],
+            "lookAt": [
+              -0.9,
+              1,
+              3.36
+            ]
+          }
+        }
+      ],
+      "roomModel": "models/rooms/clinic.glb",
+      "unlockAtPercent": 10
+    }
+  ],
+  "zones": [
+    {
+      "id": "exterior",
+      "title": "Exterior",
+      "model": "models/vixen/exterior.glb",
+      "system": "integumentary",
+      "spawn": {
+        "position": [
+          0.14,
+          1.09,
+          1.09
+        ],
+        "lookAt": [
+          -0.04,
+          0.993,
+          0.17
+        ]
+      },
+      "entrances": [
+        {
+          "id": "enter_mouth",
+          "to": "mouth",
+          "position": [
+            -0.03243,
+            0.91126,
+            0.26004
+          ],
+          "radius": 0.033,
+          "maxBusScale": 0.68,
+          "bone": "head",
+          "boneOffset": [
+            0,
+            0.006,
+            0.17
+          ]
+        },
+        {
+          "id": "enter_nostril_left",
+          "to": "nasal_cavity",
+          "position": [
+            -0.0172,
+            0.94458,
+            0.28565
+          ],
+          "radius": 0.012,
+          "maxBusScale": 0.52,
+          "bone": "head",
+          "boneOffset": [
+            0.014,
+            0.047,
+            0.181
+          ]
+        },
+        {
+          "id": "enter_nostril_right",
+          "to": "nasal_cavity",
+          "position": [
+            -0.04518,
+            0.94488,
+            0.2866
+          ],
+          "radius": 0.012,
+          "maxBusScale": 0.52,
+          "bone": "head",
+          "boneOffset": [
+            -0.014,
+            0.047,
+            0.181
+          ]
+        },
+        {
+          "id": "enter_integumentary",
+          "to": "integumentary",
+          "position": [
+            0.06882,
+            0.74593,
+            0.14823
+          ],
+          "radius": 0.045,
+          "maxBusScale": 0.42,
+          "bone": "chest",
+          "boneOffset": [
+            0.09,
+            0.074,
+            0.119
+          ]
+        },
+        {
+          "id": "enter_ear_left",
+          "to": "ear_canal_left",
+          "position": [
+            0.07339,
+            1.16227,
+            0.20456
+          ],
+          "radius": 0.041,
+          "maxBusScale": 0.4,
+          "bone": "head",
+          "boneOffset": [
+            0.105,
+            0.218,
+            0.024
+          ],
+          "arrival": {
+            "position": [
+              0.9,
+              3.05,
+              3.4
+            ],
+            "lookAt": [
+              0.9,
+              1,
+              3.36
+            ]
+          }
+        },
+        {
+          "id": "enter_ear_right",
+          "to": "ear_canal_right",
+          "position": [
+            -0.13647,
+            1.16449,
+            0.21171
+          ],
+          "radius": 0.041,
+          "maxBusScale": 0.4,
+          "bone": "head",
+          "boneOffset": [
+            -0.105,
+            0.218,
+            0.024
+          ],
+          "arrival": {
+            "position": [
+              -0.9,
+              3.05,
+              3.4
+            ],
+            "lookAt": [
+              -0.9,
+              1,
+              3.36
+            ]
+          }
+        }
+      ],
+      "minimapRegion": "head"
+    },
+    {
+      "id": "mouth",
+      "title": "Oral Cavity",
+      "model": "models/linda/zones/mouth.glb",
+      "system": "digestive",
+      "spawn": {
+        "position": [
+          0,
+          0.1,
+          1.8
+        ],
+        "lookAt": [
+          0,
+          0,
+          -1.5
+        ]
+      },
+      "entrances": [
+        {
+          "id": "mouth_to_exterior",
+          "to": "exterior",
+          "position": [
+            0,
+            0.1,
+            2.5
+          ],
+          "radius": 0.45
+        },
+        {
+          "id": "mouth_to_pharynx",
+          "to": "pharynx",
+          "position": [
+            0,
+            0.05,
+            -2.4
+          ],
+          "radius": 0.5,
+          "maxBusScale": 0.3
+        }
+      ],
+      "minimapRegion": "head",
+      "unitScale": 0.016
+    },
+    {
+      "id": "pharynx",
+      "title": "Pharynx",
+      "model": "models/linda/zones/pharynx.glb",
+      "system": "digestive",
+      "spawn": {
+        "position": [
+          0,
+          1.2,
+          0.9
+        ],
+        "lookAt": [
+          0,
+          -0.4,
+          -0.2
+        ]
+      },
+      "entrances": [
+        {
+          "id": "pharynx_to_mouth",
+          "to": "mouth",
+          "position": [
+            0,
+            1.35,
+            1.4
+          ],
+          "radius": 0.45
+        },
+        {
+          "id": "pharynx_to_nasal",
+          "to": "nasal_cavity",
+          "position": [
+            0,
+            2.1,
+            0.6
+          ],
+          "radius": 0.4,
+          "maxBusScale": 0.25
+        },
+        {
+          "id": "pharynx_to_esophagus",
+          "to": "esophagus",
+          "position": [
+            0,
+            -1.9,
+            -0.45
+          ],
+          "radius": 0.4,
+          "maxBusScale": 0.25
+        },
+        {
+          "id": "pharynx_to_trachea",
+          "to": "trachea",
+          "position": [
+            0,
+            -1.7,
+            0.45
+          ],
+          "radius": 0.32,
+          "maxBusScale": 0.22
+        },
+        {
+          "id": "pharynx_to_auditory_tube_left",
+          "to": "middle_ear_left",
+          "position": [
+            0.455,
+            2.05,
+            -0.05
+          ],
+          "radius": 0.095,
+          "maxBusScale": 0.15,
+          "arrival": {
+            "position": [
+              -1,
+              -1.075,
+              -5.04
+            ],
+            "lookAt": [
+              -0.55,
+              -0.78,
+              -4.01
+            ]
+          }
+        },
+        {
+          "id": "pharynx_to_auditory_tube_right",
+          "to": "middle_ear_right",
+          "position": [
+            -0.455,
+            2.05,
+            -0.05
+          ],
+          "radius": 0.095,
+          "maxBusScale": 0.15,
+          "arrival": {
+            "position": [
+              1,
+              -1.075,
+              -5.04
+            ],
+            "lookAt": [
+              0.55,
+              -0.78,
+              -4.01
+            ]
+          }
+        }
+      ],
+      "minimapRegion": "neck",
+      "unitScale": 0.016
+    },
+    {
+      "id": "esophagus",
+      "title": "Esophagus",
+      "model": "models/linda/zones/esophagus.glb",
+      "system": "digestive",
+      "spawn": {
+        "position": [
+          -0.106,
+          0.908,
+          0.735
+        ],
+        "lookAt": [
+          -0.078,
+          -2.6,
+          1.198
+        ]
+      },
+      "entrances": [
+        {
+          "id": "esophagus_to_pharynx",
+          "to": "pharynx",
+          "position": [
+            0.046,
+            3.054,
+            -0.238
+          ],
+          "radius": 0.4
+        },
+        {
+          "id": "esophagus_to_stomach",
+          "to": "stomach",
+          "position": [
+            -0.905,
+            -9.187,
+            -1.631
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.25
+        }
+      ],
+      "minimapRegion": "thorax",
+      "unitScale": 0.02
+    },
+    {
+      "id": "stomach",
+      "title": "Stomach",
+      "model": "models/linda/zones/stomach.glb",
+      "system": "digestive",
+      "spawn": {
+        "position": [
+          -0.626,
+          0.76,
+          -0.548
+        ],
+        "lookAt": [
+          -0.89,
+          -0.25,
+          -1.422
+        ]
+      },
+      "entrances": [
+        {
+          "id": "stomach_to_esophagus",
+          "to": "esophagus",
+          "position": [
+            -0.145,
+            1.914,
+            0.367
+          ],
+          "radius": 0.4
+        },
+        {
+          "id": "stomach_to_small_intestine",
+          "to": "small_intestine",
+          "position": [
+            1.145,
+            -0.74,
+            -1.139
+          ],
+          "radius": 0.4,
+          "maxBusScale": 0.22
+        }
+      ],
+      "minimapRegion": "abdomen",
+      "unitScale": 0.02
+    },
+    {
+      "id": "small_intestine",
+      "title": "Small Intestine",
+      "model": "models/linda/zones/small_intestine.glb",
+      "system": "digestive",
+      "spawn": {
+        "position": [
+          0.286,
+          1.872,
+          0.178
+        ],
+        "lookAt": [
+          1.364,
+          0.615,
+          -0.009
+        ]
+      },
+      "entrances": [
+        {
+          "id": "small_intestine_to_stomach",
+          "to": "stomach",
+          "position": [
+            -1.805,
+            1.794,
+            0.406
+          ],
+          "radius": 0.3
+        },
+        {
+          "id": "small_intestine_to_hepatobiliary",
+          "to": "hepatobiliary",
+          "position": [
+            0.077,
+            -0.047,
+            -0.779
+          ],
+          "radius": 0.18,
+          "maxBusScale": 0.14
+        },
+        {
+          "id": "small_intestine_to_large_intestine",
+          "to": "large_intestine",
+          "position": [
+            1.7,
+            -2.905,
+            4.187
+          ],
+          "radius": 0.32,
+          "maxBusScale": 0.22
+        },
+        {
+          "id": "small_intestine_villi_to_bloodstream",
+          "to": "bloodstream",
+          "position": [
+            -0.2,
+            0.3,
+            1.2
+          ],
+          "radius": 0.34,
+          "maxBusScale": 0.16
+        }
+      ],
+      "minimapRegion": "abdomen",
+      "unitScale": 0.02
+    },
+    {
+      "id": "large_intestine",
+      "title": "Large Intestine",
+      "model": "models/linda/zones/large_intestine.glb",
+      "system": "digestive",
+      "spawn": {
+        "position": [
+          1.6,
+          -0.549,
+          0.048
+        ],
+        "lookAt": [
+          1.644,
+          1.549,
+          0.149
+        ]
+      },
+      "entrances": [
+        {
+          "id": "large_intestine_to_small_intestine",
+          "to": "small_intestine",
+          "position": [
+            -0.361,
+            -1.464,
+            0.397
+          ],
+          "radius": 0.32
+        },
+        {
+          "id": "large_intestine_to_exterior",
+          "to": "exterior",
+          "position": [
+            -0.158,
+            -5.713,
+            -1.06
+          ],
+          "radius": 0.4,
+          "maxBusScale": 0.35
+        }
+      ],
+      "minimapRegion": "abdomen",
+      "unitScale": 0.02
+    },
+    {
+      "id": "hepatobiliary",
+      "title": "Liver, Gallbladder & Pancreas",
+      "model": "models/linda/zones/hepatobiliary.glb",
+      "system": "digestive",
+      "spawn": {
+        "position": [
+          0.3,
+          2,
+          2.4
+        ],
+        "lookAt": [
+          -1.6,
+          4.475,
+          0.3
+        ]
+      },
+      "entrances": [
+        {
+          "id": "hepatobiliary_to_small_intestine",
+          "to": "small_intestine",
+          "position": [
+            0.298,
+            -4.1,
+            0.902
+          ],
+          "radius": 0.25
+        },
+        {
+          "id": "hepatobiliary_to_bloodstream",
+          "to": "bloodstream",
+          "position": [
+            0.3,
+            2.4,
+            2.2
+          ],
+          "radius": 0.38,
+          "maxBusScale": 0.2
+        }
+      ],
+      "minimapRegion": "abdomen",
+      "unitScale": 0.012
+    },
+    {
+      "id": "nasal_cavity",
+      "title": "Nasal Cavity",
+      "model": "models/linda/zones/nasal_cavity.glb",
+      "system": "respiratory",
+      "unitScale": 0.016,
+      "spawn": {
+        "position": [
+          0.42,
+          0.05,
+          1.5
+        ],
+        "lookAt": [
+          0.36,
+          0,
+          -1.5
+        ]
+      },
+      "entrances": [
+        {
+          "id": "nasal_to_exterior_left",
+          "to": "exterior",
+          "position": [
+            -0.42,
+            0.05,
+            2.2
+          ],
+          "radius": 0.34
+        },
+        {
+          "id": "nasal_to_exterior_right",
+          "to": "exterior",
+          "position": [
+            0.42,
+            0.05,
+            2.2
+          ],
+          "radius": 0.34
+        },
+        {
+          "id": "nasal_to_pharynx",
+          "to": "pharynx",
+          "position": [
+            0,
+            -0.1,
+            -2
+          ],
+          "radius": 0.42
+        },
+        {
+          "id": "nasal_to_brain",
+          "to": "brain",
+          "position": [
+            0.38,
+            0.35,
+            -0.2
+          ],
+          "radius": 0.35,
+          "maxBusScale": 0.25
+        }
+      ],
+      "minimapRegion": "head"
+    },
+    {
+      "id": "trachea",
+      "title": "Trachea & Bronchi",
+      "model": "models/linda/zones/trachea.glb",
+      "system": "respiratory",
+      "unitScale": 0.016,
+      "spawn": {
+        "position": [
+          0,
+          2.1,
+          1.35
+        ],
+        "lookAt": [
+          0,
+          -1.2,
+          -0.1
+        ]
+      },
+      "entrances": [
+        {
+          "id": "trachea_to_pharynx",
+          "to": "pharynx",
+          "position": [
+            0,
+            2.85,
+            0.1
+          ],
+          "radius": 0.38
+        },
+        {
+          "id": "trachea_to_lungs",
+          "to": "lungs",
+          "position": [
+            0,
+            -2.55,
+            0
+          ],
+          "radius": 0.42,
+          "maxBusScale": 0.22
+        }
+      ],
+      "minimapRegion": "thorax"
+    },
+    {
+      "id": "lungs",
+      "title": "Lungs & Alveoli",
+      "model": "models/linda/zones/lungs.glb",
+      "system": "respiratory",
+      "unitScale": 0.02,
+      "spawn": {
+        "position": [
+          0,
+          1,
+          3.6
+        ],
+        "lookAt": [
+          0,
+          0.1,
+          0.2
+        ]
+      },
+      "entrances": [
+        {
+          "id": "lungs_to_trachea",
+          "to": "trachea",
+          "position": [
+            0,
+            4.4,
+            0.4
+          ],
+          "radius": 0.45
+        },
+        {
+          "id": "lungs_alveoli_to_bloodstream",
+          "to": "bloodstream",
+          "position": [
+            -0.6,
+            -0.6,
+            2.8
+          ],
+          "radius": 0.42,
+          "maxBusScale": 0.2
+        }
+      ],
+      "minimapRegion": "thorax"
+    },
+    {
+      "id": "heart",
+      "title": "Heart",
+      "model": "models/linda/zones/heart.glb",
+      "system": "circulatory",
+      "unitScale": 0.015,
+      "spawn": {
+        "position": [
+          -1.32,
+          1.4,
+          0
+        ],
+        "lookAt": [
+          -1.32,
+          0,
+          0
+        ]
+      },
+      "entrances": [
+        {
+          "id": "heart_to_pulmonary",
+          "to": "bloodstream",
+          "position": [
+            -0.84,
+            2.65,
+            2.4
+          ],
+          "radius": 0.32,
+          "maxBusScale": 0.18
+        },
+        {
+          "id": "heart_to_aorta",
+          "to": "bloodstream",
+          "position": [
+            2.64,
+            1.4,
+            2.4
+          ],
+          "radius": 0.32,
+          "maxBusScale": 0.18
+        },
+        {
+          "id": "heart_to_vena_cava",
+          "to": "bloodstream",
+          "position": [
+            -1.32,
+            3.48,
+            0
+          ],
+          "radius": 0.32,
+          "maxBusScale": 0.18
+        }
+      ],
+      "minimapRegion": "thorax"
+    },
+    {
+      "id": "brain",
+      "title": "Brain & Cranial Cavity",
+      "model": "models/linda/zones/brain.glb",
+      "system": "nervous",
+      "unitScale": 0.015,
+      "spawn": {
+        "position": [
+          0,
+          0.6,
+          -4.2
+        ],
+        "lookAt": [
+          0,
+          0.4,
+          0
+        ]
+      },
+      "entrances": [
+        {
+          "id": "brain_to_nasal",
+          "to": "nasal_cavity",
+          "position": [
+            0,
+            -0.5,
+            -4.9
+          ],
+          "radius": 0.45
+        },
+        {
+          "id": "brain_bbb_to_bloodstream",
+          "to": "bloodstream",
+          "position": [
+            0,
+            -1.6,
+            -1.8
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.22
+        }
+      ],
+      "minimapRegion": "head"
+    },
+    {
+      "id": "urinary",
+      "title": "Kidneys, Bladder & Spleen",
+      "model": "models/linda/zones/urinary.glb",
+      "system": "urinary",
+      "unitScale": 0.018,
+      "spawn": {
+        "position": [
+          0,
+          2.2,
+          3.8
+        ],
+        "lookAt": [
+          0,
+          0.4,
+          0
+        ]
+      },
+      "entrances": [
+        {
+          "id": "urinary_to_bloodstream",
+          "to": "bloodstream",
+          "position": [
+            0,
+            1.2,
+            3.2
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.22
+        }
+      ],
+      "minimapRegion": "abdomen"
+    },
+    {
+      "id": "reproductive_tract",
+      "title": "Reproductive Tract",
+      "model": "models/linda/zones/reproductive_tract.glb",
+      "system": "reproductive",
+      "unitScale": 0.01,
+      "spawn": {
+        "position": [
+          0,
+          -8.8,
+          1.3
+        ],
+        "lookAt": [
+          0,
+          -4.5,
+          0.5
+        ]
+      },
+      "entrances": [
+        {
+          "id": "reproductive_to_exterior",
+          "to": "exterior",
+          "position": [
+            0,
+            -10.1,
+            1.55
+          ],
+          "radius": 0.65
+        },
+        {
+          "id": "reproductive_to_bloodstream",
+          "to": "bloodstream",
+          "position": [
+            1.6,
+            1.6,
+            0.3
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.2
+        }
+      ],
+      "minimapRegion": "pelvis"
+    },
+    {
+      "id": "musculoskeletal",
+      "title": "Skeleton & Musculature",
+      "model": "models/linda/zones/musculoskeletal.glb",
+      "system": "skeletal",
+      "unitScale": 0.045,
+      "spawn": {
+        "position": [
+          0,
+          2.8,
+          7.6
+        ],
+        "lookAt": [
+          0,
+          1.8,
+          0.5
+        ]
+      },
+      "entrances": [
+        {
+          "id": "musculoskeletal_to_bloodstream",
+          "to": "bloodstream",
+          "position": [
+            0,
+            3,
+            8.2
+          ],
+          "radius": 0.65,
+          "maxBusScale": 0.25
+        },
+        {
+          "id": "musculoskeletal_to_integumentary",
+          "to": "integumentary",
+          "position": [
+            -0.8,
+            2.2,
+            6.2
+          ],
+          "radius": 0.55,
+          "maxBusScale": 0.25
+        }
+      ],
+      "minimapRegion": "thorax"
+    },
+    {
+      "id": "integumentary",
+      "title": "Skin, Fur & Sensory Integument",
+      "model": "models/linda/zones/integumentary.glb",
+      "system": "integumentary",
+      "unitScale": 0.006,
+      "spawn": {
+        "position": [
+          0,
+          1.2,
+          4.4
+        ],
+        "lookAt": [
+          0,
+          0.2,
+          0.2
+        ]
+      },
+      "entrances": [
+        {
+          "id": "integumentary_to_exterior",
+          "to": "exterior",
+          "position": [
+            0,
+            1.8,
+            5.4
+          ],
+          "radius": 0.52
+        },
+        {
+          "id": "integumentary_to_bloodstream",
+          "to": "bloodstream",
+          "position": [
+            0.6,
+            0.5,
+            2.6
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.22
+        },
+        {
+          "id": "integumentary_to_musculoskeletal",
+          "to": "musculoskeletal",
+          "position": [
+            -0.8,
+            0.4,
+            2.4
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.25
+        }
+      ],
+      "minimapRegion": "limbs"
+    },
+    {
+      "id": "bloodstream",
+      "title": "Bloodstream (Vascular System)",
+      "model": "models/linda/zones/bloodstream.glb",
+      "system": "circulatory",
+      "unitScale": 0.025,
+      "spawn": {
+        "position": [
+          0,
+          1.2,
+          1.65
+        ],
+        "lookAt": [
+          0,
+          1.8,
+          0
+        ]
+      },
+      "entrances": [
+        {
+          "id": "bloodstream_to_heart",
+          "to": "heart",
+          "position": [
+            0,
+            3,
+            0.32
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.25
+        },
+        {
+          "id": "bloodstream_to_lungs",
+          "to": "lungs",
+          "position": [
+            2.4,
+            1.9,
+            0.2
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.22
+        },
+        {
+          "id": "bloodstream_to_brain",
+          "to": "brain",
+          "position": [
+            0,
+            5.8,
+            -0.1
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.2
+        },
+        {
+          "id": "bloodstream_to_hepatobiliary",
+          "to": "hepatobiliary",
+          "position": [
+            -2.3,
+            -0.6,
+            0.1
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.2
+        },
+        {
+          "id": "bloodstream_to_small_intestine",
+          "to": "small_intestine",
+          "position": [
+            -2.4,
+            -1.9,
+            0.2
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.18
+        },
+        {
+          "id": "bloodstream_to_urinary",
+          "to": "urinary",
+          "position": [
+            2.3,
+            -1.9,
+            0.1
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.22
+        },
+        {
+          "id": "bloodstream_to_reproductive_tract",
+          "to": "reproductive_tract",
+          "position": [
+            -1.6,
+            -4.1,
+            0.2
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.2
+        },
+        {
+          "id": "bloodstream_to_musculoskeletal",
+          "to": "musculoskeletal",
+          "position": [
+            1.9,
+            -4.2,
+            0.15
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.25
+        },
+        {
+          "id": "bloodstream_to_integumentary",
+          "to": "integumentary",
+          "position": [
+            -2.5,
+            0.8,
+            0.3
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.22
+        }
+      ],
+      "minimapRegion": "thorax"
+    },
+    {
+      "id": "ear_canal_left",
+      "title": "Left ear canal",
+      "model": "models/linda/zones/ear_canal_left.glb",
+      "system": "nervous",
+      "spawn": {
+        "position": [
+          0.9,
+          3.05,
+          3.4
+        ],
+        "lookAt": [
+          0.9,
+          1,
+          3.36
+        ]
+      },
+      "entrances": [
+        {
+          "id": "canal_to_exterior_left",
+          "to": "exterior",
+          "position": [
+            0.9,
+            4,
+            3.4
+          ],
+          "radius": 0.49,
+          "maxBusScale": 0.4
+        },
+        {
+          "id": "phase_eardrum_left",
+          "to": "middle_ear_left",
+          "position": [
+            0,
+            -0.26,
+            0.04
+          ],
+          "radius": 0.22,
+          "maxBusScale": 0.01,
+          "arrival": {
+            "position": [
+              0,
+              -0.26,
+              -0.55
+            ],
+            "lookAt": [
+              0,
+              0.32,
+              -1.6
+            ]
+          }
+        }
+      ],
+      "minimapRegion": "head",
+      "unitScale": 0.005
+    },
+    {
+      "id": "middle_ear_left",
+      "title": "Left middle ear",
+      "model": "models/linda/zones/middle_ear_left.glb",
+      "system": "nervous",
+      "spawn": {
+        "position": [
+          0,
+          -0.26,
+          -0.55
+        ],
+        "lookAt": [
+          0,
+          0.32,
+          -1.6
+        ]
+      },
+      "entrances": [
+        {
+          "id": "return_eardrum_left",
+          "to": "ear_canal_left",
+          "position": [
+            0,
+            -0.26,
+            -0.04
+          ],
+          "radius": 0.22,
+          "maxBusScale": 0.01,
+          "arrival": {
+            "position": [
+              0,
+              -0.16,
+              0.55
+            ],
+            "lookAt": [
+              0,
+              0,
+              1.35
+            ]
+          }
+        },
+        {
+          "id": "auditory_tube_to_pharynx_left",
+          "to": "pharynx",
+          "position": [
+            -1.2,
+            -1.2,
+            -5.5
+          ],
+          "radius": 0.16,
+          "maxBusScale": 0.15,
+          "arrival": {
+            "position": [
+              0.18,
+              2.05,
+              -0.05
+            ],
+            "lookAt": [
+              0,
+              1.2,
+              0.15
+            ]
+          }
+        }
+      ],
+      "minimapRegion": "head",
+      "unitScale": 0.005
+    },
+    {
+      "id": "ear_canal_right",
+      "title": "Right ear canal",
+      "model": "models/linda/zones/ear_canal_right.glb",
+      "system": "nervous",
+      "spawn": {
+        "position": [
+          -0.9,
+          3.05,
+          3.4
+        ],
+        "lookAt": [
+          -0.9,
+          1,
+          3.36
+        ]
+      },
+      "entrances": [
+        {
+          "id": "canal_to_exterior_right",
+          "to": "exterior",
+          "position": [
+            -0.9,
+            4,
+            3.4
+          ],
+          "radius": 0.49,
+          "maxBusScale": 0.4
+        },
+        {
+          "id": "phase_eardrum_right",
+          "to": "middle_ear_right",
+          "position": [
+            0,
+            -0.26,
+            0.04
+          ],
+          "radius": 0.22,
+          "maxBusScale": 0.01,
+          "arrival": {
+            "position": [
+              0,
+              -0.26,
+              -0.55
+            ],
+            "lookAt": [
+              0,
+              0.32,
+              -1.6
+            ]
+          }
+        }
+      ],
+      "minimapRegion": "head",
+      "unitScale": 0.005
+    },
+    {
+      "id": "middle_ear_right",
+      "title": "Right middle ear",
+      "model": "models/linda/zones/middle_ear_right.glb",
+      "system": "nervous",
+      "spawn": {
+        "position": [
+          0,
+          -0.26,
+          -0.55
+        ],
+        "lookAt": [
+          0,
+          0.32,
+          -1.6
+        ]
+      },
+      "entrances": [
+        {
+          "id": "return_eardrum_right",
+          "to": "ear_canal_right",
+          "position": [
+            0,
+            -0.26,
+            -0.04
+          ],
+          "radius": 0.22,
+          "maxBusScale": 0.01,
+          "arrival": {
+            "position": [
+              0,
+              -0.16,
+              0.55
+            ],
+            "lookAt": [
+              0,
+              0,
+              1.35
+            ]
+          }
+        },
+        {
+          "id": "auditory_tube_to_pharynx_right",
+          "to": "pharynx",
+          "position": [
+            1.2,
+            -1.2,
+            -5.5
+          ],
+          "radius": 0.16,
+          "maxBusScale": 0.15,
+          "arrival": {
+            "position": [
+              -0.18,
+              2.05,
+              -0.05
+            ],
+            "lookAt": [
+              0,
+              1.2,
+              0.15
+            ]
+          }
+        }
+      ],
+      "minimapRegion": "head",
+      "unitScale": 0.005
+    }
+  ],
+  "minimap": {
+    "image": "content/linda/minimap.svg",
+    "regions": [
+      {
+        "id": "head",
+        "label": "Head & Oral Cavity",
+        "center": [
+          0.5,
+          0.14
+        ]
+      },
+      {
+        "id": "neck",
+        "label": "Neck & Pharynx",
+        "center": [
+          0.5,
+          0.25
+        ]
+      },
+      {
+        "id": "thorax",
+        "label": "Thorax",
+        "center": [
+          0.5,
+          0.38
+        ]
+      },
+      {
+        "id": "abdomen",
+        "label": "Abdomen",
+        "center": [
+          0.5,
+          0.52
+        ]
+      },
+      {
+        "id": "pelvis",
+        "label": "Pelvis",
+        "center": [
+          0.5,
+          0.64
+        ]
+      },
+      {
+        "id": "limbs",
+        "label": "Limbs",
+        "center": [
+          0.35,
+          0.8
+        ]
+      },
+      {
+        "id": "tail",
+        "label": "Tail",
+        "center": [
+          0.78,
+          0.68
+        ]
+      }
+    ]
+  }
+}

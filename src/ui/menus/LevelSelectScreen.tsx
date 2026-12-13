@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { assetUrl, loadClassmate, loadClassmateList } from '../../data/loader';
-import type { BodySystem, ClassmateListEntry } from '../../data/types';
+import { available, discoveryPercent, playableSlot } from './vixenAccess';
+import type { ClassmateListEntry } from '../../data/types';
 import { useProgress, useSession, useSettings } from '../../state';
 import { Button, Card, LoadingSplash, Panel, ScreenShell } from '../kit';
 
@@ -16,7 +17,7 @@ export function LevelSelectScreen() {
   const goTo = useSession((s) => s.goTo);
   const completion = useProgress((p) => p.completion);
   const scanned = useProgress((p) => p.scanned);
-  const registerParts = useProgress((p) => p.registerParts);
+  useProgress((p) => p.partIndex);
   const debugUnlockAll = useSettings((s) => s.debugUnlockAll);
 
   const [portrait,setPortrait] = useState(true);
@@ -29,18 +30,15 @@ export function LevelSelectScreen() {
     loadClassmateList()
       .then((data) => {
         if (!active) return;
-        setClassmates(data.classmates);
-        const currentIndex = useProgress.getState().partIndex;
-        for (const entry of data.classmates) {
-          if (!entry.locked && !currentIndex[entry.id]) {
-            loadClassmate(entry.id)
-              .then((loaded) => {
-                if (!active) return;
-                const parts: Record<string, BodySystem> = {};
-                for (const [id, item] of Object.entries(loaded.anatomy)) parts[id] = item.system;
-                registerParts(entry.id, parts);
-              })
-              .catch(() => {});
+        const roster=data.classmates.map(playableSlot);
+        setClassmates(roster);
+        // loadClassmate registers the denominator. Subscribe above so saved scans
+        // unlock the roster even on the first render after a page reload.
+        for (const entry of roster) {
+          if (!entry.locked && !useProgress.getState().partIndex[entry.id]) {
+            void loadClassmate(entry.id).catch(() => {
+              if(active) setError('Could not load discovery totals. Check your connection and reopen the roster.');
+            });
           }
         }
       })
@@ -53,7 +51,7 @@ export function LevelSelectScreen() {
     return () => {
       active = false;
     };
-  }, [registerParts]);
+  }, []);
 
   if (pose)
     return (
@@ -91,7 +89,7 @@ export function LevelSelectScreen() {
     <ScreenShell title="Select Classmate" subtitle="Choose a volunteer for your anatomical field tour">
       {error && (
         <Panel>
-          <span style={{ color: 'var(--wp-accent-primary)' }}>Using fallback roster ({error})</span>
+          <span style={{ color: 'var(--wp-accent-primary)' }}>{error}</span>
         </Panel>
       )}
 
@@ -100,73 +98,29 @@ export function LevelSelectScreen() {
       ) : (
         <div className="wp-grid">
           {classmates.map((c) => {
-            const pct = Math.round(completion(c.id) * 100);
+            const pct = discoveryPercent(completion(c.id));
             const count = (scanned[c.id] ?? []).length;
 
-            if (c.locked) {
-              const req = c.unlockAfter;
-              const reqPct = req ? Math.round(completion(req.classmateId) * 100) : 0;
-              const unlockedSlot = req ? reqPct >= req.percent || debugUnlockAll : false;
+            const req = c.unlockAfter;
+            const fraction = req ? completion(req.classmateId) : 0;
+            const preview = c.id === 'vixen' && (
+              <Button variant="secondary" fullWidth onClick={() => setPose('alley')}>Preview Vixen in 3D</Button>
+            );
+            if (!available(c, fraction, debugUnlockAll)) {
               return (
                 <Panel key={c.id} className="wp-card--locked">
-                  <div
-                    style={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: 10,
-                      opacity: unlockedSlot ? 0.95 : 0.78,
-                    }}
-                  >
-                    <div
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        gap: 8,
-                      }}
-                    >
-                      <strong style={{ fontFamily: 'var(--wp-font-display)', fontSize: '1.1em' }}>
-                        {c.displayName}
-                      </strong>
-                      <span className={`wp-pill ${unlockedSlot ? 'wp-pill--linda' : ''}`}>
-                        {unlockedSlot ? 'Unlocked ✓' : req ? `🔒 ${reqPct}% / ${req.percent}%` : 'Locked'}
-                      </span>
-                    </div>
-                    <p style={{ margin: 0, fontSize: '0.9em', color: 'var(--wp-hud-muted)' }}>{c.species}</p>
-                    {req && (
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-                        <div
-                          style={{
-                            height: 6,
-                            borderRadius: 999,
-                            background: 'rgba(255,255,255,0.12)',
-                            overflow: 'hidden',
-                          }}
-                        >
-                          <div
-                            style={{
-                              width: `${Math.min(100, (reqPct / req.percent) * 100)}%`,
-                              height: '100%',
-                              background: unlockedSlot ? '#2fb380' : 'var(--wp-accent-primary)',
-                            }}
-                          />
-                        </div>
-                        <span style={{ fontSize: '0.8em', color: 'var(--wp-hud-muted)' }}>
-                          {unlockedSlot
-                            ? '50% discovery milestone reached — classmate slot unlocked!'
-                            : `Scan ${req.percent}% of ${req.classmateId}'s anatomy (${reqPct}% / ${req.percent}%)`}
-                        </span>
-                      </div>
-                    )}
-                    {c.displayName === 'Vixen' ? (
-                      <Button variant="secondary" fullWidth onClick={() => setPose('alley')}>
-                        Preview Vixen in 3D
-                      </Button>
-                    ) : (
-                      <Button variant="ghost" disabled fullWidth>
-                        {unlockedSlot ? 'Unlocked (3D Model Pending Roster Pick)' : 'Locked'}
-                      </Button>
-                    )}
+                  <div style={{display:'grid',gap:10}}>
+                    <strong style={{fontFamily:'var(--wp-font-display)',fontSize:'1.1em'}}>{c.displayName}</strong>
+                    <span>{c.species}</span>
+                    {req ? (
+                      <>
+                        <label htmlFor={'gate-'+c.id}>
+                          Scan {req.percent}% of {classmates.find(item=>item.id===req.classmateId)?.displayName ?? req.classmateId}’s anatomy · {discoveryPercent(fraction)}% discovered
+                        </label>
+                        <progress id={'gate-'+c.id} style={{width:'100%',accentColor:'var(--wp-accent-primary)'}} value={fraction*100} max={req.percent} />
+                      </>
+                    ):<span>Locked</span>}
+                    {preview}
                   </div>
                 </Panel>
               );
@@ -236,6 +190,7 @@ export function LevelSelectScreen() {
                   >
                     Explore {c.displayName}
                   </Button>
+                  {preview}
                 </div>
               </Card>
             );

@@ -2,6 +2,70 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-13 11:52 · codex · V17–V23 and integration of C5.3–C5.4 in v0.9.0
+- Status: done. See CHANGELOG.md for the player-facing list.
+- Changed: src/game/scenes/vixenEyes.ts draws the iris, sclera and single lash on the smoothed skinned head in the roster, scenarios and Gallery. The old meshes remain hidden in game, with the blink channel intact. The source GLB still shows the original eyes in external viewers. See docs/qa/v090 for four browser captures.
+- Changed: src/game/systems, scenes, ui/hud and public/content cover clearance-aware autopilot, directed ear exits, beating heart, vascular routes, the cafeteria cycle and Vixen. The new zone generators are in tools/build-*.mjs. Keep shared mesh indices during export. Run node tools/generate-vixen.mjs after editing the shared atlas. Vixen uses shared interior meshes and her own scenario and scan data.
+- How to test: npm test (127 passing), npm run typecheck, npm run lint, npm run validate-content, npm run build. The validator reports four expected missing mesh names for the two characters. The pinna is a scanned region of the head and the uvula is a runtime prop. Browser autopilot reached the mouth from the alveolar sac 20/20 times. Inspect the Alley, Beer, Nap and Clinic eyes at oblique angles. Check the slow heart control and cross each drum at minimum scale.
+- Notes / next: Some new dialogue is text only. No new voice generation. Physical device performance and independent clinical review remain open. Reference checks include [circulation](https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways), [cardiac timing](https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle), [canine ear](https://vetmed.tennessee.edu/wp-content/uploads/sites/4/UTCVM_Dermatology_Otitis.pdf#page=2), [hearing](https://www.nidcd.nih.gov/health/how-do-we-hear), [swallowing](https://www.ncbi.nlm.nih.gov/books/NBK554405/), [cervical canal](https://pubmed.ncbi.nlm.nih.gov/32491514/) and [bile duct](https://www.ncbi.nlm.nih.gov/books/NBK493160/).
+- Questions for user: none.
+
+## 2026-12-13 · claude · C5.4 Gallery (for the next update; not committed)
+
+- **Status** — Done locally; nothing is committed. It ships in the same v0.9.0 update as C5.3 ("Voice acting and Gallery" changelog entry, synced with `npm run changelog`). The user asked for a games-style gallery in the main menu.
+- **What it does** — Main Menu → **Gallery**, with three tabs:
+  - **Models:** all 25 shipped GLBs (characters, Omnibus, rooms, interior zones). Orbit by dragging, pan with right-drag or two fingers, zoom with wheel or pinch. Toolbar: auto-spin, Frame (refit), wireframe, X-ray (on by default for zones so the inner structures show through the lumen walls) and lighting presets. Every animation clip can be played, paused, sped up and scrubbed; Linda's and Vixen's scenario poses are single-frame held poses. An "Idle life" toggle drives the breathe/blink morphs. Stats show meshes, triangles and size.
+  - **References:** 44 concept and reference images, filterable by group, in a lightbox with wheel/pinch/double-tap zoom, drag pan, ←/→ navigation and a details panel (tool, date, prompt from the `.md` sidecar).
+  - **Voices:** an ornate per-character Voice-Over archive (layout inspired by RPG voice-over menus, original art and styling):
+    - Character medallions, large cut-out character art and a name plate.
+    - Category tabs: Scenarios, Arrivals, Chatter, Clinic chat, Sensations, Field notes, System notices.
+    - Search and Play all.
+    - Rows expand to the full subtitle and expression, with a live equalizer and progress bar.
+    - Clips play clean via `voicePlayer.audition()`: never muffled, and it unlocks audio from the click.
+- **Changed**
+  - New: `src/ui/gallery/{GalleryScreen,ModelGallery,ReferenceGallery,VoiceArchive}.tsx`, `catalog.ts`, `gallery.css`; `src/game/scenes/GalleryViewer.tsx` (the R3F canvas, kept in `src/game` because UI must not import three, PLAN §6.4); `tools/gallery/build-refs.py`; `public/gallery/**` (2.5 MB of web copies, thumbnails and three transparent hero cut-outs); `public/voice/index.json` (300 KB: title and category per clip, written by `tools/voice/extract-lines.mjs`); `tests/gallery.test.ts`.
+  - Edited (small): `src/state/session.ts` (`'gallery'` screen), `src/game/scenes/flow.ts` (back → menu), `src/game/scenes/screenRegistry.tsx`, `src/ui/menus/MainMenu.tsx` (Gallery button; the bottom row is now Gallery / Settings / Credits), `src/audio/voice.ts` (`audition()`, `progress()`, clean flag), `vite.config.ts` (gallery is runtime-cached instead of precached; `voice/index.json` is NetworkFirst).
+- **Keeping it current**
+  - New model: add a line to `GALLERY_MODELS` in `catalog.ts`; the test checks the file exists.
+  - New concept art: rerun `python tools/gallery/build-refs.py` (needs Pillow and scipy; the `_voicegen` venv has both).
+  - New or edited lines: rerun `node tools/voice/extract-lines.mjs` after voicing; it rewrites the index.
+- **How to test**
+  - `npx vitest run tests/gallery.test.ts tests/voice.test.ts`.
+  - In the browser: Main Menu → Gallery. Checked in the page at phone width and 1366×768:
+    - Linda and Vixen load posed, and the chew clip plays and scrubs.
+    - The heart is visible through X-ray.
+    - The reference lightbox zooms and shows the prompt.
+    - Voice rows play with progress, and Linda and Vixen switch correctly.
+- **Notes**
+  - `vixen-reference.jpg` is left out of the gallery because it is an outside input reference, not project art.
+  - The Voices tab includes Vixen even though she is still preview-only in the roster; hide her there if that should wait.
+
+## 2026-12-13 · claude · C5.3 Voice acting (for the next update; not committed)
+
+- **Status** — Done locally. Every Comms line now has a voice clip, generated on this PC with **Chatterbox Turbo** (user request). Nothing is committed or pushed. The user asked for this to ship with ChatGPT's next update: commit all files below in that release. Changelog entry **v0.9.0 "Voice acting"** is in `src/data/changelog.ts` and synced with `npm run changelog`. If the next update also bumps the version, merge both sets of notes into one entry.
+- **Cast** — Each timbre is cloned from a synthetic Kokoro-82M stock voice (Apache-2.0), not from a real person. Raw Kokoro takes are re-read once by Turbo ("polish") so cloned lines don't inherit Kokoro's or the pitch shift's robotic texture. A small pitch search keeps each reference on its cast pitch (`make_refs.py`, which produces `refs/*_raw.wav`, then `refs/*.wav`).
+  - **OMNI:** a younger, laid-back guy with bone-dry humour (`am_michael`, nudged up, user note 2026-12-13), lightly band-limited as if heard over the cockpit speaker.
+  - **Linda:** warm young female, with separate warm, teasing and curious takes, chosen by the portrait expression.
+  - **Vixen:** low, smooth and sultry with dry wit. Her reference is the fixed master `refs/vixen.wav` (2026-12-13), not rebuilt by `make_refs.py`. Turbo voiced it in her cloned timbre, reading a line the user chose: "The bar is my home, beer is my fix, and life is awesome. Not really. But… yeah, I'm livin'." (the swear is in the take). The user removed the earlier Vixen references and source clips. The user confirmed the voice material is AI-generated (see `docs/asset-licenses.md` §4 and §5).
+- **Delivery** — Turbo's paralinguistic and style tags are used wherever they fit the character (`spoken.py` → `expressive()`; the choice is deterministic per line):
+  - **Stage directions:** `*stage directions*` that describe a sound become [sigh], [chuckle], [laugh], [sniff], [clear throat], [cough], [gasp] or [groan]. Silent actions are dropped.
+  - **Linda:** [happy] on warm and teasing lines, a trailing [chuckle] or [laugh] on jokes, [surprised] on "Wait / Huh / Weird / Funny…" reactions, and a contented [sigh] when she relaxes.
+  - **OMNI:** stays restrained. [sarcastic] only on his dry-wit lines (about 20), [clear throat] on bump warnings, [sigh] on routing failures, and [whispering] for every line that plays only while Linda sleeps.
+  - **Vixen:** [sarcastic] by default, [sigh] about shifts and her commute, [chuckle] for her favourite bits.
+  - **Sleeping lines:** a whispered "Mmm…".
+  - **Other text:** abbreviations and units are spelled out ("CN IX" becomes "cranial nerve nine"; "~54 BPM" becomes "about 54 beats per minute"; "H+/K+" becomes "hydrogen-potassium"). Clips carry Resemble's inaudible Perth watermark.
+- **Muffle** — Inside any interior zone, the classmate's voice gets a gentle 2.6 kHz low-pass and +2.5 dB at 320 Hz (heard through her body). It eases back to clear on exit. OMNI is never muffled. Constants are in `src/audio/voice.ts` (`MUFFLE_HZ`, `shouldMuffle`).
+- **Changed**
+  - New: `src/audio/voice.ts` (player), `src/audio/voiceKey.ts`, `tests/voice.test.ts`, `tools/voice/{extract-lines,voice-key}.mjs`, `assets-src/voice/{lines.json,generated.json,refs/*.wav,scripts/*.py}`, `public/voice/{manifest.json,omni,linda,vixen}/*.mp3`.
+  - Edited (small): `src/audio/engine.ts` (`voiceContext()` accessor only), `src/ui/hud/DialogueChat.tsx` (speaks the active line; typing follows the clip; Animalese only for lines without a clip; a voiced line always finishes before the next one), `vite.config.ts` (voice is kept out of the install precache; clips use runtime CacheFirst, the manifest NetworkFirst), `PLAN.md` (C5.3), changelog files.
+- **Adding or editing lines** — Clips are keyed by an FNV-1a hash of the voice plus the exact text. **An edited line loses its clip** and falls back to Animalese until it is re-voiced. After any dialogue or anatomy text change, run:
+  1. `node tools/voice/extract-lines.mjs`
+  2. `H:/AIGame/_voicegen/venv/Scripts/python assets-src/voice/scripts/generate.py`
+
+  This is resumable. It only voices new or changed lines and deletes clips whose line is gone. The venv (Chatterbox + CUDA PyTorch + Kokoro) lives outside the repo at `H:\AIGame\_voicegen`. Dynamic OMNI notices ("Arrived at …", "… in sight. Tap Scan.", milestones) are enumerated from anatomy names, zone titles and regions in the extractor; keep it in step if Hud.tsx wording changes.
+- **How to test** — `npx vitest run tests/voice.test.ts`. In the browser, tap once to unlock audio, then play any scenario. Enter the mouth and listen for Linda's muffled voice, then exit. Verified in the page: OMNI clips play, Linda is muffled in the stomach and clear outside, and an unvoiced line falls back.
+- **Notes** — The full in-game check was blocked: `src/game/scenes/Linda.tsx` (someone's uncommitted work) imports `./EatingCycle`, which doesn't exist yet, so typecheck and exploration fail until it lands. **Pack size:** 1,916 clips, about 146 minutes of speech, **42.9 MB** in `public/voice/` (OMNI 1,441, Linda 468, Vixen 7; 40 kbps mono MP3). The clips are not in the install precache: each downloads the first time it plays, then stays cached for offline play. `assets-src/voice/` (references and bookkeeping) adds about 12 MB of source files that the game does not load. One clip is flagged as slow but fine (OMNI's erythrocyte line, 9.5 s). Other agents' work in progress also fails `validate-content` (4 new zone meshes lack anatomy entries) and one `dialogue.test.ts` audit; these are unrelated to voice. An optional dedicated Voice volume slider would be nice; voices currently follow Master × SFX.
+
 ## 2026-12-13 06:47 · codex · V16 Publish v0.8.0 release notes
 
 - Status: V14 and V15 are included in this release. The pending commit instructions below are superseded.

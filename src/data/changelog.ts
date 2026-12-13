@@ -7,6 +7,25 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ReadonlyArray<ChangelogEntry> = [
   {
+    version: '0.9.0',
+    date: '2026-12-13',
+    title: 'Vixen, new flight paths, voices and Gallery',
+    items: [
+      'Explore Vixen’s four scenarios and shared interior atlas. Her eyes and blinking lashes are now painted directly onto her face, removing the extra eyelid outlines.',
+      'Autopilot checks hull clearance, reroutes around obstructions and can phase to a clear waypoint when stuck. The lung passage to the mouth is open.',
+      'Fly through either ear canal, shrink to cross the eardrum and follow the auditory tube to the pharynx. The cervical canal and major duodenal papilla now have continuous openings.',
+      'Explore a beating four-chamber heart, slow the valve cycle and follow circulation on a zoomable vascular map with a slimmer silhouette.',
+      'Linda’s sandwich bites, chewing and swallowing now follow one clock from the cafeteria into the digestive tract.',
+      'OMNI, Linda and Vixen now have distinct voices for recorded Comms lines. Delivery follows the expression shown in the portrait, from OMNI’s dry cockpit calm to Linda’s teasing and curious reactions.',
+      'Sighs, chuckles, sniffs and throat-clears in stage directions are voiced. Sleeping lines become a soft murmur.',
+      'Inside an interior zone, your classmate’s voice reaches the cockpit through her body, so it sounds a little muffled. OMNI stays clear over the cockpit speakers.',
+      'Subtitles now type in time with the voice. Voice clips download as you hear them and stay available offline afterwards.',
+      'New Gallery in the main menu. Orbit, pan and zoom around every 3D model, play and scrub character animations, and see inside interior zones with X-ray.',
+      'Browse all 44 concept sheets and reference boards in the Gallery, with zoom, pan and the prompt behind each image.',
+      'Replay any voice line in the Gallery’s Voices archive. Lines are sorted by character and category, with search and Play all.',
+    ],
+  },
+  {
     version: '0.8.0',
     date: '2026-12-13',
     title: 'Vascular map and Vixen’s night bar',

@@ -1,3 +1,4 @@
+import {RIGHT_HEART,LEFT_HEART} from './cardiacRoute';
 // Pure Autopilot route planning, centerline waypoints, dynamic sizing, and multi-ray obstacle avoidance (no React).
 import * as THREE from 'three';
 import type { AnatomyDatabase, ClassmateConfig, ScenarioId, Vec3, ZoneEntrance } from '../../data/types';
@@ -46,6 +47,10 @@ export interface AutopilotDrive {
   wallHitAge: number;
   /** Active immediate next-hop zone id, used by useZoneTransitions to block accidental portal ping-pong. */
   targetNextZone?: string | null;
+  /** Suppress the portal sweep over a discontinuous phase step. */
+  phaseStep?: boolean;
+  /** Avoid overshooting a turn while flying at microscopic scale. */
+  speedLimit?: number;
 }
 
 const ZONE_CRUISE_SCALES: Record<string, number> = {
@@ -82,10 +87,7 @@ const ZONE_RAILS: Record<string, Vec3[]> = {
     [0, -0.1, -1.85],
   ],
   pharynx: [
-    [0, 1.9, 0.45],
-    [0, 1.75, -0.32],
-    [0, 0.45, -0.18],
-    [0, -0.95, -0.22],
+   [0,1.35,1.4],[-.125,.015,-.114],[0,-1.7,.45],
   ],
   esophagus: [
     [0.04, 2.2, -0.15],
@@ -145,25 +147,12 @@ const ZONE_RAILS: Record<string, Vec3[]> = {
     [0.3, 2.0, 2.4],
   ],
   trachea: [
-    [0, 2.5, 0.4],
-    [0, 1.2, 0.35],
-    [0, -0.4, 0.2],
-    [0, -1.7, 0.1],
-    [0, -2.5, 0.0],
+    [0,2.85,.1],[0,2.31,0],[-.15,1,.064],[-.32,-1,.026],[-.42,-2.34,0],[0,-2.55,0],
   ],
   lungs: [
-    [0, 3.8, 0.8],
-    [0, 2.2, 2.8],
-    [0, 1.0, 3.5],
-    [0, 0.2, 2.2],
-    [-0.5, -0.5, 2.6],
+    [0,4.4,.4],[0,2.7,2],[0,1,3.6],[0,.2,2.2],[-.5,-.5,2.6],
   ],
-  heart: [
-    [0, 2.6, 3.8],
-    [0, 1.2, 3.9],
-    [0, 0.5, 2.8],
-    [0, 0.0, 1.5],
-  ],
+  heart: RIGHT_HEART,
   brain: [
     [0, 1.6, -4.2],
     [0, 0.6, -4.2],
@@ -221,9 +210,9 @@ export function getAutopilotCruiseScale(
   let target = ZONE_CRUISE_SCALES[zoneId] ?? 0.2;
   if (wallRubbing) target = Math.min(target, zoneId === 'exterior' ? 0.35 : 0.11);
   if (nextHopMaxBusScale !== undefined) {
-    target = Math.min(target, Math.max(0.02, nextHopMaxBusScale * 0.85));
+    target = Math.min(target, nextHopMaxBusScale * 0.85);
   }
-  return THREE.MathUtils.clamp(target, 0.02, 1);
+  return THREE.MathUtils.clamp(target, 0, 1);
 }
 
 /**
@@ -258,7 +247,11 @@ export function getZoneNavWaypoints(zoneId: string, fromPos: THREE.Vector3, goal
     return [...getRailSlice(chosen, fromPos, goalPos), goalPos.clone()];
   }
 
-  const rail = ZONE_RAILS[zoneId];
+  const side=zoneId.endsWith('_left')?1:-1;
+  const rail:Vec3[]|undefined= zoneId.startsWith('ear_canal_')?
+   [[side*.9,4,3.4],[side*.9,2,3.4],[side*.85,1.35,3.37],[side*.64,.38,3.1],[side*.32,.04,2.45],[0,0,1.2],[0,-.26,.04]]:
+   zoneId.startsWith('middle_ear_')?[[0,-.26,-.04],[0,-.26,-.55],[0,-.25,-1.46],[-side*.12,-.12,-2.2],[-side*.45,-.48,-2.72],[-side*.73,-.79,-3.19],[-side*1.02,-1.06,-4.38],[-side*1.2,-1.2,-5.5]]:
+   zoneId==='heart'&&fromPos.x>0 ? LEFT_HEART:ZONE_RAILS[zoneId];
   if (!rail || rail.length === 0) return [goalPos.clone()];
 
   const pts = rail.map((p) => new THREE.Vector3(p[0], p[1], p[2]));
@@ -450,7 +443,7 @@ export function computePortalScaleTarget(
   dt: number,
 ): number | null {
   if (maxBusScale === undefined || dt <= 0) return null;
-  const desired = Math.max(0.02, maxBusScale * 0.85);
+  const desired = Math.max(0, maxBusScale * 0.78);
   if (currentScale <= desired + 0.002) return null;
   return THREE.MathUtils.lerp(currentScale, desired, 1 - Math.exp(-dt * 8));
 }

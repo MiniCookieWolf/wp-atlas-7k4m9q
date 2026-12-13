@@ -65,6 +65,7 @@ export function getPortraitPath(
     const safeExp = (OMNI_EXPRESSIONS as readonly string[]).includes(expression) ? expression : 'deadpan';
     return `ui/portraits/omni-${safeExp}.webp`;
   }
+  if (_classmateId === 'vixen') return 'gallery/refs/vixen/cutout/vixen-front.webp';
   const safeExp = (LINDA_EXPRESSIONS as readonly string[]).includes(expression) ? expression : 'warm';
   return `ui/portraits/linda-${safeExp}.webp`;
 }

@@ -1,0 +1,211 @@
+// Gallery catalogue (C5.4): every shipped 3D model the player can inspect, grouped like an in-game codex.
+// Reference art comes from public/gallery/refs.json (tools/gallery/build-refs.py); voice clips from
+// public/voice/index.json (tools/voice/extract-lines.mjs).
+
+export type ModelGroup = 'Characters' | 'The Omnibus' | 'Rooms' | 'Interior zones';
+
+export interface GalleryModel {
+  id: string;
+  title: string;
+  group: ModelGroup;
+  path: string; // under public/
+  blurb: string;
+  /** Interior zones are modelled as lumen walls seen from inside: render both faces in the viewer. */
+  doubleSided?: boolean;
+  /** Mesh names hidden in the viewer (game-only helpers). */
+  hide?: string[];
+}
+
+const zone = (id: string, title: string, blurb: string): GalleryModel => ({
+  id: `zone-${id}`,
+  title,
+  group: 'Interior zones',
+  path: `models/linda/zones/${id}.glb`,
+  blurb,
+  doubleSided: true,
+});
+
+export const GALLERY_MODELS: GalleryModel[] = [
+  {
+    id: 'linda',
+    title: 'Linda',
+    group: 'Characters',
+    path: 'models/linda/exterior.glb',
+    blurb:
+      'Red fox classmate and the first patient-volunteer. Rigged with scenario poses, a chewing cycle and a breathing morph.',
+  },
+  {
+    id: 'vixen',
+    title: 'Vixen',
+    group: 'Characters',
+    path: 'models/vixen/exterior.glb',
+    blurb:
+      'Street wolf and night-shift regular. Rigged with four scenario poses, chewing, mouth opening, breathing and blinking.',
+    hide: ['_vixen_uvula'],
+  },
+  {
+    id: 'omnibus',
+    title: 'Omnibus exterior',
+    group: 'The Omnibus',
+    path: 'models/omnibus/exterior.glb',
+    blurb: 'The shrinking explorer submarine-bus, home of OMNI.',
+  },
+  {
+    id: 'cockpit',
+    title: 'Omnibus cockpit',
+    group: 'The Omnibus',
+    path: 'models/omnibus/cockpit.glb',
+    blurb: 'Pilot seat, canopy and console seen in first-person flight.',
+  },
+  {
+    id: 'room-cafeteria',
+    title: 'Cafeteria',
+    group: 'Rooms',
+    path: 'models/rooms/cafeteria.glb',
+    blurb: 'Lunch-break scenario room.',
+  },
+  {
+    id: 'room-couch',
+    title: 'Couch lounge',
+    group: 'Rooms',
+    path: 'models/rooms/couch.glb',
+    blurb: 'Couch scenario room.',
+  },
+  {
+    id: 'room-bedroom',
+    title: 'Bedroom',
+    group: 'Rooms',
+    path: 'models/rooms/bedroom.glb',
+    blurb: 'Sleeping scenario room.',
+  },
+  {
+    id: 'room-clinic',
+    title: 'Clinic',
+    group: 'Rooms',
+    path: 'models/rooms/clinic.glb',
+    blurb: 'Clinical exam table scenario room.',
+  },
+  zone('mouth', 'Oral cavity', 'Teeth, tongue, palate and the carnassial pair.'),
+  zone('nasal_cavity', 'Nasal cavity', 'Turbinates and the olfactory roof.'),
+  zone('pharynx', 'Pharynx', 'The crossroads of airway and food passage.'),
+  zone('trachea', 'Trachea', 'Cartilage rings down to the carina.'),
+  zone('lungs', 'Lungs', 'Bronchial tree and lobes.'),
+  zone('ear_canal_left','Left ear canal','Vertical and horizontal passages to the eardrum.'),
+  zone('ear_canal_right','Right ear canal','Vertical and horizontal passages to the eardrum.'),
+  zone('middle_ear_left','Left middle ear','Ossicles and auditory tube.'),
+  zone('middle_ear_right','Right middle ear','Ossicles and auditory tube.'),
+  zone('heart', 'Heart', 'Four chambers, valves and great vessels.'),
+  zone('bloodstream', 'Bloodstream', 'Vascular corridors linking the organs.'),
+  zone('brain', 'Brain', 'Lobes, ventricles, cerebellum and brainstem.'),
+  zone('esophagus', 'Esophagus', 'Muscular tube to the stomach.'),
+  zone('stomach', 'Stomach', 'Rugae, antrum and pylorus.'),
+  zone('small_intestine', 'Small intestine', 'Duodenum to ileum, villi and ducts.'),
+  zone('large_intestine', 'Large intestine', 'Caecum, colon and haustra.'),
+  zone('hepatobiliary', 'Liver and biliary tree', 'Liver, gallbladder and bile ducts.'),
+  zone('urinary', 'Urinary tract', 'Kidneys, ureters and bladder.'),
+  zone('reproductive_tract', 'Reproductive tract', 'Clinical textbook-level internal reproductive anatomy.'),
+  zone('musculoskeletal', 'Musculoskeletal', 'Skeleton and major muscle groups.'),
+  zone('integumentary', 'Integumentary', 'Skin layers, follicles, whiskers and pawpads.'),
+];
+
+export interface GalleryRef {
+  id: string;
+  group: string;
+  groupTitle: string;
+  title: string;
+  src: string;
+  thumb: string;
+  width: number;
+  height: number;
+  tool: string | null;
+  generated: string | null;
+  prompt: string | null;
+}
+
+export interface VoiceEntry {
+  k: string; // clip key
+  v: 'omni' | 'linda' | 'vixen';
+  t: string; // subtitle text
+  e: string; // expression
+  c: string; // category
+  n: string; // title
+}
+
+export const VOICE_CAST: {
+  id: VoiceEntry['v'];
+  name: string;
+  role: string;
+  voice: string;
+  portrait: string;
+  art: string;
+  accent: string;
+}[] = [
+  {
+    id: 'omni',
+    name: 'OMNI',
+    role: 'Omnibus onboard AI',
+    voice: 'Young, laid-back, bone-dry humour over the cockpit speaker.',
+    portrait: 'ui/portraits/omni-deadpan.webp',
+    art: 'gallery/refs/omnibus/cutout/omnibus-front.webp',
+    accent: '#56dfcf',
+  },
+  {
+    id: 'linda',
+    name: 'Linda',
+    role: 'Red fox · classmate',
+    voice: 'Warm, clever and teasing; curious about every tickle.',
+    portrait: 'ui/portraits/linda-warm.webp',
+    art: 'gallery/refs/linda/cutout/linda-front.webp',
+    accent: '#e8893a',
+  },
+  {
+    id: 'vixen',
+    name: 'Vixen',
+    role: 'Street wolf · night-shift regular',
+    voice: 'Low, smooth and sultry, with a tired dry wit.',
+    portrait: 'gallery/refs/vixen/thumbs/vixen-front.webp',
+    art: 'gallery/refs/vixen/cutout/vixen-front.webp',
+    accent: '#b58cff',
+  },
+];
+
+export const VOICE_CATEGORY_ORDER = [
+  'Scenarios',
+  'Arrivals',
+  'Chatter',
+  'Clinic chat',
+  'Sensations',
+  'Field notes',
+  'System notices',
+];
+
+// ---- model viewer contract (UI panel ⇄ src/game/scenes/GalleryViewer.tsx) ----
+export type GalleryLighting = 'studio' | 'warm' | 'night';
+
+export interface ModelStats {
+  meshes: number;
+  triangles: number;
+  size: [number, number, number];
+  clips: { name: string; duration: number }[];
+  morphs: string[];
+}
+
+export interface GalleryPlayback {
+  clip: string | null;
+  playing: boolean;
+  speed: number;
+  seek: number | null; // seconds requested by the scrubber
+}
+
+export interface GalleryViewerProps {
+  model: GalleryModel;
+  playback: GalleryPlayback;
+  idleLife: boolean;
+  wireframe: boolean;
+  xray: boolean;
+  spin: boolean;
+  lighting: GalleryLighting;
+  frameToken: number;
+  onStats: (s: ModelStats) => void;
+  onTime: (t: number) => void;
+}

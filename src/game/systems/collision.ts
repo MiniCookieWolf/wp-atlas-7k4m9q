@@ -79,6 +79,23 @@ export class CollisionWorld {
     return this.bvh !== null;
   }
 
+  /** Exact minimum distance within a bounded neighbourhood, for route clearance. */
+  clearance(center: THREE.Vector3, limit: number): number {
+    return this.bvh?.closestPointToPoint(center, tmpHit, 0, limit)?.distance ?? limit;
+  }
+
+  /** A ray alone misses walls that graze the side of the hull. */
+  passageClear(from: THREE.Vector3, to: THREE.Vector3, radius: number): boolean {
+    if (!this.bvh) return true;
+    if (this.sweepDistance(from, to) + 1e-6 < from.distanceTo(to)) return false;
+    const segment = new THREE.Line3(from, to);
+    const bounds = new THREE.Box3().setFromPoints([from,to]).expandByScalar(radius);
+    return !this.bvh.shapecast({
+      intersectsBounds: box => bounds.intersectsBox(box),
+      intersectsTriangle: tri => tri.closestPointToSegment(segment) < radius,
+    });
+  }
+
   refit() {
     if (!this.generator || !this.geometry || !this.bvh) return;
     this.generator.generate(this.geometry);

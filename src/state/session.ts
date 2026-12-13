@@ -6,6 +6,7 @@ export type Screen =
   | 'menu'
   | 'settings'
   | 'credits'
+  | 'gallery'
   | 'intro'
   | 'levelSelect'
   | 'scenarioSelect'
@@ -63,7 +64,7 @@ export interface DialogueMessage {
 }
 
 export interface AutopilotState {
-  guidance?: 'approach' | 'aiming' | 'avoiding';
+  guidance?: 'approach' | 'aiming' | 'avoiding' | 'rerouting' | 'phasing' | 'waiting';
   distanceLengths?: number;
   target: string;
   label: string;

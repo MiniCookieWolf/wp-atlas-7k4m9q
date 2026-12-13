@@ -1,3 +1,5 @@
+import {consumePulmonaryArrival} from '../../ui/hud/vascularRoutes';
+import {PULMONARY_RETURN,leftHeartTarget} from '../systems/cardiacRoute';
 // C3.1 Seamless zone transitions (PLAN.md §4.2): preload neighbours, swept entrance triggers, auto-shrink/OOB guard,
 // oversized exterior portal hints, anti-ping-pong Autopilot guard, whoosh, swap.
 import { useFrame } from '@react-three/fiber';
@@ -99,7 +101,12 @@ export function useZoneTransitions(opts: {
           env.current.hold = false;
           env.current.fovKick = 0;
         }
-        if (z?.spawn) place(z.spawn.position, z.spawn.lookAt);
+        const pulmonary=consumePulmonaryArrival();
+        const left=s.autopilot?.phase==='flying' && s.autopilot.destinationZone==='heart' && s.autopilot.target!=='heart'
+          ?leftHeartTarget(s.autopilot.target):pulmonary;
+        const landing=left && z?.id==='heart'?PULMONARY_RETURN:z?.spawn;
+        if(z?.id==='heart'&&s.busScale>.17)s.setBusScale(.17);
+        if(landing) place(landing.position,landing.lookAt);
       }
     });
   }, [classmateId, config, scenarioId, library, env, roomBounds, place, whoosh]);
@@ -112,6 +119,12 @@ export function useZoneTransitions(opts: {
     if (session.paused) return;
     const dt = Math.min(rawDt, 0.05);
 
+    const phaseStep=autopilotDrive?.current?.phaseStep;
+    if(phaseStep && autopilotDrive.current){
+      autopilotDrive.current.phaseStep=false;
+      last.current=null;
+      reversing.current=false;
+    }
     const prevPos = last.current ? last.current.clone() : null;
     if (!last.current) last.current = b.position.clone();
     else {
@@ -139,8 +152,8 @@ export function useZoneTransitions(opts: {
 
     if (phase === 'idle' || phase === 'in') {
       // When Autopilot targets a specific next zone from a junction (e.g. pharynx -> esophagus), don't trigger a sibling portal!
-      const filteredList = apNextZone ? list.filter((en) => en.to === apNextZone) : list;
-      const found = findEntrance(b.position, session.busScale, filteredList, disarmed.current, {
+      const filteredList = drive?.active ? list.filter((en) => en.to === apNextZone) : list;
+      const found = findEntrance(b.position, session.busScale, filteredList, apNextZone ? null : disarmed.current, {
         prevPos,
         isInterior,
         zoneSpawn,
@@ -149,7 +162,9 @@ export function useZoneTransitions(opts: {
       disarmed.current = found.disarmed;
       let candidate = found.hit;
       // Inside interiors, open sleeves lead straight out of geometry; auto-shrink to fit portal if oversized.
-      if (!candidate && isInterior && found.tooBig) {
+      if (!candidate && isInterior && found.tooBig && (found.tooBig.maxBusScale??1)<=.01) {
+        nextPortalHint = 'Tympanic membrane · shrink to minimum size to phase through';
+      } else if (!candidate && isInterior && found.tooBig) {
         session.setBusScale(Math.max(0.02, (found.tooBig.maxBusScale ?? 0.25) * 0.92));
         candidate = found.tooBig;
       } else if (!candidate && !isInterior && found.tooBig) {
@@ -184,8 +199,8 @@ export function useZoneTransitions(opts: {
       meshBox.current.zoneId === session.zoneId &&
       !meshBox.current.box.isEmpty()
     ) {
-      const portalCandidates = apNextZone ? list.filter((en) => en.to === apNextZone) : list;
-      const guard = checkInteriorBounds(b.position, meshBox.current.box, portalCandidates);
+      const portalCandidates = drive?.active ? list.filter((en) => en.to === apNextZone) : list;
+      const guard = checkInteriorBounds(b.position, meshBox.current.box, portalCandidates.filter(en => (en.maxBusScale??1)>.01 || session.busScale<=(en.maxBusScale??1)));
       if (guard.kind === 'inside') {
         if (!lastSafePos.current) lastSafePos.current = b.position.clone();
         else lastSafePos.current.copy(b.position);
@@ -225,11 +240,13 @@ export function useZoneTransitions(opts: {
       pendingEntranceId.current = null;
       // Entering an interior from exterior: smoothly cap busScale to fit the interior ceiling immediately on frame 1
       if (from === 'exterior' && step.swap !== 'exterior') {
-        const cap = step.swap === 'nasal_cavity' ? 0.3 : 0.35;
+        const cap = step.swap.startsWith('ear_canal') ? .18 : step.swap === 'nasal_cavity' ? 0.3 : 0.35;
         if (session.busScale > cap) session.setBusScale(cap);
       }
+      const aortic=from==='heart'&&b.position.x>0;
       session.setZone(step.swap); // → scale, bounds, preloading (subscription above)
       if (step.swap === 'bloodstream') {
+        if(aortic) useSession.setState({vascularOrigin:'leftHeart'});
         audioEngine.setWhoosh(0);
         whoosh.current = 0;
       }

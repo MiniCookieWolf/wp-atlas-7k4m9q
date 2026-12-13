@@ -10,11 +10,13 @@ import {
   SettingsScreen,
 } from '../../ui/menus';
 import { Hud } from '../../ui/hud';
+import { GalleryScreen } from '../../ui/gallery/GalleryScreen';
 
 export const SCREENS: Record<Exclude<Screen, 'exploration'>, ComponentType> = {
   menu: MainMenu,
   settings: SettingsScreen,
   credits: CreditsScreen,
+  gallery: GalleryScreen,
   intro: IntroScreen,
   levelSelect: LevelSelectScreen,
   scenarioSelect: ScenarioSelectScreen,

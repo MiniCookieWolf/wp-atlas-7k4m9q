@@ -1,6 +1,6 @@
 // C3.5 Exterior rooms: the scenario's room GLB (public/models/rooms/*.glb, built by assets-src/rooms/scripts/
 // build_rooms.py from CC0 Kenney packs) with the primitive placeholder room as its loading fallback. Every room mesh is a
-// collider except `_nocollide_*` ones (the sandwich in Linda's hand). Per-room practical lights per the room specs in
+// collider except `_nocollide_*` ones. Per-room practical lights per the room specs in
 // assets-src/concept/rooms/*.md (the sun/hemisphere rig stays in Exploration).
 import { useGLTF } from '@react-three/drei';
 import { Suspense, useEffect, useMemo } from 'react';
@@ -46,6 +46,8 @@ function RoomModel({ url, kind, onReady }: { url: string; kind: string; onReady?
   const gltf = useGLTF(url, false, true);
   const scene = useMemo(() => {
     const root = gltf.scene.clone(true);
+    // The cafeteria export includes a fixed sandwich. Linda now carries the animated one.
+    if (kind === 'cafeteria') root.getObjectByName('_nocollide_sandwich')?.removeFromParent();
     root.traverse((o) => {
       const m = o as THREE.Mesh;
       if (!m.isMesh) return;
@@ -53,7 +55,7 @@ function RoomModel({ url, kind, onReady }: { url: string; kind: string; onReady?
       m.castShadow = !SHELL.test(m.name);
     });
     return root;
-  }, [gltf.scene]);
+  }, [gltf.scene,kind]);
   useEffect(() => {
     onReady?.();
   }, [scene, onReady]);

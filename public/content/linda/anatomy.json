@@ -2803,13 +2803,13 @@
   "pinna_auricle": {
     "name": "External ear (pinna / auricle)",
     "latin": "Auricula",
-    "system": "integumentary",
-    "zone": "integumentary",
-    "function": "Funnel-shaped elastic cartilage framework covered by skin and fur (auricular muscles innervated by CN VII) that collects and localizes acoustic waves toward the external acoustic meatus while aiding directional sound filtering.",
-    "funFact": "Canid comparative highlight: whereas human auricular muscles are largely vestigial, red foxes (Vulpes vulpes) control nearly twenty independent auricular muscles to swivel each tall triangular pinna independently across ~150 degrees to triangulate faint rustles.",
+    "system": "nervous",
+    "zone": "exterior",
+    "function": "A skin-covered framework of elastic cartilage collects sound and directs it into the external acoustic meatus. Auricular muscles orient the pinna.",
+    "funFact": "A canid can aim its two pinnae independently to help locate a sound.",
     "omniLines": [
-      "Elastic-cartilage acoustic funnel lined with protective tragus hair and CN VII directional steering.",
-      "Red foxes independently rotate those tall pinnae to pinpoint low-frequency sounds even beneath snow."
+      "The pinna collects sound. Aim at the bowl near its base to enter the external canal.",
+      "A canid can aim its two pinnae independently to help locate a sound."
     ],
     "lindaLines": [
       "Wait until you hear the cafeteria from up here—tall triangular ears catch everything."
@@ -3598,5 +3598,441 @@
     ],
     "teleport": true,
     "minimapRegion": "limbs"
+  },
+  "external_acoustic_meatus_left": {
+    "name": "External acoustic meatus (left)",
+    "latin": "Meatus acusticus externus",
+    "system": "nervous",
+    "zone": "ear_canal_left",
+    "function": "Conducts sound from the pinna to the tympanic membrane. The canid canal descends before turning medially.",
+    "funFact": "The change from a vertical to a horizontal canal makes a straight view of the eardrum difficult.",
+    "omniLines": [
+      "Down first, then inward. Fox acoustics come with a corner.",
+      "The change from a vertical to a horizontal canal makes a straight view of the eardrum difficult."
+    ],
+    "lindaLines": [
+      "I can turn the outside. You handle the bend."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "cerumen_left": {
+    "name": "Cerumen (left)",
+    "latin": "Cerumen",
+    "system": "nervous",
+    "zone": "ear_canal_left",
+    "function": "Glandular secretions mix with shed cells to form wax that traps debris and protects the canal skin.",
+    "funFact": "Cerumen is normally transported outward along the canal.",
+    "omniLines": [
+      "Wax catches debris on the way in and carries it out.",
+      "Cerumen is normally transported outward along the canal."
+    ],
+    "lindaLines": [
+      "Good. I was hoping the cleaning crew was on duty."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "tympanic_membrane_left": {
+    "name": "Tympanic membrane (left)",
+    "latin": "Membrana tympani",
+    "system": "nervous",
+    "zone": "ear_canal_left",
+    "function": "Separates the external canal from the air-filled middle ear. Sound pressure moves this membrane and the attached handle of the malleus.",
+    "funFact": "An intact eardrum has no open passage. Phase travel is a simulation.",
+    "omniLines": [
+      "Shrink to the bottom 1% of the slider and approach the lower membrane. Phase crossing is fictional.",
+      "An intact eardrum has no open passage. Phase travel is a simulation."
+    ],
+    "lindaLines": [
+      "I would like my eardrum returned without a doorway, please."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "tympanic_cavity_left": {
+    "name": "Tympanic cavity (left)",
+    "latin": "Cavum tympani",
+    "system": "nervous",
+    "zone": "middle_ear_left",
+    "function": "The air-filled middle ear houses the ossicular chain and communicates with the nasopharynx through the auditory tube.",
+    "funFact": "The tympanic bulla forms an expanded ventral space in the canid middle ear.",
+    "omniLines": [
+      "Above you, three small bones. Below them, an air space inside the bulla.",
+      "The tympanic bulla forms an expanded ventral space in the canid middle ear."
+    ],
+    "lindaLines": [
+      "A concert hall with exactly three performers."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "malleus_left": {
+    "name": "Malleus (left)",
+    "latin": "Malleus",
+    "system": "nervous",
+    "zone": "middle_ear_left",
+    "function": "The handle of the malleus moves with the eardrum. Its head articulates with the incus.",
+    "funFact": "The handle is a landmark visible through the tympanic membrane.",
+    "omniLines": [
+      "The hammer moves with the drum. No striking involved.",
+      "The handle is a landmark visible through the tympanic membrane."
+    ],
+    "lindaLines": [
+      "An unusually gentle hammer."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "incus_left": {
+    "name": "Incus (left)",
+    "latin": "Incus",
+    "system": "nervous",
+    "zone": "middle_ear_left",
+    "function": "Transmits vibration from the malleus to the head of the stapes.",
+    "funFact": "Its long process ends in a small lenticular process at the incudostapedial joint.",
+    "omniLines": [
+      "The anvil links the hammer to the stirrup.",
+      "Its long process ends in a small lenticular process at the incudostapedial joint."
+    ],
+    "lindaLines": [
+      "Middle seat, important job."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "stapes_left": {
+    "name": "Stapes (left)",
+    "latin": "Stapes",
+    "system": "nervous",
+    "zone": "middle_ear_left",
+    "function": "The stapes footplate moves at the oval window, coupling ossicular vibration to inner-ear fluid.",
+    "funFact": "Two slender crura connect the head to the footplate.",
+    "omniLines": [
+      "The stirrup moves the footplate by tiny amounts. Motion here is magnified.",
+      "Two slender crura connect the head to the footplate."
+    ],
+    "lindaLines": [
+      "So much work for such a small bone."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "oval_window_left": {
+    "name": "Oval window (left)",
+    "latin": "Fenestra vestibuli",
+    "system": "nervous",
+    "zone": "middle_ear_left",
+    "function": "The stapes footplate occupies this window and transmits mechanical energy to the inner ear.",
+    "funFact": "An annular ligament holds the footplate at the margin of the window.",
+    "omniLines": [
+      "A window with a movable seal. No bus traffic.",
+      "An annular ligament holds the footplate at the margin of the window."
+    ],
+    "lindaLines": [
+      "A window I would prefer to keep shut."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "round_window_left": {
+    "name": "Round window (left)",
+    "latin": "Fenestra cochleae",
+    "system": "nervous",
+    "zone": "middle_ear_left",
+    "function": "Its flexible membrane allows displacement of cochlear fluid as the stapes moves at the oval window.",
+    "funFact": "The round window membrane is also called the secondary tympanic membrane.",
+    "omniLines": [
+      "When the footplate pushes inward, this membrane can move outward.",
+      "The round window membrane is also called the secondary tympanic membrane."
+    ],
+    "lindaLines": [
+      "A little give makes a big difference."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "auditory_tube_left": {
+    "name": "Auditory tube (Eustachian tube) (left)",
+    "latin": "Tuba auditiva",
+    "system": "nervous",
+    "zone": "middle_ear_left",
+    "function": "Connects the middle ear to the nasopharynx. Opening during swallowing helps equalize pressure across the eardrum.",
+    "funFact": "The cartilaginous part is normally closed at rest. This model keeps a channel open for the bus.",
+    "omniLines": [
+      "Follow this channel to the nasopharynx. Swallowing helps equalize pressure.",
+      "The cartilaginous part is normally closed at rest. This model keeps a channel open for the bus."
+    ],
+    "lindaLines": [
+      "So that is why swallowing helps my ears pop."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "external_acoustic_meatus_right": {
+    "name": "External acoustic meatus (right)",
+    "latin": "Meatus acusticus externus",
+    "system": "nervous",
+    "zone": "ear_canal_right",
+    "function": "Conducts sound from the pinna to the tympanic membrane. The canid canal descends before turning medially.",
+    "funFact": "The change from a vertical to a horizontal canal makes a straight view of the eardrum difficult.",
+    "omniLines": [
+      "Down first, then inward. Fox acoustics come with a corner.",
+      "The change from a vertical to a horizontal canal makes a straight view of the eardrum difficult."
+    ],
+    "lindaLines": [
+      "I can turn the outside. You handle the bend."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "cerumen_right": {
+    "name": "Cerumen (right)",
+    "latin": "Cerumen",
+    "system": "nervous",
+    "zone": "ear_canal_right",
+    "function": "Glandular secretions mix with shed cells to form wax that traps debris and protects the canal skin.",
+    "funFact": "Cerumen is normally transported outward along the canal.",
+    "omniLines": [
+      "Wax catches debris on the way in and carries it out.",
+      "Cerumen is normally transported outward along the canal."
+    ],
+    "lindaLines": [
+      "Good. I was hoping the cleaning crew was on duty."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "tympanic_membrane_right": {
+    "name": "Tympanic membrane (right)",
+    "latin": "Membrana tympani",
+    "system": "nervous",
+    "zone": "ear_canal_right",
+    "function": "Separates the external canal from the air-filled middle ear. Sound pressure moves this membrane and the attached handle of the malleus.",
+    "funFact": "An intact eardrum has no open passage. Phase travel is a simulation.",
+    "omniLines": [
+      "Shrink to the bottom 1% of the slider and approach the lower membrane. Phase crossing is fictional.",
+      "An intact eardrum has no open passage. Phase travel is a simulation."
+    ],
+    "lindaLines": [
+      "I would like my eardrum returned without a doorway, please."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "tympanic_cavity_right": {
+    "name": "Tympanic cavity (right)",
+    "latin": "Cavum tympani",
+    "system": "nervous",
+    "zone": "middle_ear_right",
+    "function": "The air-filled middle ear houses the ossicular chain and communicates with the nasopharynx through the auditory tube.",
+    "funFact": "The tympanic bulla forms an expanded ventral space in the canid middle ear.",
+    "omniLines": [
+      "Above you, three small bones. Below them, an air space inside the bulla.",
+      "The tympanic bulla forms an expanded ventral space in the canid middle ear."
+    ],
+    "lindaLines": [
+      "A concert hall with exactly three performers."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "malleus_right": {
+    "name": "Malleus (right)",
+    "latin": "Malleus",
+    "system": "nervous",
+    "zone": "middle_ear_right",
+    "function": "The handle of the malleus moves with the eardrum. Its head articulates with the incus.",
+    "funFact": "The handle is a landmark visible through the tympanic membrane.",
+    "omniLines": [
+      "The hammer moves with the drum. No striking involved.",
+      "The handle is a landmark visible through the tympanic membrane."
+    ],
+    "lindaLines": [
+      "An unusually gentle hammer."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "incus_right": {
+    "name": "Incus (right)",
+    "latin": "Incus",
+    "system": "nervous",
+    "zone": "middle_ear_right",
+    "function": "Transmits vibration from the malleus to the head of the stapes.",
+    "funFact": "Its long process ends in a small lenticular process at the incudostapedial joint.",
+    "omniLines": [
+      "The anvil links the hammer to the stirrup.",
+      "Its long process ends in a small lenticular process at the incudostapedial joint."
+    ],
+    "lindaLines": [
+      "Middle seat, important job."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "stapes_right": {
+    "name": "Stapes (right)",
+    "latin": "Stapes",
+    "system": "nervous",
+    "zone": "middle_ear_right",
+    "function": "The stapes footplate moves at the oval window, coupling ossicular vibration to inner-ear fluid.",
+    "funFact": "Two slender crura connect the head to the footplate.",
+    "omniLines": [
+      "The stirrup moves the footplate by tiny amounts. Motion here is magnified.",
+      "Two slender crura connect the head to the footplate."
+    ],
+    "lindaLines": [
+      "So much work for such a small bone."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "oval_window_right": {
+    "name": "Oval window (right)",
+    "latin": "Fenestra vestibuli",
+    "system": "nervous",
+    "zone": "middle_ear_right",
+    "function": "The stapes footplate occupies this window and transmits mechanical energy to the inner ear.",
+    "funFact": "An annular ligament holds the footplate at the margin of the window.",
+    "omniLines": [
+      "A window with a movable seal. No bus traffic.",
+      "An annular ligament holds the footplate at the margin of the window."
+    ],
+    "lindaLines": [
+      "A window I would prefer to keep shut."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "round_window_right": {
+    "name": "Round window (right)",
+    "latin": "Fenestra cochleae",
+    "system": "nervous",
+    "zone": "middle_ear_right",
+    "function": "Its flexible membrane allows displacement of cochlear fluid as the stapes moves at the oval window.",
+    "funFact": "The round window membrane is also called the secondary tympanic membrane.",
+    "omniLines": [
+      "When the footplate pushes inward, this membrane can move outward.",
+      "The round window membrane is also called the secondary tympanic membrane."
+    ],
+    "lindaLines": [
+      "A little give makes a big difference."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "auditory_tube_right": {
+    "name": "Auditory tube (Eustachian tube) (right)",
+    "latin": "Tuba auditiva",
+    "system": "nervous",
+    "zone": "middle_ear_right",
+    "function": "Connects the middle ear to the nasopharynx. Opening during swallowing helps equalize pressure across the eardrum.",
+    "funFact": "The cartilaginous part is normally closed at rest. This model keeps a channel open for the bus.",
+    "omniLines": [
+      "Follow this channel to the nasopharynx. Swallowing helps equalize pressure.",
+      "The cartilaginous part is normally closed at rest. This model keeps a channel open for the bus."
+    ],
+    "lindaLines": [
+      "So that is why swallowing helps my ears pop."
+    ],
+    "teleport": false,
+    "minimapRegion": "head"
+  },
+  "external_cervical_os": {
+    "name": "External cervical os",
+    "zone": "reproductive_tract",
+    "system": "reproductive",
+    "function": "This opening leads from the upper vagina into the cervical canal.",
+    "omniLines": [
+      "This opening leads from the upper vagina into the cervical canal.",
+      "The external os faces the vaginal vault."
+    ],
+    "lindaLines": [
+      "I remember this one. The external os faces the vaginal vault."
+    ],
+    "teleport": true,
+    "minimapRegion": "pelvis",
+    "funFact": "The external os faces the vaginal vault."
+  },
+  "internal_cervical_os": {
+    "name": "Internal cervical os",
+    "zone": "reproductive_tract",
+    "system": "reproductive",
+    "function": "This opening connects the endocervical canal with the uterine cavity.",
+    "omniLines": [
+      "This opening connects the endocervical canal with the uterine cavity.",
+      "The uterine isthmus lies just above the internal os."
+    ],
+    "lindaLines": [
+      "I remember this one. The uterine isthmus lies just above the internal os."
+    ],
+    "teleport": true,
+    "minimapRegion": "pelvis",
+    "funFact": "The uterine isthmus lies just above the internal os."
+  },
+  "main_pancreatic_duct": {
+    "name": "Main pancreatic duct",
+    "zone": "small_intestine",
+    "system": "digestive",
+    "function": "The main duct carries pancreatic secretions into the duodenum, often joining the common bile duct near the major papilla.",
+    "omniLines": [
+      "The main duct carries pancreatic secretions into the duodenum, often joining the common bile duct near the major papilla.",
+      "The main pancreatic duct is also called the duct of Wirsung."
+    ],
+    "lindaLines": [
+      "I remember this one. The main pancreatic duct is also called the duct of Wirsung."
+    ],
+    "teleport": true,
+    "minimapRegion": "abdomen",
+    "funFact": "The main pancreatic duct is also called the duct of Wirsung."
+  },
+  "hepatopancreatic_ampulla": {
+    "name": "Hepatopancreatic ampulla",
+    "zone": "small_intestine",
+    "system": "digestive",
+    "function": "In the arrangement shown here, the common bile duct and main pancreatic duct join before opening into the duodenum. Separate openings also occur.",
+    "omniLines": [
+      "In the arrangement shown here, the common bile duct and main pancreatic duct join before opening into the duodenum. Separate openings also occur.",
+      "The major duodenal papilla marks the opening on the duodenal wall."
+    ],
+    "lindaLines": [
+      "I remember this one. The major duodenal papilla marks the opening on the duodenal wall."
+    ],
+    "teleport": true,
+    "minimapRegion": "abdomen",
+    "funFact": "The major duodenal papilla marks the opening on the duodenal wall."
+  },
+  "trabeculae_carneae": {
+    "name": "Trabeculae carneae",
+    "zone": "heart",
+    "system": "circulatory",
+    "function": "Muscular ridges line the ventricular walls and move with them during each beat.",
+    "omniLines": [
+      "Muscular ridges line the ventricular walls and move with them during each beat.",
+      "Their name means muscular beams."
+    ],
+    "lindaLines": [
+      "I remember this one. Their name means muscular beams."
+    ],
+    "teleport": true,
+    "minimapRegion": "thorax",
+    "funFact": "Their name means muscular beams."
+  },
+  "pectinate_muscles": {
+    "name": "Pectinate muscles",
+    "zone": "heart",
+    "system": "circulatory",
+    "function": "Parallel ridges of atrial muscle are prominent in the right atrium and the auricles.",
+    "omniLines": [
+      "Parallel ridges of atrial muscle are prominent in the right atrium and the auricles.",
+      "Pectinate refers to their comb-like arrangement."
+    ],
+    "lindaLines": [
+      "I remember this one. Pectinate refers to their comb-like arrangement."
+    ],
+    "teleport": true,
+    "minimapRegion": "thorax",
+    "funFact": "Pectinate refers to their comb-like arrangement."
   }
 }

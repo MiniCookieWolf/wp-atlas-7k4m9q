@@ -67,7 +67,10 @@ export function MainMenu() {
               </Button>
             )}
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10 }}>
+              <Button variant="secondary" fullWidth onClick={() => goTo('gallery')}>
+                Gallery
+              </Button>
               <Button variant="secondary" fullWidth onClick={() => goTo('settings')}>
                 Settings
               </Button>

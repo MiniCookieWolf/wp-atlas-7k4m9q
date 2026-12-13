@@ -8,6 +8,7 @@ export const BACK_TARGET: Record<Screen, Screen | null> = {
   menu: null,
   settings: 'menu',
   credits: 'menu',
+  gallery: 'menu',
   intro: 'menu',
   levelSelect: 'menu',
   scenarioSelect: 'levelSelect',

@@ -289,6 +289,9 @@ export function arrival(
       back = candidates.find((e) => e.id.endsWith('_right')) ?? back;
     }
   }
+  const landing = fromEntranceId && resolveZoneEntrances(config, scenarioId, from, bones)
+    .find(e => e.id === fromEntranceId && e.to === to)?.arrival;
+  if (landing) return { ...landing, entranceId: back?.id ?? null };
   if (!back) {
     const p = new THREE.Vector3(...spawn.position);
     const look = spawn.lookAt ? new THREE.Vector3(...spawn.lookAt) : p.clone().add(new THREE.Vector3(0, 0, -1));
