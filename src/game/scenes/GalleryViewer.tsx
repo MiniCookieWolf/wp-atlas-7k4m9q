@@ -10,6 +10,7 @@ import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { assetUrl } from '../../data/loader';
 import { stepClip } from '../systems/clipPlayback';
 import { eyeClosure, lidsShown } from '../systems/galleryEyes';
+import { applyWetSkin, type WetSkin } from './wetSkin';
 import { REST_POSE, type GalleryLighting, type GalleryViewerProps } from '../../ui/gallery/catalog';
 
 const LIGHTS: Record<
@@ -28,6 +29,7 @@ function Model({
   playback,
   idleLife,
   eyes,
+  wetness,
   wireframe,
   xray,
   frameToken,
@@ -39,7 +41,8 @@ function Model({
   const controls = useThree((s) => s.controls) as OrbitControlsImpl | null;
 
   // private copy: the game shares useGLTF's cache, so clone the scene and its materials
-  const root = useMemo(() => {
+  const { root, wet } = useMemo(() => {
+    const wet: WetSkin[] = [];
     const r = clone(scene);
     r.traverse((o) => {
       if (model.hide?.includes(o.name)) o.visible = false;
@@ -47,13 +50,14 @@ function Model({
         const cloned = materialsOf(o).map((m) => {
           const c = m.clone();
           if (model.doubleSided) c.side = THREE.DoubleSide;
+          if (model.wetSkin && c instanceof THREE.MeshStandardMaterial) wet.push(applyWetSkin(c));
           return c;
         });
         o.material = Array.isArray(o.material) ? cloned : cloned[0]!;
         o.frustumCulled = false;
       }
     });
-    return r;
+    return { root: r, wet };
   }, [scene, model]);
   useVixenEyes(root);
   useEffect(
@@ -213,6 +217,7 @@ function Model({
       else if (name === 'breathe') values[index] = 0.5 - 0.5 * Math.cos(t * (Math.PI / 30) * 14);
     }
     for (const lids of lidMeshes) lids.visible = lidsShown(closure);
+    for (const w of wet) w.uniform.value = wetness;
   });
 
   return <primitive object={root} />;

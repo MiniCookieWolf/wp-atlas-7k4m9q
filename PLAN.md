@@ -398,6 +398,7 @@ Claude is paused. Gemini takes the tasks below, in this order, and for them may 
 | [x] **C5.13** (claude) Linda clinic model blinks: `_linda_eyelids` built over the painted eyes in `tools/build-linda-clinic.mjs` (user 2026-12-13) | |
 | [x] **C5.14** (claude) Maris base model: Tripo HD v3.5 multiview (4K) from her turnaround; master `assets-src/models/maris/tripo-maris-4k.glb` (git-ignored), record `tripo-maris.md`. Rigging is next (plan M4) (user 2026-12-13) | |
 | [x] **C5.15** (claude) Maris Gallery preview: static 50 m model `public/models/maris/preview.glb` (`tools/prepare-maris-preview.mjs`), References → Maris; shipped in v0.9.5 (user 2026-12-13) | |
+| [x] **C5.16** (claude) Maris wet/dry skin layer (`src/game/systems/wetness.ts` drying curve, `src/game/scenes/wetSkin.ts` shader) + Gallery Skin slider (user 2026-12-13) | |
 
 ### User tasks
 - [ ] **U1** Decide D1–D5 (§10)

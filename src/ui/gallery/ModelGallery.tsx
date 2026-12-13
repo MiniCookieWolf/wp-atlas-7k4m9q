@@ -1,6 +1,7 @@
 // Gallery model browser (C5.4): model list, inspector and animation controls. The 3D view itself lives in
 // src/game/scenes/GalleryViewer.tsx (UI never imports three/R3F directly, PLAN.md §6.4).
-import { lazy, Suspense, useCallback, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { DRY_HALF_LIFE_S, stepWetness } from '../../game/systems/wetness';
 import {
   GALLERY_MODELS,
   REST_POSE,
@@ -41,12 +42,22 @@ export default function ModelGallery() {
   const [time, setTime] = useState(0);
   const [idleLife, setIdleLife] = useState(true);
   const [eyes, setEyes] = useState<GalleryEyes>('blink');
+  const [wetness, setWetness] = useState(1);
+  const [drying, setDrying] = useState(true);
   const [wireframe, setWireframe] = useState(false);
   const [xray, setXray] = useState(FIRST.group === 'Interior zones');
   const [spin, setSpin] = useState(false);
   const [lighting, setLighting] = useState<GalleryLighting>('studio');
   const [frameToken, setFrameToken] = useState(0);
   const [listOpen, setListOpen] = useState(false);
+
+  // out of the water her skin dries on the shared curve (src/game/systems/wetness.ts)
+  useEffect(() => {
+    if (!model.wetSkin || !drying) return;
+    const step = 0.1;
+    const id = window.setInterval(() => setWetness((w) => (w < 0.005 ? 0 : stepWetness(w, step, false))), step * 1000);
+    return () => window.clearInterval(id);
+  }, [model.wetSkin, drying]);
 
   const pick = (id: string) => {
     setModelId(id);
@@ -98,6 +109,7 @@ export default function ModelGallery() {
             playback={playback}
             idleLife={idleLife}
             eyes={eyes}
+            wetness={wetness}
             wireframe={wireframe}
             xray={xray}
             spin={spin}
@@ -250,6 +262,31 @@ export default function ModelGallery() {
                 </button>
               ))}
             </div>
+          </>
+        )}
+        {stats && model.wetSkin && (
+          <>
+            <h3>Skin</h3>
+            <div className="wpg-transport">
+              <button type="button" onClick={() => setWetness(1)} aria-label="Splash: fully wet" title="Splash">
+                💧
+              </button>
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.01}
+                value={wetness}
+                aria-label="Wetness"
+                onChange={(e) => setWetness(Number(e.target.value))}
+                onPointerDown={() => setDrying(false)}
+              />
+              <span className="wpg-time">{wetness < 0.03 ? 'Dry' : `Wet ${Math.round(wetness * 100)}%`}</span>
+            </div>
+            <label className="wpg-row">
+              <input type="checkbox" checked={drying} onChange={(e) => setDrying(e.target.checked)} />
+              Dries in the air (half as wet every {DRY_HALF_LIFE_S} s)
+            </label>
           </>
         )}
         {stats && stats.morphs.some((m) => m !== 'blink') && (

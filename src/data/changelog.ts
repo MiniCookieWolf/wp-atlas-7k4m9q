@@ -7,6 +7,14 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ReadonlyArray<ChangelogEntry> = [
   {
+    version: '0.9.6',
+    date: '2026-12-13',
+    title: 'Wet and dry skin for Maris',
+    items: [
+      'Maris now has wet and dry skin: glossy and a little darker fresh out of the water, turning matte in patches as she dries in the air. Try the new Skin slider and the 💧 splash button in Gallery → Maris · Preview.',
+    ],
+  },
+  {
     version: '0.9.5',
     date: '2026-12-13',
     title: 'Meet Maris (preview) and Linda blinks on the exam table',

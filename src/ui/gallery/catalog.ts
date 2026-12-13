@@ -14,6 +14,8 @@ export interface GalleryModel {
   doubleSided?: boolean;
   /** Mesh names hidden in the viewer (game-only helpers). */
   hide?: string[];
+  /** Skin with a wet / dry layer (Maris): the viewer shows a Wetness slider. */
+  wetSkin?: boolean;
 }
 
 const zone = (id: string, title: string, blurb: string): GalleryModel => ({
@@ -64,8 +66,9 @@ export const GALLERY_MODELS: GalleryModel[] = [
     title: 'Maris · Preview',
     group: 'Characters',
     path: 'models/maris/preview.glb',
+    wetSkin: true,
     blurb:
-      'Coming classmate: a 50 m sperm whale, shown at full height. Built from her four-view reference sheet with 4K textures. Still a static preview: rigging, her blowhole and her scenes come next.',
+      'Coming classmate: a 50 m sperm whale, shown at full height. Built from her four-view reference sheet with 4K textures. Her skin is glossy when wet and turns matte as she dries in the air. Still a static preview: rigging, her blowhole and her scenes come next.',
   },
   {
     id: 'omnibus',
@@ -233,6 +236,8 @@ export interface GalleryViewerProps {
   playback: GalleryPlayback;
   idleLife: boolean;
   eyes: GalleryEyes;
+  /** 0 dry .. 1 wet, for models with `wetSkin` */
+  wetness: number;
   wireframe: boolean;
   xray: boolean;
   spin: boolean;

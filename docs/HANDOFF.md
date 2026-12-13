@@ -2,6 +2,23 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-13 · claude · C5.16 Maris wet / dry skin (shipped in v0.9.6)
+
+- **Drying curve** (`src/game/systems/wetness.ts`, pure, shared by the UI and the game):
+  - Wetness runs from 0 (dry) to 1 (wet).
+  - `stepWetness(w, dt, submerged)`: soaks to fully wet in `SOAK_S` = 1.5 s, and in the air halves every `DRY_HALF_LIFE_S` = 45 s.
+  - `wetLook()` gives roughness 0.72 dry → 0.10 wet, and albedo ×1 → ×0.8.
+- **Shader** (`src/game/scenes/wetSkin.ts`): `applyWetSkin(material)` patches a MeshStandardMaterial with one `uWet` uniform.
+  - Glossier and darker when wet.
+  - Drying is uneven: object-space noise sets which patches dry first, and the lower body dries last.
+  - It drops the Tripo roughness map.
+- **Gallery:**
+  - `GalleryModel.wetSkin` flag (set on Maris · Preview); `GalleryViewerProps.wetness`.
+  - New **Skin** section: a 💧 splash button (fully wet), a wetness slider, and "Dries in the air" (on by default; dragging the slider pauses it).
+- **For the game (M4/M5):** call `stepWetness` each frame with `submerged` from her scene (e.g. waterline height vs body), and apply `applyWetSkin` to her materials.
+- **Checks:** `tests/wetness.test.ts`; full suite, typecheck and lint pass. Browser: wet, dry and half-wet (patchy) all look right, no console errors.
+- Changelog: **v0.9.6**, pushed at the user's request.
+
 ## 2026-12-13 · claude · v0.9.5 release (Maris preview + Linda clinic blinks)
 
 - At the user's request ("Make a preview update for Maris and push"), shipped v0.9.5.
