@@ -90,10 +90,10 @@ export const GALLERY_MODELS: GalleryModel[] = [
   zone('pharynx', 'Pharynx', 'The crossroads of airway and food passage.'),
   zone('trachea', 'Trachea', 'Cartilage rings down to the carina.'),
   zone('lungs', 'Lungs', 'Bronchial tree and lobes.'),
-  zone('ear_canal_left','Left ear canal','Vertical and horizontal passages to the eardrum.'),
-  zone('ear_canal_right','Right ear canal','Vertical and horizontal passages to the eardrum.'),
-  zone('middle_ear_left','Left middle ear','Ossicles and auditory tube.'),
-  zone('middle_ear_right','Right middle ear','Ossicles and auditory tube.'),
+  zone('ear_canal_left', 'Left ear canal', 'Vertical and horizontal passages to the eardrum.'),
+  zone('ear_canal_right', 'Right ear canal', 'Vertical and horizontal passages to the eardrum.'),
+  zone('middle_ear_left', 'Left middle ear', 'Ossicles and auditory tube.'),
+  zone('middle_ear_right', 'Right middle ear', 'Ossicles and auditory tube.'),
   zone('heart', 'Heart', 'Four chambers, valves and great vessels.'),
   zone('bloodstream', 'Bloodstream', 'Vascular corridors linking the organs.'),
   zone('brain', 'Brain', 'Lobes, ventricles, cerebellum and brainstem.'),
@@ -188,7 +188,11 @@ export interface ModelStats {
   size: [number, number, number];
   clips: { name: string; duration: number }[];
   morphs: string[];
+  skinned: boolean; // rigged: the rest (bind) pose can be shown
 }
+
+/** Pseudo clip: the rig's rest/bind pose (the A-pose the characters were modelled and rigged in). */
+export const REST_POSE = '__rest_pose';
 
 export interface GalleryPlayback {
   clip: string | null;

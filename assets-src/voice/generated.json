@@ -15326,5 +15326,749 @@
 "seed": 5339842,
 "ok": true,
 "say": "Two enzymes, two steps. [chuckle] I put that one on a flash card."
+},
+"0b5f8ba3": {
+"voice": "linda",
+"sig": "490b3daa9fbc",
+"dur": 2.332,
+"seed": 4787005,
+"ok": true,
+"say": "I could swear there was a rustle on my right."
+},
+"17af74e6": {
+"voice": "linda",
+"sig": "c6d4185d1d87",
+"dur": 3.376,
+"seed": 13030424,
+"ok": true,
+"say": "I remember this one. Their name means muscular beams."
+},
+"1b799f27": {
+"voice": "linda",
+"sig": "4bc58423bbc2",
+"dur": 5.373,
+"seed": 4965764,
+"ok": true,
+"say": "[happy] I remember this one. The major duodenal papilla marks the opening on the duodenal wall."
+},
+"28aa3cb5": {
+"voice": "linda",
+"sig": "f16c24ba1329",
+"dur": 5.332,
+"seed": 15821860,
+"ok": true,
+"say": "[happy] I remember this one. The uterine isthmus lies just above the internal os."
+},
+"573a2706": {
+"voice": "linda",
+"sig": "fa59277c9ed7",
+"dur": 3.489,
+"seed": 16406823,
+"ok": true,
+"say": "Look for the tiny chain of three bones on my left side."
+},
+"57671cfd": {
+"voice": "linda",
+"sig": "7c648654795d",
+"dur": 3.545,
+"seed": 8152198,
+"ok": true,
+"say": "Look for the tiny chain of three bones on my right side."
+},
+"5e2c8754": {
+"voice": "linda",
+"sig": "dd7bf936d3d3",
+"dur": 3.084,
+"seed": 14515193,
+"ok": true,
+"say": "I could swear there was a rustle on my left."
+},
+"afb31896": {
+"voice": "linda",
+"sig": "193c810a619a",
+"dur": 4.197,
+"seed": 1653889,
+"ok": true,
+"say": "I remember this one. The external os faces the vaginal vault."
+},
+"db363504": {
+"voice": "linda",
+"sig": "48e73b440656",
+"dur": 5.208,
+"seed": 4777787,
+"ok": true,
+"say": "[happy] I remember this one. The main pancreatic duct is also called the duct of Wirsung."
+},
+"fbaa50af": {
+"voice": "linda",
+"sig": "5af9844b37f2",
+"dur": 4.184,
+"seed": 5962116,
+"ok": true,
+"say": "I remember this one. Pectinate refers to their comb-like arrangement."
+},
+"4fe340e6": {
+"voice": "linda",
+"sig": "0f5392ac5479",
+"dur": 2.121,
+"seed": 1004434,
+"ok": true,
+"say": "[happy] A swallow usually clears that pressure."
+},
+"8a56149f": {
+"voice": "linda",
+"sig": "6a8742e7ded7",
+"dur": 1.509,
+"seed": 6981442,
+"ok": true,
+"say": "[happy] My right ear just popped."
+},
+"a7f3a76c": {
+"voice": "linda",
+"sig": "61c0aa099f09",
+"dur": 4.317,
+"seed": 6406314,
+"ok": true,
+"say": "[happy] My left ear can swivel toward a sound. The canal turns further in."
+},
+"f3963425": {
+"voice": "linda",
+"sig": "56e9d8eb9f0b",
+"dur": 2.468,
+"seed": 5695960,
+"ok": true,
+"say": "[happy] Must be the breeze catching the fur on my ear."
+},
+"f7656077": {
+"voice": "linda",
+"sig": "d565e854720f",
+"dur": 4.269,
+"seed": 13985256,
+"ok": true,
+"say": "[happy] My right ear can swivel toward a sound. The canal turns further in."
+},
+"fbe67884": {
+"voice": "linda",
+"sig": "23a3c9edd80b",
+"dur": 1.624,
+"seed": 2335689,
+"ok": true,
+"say": "[happy] My left ear just popped."
+},
+"99d3a023": {
+"voice": "omni",
+"sig": "f2ef292e81b2",
+"dur": 4.478,
+"seed": 15920937,
+"ok": true,
+"say": "A muscular mixing chamber. Our next stop is the pylorus."
+},
+"053c2c7b": {
+"voice": "omni",
+"sig": "6b097f64c8ef",
+"dur": 2.293,
+"seed": 7014783,
+"ok": true,
+"say": "Arrived at main pancreatic duct."
+},
+"05a48d16": {
+"voice": "omni",
+"sig": "5353bf486482",
+"dur": 5.328,
+"seed": 5460927,
+"ok": true,
+"say": "Parallel ridges of atrial muscle are prominent in the right atrium and the auricles."
+},
+"087380c9": {
+"voice": "omni",
+"sig": "281b764c17cb",
+"dur": 3.919,
+"seed": 2628470,
+"ok": true,
+"say": "Hepatopancreatic ampulla in sight. Tap Scan."
+},
+"09e8db2f": {
+"voice": "omni",
+"sig": "488711d5af5e",
+"dur": 6.136,
+"seed": 4753169,
+"ok": true,
+"say": "The airway lies in front of the esophageal inlet. Follow swallowed material behind it."
+},
+"10007b7e": {
+"voice": "omni",
+"sig": "0ff10230d225",
+"dur": 3.402,
+"seed": 1044738,
+"ok": true,
+"say": "External cervical os in sight. Tap Scan."
+},
+"11ae1ff2": {
+"voice": "omni",
+"sig": "fdad9132fe4e",
+"dur": 3.671,
+"seed": 16625041,
+"ok": true,
+"say": "Near Main pancreatic duct. Centre the target before scanning."
+},
+"17514d18": {
+"voice": "omni",
+"sig": "d0daadd4b46b",
+"dur": 3.41,
+"seed": 13687469,
+"ok": true,
+"say": "Internal cervical os in sight. Tap Scan."
+},
+"1f69b062": {
+"voice": "omni",
+"sig": "915072b5c451",
+"dur": 2.467,
+"seed": 9523314,
+"ok": true,
+"say": "Arrived at external cervical os."
+},
+"2682341b": {
+"voice": "omni",
+"sig": "3e37c7c5ce23",
+"dur": 2.195,
+"seed": 4077511,
+"ok": true,
+"say": "Arrived at Main pancreatic duct."
+},
+"26ce7680": {
+"voice": "omni",
+"sig": "591064b62f35",
+"dur": 5.284,
+"seed": 5836900,
+"ok": true,
+"say": "An intact eardrum has no open passage. Phase travel is a simulation."
+},
+"338e116e": {
+"voice": "omni",
+"sig": "307e55fc60a1",
+"dur": 5.259,
+"seed": 3178069,
+"ok": true,
+"say": "Near Hepatopancreatic ampulla. Centre the target before scanning."
+},
+"346c4a7c": {
+"voice": "omni",
+"sig": "857f89c689cc",
+"dur": 2.716,
+"seed": 8748937,
+"ok": true,
+"say": "Pectinate refers to their comb-like arrangement."
+},
+"396c052f": {
+"voice": "omni",
+"sig": "3dc2072e1c41",
+"dur": 5.779,
+"seed": 4047367,
+"ok": true,
+"say": "Most of the surface for absorption is here, folded into a surprisingly compact space."
+},
+"3ce9c82b": {
+"voice": "omni",
+"sig": "66ad9ca3d1f5",
+"dur": 2.219,
+"seed": 6729116,
+"ok": true,
+"say": "Arrived at pectinate muscles."
+},
+"424852cd": {
+"voice": "omni",
+"sig": "0f9099983cc3",
+"dur": 2.966,
+"seed": 1020057,
+"ok": true,
+"say": "Arrived at trabeculae carneae."
+},
+"431d24a2": {
+"voice": "omni",
+"sig": "7d17940063e6",
+"dur": 4.661,
+"seed": 8198036,
+"ok": true,
+"say": "Check the phase display. The valves open in response to pressure differences."
+},
+"48c389a1": {
+"voice": "omni",
+"sig": "576365695e92",
+"dur": 6.837,
+"seed": 5727077,
+"ok": true,
+"say": "The cartilaginous part is normally closed at rest. This model keeps a channel open for the bus."
+},
+"498ef527": {
+"voice": "omni",
+"sig": "1433ad418a21",
+"dur": 2.816,
+"seed": 1323949,
+"ok": true,
+"say": "Arrived at hepatopancreatic ampulla."
+},
+"4d716677": {
+"voice": "omni",
+"sig": "615249036a07",
+"dur": 3.794,
+"seed": 6378057,
+"ok": true,
+"say": "Near Internal cervical os. Centre the target before scanning."
+},
+"4f88de82": {
+"voice": "omni",
+"sig": "fa9c91619134",
+"dur": 2.667,
+"seed": 16424081,
+"ok": true,
+"say": "Arrived at External cervical os."
+},
+"4fc9ff45": {
+"voice": "omni",
+"sig": "17178232a0d1",
+"dur": 4.465,
+"seed": 1513346,
+"ok": true,
+"say": "Near External cervical os. Centre the target before scanning."
+},
+"51746a23": {
+"voice": "omni",
+"sig": "06d98eaa6b5a",
+"dur": 4.237,
+"seed": 448910,
+"ok": true,
+"say": "This opening leads from the upper vagina into the cervical canal."
+},
+"54efe112": {
+"voice": "omni",
+"sig": "a7cdf40adbb8",
+"dur": 4.285,
+"seed": 10997236,
+"ok": true,
+"say": "Near Pectinate muscles. Centre the target before scanning."
+},
+"55673a49": {
+"voice": "omni",
+"sig": "8c8b0d1706f4",
+"dur": 3.119,
+"seed": 9210637,
+"ok": true,
+"say": "Two slender crura connect the head to the footplate."
+},
+"61373c6d": {
+"voice": "omni",
+"sig": "80c5aa643985",
+"dur": 2.914,
+"seed": 8439210,
+"ok": true,
+"say": "Arrived at Trabeculae carneae."
+},
+"7037510d": {
+"voice": "omni",
+"sig": "cace2fdd0c52",
+"dur": 4.101,
+"seed": 13291055,
+"ok": true,
+"say": "The round window membrane is also called the secondary tympanic membrane."
+},
+"71685dcb": {
+"voice": "omni",
+"sig": "930845dcffcc",
+"dur": 2.181,
+"seed": 9635909,
+"ok": true,
+"say": "Arrived at Pectinate muscles."
+},
+"749042b3": {
+"voice": "omni",
+"sig": "70be4c8f8782",
+"dur": 2.446,
+"seed": 7388748,
+"ok": true,
+"say": "Follow the portal supply to the liver."
+},
+"79320149": {
+"voice": "omni",
+"sig": "593c8f97023c",
+"dur": 4.354,
+"seed": 5848207,
+"ok": true,
+"say": "Clinical examination. Vixen is awake and ready for questions."
+},
+"7d19625a": {
+"voice": "omni",
+"sig": "69f47aeafca3",
+"dur": 5.128,
+"seed": 6943866,
+"ok": true,
+"say": "Arrows indicate blood flow. The Omnibus can travel in either direction."
+},
+"7e6d23c6": {
+"voice": "omni",
+"sig": "6b7ad9e65ffc",
+"dur": 6.145,
+"seed": 7043801,
+"ok": true,
+"say": "[whispering] Resting profile. Watch one full breath and compare its timing with the heartbeat."
+},
+"7ea082dd": {
+"voice": "omni",
+"sig": "ed174ed28d41",
+"dur": 6.095,
+"seed": 15537998,
+"ok": true,
+"say": "Its long process ends in a small lenticular process at the incudostapedial joint."
+},
+"7fafad1d": {
+"voice": "omni",
+"sig": "b7c896d1f11e",
+"dur": 4.827,
+"seed": 12044438,
+"ok": true,
+"say": "Muscular ridges line the ventricular walls and move with them during each beat."
+},
+"81610447": {
+"voice": "omni",
+"sig": "8f34b58490df",
+"dur": 2.839,
+"seed": 9385141,
+"ok": true,
+"say": "Arrived at Hepatopancreatic ampulla."
+},
+"83760c5d": {
+"voice": "omni",
+"sig": "7eaa4e83de00",
+"dur": 3.034,
+"seed": 8301134,
+"ok": true,
+"say": "The external os faces the vaginal vault."
+},
+"85446b2b": {
+"voice": "omni",
+"sig": "416839f75c1c",
+"dur": 3.588,
+"seed": 4286521,
+"ok": true,
+"say": "Trabeculae carneae in sight. Tap Scan."
+},
+"8b3cc6f0": {
+"voice": "omni",
+"sig": "d64f63a6b99e",
+"dur": 4.1,
+"seed": 14045027,
+"ok": true,
+"say": "An annular ligament holds the footplate at the margin of the window."
+},
+"9015378c": {
+"voice": "omni",
+"sig": "721fae0796b0",
+"dur": 2.907,
+"seed": 7479214,
+"ok": true,
+"say": "Watch the wall contract behind the swallow."
+},
+"92a785c8": {
+"voice": "omni",
+"sig": "af4ed31157cf",
+"dur": 4.282,
+"seed": 11488979,
+"ok": true,
+"say": "Near Trabeculae carneae. Centre the target before scanning."
+},
+"93878210": {
+"voice": "omni",
+"sig": "515e1ba3abf5",
+"dur": 2.679,
+"seed": 5332507,
+"ok": true,
+"say": "Arrived at Internal cervical os."
+},
+"95a31879": {
+"voice": "omni",
+"sig": "4f045cccc87c",
+"dur": 3.104,
+"seed": 5178460,
+"ok": true,
+"say": "Pectinate muscles in sight. Tap Scan."
+},
+"b2540742": {
+"voice": "omni",
+"sig": "0f3a612d0a7a",
+"dur": 6.55,
+"seed": 997985,
+"ok": true,
+"say": "The change from a vertical to a horizontal canal makes a straight view of the eardrum difficult."
+},
+"b6cb13ea": {
+"voice": "omni",
+"sig": "33fea43e8f66",
+"dur": 3.849,
+"seed": 3407524,
+"ok": true,
+"say": "The handle is a landmark visible through the tympanic membrane."
+},
+"b8bdf34d": {
+"voice": "omni",
+"sig": "3eb808d3a8e3",
+"dur": 2.455,
+"seed": 4110344,
+"ok": true,
+"say": "Retrieving your previous observation."
+},
+"b9e72b52": {
+"voice": "omni",
+"sig": "197e32b16f35",
+"dur": 3.836,
+"seed": 1670706,
+"ok": true,
+"say": "Cerumen is normally transported outward along the canal."
+},
+"bc2b24a7": {
+"voice": "omni",
+"sig": "419d6f695720",
+"dur": 5.715,
+"seed": 4300143,
+"ok": true,
+"say": "The tympanic bulla forms an expanded ventral space in the canid middle ear."
+},
+"beb99980": {
+"voice": "omni",
+"sig": "6a437bb50f56",
+"dur": 5.488,
+"seed": 6964091,
+"ok": true,
+"say": "The major duodenal papilla marks the opening on the duodenal wall."
+},
+"c1e1f555": {
+"voice": "omni",
+"sig": "447bd3def127",
+"dur": 9.855,
+"seed": 4488147,
+"ok": true,
+"say": "In the arrangement shown here, the common bile duct and main pancreatic duct join before opening into the duodenum. Separate openings also occur."
+},
+"c204abd9": {
+"voice": "omni",
+"sig": "094777a3d6f9",
+"dur": 3.232,
+"seed": 608119,
+"ok": true,
+"say": "Main pancreatic duct in sight. Tap Scan."
+},
+"c27187dd": {
+"voice": "omni",
+"sig": "be71a8c3aa41",
+"dur": 4.674,
+"seed": 12480936,
+"ok": true,
+"say": "A canid can aim its two pinnae independently to help locate a sound."
+},
+"c64175f1": {
+"voice": "omni",
+"sig": "1ea53f9e6e09",
+"dur": 6.178,
+"seed": 2008383,
+"ok": true,
+"say": "Night shift over. Watch the rim, then follow a swallow from the mouth to the stomach."
+},
+"c76b3fcf": {
+"voice": "omni",
+"sig": "f97d81fee658",
+"dur": 2.221,
+"seed": 16350593,
+"ok": true,
+"say": "Recorded in the Field Atlas."
+},
+"c9d00770": {
+"voice": "omni",
+"sig": "f005863722cd",
+"dur": 2.694,
+"seed": 15730054,
+"ok": true,
+"say": "Arrived at internal cervical os."
+},
+"d01ea21f": {
+"voice": "omni",
+"sig": "f8f806d38878",
+"dur": 3.89,
+"seed": 16316422,
+"ok": true,
+"say": "The main pancreatic duct is also called the duct of Wirsung."
+},
+"d1d008db": {
+"voice": "omni",
+"sig": "4530cd3f427f",
+"dur": 7.873,
+"seed": 4534477,
+"ok": true,
+"say": "The main duct carries pancreatic secretions into the duodenum, often joining the common bile duct near the major papilla."
+},
+"e0958f55": {
+"voice": "omni",
+"sig": "3e1b309bccc1",
+"dur": 2.139,
+"seed": 4070192,
+"ok": true,
+"say": "Their name means muscular beams."
+},
+"e5e25dc3": {
+"voice": "omni",
+"sig": "e0928516247b",
+"dur": 4.229,
+"seed": 14717573,
+"ok": true,
+"say": "This opening connects the endocervical canal with the uterine cavity."
+},
+"e76f462b": {
+"voice": "omni",
+"sig": "12ad5adcd15c",
+"dur": 7.111,
+"seed": 1224026,
+"ok": true,
+"say": "Between meals, waves of muscle activity sweep the digestive tract. Vixen calls this the Rumbler."
+},
+"f8ab9faa": {
+"voice": "omni",
+"sig": "6f67f9a6b326",
+"dur": 3.641,
+"seed": 7301113,
+"ok": true,
+"say": "The uterine isthmus lies just above the internal os."
+},
+"fa5bbc4c": {
+"voice": "omni",
+"sig": "2617f328eb61",
+"dur": 2.398,
+"seed": 2496499,
+"ok": true,
+"say": "Follow the tongue toward the pharynx."
+},
+"036ca1f9": {
+"voice": "vixen",
+"sig": "61cf4c6f285d",
+"dur": 2.994,
+"seed": 6410060,
+"ok": true,
+"say": "[sarcastic] I hear you, Rumbler. [chuckle] Dinner soon."
+},
+"131f6b40": {
+"voice": "vixen",
+"sig": "397f8c6449ac",
+"dur": 0.749,
+"seed": 3768204,
+"ok": true,
+"say": "[whispering] Mmm\u2026"
+},
+"1340d025": {
+"voice": "vixen",
+"sig": "75fe91cfebc3",
+"dur": 3.994,
+"seed": 7732881,
+"ok": true,
+"say": "[sarcastic] All right, Omni. Try to get my good side. Anatomically speaking."
+},
+"1bb60fd6": {
+"voice": "vixen",
+"sig": "9181447047fa",
+"dur": 2.077,
+"seed": 9535812,
+"ok": true,
+"say": "[sigh] Foam on my nose again."
+},
+"32eadbd2": {
+"voice": "vixen",
+"sig": "1ded38046e98",
+"dur": 2.482,
+"seed": 1961272,
+"ok": true,
+"say": "[whispering] Mmm\u2026 five more minutes."
+},
+"36d95253": {
+"voice": "vixen",
+"sig": "42e10a7f688d",
+"dur": 1.282,
+"seed": 4382986,
+"ok": true,
+"say": "[sarcastic] Worth another look."
+},
+"45c1cc72": {
+"voice": "vixen",
+"sig": "8561b835cab3",
+"dur": 3.283,
+"seed": 8741304,
+"ok": true,
+"say": "[sigh] Long shift. I might just sit here a minute."
+},
+"4c37da8f": {
+"voice": "vixen",
+"sig": "98f46004cebb",
+"dur": 2.765,
+"seed": 10024032,
+"ok": true,
+"say": "[sarcastic] That better be my stomach and not the plumbing."
+},
+"6493ddc9": {
+"voice": "vixen",
+"sig": "9fbe42f3761d",
+"dur": 4.311,
+"seed": 10468930,
+"ok": true,
+"say": "[sigh] Welcome to the Rumbler. It has strong opinions about my shifts."
+},
+"78cbff49": {
+"voice": "vixen",
+"sig": "8d1e1697c9d4",
+"dur": 2.044,
+"seed": 9248278,
+"ok": true,
+"say": "[sarcastic] Finally getting a chance to catch my breath."
+},
+"82518bba": {
+"voice": "vixen",
+"sig": "7b4fdc736bd8",
+"dur": 1.381,
+"seed": 8081372,
+"ok": true,
+"say": "[sarcastic] Still a little bitter."
+},
+"915bc853": {
+"voice": "vixen",
+"sig": "8e540406d5bc",
+"dur": 2.098,
+"seed": 9327620,
+"ok": true,
+"say": "[sarcastic] One down. What did you find?"
+},
+"9f06b47e": {
+"voice": "vixen",
+"sig": "fa77862d52f1",
+"dur": 1.291,
+"seed": 16414598,
+"ok": true,
+"say": "[sarcastic] Drafty in here."
+},
+"c794401d": {
+"voice": "vixen",
+"sig": "bca3d75b3503",
+"dur": 3.607,
+"seed": 12362711,
+"ok": true,
+"say": "[sarcastic] See the valves shut before the ventricles eject? Watch the timing."
+},
+"cb997861": {
+"voice": "vixen",
+"sig": "a2f68aeb8b21",
+"dur": 2.658,
+"seed": 10679946,
+"ok": true,
+"say": "[sarcastic] Quiet street. Loud stomach. Typical."
+},
+"f16a54c8": {
+"voice": "vixen",
+"sig": "10ec4ced8fd6",
+"dur": 2.073,
+"seed": 1109068,
+"ok": true,
+"say": "[sarcastic] I should probably pack a proper dinner."
 }
 }

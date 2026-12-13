@@ -191,6 +191,16 @@
   ]
  },
  {
+  "key": "0b5f8ba3",
+  "voice": "linda",
+  "text": "I could swear there was a rustle on my right.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "linda:unaware:enterZone:ear_canal_right"
+  ]
+ },
+ {
   "key": "0b6f50f3",
   "voice": "linda",
   "text": "*licks her lips thoughtfully* Huh, sudden minty tingle across my gums out of nowhere.",
@@ -421,6 +431,16 @@
   ]
  },
  {
+  "key": "17af74e6",
+  "voice": "linda",
+  "text": "I remember this one. Their name means muscular beams.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "linda:trabeculae_carneae:aware"
+  ]
+ },
+ {
   "key": "17d80409",
   "voice": "linda",
   "text": "Notice how much lighter the wall feels here compared with the left side.",
@@ -528,6 +548,16 @@
   "mode": "unaware",
   "contexts": [
    "linda:liver_lobes:sensation"
+  ]
+ },
+ {
+  "key": "1b799f27",
+  "voice": "linda",
+  "text": "I remember this one. The major duodenal papilla marks the opening on the duodenal wall.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "linda:hepatopancreatic_ampulla:aware"
   ]
  },
  {
@@ -688,6 +718,16 @@
   "mode": "aware",
   "contexts": [
    "linda:coronary_arteries:aware"
+  ]
+ },
+ {
+  "key": "28aa3cb5",
+  "voice": "linda",
+  "text": "I remember this one. The uterine isthmus lies just above the internal os.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "linda:internal_cervical_os:aware"
   ]
  },
  {
@@ -1513,6 +1553,17 @@
   ]
  },
  {
+  "key": "4fe340e6",
+  "voice": "linda",
+  "text": "A swallow usually clears that pressure.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "linda:unaware:scanZone:middle_ear_left",
+   "linda:unaware:scanZone:middle_ear_right"
+  ]
+ },
+ {
   "key": "500c0d12",
   "voice": "linda",
   "text": "Quiet autopilot keeping my breathing and pulse right on target while I sleep.",
@@ -1653,6 +1704,16 @@
   ]
  },
  {
+  "key": "573a2706",
+  "voice": "linda",
+  "text": "Look for the tiny chain of three bones on my left side.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "linda:aware:enterZone:middle_ear_left"
+  ]
+ },
+ {
   "key": "575cb846",
   "voice": "linda",
   "text": "*leans back* Funny—could actually feel peristalsis nudging things along down there for a second.",
@@ -1660,6 +1721,16 @@
   "mode": "unaware",
   "contexts": [
    "linda:unaware:enterZone:small_intestine"
+  ]
+ },
+ {
+  "key": "57671cfd",
+  "voice": "linda",
+  "text": "Look for the tiny chain of three bones on my right side.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "linda:aware:enterZone:middle_ear_right"
   ]
  },
  {
@@ -1801,6 +1872,16 @@
   "mode": "unaware",
   "contexts": [
    "linda:unaware:enterZone:small_intestine@cafeteria"
+  ]
+ },
+ {
+  "key": "5e2c8754",
+  "voice": "linda",
+  "text": "I could swear there was a rustle on my left.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "linda:unaware:enterZone:ear_canal_left"
   ]
  },
  {
@@ -2664,6 +2745,16 @@
   ]
  },
  {
+  "key": "8a56149f",
+  "voice": "linda",
+  "text": "My right ear just popped.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "linda:unaware:enterZone:middle_ear_right"
+  ]
+ },
+ {
   "key": "8ac43d0b",
   "voice": "linda",
   "text": "*places a light hand over her chest* Steady warm pulse deep behind my sternum—nothing out of rhythm.",
@@ -3166,6 +3257,16 @@
   ]
  },
  {
+  "key": "a7f3a76c",
+  "voice": "linda",
+  "text": "My left ear can swivel toward a sound. The canal turns further in.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "linda:aware:enterZone:ear_canal_left"
+  ]
+ },
+ {
   "key": "a7feead7",
   "voice": "linda",
   "text": "Right past the epiglottis and into the voice box—mind the vocal folds just inside.",
@@ -3303,6 +3404,16 @@
   "mode": "aware",
   "contexts": [
    "linda:thoracic_duct:aware"
+  ]
+ },
+ {
+  "key": "afb31896",
+  "voice": "linda",
+  "text": "I remember this one. The external os faces the vaginal vault.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "linda:external_cervical_os:aware"
   ]
  },
  {
@@ -4069,6 +4180,16 @@
   ]
  },
  {
+  "key": "db363504",
+  "voice": "linda",
+  "text": "I remember this one. The main pancreatic duct is also called the duct of Wirsung.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "linda:main_pancreatic_duct:aware"
+  ]
+ },
+ {
   "key": "dc55c759",
   "voice": "linda",
   "text": "*drinks some water* Huh, slight flutter back by my tonsils. Must've eaten too fast.",
@@ -4570,6 +4691,17 @@
   ]
  },
  {
+  "key": "f3963425",
+  "voice": "linda",
+  "text": "Must be the breeze catching the fur on my ear.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "linda:unaware:scanZone:ear_canal_left",
+   "linda:unaware:scanZone:ear_canal_right"
+  ]
+ },
+ {
   "key": "f44accb8",
   "voice": "linda",
   "text": "*smiles slightly* Soft little gurgle zig-zagging under my ribs—busier down there than I expected.",
@@ -4587,6 +4719,16 @@
   "mode": "aware",
   "contexts": [
    "linda:transverse_colon:aware"
+  ]
+ },
+ {
+  "key": "f7656077",
+  "voice": "linda",
+  "text": "My right ear can swivel toward a sound. The canal turns further in.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "linda:aware:enterZone:ear_canal_right"
   ]
  },
  {
@@ -4617,6 +4759,26 @@
   "mode": "unaware",
   "contexts": [
    "linda:stomach_body:sensation"
+  ]
+ },
+ {
+  "key": "fbaa50af",
+  "voice": "linda",
+  "text": "I remember this one. Pectinate refers to their comb-like arrangement.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "linda:pectinate_muscles:aware"
+  ]
+ },
+ {
+  "key": "fbe67884",
+  "voice": "linda",
+  "text": "My left ear just popped.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "linda:unaware:enterZone:middle_ear_left"
   ]
  },
  {
@@ -4955,6 +5117,27 @@
   ]
  },
  {
+  "key": "053c2c7b",
+  "voice": "omni",
+  "text": "Arrived at main pancreatic duct.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
+  "key": "05a48d16",
+  "voice": "omni",
+  "text": "Parallel ridges of atrial muscle are prominent in the right atrium and the auricles.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:pectinate_muscles:omni",
+   "vixen:pectinate_muscles:omni"
+  ]
+ },
+ {
   "key": "05b0bffa",
   "voice": "omni",
   "text": "Arrived at right ventricle.",
@@ -5086,6 +5269,16 @@
   ]
  },
  {
+  "key": "087380c9",
+  "voice": "omni",
+  "text": "Hepatopancreatic ampulla in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "08789ab4",
   "voice": "omni",
   "text": "Near Pulmonary valve. Centre the target before scanning.",
@@ -5154,6 +5347,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "09e8db2f",
+  "voice": "omni",
+  "text": "The airway lies in front of the esophageal inlet. Follow swallowed material behind it.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "vixen:omni:enterZone:pharynx"
   ]
  },
  {
@@ -5458,6 +5661,16 @@
   ]
  },
  {
+  "key": "10007b7e",
+  "voice": "omni",
+  "text": "External cervical os in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "1068e83e",
   "voice": "omni",
   "text": "Arrived at Premolar tooth.",
@@ -5521,6 +5734,16 @@
   "key": "1153df49",
   "voice": "omni",
   "text": "Arrived at Compound hair follicle & shaft.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "11ae1ff2",
+  "voice": "omni",
+  "text": "Near Main pancreatic duct. Centre the target before scanning.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -5989,6 +6212,16 @@
   ]
  },
  {
+  "key": "17514d18",
+  "voice": "omni",
+  "text": "Internal cervical os in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "1777e344",
   "voice": "omni",
   "text": "Broad occlusal surfaces built for mechanical comminution before swallowing.",
@@ -6310,6 +6543,16 @@
   "key": "1eb33b61",
   "voice": "omni",
   "text": "Interior not mapped yet. Parked outside the tail.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
+  "key": "1f69b062",
+  "voice": "omni",
+  "text": "Arrived at external cervical os.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -6866,6 +7109,16 @@
   ]
  },
  {
+  "key": "2682341b",
+  "voice": "omni",
+  "text": "Arrived at Main pancreatic duct.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "26a7585c",
   "voice": "omni",
   "text": "Right renal unit snugly tucked behind the hepatic caudate lobe.",
@@ -6884,6 +7137,19 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "26ce7680",
+  "voice": "omni",
+  "text": "An intact eardrum has no open passage. Phase travel is a simulation.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:tympanic_membrane_left:omni",
+   "linda:tympanic_membrane_right:omni",
+   "vixen:tympanic_membrane_left:omni",
+   "vixen:tympanic_membrane_right:omni"
   ]
  },
  {
@@ -7638,6 +7904,16 @@
   ]
  },
  {
+  "key": "338e116e",
+  "voice": "omni",
+  "text": "Near Hepatopancreatic ampulla. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "339db7c3",
   "voice": "omni",
   "text": "Near Mandible. Centre the target before scanning.",
@@ -7665,6 +7941,17 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "346c4a7c",
+  "voice": "omni",
+  "text": "Pectinate refers to their comb-like arrangement.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:pectinate_muscles:omni",
+   "vixen:pectinate_muscles:omni"
   ]
  },
  {
@@ -8017,6 +8304,16 @@
   ]
  },
  {
+  "key": "396c052f",
+  "voice": "omni",
+  "text": "Most of the surface for absorption is here, folded into a surprisingly compact space.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "vixen:omni:enterZone:small_intestine"
+  ]
+ },
+ {
   "key": "3976718d",
   "voice": "omni",
   "text": "Arrived at thyroid cartilage.",
@@ -8245,6 +8542,16 @@
   "key": "3ce8defe",
   "voice": "omni",
   "text": "Arrived at canine tooth.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
+  "key": "3ce9c82b",
+  "voice": "omni",
+  "text": "Arrived at pectinate muscles.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -8723,6 +9030,16 @@
   ]
  },
  {
+  "key": "424852cd",
+  "voice": "omni",
+  "text": "Arrived at trabeculae carneae.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
   "key": "4283acf0",
   "voice": "omni",
   "text": "Arrived at Renal medulla (pyramids).",
@@ -8750,6 +9067,16 @@
   "mode": "host",
   "contexts": [
    "linda:trachealis_muscle:omni@cafeteria"
+  ]
+ },
+ {
+  "key": "431d24a2",
+  "voice": "omni",
+  "text": "Check the phase display. The valves open in response to pressure differences.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "vixen:omni:enterZone:heart"
   ]
  },
  {
@@ -8996,6 +9323,19 @@
   ]
  },
  {
+  "key": "48c389a1",
+  "voice": "omni",
+  "text": "The cartilaginous part is normally closed at rest. This model keeps a channel open for the bus.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:auditory_tube_left:omni",
+   "linda:auditory_tube_right:omni",
+   "vixen:auditory_tube_left:omni",
+   "vixen:auditory_tube_right:omni"
+  ]
+ },
+ {
   "key": "48d35371",
   "voice": "omni",
   "text": "Near Nasal conchae (turbinates). Centre the target before scanning.",
@@ -9045,6 +9385,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "498ef527",
+  "voice": "omni",
+  "text": "Arrived at hepatopancreatic ampulla.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
   ]
  },
  {
@@ -9263,6 +9613,16 @@
   "contexts": [
    "linda:quadriceps_femoris:omni",
    "vixen:quadriceps_femoris:omni"
+  ]
+ },
+ {
+  "key": "4d716677",
+  "voice": "omni",
+  "text": "Near Internal cervical os. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -9499,6 +9859,16 @@
   ]
  },
  {
+  "key": "4f88de82",
+  "voice": "omni",
+  "text": "Arrived at External cervical os.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "4fb11c9b",
   "voice": "omni",
   "text": "Arrived at Internal carotid artery & blood–brain barrier route.",
@@ -9529,6 +9899,16 @@
   "mode": "host",
   "contexts": [
    "linda:palatine_rugae:omni"
+  ]
+ },
+ {
+  "key": "4fc9ff45",
+  "voice": "omni",
+  "text": "Near External cervical os. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -9687,6 +10067,17 @@
   ]
  },
  {
+  "key": "51746a23",
+  "voice": "omni",
+  "text": "This opening leads from the upper vagina into the cervical canal.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:external_cervical_os:omni",
+   "vixen:external_cervical_os:omni"
+  ]
+ },
+ {
   "key": "51ecdd7e",
   "voice": "omni",
   "text": "Canine tooth in sight. Tap Scan.",
@@ -9779,6 +10170,16 @@
   ]
  },
  {
+  "key": "54efe112",
+  "voice": "omni",
+  "text": "Near Pectinate muscles. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "5528874f",
   "voice": "omni",
   "text": "Near Sternum. Centre the target before scanning.",
@@ -9786,6 +10187,19 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "55673a49",
+  "voice": "omni",
+  "text": "Two slender crura connect the head to the footplate.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:stapes_left:omni",
+   "linda:stapes_right:omni",
+   "vixen:stapes_left:omni",
+   "vixen:stapes_right:omni"
   ]
  },
  {
@@ -10527,6 +10941,16 @@
   ]
  },
  {
+  "key": "61373c6d",
+  "voice": "omni",
+  "text": "Arrived at Trabeculae carneae.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "618f355e",
   "voice": "omni",
   "text": "Arrived at tooth enamel.",
@@ -11244,6 +11668,19 @@
   ]
  },
  {
+  "key": "7037510d",
+  "voice": "omni",
+  "text": "The round window membrane is also called the secondary tympanic membrane.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:round_window_left:omni",
+   "linda:round_window_right:omni",
+   "vixen:round_window_left:omni",
+   "vixen:round_window_right:omni"
+  ]
+ },
+ {
   "key": "7064374a",
   "voice": "omni",
   "text": "Frontal lobe in sight. Tap Scan.",
@@ -11328,6 +11765,16 @@
   "key": "716359a4",
   "voice": "omni",
   "text": "Eccrine (merocrine) sweat gland in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "71685dcb",
+  "voice": "omni",
+  "text": "Arrived at Pectinate muscles.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -11487,6 +11934,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "749042b3",
+  "voice": "omni",
+  "text": "Follow the portal supply to the liver.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "vixen:omni:enterZone:hepatobiliary"
   ]
  },
  {
@@ -11684,6 +12141,16 @@
   ]
  },
  {
+  "key": "79320149",
+  "voice": "omni",
+  "text": "Clinical examination. Vixen is awake and ready for questions.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "vixen:omni:scenario:clinic"
+  ]
+ },
+ {
   "key": "7973eab4",
   "voice": "omni",
   "text": "Pharyngeal vault ahead. Glossopharyngeal and vagal reflexes govern this intersection.",
@@ -11852,6 +12319,16 @@
   ]
  },
  {
+  "key": "7d19625a",
+  "voice": "omni",
+  "text": "Arrows indicate blood flow. The Omnibus can travel in either direction.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "vixen:omni:enterZone:bloodstream"
+  ]
+ },
+ {
   "key": "7d412c86",
   "voice": "omni",
   "text": "The tongue directs the sip toward the pharynx.",
@@ -11924,6 +12401,16 @@
   ]
  },
  {
+  "key": "7e6d23c6",
+  "voice": "omni",
+  "text": "Resting profile. Watch one full breath and compare its timing with the heartbeat.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "vixen:omni:scenario:nap_bench"
+  ]
+ },
+ {
   "key": "7e6fff5d",
   "voice": "omni",
   "text": "Without PTH, extracellular calcium homeostasis drops precipitously within hours.",
@@ -11932,6 +12419,19 @@
   "contexts": [
    "linda:parathyroid_glands:omni",
    "vixen:parathyroid_glands:omni"
+  ]
+ },
+ {
+  "key": "7ea082dd",
+  "voice": "omni",
+  "text": "Its long process ends in a small lenticular process at the incudostapedial joint.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:incus_left:omni",
+   "linda:incus_right:omni",
+   "vixen:incus_left:omni",
+   "vixen:incus_right:omni"
   ]
  },
  {
@@ -11984,6 +12484,17 @@
   "contexts": [
    "linda:major_duodenal_papilla:omni",
    "vixen:major_duodenal_papilla:omni"
+  ]
+ },
+ {
+  "key": "7fafad1d",
+  "voice": "omni",
+  "text": "Muscular ridges line the ventricular walls and move with them during each beat.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:trabeculae_carneae:omni",
+   "vixen:trabeculae_carneae:omni"
   ]
  },
  {
@@ -12047,6 +12558,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "81610447",
+  "voice": "omni",
+  "text": "Arrived at Hepatopancreatic ampulla.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -12139,6 +12660,17 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "83760c5d",
+  "voice": "omni",
+  "text": "The external os faces the vaginal vault.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:external_cervical_os:omni",
+   "vixen:external_cervical_os:omni"
   ]
  },
  {
@@ -12258,6 +12790,16 @@
   "key": "8540bf9e",
   "voice": "omni",
   "text": "Near limbs. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "85446b2b",
+  "voice": "omni",
+  "text": "Trabeculae carneae in sight. Tap Scan.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -12611,6 +13153,19 @@
   ]
  },
  {
+  "key": "8b3cc6f0",
+  "voice": "omni",
+  "text": "An annular ligament holds the footplate at the margin of the window.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:oval_window_left:omni",
+   "linda:oval_window_right:omni",
+   "vixen:oval_window_left:omni",
+   "vixen:oval_window_right:omni"
+  ]
+ },
+ {
   "key": "8b7ad622",
   "voice": "omni",
   "text": "Arrived at exterior.",
@@ -12908,6 +13463,16 @@
   ]
  },
  {
+  "key": "9015378c",
+  "voice": "omni",
+  "text": "Watch the wall contract behind the swallow.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "vixen:omni:enterZone:esophagus"
+  ]
+ },
+ {
   "key": "90484cbb",
   "voice": "omni",
   "text": "Near Small Intestine. Centre the target before scanning.",
@@ -13032,6 +13597,16 @@
   ]
  },
  {
+  "key": "92a785c8",
+  "voice": "omni",
+  "text": "Near Trabeculae carneae. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "92b553b4",
   "voice": "omni",
   "text": "Arrived at External ear (pinna / auricle).",
@@ -13101,6 +13676,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "93878210",
+  "voice": "omni",
+  "text": "Arrived at Internal cervical os.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -13180,6 +13765,16 @@
   "key": "95a097e2",
   "voice": "omni",
   "text": "Arrived at Ileum and Peyer's patches.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "95a31879",
+  "voice": "omni",
+  "text": "Pectinate muscles in sight. Tap Scan.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -13377,6 +13972,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "99d3a023",
+  "voice": "omni",
+  "text": "A muscular mixing chamber. Our next stop is the pylorus.",
+  "expression": "alert",
+  "mode": "host",
+  "contexts": [
+   "vixen:omni:enterZone:stomach"
   ]
  },
  {
@@ -14862,6 +15467,19 @@
   ]
  },
  {
+  "key": "b2540742",
+  "voice": "omni",
+  "text": "The change from a vertical to a horizontal canal makes a straight view of the eardrum difficult.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:external_acoustic_meatus_left:omni",
+   "linda:external_acoustic_meatus_right:omni",
+   "vixen:external_acoustic_meatus_left:omni",
+   "vixen:external_acoustic_meatus_right:omni"
+  ]
+ },
+ {
   "key": "b254f1b3",
   "voice": "omni",
   "text": "Arrived at intestinal villi.",
@@ -15150,6 +15768,19 @@
   ]
  },
  {
+  "key": "b6cb13ea",
+  "voice": "omni",
+  "text": "The handle is a landmark visible through the tympanic membrane.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:malleus_left:omni",
+   "linda:malleus_right:omni",
+   "vixen:malleus_left:omni",
+   "vixen:malleus_right:omni"
+  ]
+ },
+ {
   "key": "b6d0021e",
   "voice": "omni",
   "text": "Right kidney in sight. Tap Scan.",
@@ -15274,6 +15905,16 @@
   ]
  },
  {
+  "key": "b8bdf34d",
+  "voice": "omni",
+  "text": "Retrieving your previous observation.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "vixen:omni:scan:repeat"
+  ]
+ },
+ {
   "key": "b8cc2a0c",
   "voice": "omni",
   "text": "Scanner is standing by whenever you find a structure worth interrogating.",
@@ -15344,6 +15985,19 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "b9e72b52",
+  "voice": "omni",
+  "text": "Cerumen is normally transported outward along the canal.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:cerumen_left:omni",
+   "linda:cerumen_right:omni",
+   "vixen:cerumen_left:omni",
+   "vixen:cerumen_right:omni"
   ]
  },
  {
@@ -15502,6 +16156,19 @@
   ]
  },
  {
+  "key": "bc2b24a7",
+  "voice": "omni",
+  "text": "The tympanic bulla forms an expanded ventral space in the canid middle ear.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:tympanic_cavity_left:omni",
+   "linda:tympanic_cavity_right:omni",
+   "vixen:tympanic_cavity_left:omni",
+   "vixen:tympanic_cavity_right:omni"
+  ]
+ },
+ {
   "key": "bd4e6fd7",
   "voice": "omni",
   "text": "Near Transverse colon. Centre the target before scanning.",
@@ -15581,6 +16248,17 @@
   "contexts": [
    "linda:palatine_rugae:omni",
    "vixen:palatine_rugae:omni"
+  ]
+ },
+ {
+  "key": "beb99980",
+  "voice": "omni",
+  "text": "The major duodenal papilla marks the opening on the duodenal wall.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:hepatopancreatic_ampulla:omni",
+   "vixen:hepatopancreatic_ampulla:omni"
   ]
  },
  {
@@ -15717,6 +16395,27 @@
   ]
  },
  {
+  "key": "c1e1f555",
+  "voice": "omni",
+  "text": "In the arrangement shown here, the common bile duct and main pancreatic duct join before opening into the duodenum. Separate openings also occur.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:hepatopancreatic_ampulla:omni",
+   "vixen:hepatopancreatic_ampulla:omni"
+  ]
+ },
+ {
+  "key": "c204abd9",
+  "voice": "omni",
+  "text": "Main pancreatic duct in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "c20855f2",
   "voice": "omni",
   "text": "tail in sight. Tap Scan.",
@@ -15745,6 +16444,16 @@
   "contexts": [
    "linda:ventricles_of_brain:omni",
    "vixen:ventricles_of_brain:omni"
+  ]
+ },
+ {
+  "key": "c27187dd",
+  "voice": "omni",
+  "text": "A canid can aim its two pinnae independently to help locate a sound.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:pinna_auricle:omni"
   ]
  },
  {
@@ -15935,6 +16644,16 @@
   ]
  },
  {
+  "key": "c64175f1",
+  "voice": "omni",
+  "text": "Night shift over. Watch the rim, then follow a swallow from the mouth to the stomach.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "vixen:omni:scenario:bar"
+  ]
+ },
+ {
   "key": "c6a30d9e",
   "voice": "omni",
   "text": "Arrived at frontal lobe.",
@@ -15973,6 +16692,16 @@
   "mode": "host",
   "contexts": [
    "linda:pineal_gland:omni@cafeteria"
+  ]
+ },
+ {
+  "key": "c76b3fcf",
+  "voice": "omni",
+  "text": "Recorded in the Field Atlas.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "vixen:omni:scan:first"
   ]
  },
  {
@@ -16116,6 +16845,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "c9d00770",
+  "voice": "omni",
+  "text": "Arrived at internal cervical os.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
   ]
  },
  {
@@ -16510,6 +17249,17 @@
   ]
  },
  {
+  "key": "d01ea21f",
+  "voice": "omni",
+  "text": "The main pancreatic duct is also called the duct of Wirsung.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:main_pancreatic_duct:omni",
+   "vixen:main_pancreatic_duct:omni"
+  ]
+ },
+ {
   "key": "d039b637",
   "voice": "omni",
   "text": "Carnassial tooth in sight. Tap Scan.",
@@ -16598,6 +17348,17 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "d1d008db",
+  "voice": "omni",
+  "text": "The main duct carries pancreatic secretions into the duodenum, often joining the common bile duct near the major papilla.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:main_pancreatic_duct:omni",
+   "vixen:main_pancreatic_duct:omni"
   ]
  },
  {
@@ -17516,6 +18277,17 @@
   ]
  },
  {
+  "key": "e0958f55",
+  "voice": "omni",
+  "text": "Their name means muscular beams.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:trabeculae_carneae:omni",
+   "vixen:trabeculae_carneae:omni"
+  ]
+ },
+ {
   "key": "e0b86c8b",
   "voice": "omni",
   "text": "Thalamus in sight. Tap Scan.",
@@ -17785,6 +18557,17 @@
   ]
  },
  {
+  "key": "e5e25dc3",
+  "voice": "omni",
+  "text": "This opening connects the endocervical canal with the uterine cavity.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:internal_cervical_os:omni",
+   "vixen:internal_cervical_os:omni"
+  ]
+ },
+ {
   "key": "e5e44c18",
   "voice": "omni",
   "text": "Rapid ~4 m/s subendocardial conduction fibers depolarizing the ventricles from apex to base.",
@@ -17834,6 +18617,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "e76f462b",
+  "voice": "omni",
+  "text": "Between meals, waves of muscle activity sweep the digestive tract. Vixen calls this the Rumbler.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "vixen:omni:scenario:alley"
   ]
  },
  {
@@ -18935,6 +19728,17 @@
   ]
  },
  {
+  "key": "f8ab9faa",
+  "voice": "omni",
+  "text": "The uterine isthmus lies just above the internal os.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:internal_cervical_os:omni",
+   "vixen:internal_cervical_os:omni"
+  ]
+ },
+ {
   "key": "f8e11eb9",
   "voice": "omni",
   "text": "Medulla oblongata in sight. Tap Scan.",
@@ -19026,6 +19830,16 @@
   "mode": "host",
   "contexts": [
    "notice:milestone"
+  ]
+ },
+ {
+  "key": "fa5bbc4c",
+  "voice": "omni",
+  "text": "Follow the tongue toward the pharynx.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "vixen:omni:enterZone:mouth"
   ]
  },
  {
@@ -19496,6 +20310,46 @@
   ]
  },
  {
+  "key": "036ca1f9",
+  "voice": "vixen",
+  "text": "I hear you, Rumbler. Dinner soon.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:stomach@alley"
+  ]
+ },
+ {
+  "key": "131f6b40",
+  "voice": "vixen",
+  "text": "Mmm…",
+  "expression": "sleepy",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanSystem:digestive@nap_bench"
+  ]
+ },
+ {
+  "key": "1340d025",
+  "voice": "vixen",
+  "text": "All right, OMNI. Try to get my good side. Anatomically speaking.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:scenario:clinic"
+  ]
+ },
+ {
+  "key": "1bb60fd6",
+  "voice": "vixen",
+  "text": "Foam on my nose again.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:mouth@bar"
+  ]
+ },
+ {
   "key": "2d435faf",
   "voice": "vixen",
   "text": "A glass, a lip seal and a surprising number of moving parts.",
@@ -19503,6 +20357,46 @@
   "mode": "aware",
   "contexts": [
    "vixen:lips:aware"
+  ]
+ },
+ {
+  "key": "32eadbd2",
+  "voice": "vixen",
+  "text": "Mmm… five more minutes.",
+  "expression": "sleepy",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scenario:nap_bench"
+  ]
+ },
+ {
+  "key": "36d95253",
+  "voice": "vixen",
+  "text": "Worth another look.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:scan:repeat"
+  ]
+ },
+ {
+  "key": "45c1cc72",
+  "voice": "vixen",
+  "text": "Long shift. I might just sit here a minute.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scenario:bar"
+  ]
+ },
+ {
+  "key": "4c37da8f",
+  "voice": "vixen",
+  "text": "That better be my stomach and not the plumbing.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:stomach"
   ]
  },
  {
@@ -19536,6 +20430,16 @@
   ]
  },
  {
+  "key": "6493ddc9",
+  "voice": "vixen",
+  "text": "Welcome to the Rumbler. It has strong opinions about my shifts.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:stomach"
+  ]
+ },
+ {
   "key": "7028b938",
   "voice": "vixen",
   "text": "My commute has fewer coordinated movements.",
@@ -19546,6 +20450,46 @@
   ]
  },
  {
+  "key": "78cbff49",
+  "voice": "vixen",
+  "text": "Finally getting a chance to catch my breath.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:heart"
+  ]
+ },
+ {
+  "key": "82518bba",
+  "voice": "vixen",
+  "text": "Still a little bitter.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:mouth@bar"
+  ]
+ },
+ {
+  "key": "915bc853",
+  "voice": "vixen",
+  "text": "One down. What did you find?",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:scan:first"
+  ]
+ },
+ {
+  "key": "9f06b47e",
+  "voice": "vixen",
+  "text": "Drafty in here.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:bump"
+  ]
+ },
+ {
   "key": "b7614dcc",
   "voice": "vixen",
   "text": "Two enzymes, two steps. I put that one on a flash card.",
@@ -19553,6 +20497,36 @@
   "mode": "aware",
   "contexts": [
    "vixen:liver_lobes:aware"
+  ]
+ },
+ {
+  "key": "c794401d",
+  "voice": "vixen",
+  "text": "See the valves shut before the ventricles eject? Watch the timing.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:heart"
+  ]
+ },
+ {
+  "key": "cb997861",
+  "voice": "vixen",
+  "text": "Quiet street. Loud stomach. Typical.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scenario:alley"
+  ]
+ },
+ {
+  "key": "f16a54c8",
+  "voice": "vixen",
+  "text": "I should probably pack a proper dinner.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:small_intestine"
   ]
  }
 ]

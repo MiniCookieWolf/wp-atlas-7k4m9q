@@ -2,6 +2,14 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-13 · claude · C5.5 v0.9.1: new voice lines, Gallery landscape layout, default A-pose (pushed)
+
+- **Status** — Done, committed and pushed as v0.9.1 at the user's request.
+- **Voices** — Reran `node tools/voice/extract-lines.mjs`. Content edits since v0.9.0 added 93 new lines, mostly Vixen's scenario lines (she is now at 23) and Linda's ear and middle-ear reactions. `generate.py` voiced only those (the run is resumable) and deleted clips for removed lines; it also refreshed `manifest.json` and `index.json`.
+- **Gallery: phone landscape** — Added a `(orientation: landscape) and (max-height: 520px)` block at the end of `src/ui/gallery/gallery.css`. It overrides the narrow portrait stacking: the top bar is one compact row; Models shows list | stage | inspector side by side; Voices shows cast rail | hero art | Voice-Over panel; the reference grid and lightbox are tighter; notch safe-area insets are respected. Checked at 844×390.
+- **Gallery: default A-pose** — Rigged models get a "Default A-pose" chip first in Animations, and it is selected when the model opens. It shows the skeleton's bind pose (`skeleton.pose()`, `REST_POSE` in `catalog.ts`). The camera refits after the default pose is applied; before this, the first frame could land inside the model. Linda's eyelids are closed in her rig's rest pose, which is how the rig was bound, not a bug in the viewer.
+- **Checks** — typecheck, lint, unit tests and build. The only test failure is the existing `dialogue.test.ts` audit, unless it has since been fixed (see the commit).
+
 ## 2026-12-13 11:52 · codex · V17–V23 and integration of C5.3–C5.4 in v0.9.0
 - Status: done. See CHANGELOG.md for the player-facing list.
 - Changed: src/game/scenes/vixenEyes.ts draws the iris, sclera and single lash on the smoothed skinned head in the roster, scenarios and Gallery. The old meshes remain hidden in game, with the blink channel intact. The source GLB still shows the original eyes in external viewers. See docs/qa/v090 for four browser captures.

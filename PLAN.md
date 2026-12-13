@@ -384,6 +384,7 @@ Claude is paused. Gemini takes the tasks below, in this order, and for them may 
 | [x] **C5.2** (gemini) Tooling for adding classmates fast | [~] **G5.2** (gemini; written spec done in `docs/classmate-design-next.md`, concept art awaits user species choice + credit OK) Next classmate design (concept, personality, scenarios) |
 | [x] **C5.3** (claude) Voice acting: every Comms line voiced locally with Chatterbox Turbo (distinct OMNI / Linda / Vixen timbres, expression-aware delivery), classmate voice slightly muffled inside interior zones; Animalese stays as the fallback. Ships with the next update (user 2026-12-13) | |
 | [x] **C5.4** (claude) Gallery in the main menu: 3D model viewer (orbit/pan/zoom, auto-spin, animation clips with scrubber, idle morphs, wireframe, X-ray, lighting presets), reference-art browser with zoom lightbox and prompts, and an ornate per-character Voice-Over archive for every voiced line (user 2026-12-13) | |
+| [x] **C5.5** (claude) v0.9.1: voice the new lines, Gallery phone-landscape layout, default A-pose in the Gallery (user 2026-12-13) | |
 
 ### User tasks
 - [ ] **U1** Decide D1–D5 (§10)

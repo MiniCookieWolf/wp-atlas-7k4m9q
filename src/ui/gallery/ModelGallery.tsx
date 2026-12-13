@@ -3,6 +3,7 @@
 import { lazy, Suspense, useCallback, useState } from 'react';
 import {
   GALLERY_MODELS,
+  REST_POSE,
   type GalleryLighting,
   type GalleryModel,
   type GalleryPlayback,
@@ -51,8 +52,10 @@ export default function ModelGallery() {
   // once a model's clips are known, start on its first scenario pose
   const onStats = useCallback((s: ModelStats) => {
     setStats(s);
-    const first = s.clips.find((c) => c.name.startsWith('pose_')) ?? s.clips[0];
-    setPlayback((p) => (p.clip === null && first ? { ...p, clip: first.name, playing: true } : p));
+    // rigged characters open in their default A-pose; other animated models on their first clip
+    const first = s.skinned ? REST_POSE : s.clips[0]?.name;
+    setPlayback((p) => (p.clip === null && first ? { ...p, clip: first, playing: true } : p));
+    setFrameToken((n) => n + 1); // refit once the default pose is applied
   }, []);
   const clipDur = stats?.clips.find((c) => c.name === playback.clip)?.duration ?? 0;
 
@@ -150,6 +153,15 @@ export default function ModelGallery() {
         {stats && stats.clips.length > 0 && (
           <>
             <div className="wpg-clips">
+              {stats.skinned && (
+                <button
+                  type="button"
+                  className={`wpg-chip${playback.clip === REST_POSE ? ' is-active' : ''}`}
+                  onClick={() => setPlayback((p) => ({ ...p, clip: REST_POSE, playing: true, seek: null }))}
+                >
+                  Default A-pose
+                </button>
+              )}
               {stats.clips.map((c) => (
                 <button
                   key={c.name}
@@ -161,7 +173,11 @@ export default function ModelGallery() {
                 </button>
               ))}
             </div>
-            {clipDur < 0.05 ? (
+            {playback.clip === REST_POSE ? (
+              <p className="wpg-muted">
+                Rest pose of the rig: the A-pose the character was modelled and rigged in.
+              </p>
+            ) : clipDur < 0.05 ? (
               <p className="wpg-muted">Held pose (single frame). Orbit around it to inspect.</p>
             ) : (
               <>

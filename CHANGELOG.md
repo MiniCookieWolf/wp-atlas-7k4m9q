@@ -2,6 +2,14 @@
 
 Find these notes in **Settings → View Changelog**.
 
+## v0.9.1 · More voices and a landscape Gallery
+
+2026-12-13
+
+- Voiced the newest Comms lines, including Vixen’s new scenario lines and Linda’s ear and middle-ear reactions.
+- The Gallery now fits phones held sideways. The model list, viewer and details sit side by side, and the voice archive keeps the character art beside the line list.
+- Characters in the Gallery open in their default A-pose. Pick a scenario pose or animation from the list.
+
 ## v0.9.0 · Vixen, new flight paths, voices and Gallery
 
 2026-12-13

@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { assetUrl } from '../../data/loader';
-import type { GalleryLighting, GalleryViewerProps } from '../../ui/gallery/catalog';
+import { REST_POSE, type GalleryLighting, type GalleryViewerProps } from '../../ui/gallery/catalog';
 
 const LIGHTS: Record<
   GalleryLighting,
@@ -90,6 +90,13 @@ function Model({
       size: [box.x, box.y, box.z],
       clips: animations.map((a) => ({ name: a.name, duration: a.duration })),
       morphs: [...new Set(morphs.map((m) => m.name))],
+      skinned: (() => {
+        let s = false;
+        root.traverse((o) => {
+          if (o instanceof THREE.SkinnedMesh) s = true;
+        });
+        return s;
+      })(),
     });
   }, [root, animations, morphs, onStats]);
 
@@ -101,12 +108,17 @@ function Model({
       const a = mixer.clipAction(clip);
       a.reset().play();
       action.current = a;
+      mixer.update(0);
+    } else if (playback.clip === REST_POSE) {
+      // the rig's bind pose: the A-pose the characters were modelled in
+      root.traverse((o) => {
+        if (o instanceof THREE.SkinnedMesh) o.skeleton.pose();
+      });
     }
-    mixer.update(0);
     return () => {
       mixer.stopAllAction();
     };
-  }, [playback.clip, animations, mixer]);
+  }, [playback.clip, animations, mixer, root]);
 
   // fit the model in view on load and whenever "Frame" is pressed; clip changes keep the user's view
   useLayoutEffect(() => {

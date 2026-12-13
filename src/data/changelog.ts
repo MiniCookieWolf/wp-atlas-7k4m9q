@@ -7,6 +7,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ReadonlyArray<ChangelogEntry> = [
   {
+    version: '0.9.1',
+    date: '2026-12-13',
+    title: 'More voices and a landscape Gallery',
+    items: [
+      'Voiced the newest Comms lines, including Vixen’s new scenario lines and Linda’s ear and middle-ear reactions.',
+      'The Gallery now fits phones held sideways. The model list, viewer and details sit side by side, and the voice archive keeps the character art beside the line list.',
+      'Characters in the Gallery open in their default A-pose. Pick a scenario pose or animation from the list.',
+    ],
+  },
+  {
     version: '0.9.0',
     date: '2026-12-13',
     title: 'Vixen, new flight paths, voices and Gallery',
