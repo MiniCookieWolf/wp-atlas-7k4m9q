@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { assetUrl } from '../../data/loader';
+import { stepClip } from '../systems/clipPlayback';
 import { REST_POSE, type GalleryLighting, type GalleryViewerProps } from '../../ui/gallery/catalog';
 
 const LIGHTS: Record<
@@ -61,6 +62,14 @@ function Model({
     [root],
   );
 
+  // every node's transform as loaded: the rig's rest (A-)pose. Restored for "Default A-pose" and before each clip so
+  // a clip never inherits leftovers from the previous one. (skeleton.pose() is not used: it rebuilds the top bone
+  // without its parent armature's transform and threw the whole rig out of view.)
+  const rest = useMemo(() => {
+    const list: { o: THREE.Object3D; p: THREE.Vector3; q: THREE.Quaternion; s: THREE.Vector3 }[] = [];
+    root.traverse((o) => list.push({ o, p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone() }));
+    return list;
+  }, [root]);
   const mixer = useMemo(() => new THREE.AnimationMixer(root), [root]);
   const action = useRef<THREE.AnimationAction | null>(null);
   const morphs = useMemo(() => {
@@ -103,22 +112,24 @@ function Model({
   useLayoutEffect(() => {
     mixer.stopAllAction();
     action.current = null;
-    const clip = playback.clip ? THREE.AnimationClip.findByName(animations, playback.clip) : null;
+    for (const { o, p, q, s } of rest) {
+      o.position.copy(p);
+      o.quaternion.copy(q);
+      o.scale.copy(s);
+    }
+    const clip =
+      playback.clip && playback.clip !== REST_POSE ? THREE.AnimationClip.findByName(animations, playback.clip) : null;
     if (clip) {
       const a = mixer.clipAction(clip);
       a.reset().play();
       action.current = a;
       mixer.update(0);
-    } else if (playback.clip === REST_POSE) {
-      // the rig's bind pose: the A-pose the characters were modelled in
-      root.traverse((o) => {
-        if (o instanceof THREE.SkinnedMesh) o.skeleton.pose();
-      });
     }
+    root.updateMatrixWorld(true);
     return () => {
       mixer.stopAllAction();
     };
-  }, [playback.clip, animations, mixer, root]);
+  }, [playback.clip, animations, mixer, root, rest]);
 
   // fit the model in view on load and whenever "Frame" is pressed; clip changes keep the user's view
   useLayoutEffect(() => {
@@ -176,12 +187,7 @@ function Model({
   useFrame(({ clock }, dt) => {
     const a = action.current;
     if (a) {
-      if (playback.seek !== null) {
-        a.time = playback.seek;
-        mixer.update(0);
-      } else if (playback.playing) {
-        mixer.update(dt * playback.speed);
-      }
+      stepClip(mixer, a, playback.playing ? dt * playback.speed : 0, playback.seek);
       if (clock.elapsedTime - lastReport.current > 0.08) {
         lastReport.current = clock.elapsedTime;
         const d = a.getClip().duration;
