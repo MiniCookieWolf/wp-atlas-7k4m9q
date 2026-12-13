@@ -1,4 +1,5 @@
 // Swinging animated uvula prop (soft-palate pendant) driven by breathing airflow + live Omnibus collision physics.
+import { currentMeal } from './EatingCycle';
 import { useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, type RefObject } from 'react';
 import * as THREE from 'three';
@@ -34,7 +35,7 @@ function buildUvulaGeometry(length: number, tipRadius: number): THREE.LatheGeome
     }
     pts.push(new THREE.Vector2(Math.max(0, r), y));
   }
-  const geo = new THREE.LatheGeometry(pts, 18);
+  const geo = new THREE.LatheGeometry(pts.reverse(), 28);
   geo.computeVertexNormals();
   return geo;
 }
@@ -47,8 +48,10 @@ export function UvulaProp({
   breathsPerMinute = 14,
   busRoot,
   unitScale = 1,
+  followVelum = false,
   syncBone,
   boneLocalOffset,
+  color = '#df6b77',
 }: {
   position?: [number, number, number];
   rotation?: [number, number, number];
@@ -59,8 +62,10 @@ export function UvulaProp({
   /** Real metres per zone unit (1 on exterior, 0.016 in mouth zone). */
   unitScale?: number;
   /** Optional skeleton bone whose world matrix drives this uvula's base anchor (exterior maw). */
+  followVelum?: boolean;
   syncBone?: RefObject<THREE.Object3D | null>;
   boneLocalOffset?: [number, number, number];
+  color?: string;
 }) {
   const anchorRef = useRef<THREE.Group>(null);
   const swingRef = useRef<THREE.Group>(null);
@@ -72,11 +77,11 @@ export function UvulaProp({
   const material = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: '#df6b77',
+        color,
         roughness: 0.22,
         metalness: 0.02,
       }),
-    [],
+    [color],
   );
 
   useEffect(() => {
@@ -89,17 +94,28 @@ export function UvulaProp({
     };
   }, [geometry, material]);
 
-  useFrame(({ clock }, rawDt) => {
+  const elapsed = useRef(0);
+  useFrame(({ scene }, rawDt) => {
+    const session = useSession.getState();
+    if (session.paused || session.photoMode) return;
     const dt = Math.min(rawDt, 0.05);
     const anchor = anchorRef.current;
     const swing = swingRef.current;
     if (!anchor || !swing) return;
 
+    elapsed.current += dt;
+    if (followVelum) {
+      const lift = currentMeal(scene).swallow;
+      anchor.position.y = position[1] + 0.145 * lift;
+      anchor.rotation.x = rotation[0] + 0.72 * lift;
+    }
     const bone = syncBone?.current;
     if (bone) {
       bone.updateWorldMatrix(true, false);
       if (boneLocalOffset) {
-        anchor.position.set(boneLocalOffset[0], boneLocalOffset[1], boneLocalOffset[2]).applyMatrix4(bone.matrixWorld);
+        anchor.position
+          .set(boneLocalOffset[0], boneLocalOffset[1], boneLocalOffset[2])
+          .applyMatrix4(bone.matrixWorld);
       } else {
         anchor.position.setFromMatrixPosition(bone.matrixWorld);
       }
@@ -118,7 +134,9 @@ export function UvulaProp({
       bPos = b.position;
       bRad = busRadius(useSession.getState().busScale) / Math.max(unitScale, 1e-4);
       if (prevBus.current && dt > 1e-5) {
-        busVel.subVectors(b.position, prevBus.current).divideScalar(dt);
+        busVel.subVectors(b.position, prevBus.current);
+        if (busVel.length() > Math.max(1, bRad * 5)) busVel.set(0, 0, 0);
+        else busVel.divideScalar(dt);
       } else {
         busVel.set(0, 0, 0);
       }
@@ -128,7 +146,7 @@ export function UvulaProp({
 
     const st = stepUvulaPhysics(phys.current, {
       dt,
-      elapsedTime: clock.elapsedTime,
+      elapsedTime: elapsed.current,
       breathsPerMinute,
       anchorWorld,
       downAxisWorld: downVec,
@@ -148,7 +166,15 @@ export function UvulaProp({
   return (
     <group ref={anchorRef} position={position} rotation={rotation}>
       <group ref={swingRef}>
-        <mesh ref={meshRef} name="uvula" geometry={geometry} material={material} castShadow receiveShadow />
+        <mesh
+          ref={meshRef}
+          name="uvula"
+          userData={{ noCollide: true }}
+          geometry={geometry}
+          material={material}
+          castShadow
+          receiveShadow
+        />
       </group>
     </group>
   );

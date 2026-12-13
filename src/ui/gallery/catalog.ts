@@ -171,7 +171,7 @@ export const VOICE_CAST: {
     name: 'Vixen',
     role: 'Street wolf · night-shift regular',
     voice: 'Low, smooth and sultry, with a tired dry wit.',
-    portrait: 'gallery/refs/vixen/thumbs/vixen-front.webp',
+    portrait: 'ui/portraits/vixen-warm.webp',
     art: 'gallery/refs/vixen/cutout/vixen-front.webp',
     accent: '#b58cff',
   },

@@ -306,14 +306,17 @@
     "latin": "Uvula palatina",
     "system": "digestive",
     "zone": "mouth",
-    "function": "Dynamic fibromuscular pendant suspended from the posterior free edge of the soft palate (velum). Driven by the musculus uvulae and pharyngeal airflow, it elevates to help seal the nasopharynx during deglutition and oscillates subtly during inspiration and vocalization.",
+    "function": "Human comparison model attached to the soft palate. The uvula rises with the palate during swallowing. Gentle contact with the ship displaces it temporarily.",
     "funFact": "In comparative anatomy, humans possess a prominent pendulous uvula involved in speech articulation and velopharyngeal closure, whereas canids typically have a smooth velar margin; Wanderpaw's interactive training module renders a live airflow-coupled uvula pendulum to demonstrate velopharyngeal physics.",
     "omniLines": [
-      "Musculus uvulae pendulum swaying with inspiratory airflow—helps seal the nasopharynx during swallowing.",
-      "Comparative anatomy landmark: reactive to airflow oscillations and light hull contact."
+      "This hanging structure is a human comparison feature. Wolves normally have a smooth soft palate.",
+      "Try a gentle bump near the tip, then back away to watch the swing settle."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Wait — did you attach a human uvula to my soft palate? Flattered, I guess."
+    ]
   },
   "soft_palate": {
     "name": "Soft palate",
@@ -323,7 +326,7 @@
     "function": "Mobile fibromuscular curtain extending caudally from the hard palate, actuated by tensor veli palatini (CN V3) and levator veli palatini (CN X via pharyngeal plexus). It elevates against the posterior pharyngeal wall during swallowing to prevent nasopharyngeal reflux.",
     "funFact": "Unlike humans, canids such as red foxes lack a distinct palatine uvula; their elongated soft palate ends in a smooth caudal free border that normally rests in apposition with the epiglottis between swallows.",
     "omniLines": [
-      "Fibromuscular drawbridge sealing off the nasopharynx on cue. No uvula here—strictly smooth canid architecture.",
+      "The soft palate lifts during swallowing. The hanging uvula in this lesson illustrates the human comparison.",
       "Elevated by levator veli palatini, tensed by tensor veli palatini. Two muscles, one clean seal."
     ],
     "teleport": true,
@@ -3428,6 +3431,66 @@
     "teleport": true,
     "lindaLines": [
       "Cricoid. The only complete cartilage ring in the airway. Clinicians use it as a landmark."
+    ]
+  },
+  "fungiform_papillae": {
+    "name": "Fungiform papillae",
+    "latin": "Papillae fungiformes",
+    "zone": "mouth",
+    "system": "digestive",
+    "function": "Rounded gustatory papillae scattered among the mechanical filiform papillae, especially near the tongue tip. Taste buds in their epithelium sample dissolved molecules.",
+    "omniLines": [
+      "Look for the round red caps among the fine spikes. Those caps contain taste buds.",
+      "Compare a smooth dome with the nearby pointed filiform papillae, which grip food."
+    ],
+    "teleport": false,
+    "minimapRegion": "head",
+    "funFact": "Fungiform means mushroom-shaped. The rounded top is broader than its base.",
+    "lindaLines": [
+      "Little red mushrooms near the tip. Sweet, salty, sour, bitter — those are my flavor detectors."
+    ],
+    "sensationLines": [
+      "Tongue feels buzzy near the tip. Salt rim on the glass?"
+    ]
+  },
+  "foliate_papillae": {
+    "name": "Foliate papillae",
+    "latin": "Papillae foliatae",
+    "zone": "mouth",
+    "system": "digestive",
+    "function": "Parallel mucosal folds along the rear sides of the tongue. Taste buds lie in the walls of the grooves between folds.",
+    "omniLines": [
+      "These short rows mark the sides of the tongue near its root. The grooves shelter taste buds.",
+      "Look on the opposite side of the tongue for a matching row of folds."
+    ],
+    "teleport": false,
+    "minimapRegion": "head",
+    "funFact": "Foliate means leaf-like. The folds increase the surface available for taste buds.",
+    "lindaLines": [
+      "Leaf-shaped folds tucked at the back edges. Sour stuff hits there first."
+    ],
+    "sensationLines": [
+      "*winces slightly* Sharp tang along the back edges of my tongue."
+    ]
+  },
+  "oral_velum": {
+    "name": "Soft palate · oral surface",
+    "latin": "Palatum molle",
+    "zone": "mouth",
+    "system": "digestive",
+    "function": "The flexible continuation of the hard palate rises during swallowing to help separate the nasal passage from the throat. The simulation adds a human uvula for comparison.",
+    "omniLines": [
+      "Watch the flexible roof rise during a swallow. Follow the opening beneath it to the pharynx.",
+      "Fly forward along the roof to find the firm ridges of the hard palate."
+    ],
+    "teleport": false,
+    "minimapRegion": "head",
+    "funFact": "Unlike the bony hard palate, this flexible partition contains skeletal muscle.",
+    "lindaLines": [
+      "My soft palate lifts cleanly without a uvula. That extra pendant is just your textbook overlay."
+    ],
+    "sensationLines": [
+      "*swallows* Soft palate twitched. Dry bar air."
     ]
   }
 }

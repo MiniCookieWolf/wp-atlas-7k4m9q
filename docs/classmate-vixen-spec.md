@@ -1,7 +1,7 @@
 # Classmate #2 Design Spec (Phase 3): Vixen
 
 - **Roster ID / Slot:** `vixen` (replaces `coming_soon_1` when assets are built in Phase 3; unlocked at **50%** Linda anatomy discovery).
-- **Reference Sheet:** `assets-src/concept/vixen/vixen-reference.jpg` & `assets-src/concept/vixen/vixen-turnaround.png` (Front, Left, Back, Right A-pose turnaround, expression studies, pawpads sheet, and bar night scene).
+- **Reference Sheet:** `assets-src/concept/vixen/vixen-reference.jpg`, `assets-src/concept/vixen/vixen-turnaround.png` & `assets-src/concept/vixen/vixen-base-turnaround.jpg` (base-body A-pose turnaround, user 2026-12-13) (Front, Left, Back, Right A-pose turnaround, expression studies, pawpads sheet, and bar night scene).
 - **Organized Concept Pack (`assets-src/concept/vixen/`):** `vixen-turnaround.png`, `vixen-front.png`, `vixen-left.png`, `vixen-right.png`, `vixen-back.png`, `vixen-expressions.png`, `vixen-paws-ref.png`, `vixen-bar-night.png` (plus matching `.md` prompt sidecars).
 - **Lore Source:** `c:\Users\Jerremilie\Downloads\Vixen Lore.txt`.
 - **Hard Content Rule Check:** Strictly clothed clinical/medical educational framing (`AGENTS.md #6`) — dark cropped hoodie, studded vest with patched emblem, fishnet sleeves, ripped jeans with wallet chain, scuffed combat boots, and Rumbler Pouch intact in all outdoor/alley scenarios as well as the clothed Clinical Exam Table unlocked at **10%** Vixen discovery.

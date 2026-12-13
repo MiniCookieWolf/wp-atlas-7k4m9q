@@ -3,7 +3,14 @@ import type { ClassmateListEntry } from '../../data/types';
 // Older offline rosters still have the Vixen teaser in the second slot.
 export function playableSlot(slot: ClassmateListEntry):ClassmateListEntry {
   if (slot.displayName !== 'Vixen' || !['coming_soon_1','vixen'].includes(slot.id)) return slot;
-  return {...slot,id:'vixen',species:'Street Wolf (Canis lupus)',locked:false,unlockAfter:slot.unlockAfter ?? {classmateId:'linda',percent:50}};
+  return {
+    ...slot,
+    id: 'vixen',
+    species: 'Street Wolf (Canis lupus)',
+    locked: false,
+    cardImage: slot.cardImage ?? 'ui/cards/vixen.webp',
+    unlockAfter: slot.unlockAfter ?? { classmateId: 'linda', percent: 50 },
+  };
 }
 
 // Avoid rounding 49.6% up to 50% for either the badge or the launch gate.

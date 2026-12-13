@@ -3,11 +3,21 @@
   "displayName": "Vixen",
   "species": "Street Wolf (Canis lupus)",
   "personality": "Night shift regular. Dry wit, sharp ears and a stomach she calls the Rumbler.",
+  "cardImage": "ui/cards/vixen.webp",
+  "tissueTone": {
+    "hueShiftDeg": -16,
+    "saturationScale": 0.96,
+    "lightnessScale": 0.85,
+    "uvulaColor": "#cc6177",
+    "ambientColor": "#f8edf3",
+    "fogHueShiftDeg": -14
+  },
   "scenarios": [
     {
       "id": "bar",
       "title": "Night Bar",
       "description": "Follow a sip from the mouth to the stomach, then trace absorption and liver metabolism.",
+      "cardImage": "ui/scenarios/bar.webp",
       "heartRateBpm": 78,
       "breathsPerMinute": 16,
       "busSpawn": {
@@ -157,6 +167,7 @@
       "id": "alley",
       "title": "Back-Alley Fire Escape",
       "description": "Between shifts and meals. Investigate fasting motility and listen to the Rumbler.",
+      "cardImage": "ui/scenarios/alley.webp",
       "heartRateBpm": 74,
       "breathsPerMinute": 15,
       "busSpawn": {
@@ -306,6 +317,7 @@
       "id": "nap_bench",
       "title": "Bench Nap",
       "description": "Trace a slower breath from the nose to the alveoli while Vixen sleeps.",
+      "cardImage": "ui/scenarios/nap_bench.webp",
       "heartRateBpm": 56,
       "breathsPerMinute": 10,
       "busSpawn": {
@@ -455,6 +467,7 @@
       "id": "clinic",
       "title": "Clinical Exam Table",
       "description": "Compare systems on a supine volunteer. Vixen joins OMNI for the discussion.",
+      "cardImage": "ui/scenarios/clinic.webp",
       "heartRateBpm": 66,
       "breathsPerMinute": 12,
       "busSpawn": {
@@ -770,8 +783,8 @@
     },
     {
       "id": "mouth",
-      "title": "Oral Cavity",
-      "model": "models/linda/zones/mouth.glb",
+      "title": "Oral Cavity · Vixen",
+      "model": "models/vixen/zones/mouth.glb",
       "system": "digestive",
       "spawn": {
         "position": [
@@ -802,9 +815,9 @@
           "position": [
             0,
             0.05,
-            -2.4
+            -2.69
           ],
-          "radius": 0.5,
+          "radius": 0.42,
           "maxBusScale": 0.3
         }
       ],
@@ -1998,7 +2011,7 @@
     }
   ],
   "minimap": {
-    "image": "content/linda/minimap.svg",
+    "image": "content/vixen/minimap.svg",
     "regions": [
       {
         "id": "head",

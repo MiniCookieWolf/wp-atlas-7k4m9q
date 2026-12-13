@@ -95,4 +95,26 @@ describe('CollisionWorld', () => {
     expect(w.resolveSphere(new THREE.Vector3(2, 0, 0.45), 0.1)).toBe(false);
     expect(w.resolveSphere(new THREE.Vector3(-2, 0, 0.45), 0.1)).toBe(true);
   });
+
+  it('bakes a quantized skinned mesh where it is drawn (no sliver walls)', () => {
+    // a 1 m quad stored as int16-normalized positions, scaled by its node, then moved 2 m by its bone
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Int16Array([-32767, 0, 0, 32767, 0, 0, 0, 32767, 0]), 3, true));
+    g.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint8Array(12), 4));
+    g.setAttribute('skinWeight', new THREE.BufferAttribute(new Uint8Array([255, 0, 0, 0, 255, 0, 0, 0, 255, 0, 0, 0]), 4, true));
+    const bone = new THREE.Bone();
+    const mesh = new THREE.SkinnedMesh(g, new THREE.MeshBasicMaterial());
+    mesh.scale.setScalar(0.5);
+    const root = new THREE.Group();
+    root.add(bone, mesh);
+    root.updateMatrixWorld(true);
+    mesh.bind(new THREE.Skeleton([bone]));
+    bone.position.set(0, 0, 2);
+    const world = new CollisionWorld();
+    world.build([root]);
+    // drawn triangle: x -0.5..0.5, y 0..0.5 at z 2. Nothing may remain at the bind position (z 0).
+    expect(world.clearance(new THREE.Vector3(0, 0.1, 2.05), 0.2)).toBeCloseTo(0.05, 3);
+    expect(world.clearance(new THREE.Vector3(0, 0.1, 0), 0.5)).toBeGreaterThanOrEqual(0.5);
+  });
 });
+

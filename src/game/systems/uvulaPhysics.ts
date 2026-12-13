@@ -23,6 +23,7 @@ export interface UvulaStepOptions {
   tipRadius: number;
   busPos?: THREE.Vector3 | null;
   busRadius?: number;
+  sampled?: boolean;
   busVel?: THREE.Vector3 | null;
 }
 
@@ -35,6 +36,7 @@ const tmpTipWorld = new THREE.Vector3();
 const tmpSeg = new THREE.Vector3();
 const tmpToBus = new THREE.Vector3();
 const tmpClosest = new THREE.Vector3();
+const samplePos = new THREE.Vector3();
 const tmpPush = new THREE.Vector3();
 
 export function createUvulaState(): UvulaPhysicsState {
@@ -49,6 +51,24 @@ export function stepUvulaPhysics(state: UvulaPhysicsState, opts: UvulaStepOption
   const dt = Math.min(Math.max(opts.dt, 0), 0.05);
   if (dt <= 0) return state;
 
+  // Sample a fast hull's swept path, including the first contact on a slow frame.
+  if (!opts.sampled && opts.busPos && opts.busVel && opts.tipRadius > 0) {
+    const count = Math.min(24, Math.ceil((opts.busVel.length() * dt) / (opts.tipRadius * 0.5)));
+    if (count > 1) {
+      const start = opts.busPos.clone().addScaledVector(opts.busVel, -dt);
+      for (let i = 1; i <= count; i++) {
+        samplePos.lerpVectors(start, opts.busPos, i / count);
+        stepUvulaPhysics(state, {
+          ...opts,
+          dt: dt / count,
+          elapsedTime: opts.elapsedTime - dt * (1 - i / count),
+          busPos: samplePos,
+          sampled: true,
+        });
+      }
+      return state;
+    }
+  }
   const {
     elapsedTime,
     breathsPerMinute,
@@ -82,14 +102,18 @@ export function stepUvulaPhysics(state: UvulaPhysicsState, opts: UvulaStepOption
   if (busPos && busRadius > 0 && length > 1e-6) {
     tmpTipDir
       .copy(downAxisWorld)
-      .addScaledVector(forwardAxisWorld, Math.sin(state.pitch))
+      .multiplyScalar(Math.cos(state.pitch) * Math.cos(state.roll))
+      .addScaledVector(forwardAxisWorld, Math.sin(state.pitch) * Math.cos(state.roll))
       .addScaledVector(rightAxisWorld, Math.sin(state.roll))
       .normalize();
-    tmpTipWorld.copy(anchorWorld).addScaledVector(tmpTipDir, length);
+    tmpTipWorld.copy(anchorWorld).addScaledVector(tmpTipDir, length - tipRadius * 0.65);
 
     tmpSeg.subVectors(tmpTipWorld, anchorWorld);
     const segLenSq = tmpSeg.lengthSq();
-    const t = segLenSq > 1e-10 ? THREE.MathUtils.clamp(tmpToBus.subVectors(busPos, anchorWorld).dot(tmpSeg) / segLenSq, 0.15, 1) : 1;
+    const t =
+      segLenSq > 1e-10
+        ? THREE.MathUtils.clamp(tmpToBus.subVectors(busPos, anchorWorld).dot(tmpSeg) / segLenSq, 0.15, 1)
+        : 1;
     tmpClosest.copy(anchorWorld).addScaledVector(tmpSeg, t);
 
     tmpPush.subVectors(tmpClosest, busPos);
@@ -105,7 +129,7 @@ export function stepUvulaPhysics(state: UvulaPhysicsState, opts: UvulaStepOption
       }
 
       const overlap = (minDist - dist) / Math.max(length, 1e-4);
-      const impulse = Math.min(8.5, 2.2 + overlap * 16);
+      const impulse = Math.min(8.5, 2.2 + overlap * 16) * Math.min(1, 60 * dt);
       const hitPitch = tmpPush.dot(forwardAxisWorld);
       const hitRoll = tmpPush.dot(rightAxisWorld);
 

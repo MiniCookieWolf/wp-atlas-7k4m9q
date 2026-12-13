@@ -2,6 +2,18 @@
 
 Find these notes in **Settings → View Changelog**.
 
+## v0.9.3 · Inside Vixen’s mouth
+
+2026-12-13
+
+- Explore Vixen’s own dental arches, ridged palate and tongue. Scan all 18 familiar landmarks plus fungiform papillae, foliate papillae and the oral surface of the soft palate.
+- Shared interior zones now adapt per classmate at runtime, giving Vixen a cohesive cool berry-rose tissue palette from her throat through the digestive and respiratory tracts without duplicating maps.
+- Bump the comparative human uvula to see it swing and settle. It rises with the palate during swallowing. The throat transition now starts beyond it.
+- Removed the invisible wall in front of Vixen. You can now fly right up to her on the nap bench, at the bar and in the alley.
+- New Vixen base turnaround in Gallery → References: her front, side and back body reference used for modelling.
+- Vixen now has her own Night Bar roster card portrait, custom wolf body-map SVG, and four Comms expression portraits (warm, teasing, curious, asleep).
+- Added illustrated scenario cards for every Linda and Vixen location.
+
 ## v0.9.2 · Vixen, gravity and the airway
 
 2026-12-13

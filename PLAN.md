@@ -275,6 +275,7 @@ Linda is a **hybrid**: the torso and limbs use generalized mammal/human-like org
 - [x] **V22 (codex, eating)** Linda's synchronized eating cycle.
 - [x] **V23 (codex, Vixen)** Playable classmate, scenario integration and seamless 2D eyes on the head surface.
 - [x] **V24 (codex)** Switchable gravity, wave-driven transit, attached epiglottis and laryngotracheal reconstruction.
+- [x] **V26 (codex + gemini)** Vixen-specific oral cavity, scannable landmarks, responsive uvula, and per-classmate internal tissue palette.
 - [x] **V25 (codex)** Classic hand and eye polish, Tripo paw and fur-covered clinic model. Alternate Studio redesign cancelled.
 
 - [x] **V16 (codex)** Publish the v0.8.0 changelog and handoff on GitHub.
@@ -390,6 +391,7 @@ Claude is paused. Gemini takes the tasks below, in this order, and for them may 
 | [x] **C5.6** (claude) Vixen dialogue pass: aware clinic and unaware bar/alley/nap reactions for every zone, 90 clinic part answers and 67 part sensations, voiced with character-driven delivery tags (user 2026-12-13) | |
 | [x] **C5.7** (claude) Vixen idle bar rambles (`ramble@bar` lines, `useIdleChatter` HUD hook) and a separate Voice Volume setting (user 2026-12-13) | |
 | [x] **C5.8** (claude) Gallery Eyes control: Open / Blinking / Closed for Linda (`_linda_eyelids` mesh) and Vixen (`blink` morph); fixes Linda's eyes stuck closed in Gallery (user 2026-12-13) | |
+| [x] **C5.9** (claude) Fix invisible collision wall in front of Vixen: quantized skinned meshes are now baked posed in `collision.ts` (user 2026-12-13) | |
 
 ### User tasks
 - [ ] **U1** Decide D1–D5 (§10)

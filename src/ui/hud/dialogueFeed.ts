@@ -7,6 +7,7 @@ import type {
 } from '../../state';
 
 export const LINDA_EXPRESSIONS: readonly LindaExpression[] = ['warm', 'teasing', 'curious', 'sleepy'];
+export const VIXEN_EXPRESSIONS: readonly LindaExpression[] = ['warm', 'teasing', 'curious', 'sleepy'];
 export const OMNI_EXPRESSIONS: readonly OmniExpression[] = ['deadpan', 'alert', 'scanning'];
 
 export const EXPRESSION_LABELS: Record<DialogueExpression, string> = {
@@ -21,6 +22,7 @@ export const EXPRESSION_LABELS: Record<DialogueExpression, string> = {
 
 export const ALL_PORTRAIT_FILES: readonly string[] = [
   ...LINDA_EXPRESSIONS.map((e) => `ui/portraits/linda-${e}.webp`),
+  ...VIXEN_EXPRESSIONS.map((e) => `ui/portraits/vixen-${e}.webp`),
   ...OMNI_EXPRESSIONS.map((e) => `ui/portraits/omni-${e}.webp`),
 ];
 
@@ -49,9 +51,10 @@ const ALERT_EVENTS = new Set([
   'enterZone:trachea',
 ]);
 
-const TEASING_RE = /\b(tickl|bite|teas|careful|chew|coffee|smirk|grin|haha|heh|don't|dare|funny|sandwich)\b/i;
+const TEASING_RE =
+  /\b(tickl|bite|teas|careful|chew|coffee|smirk|grin|haha|heh|don't|dare|funny|sandwich|tin can|glamorous|carnassial\w*|pint|deadpan)\b/i;
 const CURIOUS_RE =
-  /\b(whoa|wait|really|cool|wild|fascinat\w*|amazing|see|look|ooh|good eye|huh|weird|odd|tingl\w*|flutter\w*|swear|twitch\w*|deja vu)\b/i;
+  /\b(whoa|wait|really|cool|wild|fascinat\w*|amazing|see|look|ooh|good eye|huh|weird|odd|tingl\w*|flutter\w*|swear|twitch\w*|deja vu|rumbler|growl\w*|gurgl\w*)\b/i;
 const ALERT_RE =
   /\b(acid|pH|caution|warning|narrow|shrink|too large|bump|disengaged|could not|unable|turbulence|empty space)\b/i;
 
@@ -59,13 +62,16 @@ const ALERT_RE =
 export function getPortraitPath(
   speaker: DialogueSpeaker,
   expression: DialogueExpression,
-  _classmateId = 'linda',
+  classmateId = 'linda',
 ): string {
   if (speaker === 'omni') {
     const safeExp = (OMNI_EXPRESSIONS as readonly string[]).includes(expression) ? expression : 'deadpan';
     return `ui/portraits/omni-${safeExp}.webp`;
   }
-  if (_classmateId === 'vixen') return 'gallery/refs/vixen/cutout/vixen-front.webp';
+  if (classmateId === 'vixen') {
+    const safeExp = (VIXEN_EXPRESSIONS as readonly string[]).includes(expression) ? expression : 'warm';
+    return `ui/portraits/vixen-${safeExp}.webp`;
+  }
   const safeExp = (LINDA_EXPRESSIONS as readonly string[]).includes(expression) ? expression : 'warm';
   return `ui/portraits/linda-${safeExp}.webp`;
 }
@@ -81,7 +87,7 @@ export function resolveExpression(opts: {
   const trimmed = text.trim();
 
   if (speaker === 'classmate') {
-    if (scenarioId === 'sleeping' || /^\*.*\*$/.test(trimmed)) {
+    if (scenarioId === 'sleeping' || scenarioId === 'nap_bench' || /^\*.*\*$/.test(trimmed)) {
       return 'sleepy';
     }
     if (TEASING_EVENTS.has(eventKey) || TEASING_RE.test(trimmed)) {

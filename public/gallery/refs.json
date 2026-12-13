@@ -105,6 +105,32 @@
    "prompt": "16:9 cinematic moody stylized 3D animated bar scene at night showing Vixen tipsy/drunk and \"happily miserable\" after drinking multiple glasses of beer. Vixen (female gray street wolf with swept purple undercut hair, two silver cuffs on left ear, left eyebrow notch, sage-green eyes, fully clothed in opaque black hoodie, studded distressed biker vest, fishnet sleeves, ripped charcoal jeans, silver wallet chain) sits slumped lazily sideways on a barstool with her cheek leaning against her hand and her other paw loosely holding a foamy beer pint. Rosy warm-flushed cheeks under gray muzzle fur, heavy-lidded glassy eyes, goofy lopsided smirk-grin. On the dark oak bar counter around her sit empty and half-empty beer mugs, tall pint glasses, and crumpled napkins. Cozy dim nocturnal bar lighting with warm glowing Edison bulbs, dark rain-streaked city window, shelves of dark glass bottles, and 3-4 softly out-of-focus clothed anthropomorphic furry patrons chatting at distant stools/booths. Non-sexual comedic character illustration; zero nudity."
   },
   {
+   "id": "vixen/vixen-base-turnaround",
+   "group": "vixen",
+   "groupTitle": "Vixen",
+   "title": "Vixen · base turnaround",
+   "src": "gallery/refs/vixen/vixen-base-turnaround.webp",
+   "thumb": "gallery/refs/vixen/thumbs/vixen-base-turnaround.webp",
+   "width": 1600,
+   "height": 893,
+   "tool": "Supplied by the user (AI-generated base-body reference)",
+   "generated": "2026-12-13",
+   "prompt": null
+  },
+  {
+   "id": "vixen/vixen-card",
+   "group": "vixen",
+   "groupTitle": "Vixen",
+   "title": "Vixen · card",
+   "src": "gallery/refs/vixen/vixen-card.webp",
+   "thumb": "gallery/refs/vixen/thumbs/vixen-card.webp",
+   "width": 1152,
+   "height": 864,
+   "tool": "Gemini API (gemini-3.1-flash-image)",
+   "generated": "2026-12-13",
+   "prompt": "4:3 stylized 3D animated character card portrait of Vixen (female gray street wolf, Canis lupus — charcoal-gray fur, lighter muzzle and chin, swept dark violet-purple undercut hair, left eyebrow notch, two silver ear-cuff rings on her left ear, heavy-lidded sage-green eyes, completely clothed in opaque black hoodie, distressed studded biker vest with lapel pins, fishnet sleeves, and studded wristband). Seated chest-up at a worn dark oak bar counter with folded paws resting on the wood beside one foamy pint glass of amber beer, giving a relaxed wry half-smirk toward the camera. Cozy dimly-lit night bar background with warm glowing Edison bulbs, dark rain-streaked glass window with city bokeh, and softly out-of-focus clothed anthropomorphic furry patrons (otter, bear, cat in casual jackets — strictly zero humans). Zero text, zero borders, zero watermarks."
+  },
+  {
    "id": "vixen/vixen-expressions",
    "group": "vixen",
    "groupTitle": "Vixen",
@@ -274,6 +300,58 @@
    "prompt": null
   },
   {
+   "id": "portraits/vixen-curious",
+   "group": "portraits",
+   "groupTitle": "Comms portraits",
+   "title": "Vixen · curious",
+   "src": "gallery/refs/portraits/vixen-curious.webp",
+   "thumb": "gallery/refs/portraits/thumbs/vixen-curious.webp",
+   "width": 1024,
+   "height": 1024,
+   "tool": "Gemini API (gemini-3.1-flash-image + gemini-nano-banana-2.1)",
+   "generated": "2026-12-07",
+   "prompt": null
+  },
+  {
+   "id": "portraits/vixen-sleepy",
+   "group": "portraits",
+   "groupTitle": "Comms portraits",
+   "title": "Vixen · sleepy",
+   "src": "gallery/refs/portraits/vixen-sleepy.webp",
+   "thumb": "gallery/refs/portraits/thumbs/vixen-sleepy.webp",
+   "width": 1024,
+   "height": 1024,
+   "tool": "Gemini API (gemini-3.1-flash-image + gemini-nano-banana-2.1)",
+   "generated": "2026-12-07",
+   "prompt": null
+  },
+  {
+   "id": "portraits/vixen-teasing",
+   "group": "portraits",
+   "groupTitle": "Comms portraits",
+   "title": "Vixen · teasing",
+   "src": "gallery/refs/portraits/vixen-teasing.webp",
+   "thumb": "gallery/refs/portraits/thumbs/vixen-teasing.webp",
+   "width": 1024,
+   "height": 1024,
+   "tool": "Gemini API (gemini-3.1-flash-image + gemini-nano-banana-2.1)",
+   "generated": "2026-12-07",
+   "prompt": null
+  },
+  {
+   "id": "portraits/vixen-warm",
+   "group": "portraits",
+   "groupTitle": "Comms portraits",
+   "title": "Vixen · warm",
+   "src": "gallery/refs/portraits/vixen-warm.webp",
+   "thumb": "gallery/refs/portraits/thumbs/vixen-warm.webp",
+   "width": 1024,
+   "height": 1024,
+   "tool": "Gemini API (gemini-3.1-flash-image + gemini-nano-banana-2.1)",
+   "generated": "2026-12-07",
+   "prompt": null
+  },
+  {
    "id": "pilot/player-wolf",
    "group": "pilot",
    "groupTitle": "Pilot",
@@ -352,6 +430,19 @@
    "prompt": "Single straight-on orthographic LEFT SIDE profile view of this exact miniature science explorer submarine-bus from the reference sheet, facing left, centered squarely in frame with small even margins. Exact same rounded submarine-bus silhouette, marigold-amber primary hull (#E89B2D), warm ivory roof dome (#F4ECE0), deep expedition-teal lower trim and thruster nacelle (#266973), brushed brass hardware (#C4833E), panoramic bubble nose windshield, translucent side hover-bumper rail, dorsal cyan-mint scanner lens, glowing cyan-mint scale rings (#56DFCF), and stylized four-toed paw-inside-compass emblem on the side panel. Completely plain flat solid mid-gray background (#8A8E96), even shadowless studio lighting, zero cast shadows, no text, no labels, ready for Tripo 3D reconstruction."
   },
   {
+   "id": "rooms/alley",
+   "group": "rooms",
+   "groupTitle": "Rooms",
+   "title": "Alley",
+   "src": "gallery/refs/rooms/alley.webp",
+   "thumb": "gallery/refs/rooms/thumbs/alley.webp",
+   "width": 1344,
+   "height": 756,
+   "tool": "Gemini API (gemini-3.1-flash-image)",
+   "generated": "2026-12-13",
+   "prompt": "16:9 atmospheric stylized 3D nocturnal city back-alley scene in Pixar/Zootopia animation style. Quiet city brick alley next to a warm brick tavern rear door at night: black iron fire-escape staircase descending weathered red-brown brick walls on the left above brick steps, a worn wooden bench on the right beneath a glowing amber vintage wall sconce casting warm golden light onto damp flagstones, cool deep midnight-indigo moonlight filtering from above between brick buildings, subtle steam vent wisps, milk crate detail, and rain-slicked cobbles. Warm amber (#f5a649) vs cool midnight-indigo (#162238) contrast. Strictly zero characters, zero animals, zero humans, zero vehicles, zero text or readable signs."
+  },
+  {
    "id": "rooms/bedroom",
    "group": "rooms",
    "groupTitle": "Rooms",
@@ -376,6 +467,19 @@
    "tool": null,
    "generated": null,
    "prompt": null
+  },
+  {
+   "id": "rooms/clinic",
+   "group": "rooms",
+   "groupTitle": "Rooms",
+   "title": "Clinic",
+   "src": "gallery/refs/rooms/clinic.webp",
+   "thumb": "gallery/refs/rooms/thumbs/clinic.webp",
+   "width": 1344,
+   "height": 756,
+   "tool": "Gemini API (gemini-3.1-flash-image)",
+   "generated": "2026-12-13",
+   "prompt": "16:9 warm, inviting stylized 3D university clinical anatomy exam studio in Pixar/Zootopia style. Empty room featuring a cream-and-teal cushioned clinical exam table with crisp paper roll centered in the midground, warm honey-oak and cream glass-door cabinetry holding towels and teaching models, sunlit multi-pane clerestory windows blended with an overhead articulated exam lamp, and soft glowing teal-and-amber backlit abstract anatomical diagnostic displays on a deep slate-navy accent wall. Warm amber (#c4833e) and biometric teal (#56dfcf) palette. Strictly zero characters, zero humans, zero animals, zero readable text or numbers."
   },
   {
    "id": "rooms/couch",

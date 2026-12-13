@@ -16,6 +16,7 @@ import { evaluatePerfBudget, getQualityPreset } from '../systems/quality';
 import { anchorsFromSkeleton, mapPosition, type RegionAnchor } from '../systems/regions';
 import { useKeyboardAndMouseInput } from '../systems/keyboardInput';
 import { PartHighlighter } from '../systems/partHighlight';
+import { resolveTissueTone } from '../systems/tissuePalette';
 import { ZoneLibrary } from '../systems/zoneLibrary';
 import { buildBoneLookup, type BoneLookup } from '../systems/zones';
 import { EntranceBeacons } from './EntranceBeacons';
@@ -238,13 +239,18 @@ function World({
   }, [library, place, collision]);
   const quality = useSettings((s) => s.quality);
   const preset = getQualityPreset(quality);
+  const tissueTone = useMemo(() => resolveTissueTone(classmateId, config?.tissueTone), [classmateId, config?.tissueTone]);
+  const activeFogColor = useMemo(
+    () => (zone ? zoneFog(zone.system, tissueTone) : '#1d2440'),
+    [zone, tissueTone],
+  );
 
   return (
     <>
       <MealClock liquid={scenario.id==='bar'}/>
       <PerfTelemetry quality={quality} />
-      <color attach="background" args={[zone ? zoneFog(zone.system) : '#1d2440']} />
-      {zone && <fog attach="fog" args={[zoneFog(zone.system), preset.fogNear, preset.fogFar]} />}
+      <color attach="background" args={[activeFogColor]} />
+      {zone && <fog attach="fog" args={[activeFogColor, preset.fogNear, preset.fogFar]} />}
       <hemisphereLight args={['#fff4e0', '#5a4a6a', zone ? 0.35 : 0.9]} />
       <directionalLight
         key={preset.shadowMapSize /* new shadow map size needs a fresh light */}
@@ -289,6 +295,7 @@ function World({
             onReady={onZoneReady}
             anatomy={anatomy}
             breathsPerMinute={scenario.breathsPerMinute}
+            tissueTone={config?.tissueTone}
           />
         )}
       </group>

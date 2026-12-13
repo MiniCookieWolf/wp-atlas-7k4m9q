@@ -2,6 +2,71 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-13 · gemini · v0.9.3 release (V26 finish + per-classmate tissue shading + C5.9 + 2D art)
+
+- **V26 Finish (`tools/build-vixen-mouth.mjs`, `tools/generate-vixen.mjs`, `package.json`, `PLAN.md`):**
+  - Polished Vixen mouth GLB per-surface roughness (`0.18` tooth enamel, `0.28` wet mucosa, `0.46–0.48` filiform papillae / lips) and added `EXTMeshoptCompression` (~2.08 MB → ~1.15 MB) while preserving all 24 named surfaces and `_LOWER` weights; wired `assets:vixen:mouth` script and `MeshoptDecoder` in `tests/vixen-mouth.test.ts`.
+  - Added Vixen `clinic` and `feel` reactions for `fungiform_papillae`, `foliate_papillae`, `oral_velum`, and `uvula`, clearing all V26 content warnings (`0` errors, only the 4 expected runtime pinna/uvula warnings remain). Marked `V26` `[x]` in `PLAN.md`.
+- **Per-Classmate Internal Tissue Shading (`src/game/systems/tissuePalette.ts`, `src/data/types.ts`, `ZoneScene.tsx`, `UvulaProp.tsx`, `Exploration.tsx`):**
+  - Added code-driven runtime mucosal shading (`TissueTone` in `ClassmateConfig` + `CLASSMATE_TISSUE_TONES` + deterministic fallback for future classmates) so Vixen's reused interior zones (`pharynx`, `esophagus`, `stomach`, respiratory/digestive/reproductive tracts, `<UvulaProp>`, ambient/fog) shift smoothly to cool berry-rose matching her custom mouth map without duplicating shared GLBs.
+  - Preserves tooth enamel, bone, bile, nerve yellow, lymph green, veins, and vivid arterial red; skips character-specific zone GLBs (`models/<id>/...`); restores cached `userData` originals losslessly on unmount and classmate switch (`tests/tissue-palette.test.ts`, `4/4`).
+- **Checks & Release:**
+  - Synced `CHANGELOG.md` and `package*.json` to `0.9.3` via `npm run changelog`.
+  - Verified clean: `node tools/generate-vixen.mjs --check`, `npm run validate-content` (`0` errors / `4` runtime warnings), `npm run typecheck`, `npm run lint`, `npm run test` (`34` files, `148/148` passed), `npm run build`, `npm run e2e` (`2/2` Playwright smoke + PWA offline), and live SwiftShader WebGL screenshot comparison of Vixen Mouth / Pharynx vs Linda Pharynx (`0` console/page errors).
+
+## 2026-12-13 · claude → gemini · Push brief for v0.9.3 (Claude + Codex + Gemini work)
+
+The user asked Gemini to push the next update. Claude did **not** commit or push anything. HEAD is `e6b2e0c` (v0.9.2, pushed; it already shipped Claude's Gallery Eyes control). Everything below is uncommitted in the working tree.
+
+**Snapshot at writing:** `tsc` clean, `node tools/generate-vixen.mjs --check` OK, vitest **144/144** (33 files). `package.json` is already 0.9.3, and `src/data/changelog.ts` holds a v0.9.3 "Inside Vixen's mouth" entry covering all three agents.
+
+**Before pushing:** PLAN §9 still shows **V26 (codex) `[~]`**, so Codex's mouth work is not marked done and has no HANDOFF entry yet. Confirm with the user or Codex that V26 is finished, or ship without it (see the split below). Then run `npm run changelog`, `npm run validate-content`, lint, test and build, and do a browser pass of Vixen · Mouth and Bench Nap.
+
+**Claude (C5.9 + reference), done:**
+- Invisible wall fix: `src/game/systems/collision.ts`, `tests/collision.test.ts`. Details in the C5.9 entry below.
+- Vixen base turnaround: `assets-src/concept/vixen/vixen-base-turnaround.{jpg,md}`, `public/gallery/refs/vixen/{,thumbs/}vixen-base-turnaround.webp`, its entry in `public/gallery/refs.json`, and one line in `docs/classmate-vixen-spec.md`.
+- PLAN row C5.9 and the matching changelog lines (wall, base turnaround).
+
+**Codex (V26 Vixen oral cavity), in progress per PLAN:**
+- `tools/build-vixen-mouth.mjs` → `public/models/vixen/zones/mouth.glb`; `tests/vixen-mouth.test.ts`.
+- Uvula: `src/game/scenes/UvulaProp.tsx`, `src/game/systems/uvulaPhysics.ts`; `src/game/scenes/ZoneScene.tsx`; `src/game/systems/lindaMealSurfaces.ts`.
+- Content: part of `tools/generate-vixen.mjs`, `public/content/vixen/{anatomy,classmate}.json`, `generated.sha256.json` (regenerated; shared with Gemini's card and minimap wiring).
+- PLAN row V26; changelog lines on the mouth and the uvula.
+
+**Gemini (2D art), done per its entry below:** Vixen roster card, 4 portraits, wolf minimap SVG, scenario cards, `dialogueFeed.ts`, `ScenarioSelectScreen.tsx`, `vixenAccess.ts`, `types.ts`, `classmates.json`, Linda `classmate.json`, the `catalog.ts` portrait swap, `portraits.md`, `tests/dialogue-chat.test.ts`, and the rest of `refs.json`.
+
+**Shipping without V26:** the shared files are `tools/generate-vixen.mjs`, the Vixen content JSON and the sha manifest (they also carry Gemini's card and minimap) and `ZoneScene.tsx`. Splitting needs hunk-level staging, then rerun `generate-vixen` and `--check`. Remove the V26 changelog lines too.
+
+**Leave out of git:** `.codex-attachments/`, `debug.log`, `docs/qa/dec13/**`, `assets-src/models/vixen/vixen_tripo_{raw,decoded}.glb`, `assets-src/models/vixen/previews/` (Codex: keep the original masters out of git).
+
+## 2026-12-13 · claude · Vixen base turnaround reference (uncommitted)
+
+- The user supplied a base-body A-pose turnaround of Vixen (front, left, back, right; no clothing layers). Added as `assets-src/concept/vixen/vixen-base-turnaround.jpg` with a `.md` sidecar (source: user, AI-generated).
+  - Listed in `docs/classmate-vixen-spec.md` as a reference sheet. Use it for body proportions, fur markings, hair, ear cuffs, paws and tail; clothing still follows `vixen-turnaround.png`, and she stays clothed in game.
+- Gallery: `tools/gallery/build-refs.py` rerun. Only change: one new `refs.json` entry plus `public/gallery/refs/vixen/{,thumbs/}vixen-base-turnaround.webp`. Shows in References → Vixen as "Vixen · base turnaround".
+- Changelog line is in the unreleased v0.9.3 entry.
+- Note: `assets-src/concept/vixen/refs/vixen-clinic-turnaround.jpg` (not mine) sits in a subfolder, which build-refs does not scan.
+
+## 2026-12-13 · gemini · Vixen 2D Art Assets (Roster Card, 4 Portraits, Wolf Body Map, Scenario Cards)
+
+- **Status:** done (generated, visually verified, exported to WebP/SVG, and wired into UI, content, and Gallery; kept Claude's uncommitted `C5.9` changes untouched and left git unstaged)
+- **Added / Updated 2D Art Assets:**
+  - Roster card: `assets-src/concept/vixen/vixen-card.{png,md}` → `public/ui/cards/vixen.webp` (`960×720`, 4:3 Night Bar character card matching `linda.webp`, wired in `public/content/classmates.json`, `src/ui/menus/vixenAccess.ts`, and `tools/generate-vixen.mjs`).
+  - Dialogue & Voice Archive portraits (`256×256` WebP + `.png` sources + `portraits.md`): `public/ui/portraits/vixen-{warm,teasing,curious,sleepy}.webp`, wired in `src/ui/hud/dialogueFeed.ts` (`VIXEN_EXPRESSIONS`, `getPortraitPath()`, `nap_bench` sleepy resolution, Vixen keywords) and `src/ui/gallery/catalog.ts` (`VOICE_CAST`).
+  - Wolf minimap SVG: `public/content/vixen/minimap.svg` (all 7 matching `<g id>` regions with wolf ears, twin left ear cuffs, swept violet hair, and bushy wolf tail), wired in `tools/generate-vixen.mjs` and regenerated `public/content/vixen/classmate.json`.
+  - Scenario environment illustrations & thumbnails: `assets-src/concept/rooms/{alley,clinic}.{png,md}` → `public/ui/scenarios/{cafeteria,couch,sleeping,clinic,bar,alley,nap_bench}.webp` (`640×360`), wired into `src/data/types.ts` (`ScenarioConfig.cardImage`), `public/content/linda/classmate.json`, `tools/generate-vixen.mjs`, and `src/ui/menus/ScenarioSelectScreen.tsx`.
+  - Gallery references rebuilt via `tools/gallery/build-refs.py` (`52` items in `public/gallery/refs.json`).
+- **Checks:** `tests/dialogue-chat.test.ts` updated for Vixen portraits & `nap_bench`; `node tools/generate-vixen.mjs --check`, `validate-content`, `typecheck`, `lint`, `test`, and `build` verified clean.
+
+## 2026-12-13 · claude · C5.9 Invisible wall in front of Vixen (uncommitted)
+
+- **Bug** — On the nap bench the bus hit an invisible wall just in front of Vixen's whole body (also true at the bar and in the alley: same model).
+- **Cause** — The re-exported `public/models/vixen/exterior.glb` (meshopt) stores the skinned body as int16-normalized positions. `floatPositions()` in `collision.ts` converted quantized meshes to floats but let **skinned** ones pass through. `StaticGeometryGenerator` then skinned them straight into the int16 array, so vertices were clamped and wrapped. The bake grew stray slivers up to 2 m long (one ran along her front at z≈0.38), and the right paw collided ~25 cm from where it is drawn.
+- **Fix** — `floatPositions()` now bakes quantized skinned meshes itself with `SkinnedMesh.getVertexPosition` (morphs and skinning as rendered) into a float stand-in. Float meshes (Linda) are unchanged.
+  - Checked live on Vixen · Bench Nap: rays from the front, above and behind stop exactly at the visible surface (0 early hits; before, up to ~20 cm early).
+  - Test: `tests/collision.test.ts` "bakes a quantized skinned mesh where it is drawn" (fails on the old code). Full suite 142/142, tsc and eslint clean.
+- **Codex** — Any future quantized character GLB is covered by this; no export change needed.
+
 ## 2026-12-13 17:06 · codex · V24–V25 · v0.9.2
 
 - **Done** — Classic stays the default. No alternate Studio model or selector ships. Classic has feathered plum eyelids, a new Tripo right paw with separate thumb and pads, and a fitted left grip with thumb and palm pads. Clinic loads its own fully fur-covered exam model with the existing skeleton, breathing and blink controls. Added a clinic Gallery entry.

@@ -9,10 +9,18 @@ import type { CollisionWorld } from '../systems/collision';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import type { AnatomyDatabase, BodySystem, ZoneConfig } from '../../data/types';
+import type { AnatomyDatabase, BodySystem, TissueTone, ZoneConfig } from '../../data/types';
 import { useSession } from '../../state';
 import type { FlightBounds } from '../systems/flight';
 import { attachPeristalsis, getPeristalsisParams, type PeristalsisHandle } from '../systems/peristalsis';
+import {
+  applyClassmateTissueTone,
+  resolveTissueTone,
+  restoreClassmateTissueTone,
+  shiftFogHex,
+  shouldTintZoneForClassmate,
+  type ResolvedTissueTone,
+} from '../systems/tissuePalette';
 import { applyZoneXray } from '../systems/xray';
 import type { ZoneLibrary } from '../systems/zoneLibrary';
 import { UvulaProp } from './UvulaProp';
@@ -52,7 +60,10 @@ const SYSTEM_FOG: Partial<Record<BodySystem, string>> = {
   urinary: '#2d2016',
   reproductive: '#2d1924',
 };
-export const zoneFog = (system?: BodySystem) => (system && SYSTEM_FOG[system]) ?? '#2a0f14';
+export const zoneFog = (system?: BodySystem, tone?: ResolvedTissueTone) => {
+  const base = (system && SYSTEM_FOG[system]) ?? '#2a0f14';
+  return tone ? shiftFogHex(base, tone) : base;
+};
 
 /**
  * Stand-in level for a zone without a model: a tube from each entrance to the spawn, so every connection (and so the
@@ -147,6 +158,7 @@ export function ZoneScene({
   onReady,
   anatomy = EMPTY_ANATOMY,
   breathsPerMinute = 14,
+  tissueTone,
 }: {
   zone: ZoneConfig;
   collision: CollisionWorld;
@@ -157,6 +169,7 @@ export function ZoneScene({
   onReady: (scene: THREE.Object3D) => void;
   anatomy?: AnatomyDatabase;
   breathsPerMinute?: number;
+  tissueTone?: TissueTone;
 }) {
   useSyncExternalStore(library.subscribe, library.getVersion);
   const activeSystem = useSession((s) => s.activeSystem) as BodySystem | null;
@@ -165,6 +178,9 @@ export function ZoneScene({
   const loaded = library.scene(zone.id);
   const placeholder = useMemo(() => (status === 'missing' ? buildPlaceholderZone(zone) : null), [status, zone]);
   const scene = loaded ?? placeholder;
+  const classmateId = useSession((s) => s.classmateId) ?? 'linda';
+  const wolf = classmateId === 'vixen';
+  const resolvedTone = useMemo(() => resolveTissueTone(classmateId, tissueTone), [classmateId, tissueTone]);
   const eating=scenarioId==='cafeteria'||scenarioId==='bar';
   const mealRef=useRef<ReturnType<typeof animateMealSurfaces>|null>(null);
   useLayoutEffect(()=>{
@@ -188,6 +204,11 @@ export function ZoneScene({
       periRef.current = null;
     };
   }, [scene, zone.id, scenarioId, collision,heartRateBpm]);
+  useLayoutEffect(() => {
+    if (!scene || !shouldTintZoneForClassmate(zone.model, classmateId)) return;
+    applyClassmateTissueTone(scene, resolvedTone);
+    return () => restoreClassmateTissueTone(scene);
+  }, [scene, zone.model, classmateId, resolvedTone]);
   useEffect(() => {
     if (!scene) return;
     applyZoneXray(scene, anatomy, activeSystem);
@@ -231,7 +252,7 @@ export function ZoneScene({
 
   return (
     <>
-      <ambientLight color="#fff1e9" intensity={1.24} />
+      <ambientLight color={resolvedTone.ambientColor} intensity={1.24} />
       <primitive object={beamTarget} />
       <spotLight ref={headlight} target={beamTarget} color="#fff4e5"
         intensity={headlampOn ? 3.2 : 0} angle={Math.PI / 3} penumbra={0.72} distance={6} decay={0} />
@@ -239,12 +260,14 @@ export function ZoneScene({
       {eating && ['mouth','pharynx','esophagus','stomach','small_intestine'].includes(zone.id)&&<FoodPassage zone={zone.id} liquid={scenarioId==='bar'}/>}
       {zone.id === 'mouth' && (
         <UvulaProp
-          position={[0, 0.56, -1.62]}
-          length={0.44}
-          tipRadius={0.11}
+          position={wolf ? [0, .715, -1.68] : [0, 0.56, -1.62]}
+          followVelum={wolf}
+          length={wolf ? .53 : .44}
+          tipRadius={wolf ? .098 : .11}
           breathsPerMinute={breathsPerMinute}
           busRoot={busRoot}
           unitScale={zone.unitScale ?? 0.016}
+          color={resolvedTone.uvulaColor}
         />
       )}
     </>

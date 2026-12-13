@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { loadClassmate } from '../../data/loader';
+import { assetUrl, loadClassmate } from '../../data/loader';
 import { discoveryPercent } from './vixenAccess';
 import type { ClassmateConfig, ScenarioConfig } from '../../data/types';
 import { useProgress, useSession, useSettings } from '../../state';
@@ -76,6 +76,21 @@ export function ScenarioSelectScreen() {
             return (
               <Card key={sc.id}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 12, height: '100%' }}>
+                  {sc.cardImage && (
+                    <img
+                      src={assetUrl(sc.cardImage)}
+                      alt={`${sc.title} scene`}
+                      style={{
+                        width: '100%',
+                        aspectRatio: '16 / 9',
+                        objectFit: 'cover',
+                        borderRadius: 10,
+                        border: '1px solid rgba(196, 131, 62, 0.3)',
+                        display: 'block',
+                        filter: locked ? 'grayscale(0.55) brightness(0.75)' : undefined,
+                      }}
+                    />
+                  )}
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                     <h2 style={{ margin: 0, fontFamily: 'var(--wp-font-display)', fontSize: '1.25em' }}>{sc.title}</h2>
                     <span className={`wp-pill ${locked ? '' : 'wp-pill--card'}`}>

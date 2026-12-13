@@ -6,7 +6,7 @@ const smooth = T.MathUtils.smoothstep;
 
 // A displacement field shared across the lower arch, cheek walls and tongue.
 // Quantized meshes have different local spaces, so coefficients are authored in zone units.
-function motion(name: string, p: T.Vector3) {
+function motion(name: string, p: T.Vector3, lower?: number) {
   const { x, y, z } = p;
   const zero = new T.Vector3();
   if (name === 'soft_palate')
@@ -20,7 +20,7 @@ function motion(name: string, p: T.Vector3) {
   }
   const tongue = /tongue|papillae|frenulum/.test(name);
   const tooth = /tooth/.test(name);
-  const weight = tooth ? (y < 0.085 ? 1 : 0) : 1 - smooth(y, -0.24, 0.28);
+  const weight = tooth ? (lower ?? (y < 0.085 ? 1 : 0)) : 1 - smooth(y, -0.24, 0.28);
   const hinge = weight * smooth(z, -1.96, 2.55);
   return [
     new T.Vector3(0, -0.27 * hinge, -0.018 * hinge),
@@ -95,6 +95,8 @@ export function animateMealSurfaces(root: T.Object3D, zone: string, refit: () =>
       });
       return;
     }
+    const lower = geo.getAttribute('_lower');
+    const velum = name === 'oral_velum' || name === '_arch';
     const local = new T.Matrix3().setFromMatrix4(mesh.matrixWorld).invert();
     const base = new Float32Array(position.count * 3);
     const d1 = new Float32Array(base.length),
@@ -110,7 +112,15 @@ export function animateMealSurfaces(root: T.Object3D, zone: string, refit: () =>
         sample.radial.applyMatrix3(local).toArray(d1, i * 3);
         u[i] = sample.u;
       } else {
-        const [a, b, c] = motion(name, point);
+        const [a, b, c] = motion(name, point, lower?.getX(i));
+        if (velum)
+          a!
+            .set(0, 0.145, 0)
+            .multiplyScalar(
+              (1 - smooth(Math.abs(point.z + 1.68), 0.12, 0.245)) *
+                (1 - smooth(Math.abs(point.x), 0.13, 0.39)) *
+                smooth(point.y, 0.25, 0.48),
+            );
         a!.applyMatrix3(local).toArray(d1, i * 3);
         b!.applyMatrix3(local).toArray(d2, i * 3);
         c!.applyMatrix3(local).toArray(d3, i * 3);
@@ -129,7 +139,7 @@ export function animateMealSurfaces(root: T.Object3D, zone: string, refit: () =>
       const oral = zone === 'mouth';
       const closure = zone === 'trachea' ? frame.protect : frame.swallow;
       for (let i = 0; i < position.count; i++) {
-        let a = oral ? frame.jaw : closure;
+        let a = velum ? frame.swallow : oral ? frame.jaw : closure;
         let c = 0;
         if (zone === 'esophagus') {
           // Dilation at the bolus and a narrowing immediately behind it, including both sphincters.

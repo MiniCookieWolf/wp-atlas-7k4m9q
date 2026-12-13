@@ -23,17 +23,25 @@ function isSoftOrCutawayMesh(m: THREE.Mesh): boolean {
 /**
  * Meshopt/quantized GLBs store positions as normalized integers (-1..1) with the real scale in the node transform.
  * StaticGeometryGenerator keeps the source array type, so transformed positions would be clamped back to -1..1.
- * Give it a stand-in with float positions instead (same world matrix). Skinned meshes pass through unchanged.
+ * Give it a stand-in with float positions instead (same world matrix); quantized skinned meshes get their posed shape.
  */
 function floatPositions(m: THREE.Mesh): THREE.Mesh {
   const pos = m.geometry.getAttribute('position');
-  if (!pos || (pos.array instanceof Float32Array && !pos.normalized) || (m as THREE.SkinnedMesh).isSkinnedMesh) return m;
+  if (!pos || (pos.array instanceof Float32Array && !pos.normalized)) return m;
+  // Quantized skinned meshes (e.g. Vixen since her meshopt re-export) would be skinned by the generator straight into
+  // the int16 array: wrapped, clamped vertices became invisible sliver walls in front of her. Bake the posed shape
+  // here instead: getVertexPosition applies morphs and skinning exactly as rendered, in the mesh's local space.
+  const skinned = (m as THREE.SkinnedMesh).isSkinnedMesh ? (m as THREE.SkinnedMesh) : null;
+  if (skinned) skinned.skeleton.update();
   const g = new THREE.BufferGeometry();
   const out = new Float32Array(pos.count * 3);
+  const v = new THREE.Vector3();
   for (let i = 0; i < pos.count; i++) {
-    out[i * 3] = pos.getX(i);
-    out[i * 3 + 1] = pos.getY(i);
-    out[i * 3 + 2] = pos.getZ(i);
+    if (skinned) skinned.getVertexPosition(i, v);
+    else v.fromBufferAttribute(pos, i);
+    out[i * 3] = v.x;
+    out[i * 3 + 1] = v.y;
+    out[i * 3 + 2] = v.z;
   }
   g.setAttribute('position', new THREE.BufferAttribute(out, 3));
   if (m.geometry.index) g.setIndex(m.geometry.index);

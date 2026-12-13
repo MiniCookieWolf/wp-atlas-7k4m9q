@@ -1,7 +1,7 @@
 {
   "name": "wanderpaw-omnibus",
   "private": true,
-  "version": "0.9.2",
+  "version": "0.9.3",
   "type": "module",
   "scripts": {
     "dev": "vite --host",
@@ -20,6 +20,7 @@
     "assets:vixen": "gltf-transform optimize assets-src/export/vixen_raw.glb public/models/vixen/exterior.glb --compress meshopt --texture-compress webp --texture-size 2048 --simplify true --simplify-ratio 0.55 --simplify-error 0.001 --join false --instance false --flatten false --palette false",
     "assets:omnibus": "npm run assets:omnibus:cockpit && npm run assets:omnibus:exterior",
     "assets:zones": "node tools/build-zones.mjs",
+    "assets:vixen:mouth": "node tools/build-vixen-mouth.mjs",
     "assets:rooms": "node tools/build-rooms.mjs",
     "assets:omnibus:cockpit": "gltf-transform optimize assets-src/export/omnibus_cockpit_raw.glb public/models/omnibus/cockpit.glb --compress meshopt --texture-compress webp --texture-size 2048 --simplify false --join false --instance false --flatten false --palette false",
     "assets:omnibus:exterior": "gltf-transform optimize assets-src/export/omnibus_exterior_raw.glb public/models/omnibus/exterior.glb --compress meshopt --texture-compress webp --texture-size 2048 --simplify false --join false --instance false --flatten false --palette false"

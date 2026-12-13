@@ -62,6 +62,7 @@ function scenario(id, title, description, heartRateBpm, breathsPerMinute, positi
     id,
     title,
     description,
+    cardImage: `ui/scenarios/${id}.webp`,
     heartRateBpm,
     breathsPerMinute,
     busSpawn: { position, lookAt },
@@ -118,9 +119,21 @@ const config = {
   displayName: 'Vixen',
   species: 'Street Wolf (Canis lupus)',
   personality: 'Night shift regular. Dry wit, sharp ears and a stomach she calls the Rumbler.',
+  cardImage: 'ui/cards/vixen.webp',
+  tissueTone: {
+    hueShiftDeg: -16,
+    saturationScale: 0.96,
+    lightnessScale: 0.85,
+    uvulaColor: '#cc6177',
+    ambientColor: '#f8edf3',
+    fogHueShiftDeg: -14,
+  },
   scenarios,
   zones,
-  minimap,
+  minimap: {
+    ...minimap,
+    image: 'content/vixen/minimap.svg',
+  },
 };
 
 // Human teaching anatomy with canid specializations. Keep explicit comparative
@@ -489,6 +502,101 @@ for (const [id, { clinic = [], feel = [] }] of Object.entries(vixenLines)) {
   if (feel.length) anatomy[id].sensationLines = [...(anatomy[id].sensationLines ?? []), ...feel];
 }
 
+// Vixen has a dedicated wolf vault, with a comparative human uvula in the simulation.
+Object.assign(
+  zones.find((z) => z.id === 'mouth'),
+  { model: 'models/vixen/zones/mouth.glb', title: 'Oral Cavity · Vixen' },
+);
+Object.assign(
+  zones.find((z) => z.id === 'mouth').entrances.find((e) => e.to === 'pharynx'),
+  { position: [0, 0.05, -2.69], radius: 0.42 },
+);
+for (const [id, name, latin, description, line] of [
+  [
+    'fungiform_papillae',
+    'Fungiform papillae',
+    'Papillae fungiformes',
+    'Rounded gustatory papillae scattered among the mechanical filiform papillae, especially near the tongue tip. Taste buds in their epithelium sample dissolved molecules.',
+    'Look for the round red caps among the fine spikes. Those caps contain taste buds.',
+  ],
+  [
+    'foliate_papillae',
+    'Foliate papillae',
+    'Papillae foliatae',
+    'Parallel mucosal folds along the rear sides of the tongue. Taste buds lie in the walls of the grooves between folds.',
+    'These short rows mark the sides of the tongue near its root. The grooves shelter taste buds.',
+  ],
+  [
+    'oral_velum',
+    'Soft palate · oral surface',
+    'Palatum molle',
+    'The flexible continuation of the hard palate rises during swallowing to help separate the nasal passage from the throat. The simulation adds a human uvula for comparison.',
+    'Watch the flexible roof rise during a swallow. Follow the opening beneath it to the pharynx.',
+  ],
+])
+  anatomy[id] = {
+    name,
+    latin,
+    zone: 'mouth',
+    system: 'digestive',
+    function: description,
+    omniLines: [line],
+    teleport: false,
+    minimapRegion: 'head',
+  };
+for (const [key, fact, tip] of [
+  [
+    'fungiform_papillae',
+    'Fungiform means mushroom-shaped. The rounded top is broader than its base.',
+    'Compare a smooth dome with the nearby pointed filiform papillae, which grip food.',
+  ],
+  [
+    'foliate_papillae',
+    'Foliate means leaf-like. The folds increase the surface available for taste buds.',
+    'Look on the opposite side of the tongue for a matching row of folds.',
+  ],
+  [
+    'oral_velum',
+    'Unlike the bony hard palate, this flexible partition contains skeletal muscle.',
+    'Fly forward along the roof to find the firm ridges of the hard palate.',
+  ],
+]) {
+  anatomy[key].funFact = fact;
+  anatomy[key].omniLines.push(tip);
+}
+anatomy.uvula.function =
+  'Human comparison model attached to the soft palate. The uvula rises with the palate during swallowing. Gentle contact with the ship displaces it temporarily.';
+anatomy.uvula.omniLines = [
+  'This hanging structure is a human comparison feature. Wolves normally have a smooth soft palate.',
+  'Try a gentle bump near the tip, then back away to watch the swing settle.',
+];
+anatomy.soft_palate.omniLines[0] =
+  'The soft palate lifts during swallowing. The hanging uvula in this lesson illustrates the human comparison.';
+for (const [id, clinic, feel] of [
+  [
+    'fungiform_papillae',
+    ['Little red mushrooms near the tip. Sweet, salty, sour, bitter — those are my flavor detectors.'],
+    ['Tongue feels buzzy near the tip. Salt rim on the glass?'],
+  ],
+  [
+    'foliate_papillae',
+    ['Leaf-shaped folds tucked at the back edges. Sour stuff hits there first.'],
+    ['*winces slightly* Sharp tang along the back edges of my tongue.'],
+  ],
+  [
+    'oral_velum',
+    ['My soft palate lifts cleanly without a uvula. That extra pendant is just your textbook overlay.'],
+    ['*swallows* Soft palate twitched. Dry bar air.'],
+  ],
+  [
+    'uvula',
+    ['Wait — did you attach a human uvula to my soft palate? Flattered, I guess.'],
+    [],
+  ],
+]) {
+  if (clinic.length) anatomy[id].lindaLines = [...(anatomy[id].lindaLines ?? []), ...clinic];
+  if (feel.length) anatomy[id].sensationLines = [...(anatomy[id].sensationLines ?? []), ...feel];
+}
 const files = { 'classmate.json': config, 'anatomy.json': anatomy };
 const manifest = join(dest, 'generated.sha256.json');
 const hashes = fs.existsSync(manifest) ? JSON.parse(fs.readFileSync(manifest, 'utf8')) : {};

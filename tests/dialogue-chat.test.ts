@@ -7,6 +7,7 @@ import {
   getPortraitPath,
   LINDA_EXPRESSIONS,
   OMNI_EXPRESSIONS,
+  VIXEN_EXPRESSIONS,
   resolveExpression,
 } from '../src/ui/hud/dialogueFeed';
 
@@ -84,6 +85,16 @@ describe('Side-chat dialogue expression & portrait resolver', () => {
         text: '*dozes off softly*',
       }),
     ).toBe('sleepy');
+
+    // Vixen nap_bench scenario also triggers sleepy
+    expect(
+      resolveExpression({
+        speaker: 'classmate',
+        eventKey: 'scenario:nap_bench',
+        scenarioId: 'nap_bench',
+        text: 'Quiet night bench.',
+      }),
+    ).toBe('sleepy');
   });
 
   it('resolves all OMNI expressions cleanly', () => {
@@ -129,12 +140,28 @@ describe('Side-chat dialogue expression & portrait resolver', () => {
       expect(EXPRESSION_LABELS[exp]).toBeTruthy();
       expect(getPortraitPath('classmate', exp, 'linda')).toBe(`ui/portraits/linda-${exp}.webp`);
     }
+    for (const exp of VIXEN_EXPRESSIONS) {
+      expect(EXPRESSION_LABELS[exp]).toBeTruthy();
+      expect(getPortraitPath('classmate', exp, 'vixen')).toBe(`ui/portraits/vixen-${exp}.webp`);
+    }
     for (const exp of OMNI_EXPRESSIONS) {
       expect(EXPRESSION_LABELS[exp]).toBeTruthy();
       expect(getPortraitPath('omni', exp)).toBe(`ui/portraits/omni-${exp}.webp`);
     }
-    expect(ALL_PORTRAIT_FILES).toHaveLength(7);
-    expect(new Set(ALL_PORTRAIT_FILES).size).toBe(7);
+    expect(ALL_PORTRAIT_FILES).toHaveLength(11);
+    expect(new Set(ALL_PORTRAIT_FILES).size).toBe(11);
+
+    const vixenMsg = buildDialogueMessage({
+      speaker: 'classmate',
+      classmateId: 'vixen',
+      classmateName: 'Vixen',
+      eventKey: 'enterZone:mouth',
+      scenarioId: 'bar',
+      text: 'Mind the carnassials, tin can.',
+    });
+    expect(vixenMsg.speakerName).toBe('Vixen');
+    expect(vixenMsg.expression).toBe('teasing');
+    expect(vixenMsg.portrait).toBe('ui/portraits/vixen-teasing.webp');
 
     const msg = buildDialogueMessage({
       speaker: 'classmate',

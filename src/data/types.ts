@@ -66,6 +66,7 @@ export interface ScenarioConfig {
   id: ScenarioId;
   title: string;
   description?: string;
+  cardImage?: string;
   poseModel?: string; // GLB path under public/
   roomModel?: string;
   ambientAnimation?: string;
@@ -119,12 +120,22 @@ export interface MinimapRegion {
   center: [number, number];
 }
 
+export interface TissueTone {
+  hueShiftDeg: number;
+  saturationScale?: number;
+  lightnessScale?: number;
+  uvulaColor?: string;
+  ambientColor?: string;
+  fogHueShiftDeg?: number;
+}
+
 export interface ClassmateConfig {
   id: string;
   displayName: string;
   species: string;
   personality: string;
   cardImage?: string;
+  tissueTone?: TissueTone;
   scenarios: ScenarioConfig[];
   zones: ZoneConfig[];
   minimap: {

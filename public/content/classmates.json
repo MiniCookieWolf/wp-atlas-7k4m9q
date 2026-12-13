@@ -12,6 +12,7 @@
       "displayName": "Vixen",
       "species": "Street Wolf (Canis lupus)",
       "locked": false,
+      "cardImage": "ui/cards/vixen.webp",
       "unlockAfter": {
         "classmateId": "linda",
         "percent": 50
