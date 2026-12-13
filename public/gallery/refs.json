@@ -675,6 +675,32 @@
    "tool": null,
    "generated": null,
    "prompt": null
+  },
+  {
+   "id": "maris/maris-turnaround",
+   "group": "maris",
+   "groupTitle": "Maris",
+   "title": "Maris · reference sheet",
+   "src": "gallery/refs/maris/maris-turnaround.webp",
+   "thumb": "gallery/refs/maris/thumbs/maris-turnaround.webp",
+   "width": 1600,
+   "height": 900,
+   "tool": "Supplied by the user (AI-generated turnaround with top-down head view)",
+   "generated": "2026-12-13",
+   "prompt": null
+  },
+  {
+   "id": "maris/maris-beach-scene",
+   "group": "maris",
+   "groupTitle": "Maris",
+   "title": "Maris · beach key art",
+   "src": "gallery/refs/maris/maris-beach-scene.webp",
+   "thumb": "gallery/refs/maris/thumbs/maris-beach-scene.webp",
+   "width": 1600,
+   "height": 900,
+   "tool": "Supplied by the user (AI-generated key art)",
+   "generated": "2026-12-13",
+   "prompt": null
   }
  ]
 }

@@ -7,6 +7,15 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ReadonlyArray<ChangelogEntry> = [
   {
+    version: '0.9.5',
+    date: '2026-12-13',
+    title: 'Meet Maris (preview) and Linda blinks on the exam table',
+    items: [
+      'Preview of the next classmate, Maris: a gentle 50 m sperm whale. See her full-height 3D model in Gallery → Maris · Preview, and her reference sheet and beach art in Gallery → References → Maris. She is not playable yet.',
+      "Linda's clinical exam model now blinks naturally on the exam table, and the Gallery's Open, Blinking and Closed eye options work for her clinical model too.",
+    ],
+  },
+  {
     version: '0.9.4',
     date: '2026-12-13',
     title: 'Vixen vascular silhouette and smoother front gums',

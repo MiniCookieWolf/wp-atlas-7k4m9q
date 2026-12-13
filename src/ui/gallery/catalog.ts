@@ -60,6 +60,14 @@ export const GALLERY_MODELS: GalleryModel[] = [
       'Clinical reference model with a full fur coat. Select the exam pose to inspect the supine posture.',
   },
   {
+    id: 'maris-preview',
+    title: 'Maris · Preview',
+    group: 'Characters',
+    path: 'models/maris/preview.glb',
+    blurb:
+      'Coming classmate: a 50 m sperm whale, shown at full height. Built from her four-view reference sheet with 4K textures. Still a static preview: rigging, her blowhole and her scenes come next.',
+  },
+  {
     id: 'omnibus',
     title: 'Omnibus exterior',
     group: 'The Omnibus',

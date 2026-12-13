@@ -394,6 +394,10 @@ Claude is paused. Gemini takes the tasks below, in this order, and for them may 
 | [x] **C5.9** (claude) Fix invisible collision wall in front of Vixen: quantized skinned meshes are now baked posed in `collision.ts` (user 2026-12-13) | |
 | [x] **C5.10** (claude) Linda clinical exam model: Tripo HD v3.5 four-view build (4K textures) from the user's sheet, bound to her skeleton (`tools/build-linda-clinic.mjs`), used only in the clinic scenario and in Gallery (user 2026-12-13) | |
 | [x] **C5.11** (claude) Settings "Check for Update" button: asks the service worker for a new build, installs it and reloads (`src/pwa/update.ts`) (user 2026-12-13) | |
+| [x] **C5.12** (claude) Maris (sperm whale) classmate plan: `docs/classmate-maris-plan.md`, references in `assets-src/concept/maris/`. Open decisions D-M1 to D-M6 for the user (user 2026-12-13) | |
+| [x] **C5.13** (claude) Linda clinic model blinks: `_linda_eyelids` built over the painted eyes in `tools/build-linda-clinic.mjs` (user 2026-12-13) | |
+| [x] **C5.14** (claude) Maris base model: Tripo HD v3.5 multiview (4K) from her turnaround; master `assets-src/models/maris/tripo-maris-4k.glb` (git-ignored), record `tripo-maris.md`. Rigging is next (plan M4) (user 2026-12-13) | |
+| [x] **C5.15** (claude) Maris Gallery preview: static 50 m model `public/models/maris/preview.glb` (`tools/prepare-maris-preview.mjs`), References → Maris; shipped in v0.9.5 (user 2026-12-13) | |
 
 ### User tasks
 - [ ] **U1** Decide D1–D5 (§10)

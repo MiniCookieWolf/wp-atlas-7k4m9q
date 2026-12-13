@@ -46,4 +46,12 @@ it('keeps Linda’s clinic coat intact in the exam pose', async () => {
   }
   // a tail bound to the calves (first build) or a limb bound to the wrong bone stretches edges across the body
   expect(max).toBeLessThan(0.11);
+
+  // closed eyelids for blinking: skinned to the same skeleton and sitting over the eyes on the face, in the exam pose
+  const lids = scene.getObjectByName('_linda_eyelids') as SkinnedMesh;
+  expect(lids?.isSkinnedMesh).toBe(true);
+  expect(lids.skeleton.bones.length).toBe(mesh.skeleton.bones.length);
+  const head = mesh.skeleton.getBoneByName('head')!.getWorldPosition(new Vector3());
+  const lid = lids.getVertexPosition(0, new Vector3());
+  expect(lid.distanceTo(head)).toBeLessThan(0.25);
 }, 20000);

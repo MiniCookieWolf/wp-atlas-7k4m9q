@@ -2,6 +2,54 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-13 · claude · v0.9.5 release (Maris preview + Linda clinic blinks)
+
+- At the user's request ("Make a preview update for Maris and push"), shipped v0.9.5.
+- **Maris Gallery preview (C5.15):**
+  - `tools/prepare-maris-preview.mjs` builds `public/models/maris/preview.glb` (2.0 MB) from the git-ignored Tripo master: 80k triangles, 4K WebP colour map, facing +Z, feet on y = 0, scaled to **50 m**.
+  - It is static and unrigged, with a satin material: the Tripo roughness map looked like plastic.
+  - Gallery → Characters → **Maris · Preview** shows the size as 26.6 × 50 × 23.9 m. References → **Maris** has the turnaround and beach key art (`public/gallery/refs/maris/`).
+- **Also in this release:** C5.13 (Linda clinic eyelids) and C5.14 (Maris master and docs), with their HANDOFF entries below.
+- **Not included:** `assets-src/voice/refs/maris.wav`, an untracked file from another agent, was left out, along with the usual ignored and local files.
+
+## 2026-12-13 · claude · C5.13 Linda clinic blinks + C5.14 Maris base model (shipped in v0.9.5)
+
+- **C5.13 Linda's clinic model blinks.** Her eyes are painted into the Tripo texture, so `tools/build-linda-clinic.mjs` now adds a `_linda_eyelids` mesh:
+  - It copies the body surface over each eye, lifted 1.5 mm, coloured as fur with a curved dark lash line, and skinned to the same skeleton.
+  - Eye ellipses were measured on this export: centres x −0.066 / 0.093, y 1.405, half-size 0.05 × 0.033.
+  - The game (`Linda.tsx`, natural blink) and Gallery (Open / Blinking / Closed) already drive any mesh with that name, so no runtime code changed.
+  - `public/models/linda/clinic.glb` was rebuilt. `tests/linda-clinic.test.ts` now checks the lids are present, skinned and on the face in the exam pose.
+  - Checked in Gallery: Closed covers both eyes, Open shows them.
+- **Changelog:** new unreleased **v0.9.5** entry ("Linda blinks on the exam table"); `npm run changelog` synced package versions to 0.9.5.
+- **C5.14 Maris base model (credits spent with the user's OK).**
+  - Tripo HD v3.5 multiview (4K) from her turnaround.
+  - The master `assets-src/models/maris/tripo-maris-4k.glb` (28 MB, 4.9 M triangles) is git-ignored via a new `.gitignore` line.
+  - Committed alongside: the source record `assets-src/models/maris/tripo-maris.md`, the split views in `assets-src/concept/maris/tripo-views/`, and the preview `maris_tripo_preview.webp`.
+  - Not yet rigged or in the game. Next is plan M4 (rig, tail chain, blowhole, lids), then M5 (50 m scale, Omnibus sizing).
+
+## 2026-12-13 · claude · Maris decisions D-M2 to D-M6 recorded
+
+User decisions, now in `docs/classmate-maris-plan.md`:
+- **Teeth:** both upper and lower jaws.
+- **Clinic:** Maris lying on a big empty beach near the ocean (no table, no town).
+- **Ears:** working ears. Air hearing through pinna and open ear canal; underwater through the jaw (acoustic fat to the tympanoperiotic complex).
+- **Skin:** whale skin, no fur; only a little fluff inside the ears.
+- **Unlock:** 50% Vixen discovery.
+- **Nose:** whale anatomy. No facial nostrils or nasal cavity, and no sense of smell. Airway is blowhole → left nasal passage → goosebeak larynx → trachea; right passage → phonic lips (sound). Omnibus enters her airway only via the blowhole (`enter_blowhole`).
+- Only the `surf` / `lounge` / `dive` scene list is still a proposal. Asset work (concept pack, Tripo model) still needs a go-ahead and the credit OK.
+
+## 2026-12-13 · claude · Maris D-M1 decided: 50 m in game
+
+- **User decision:** Maris is **50 m tall in her own scenes**; the **Omnibus is sized up for her levels**. Recorded in `docs/classmate-maris-plan.md` §9 and new §10.
+- §10 proposes a per-classmate `sizeScale` (Maris ≈ 30.3 = 50 / 1.65) applied to bus length, radius, camera, fog and scanner ranges, so the bus is the same size *relative to her* as to Linda and Vixen. Global constants in `busScale.ts` stay unchanged.
+- D-M2 to D-M6 are still open.
+
+## 2026-12-13 · claude · C5.12 Maris classmate plan (shipped in v0.9.5)
+
+- **New character plan for all agents:** `docs/classmate-maris-plan.md`. Covers Maris's identity, look and palette, four proposed scenarios (`surf`, `lounge`, `dive`, `clinic`), a full sperm whale anatomy brief (nasal complex and spermaceti organ, click production, goosebeak larynx, jaw hearing, collapsible lungs, dive physiology, multi-chamber stomach, reniculate kidneys), hybrid rules (which parts are whale and which humanoid), a production plan M1–M8 with suggested owners, and six open user decisions (D-M1 scale, D-M2 upper teeth, D-M3 scenarios, D-M4 ears, D-M5 skin vs fur, D-M6 unlock).
+- **References:** `assets-src/concept/maris/maris-turnaround.jpg`, `maris-beach-scene.jpg`, `maris-profile.pdf` (the user's files).
+- **Nothing generated, no credits spent.** Wait for the user's answers on D-M1 to D-M6 before building assets.
+
 ## 2026-12-13 · claude · v0.9.4 release
 
 - At the user's request ("Push the update"), shipped v0.9.4: Gemini's Vixen vascular X-ray silhouette and front gum horseshoe, plus Claude's C5.10 Linda clinical exam model and C5.11 Check for Update button.
