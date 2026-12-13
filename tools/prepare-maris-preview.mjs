@@ -1,6 +1,7 @@
 // Maris Gallery preview (static, unrigged): simplify the Tripo master for the web, WebP textures, face +Z, stand
 // on y = 0 and scale to her canon 50 m height. Source record: assets-src/models/maris/tripo-maris.md.
 // Usage: node --max-old-space-size=8192 tools/prepare-maris-preview.mjs
+// Then add her closed eyelids: node --max-old-space-size=8192 tools/build-maris-eyelids.mjs
 import { mkdirSync } from 'node:fs';
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS, EXTTextureWebP } from '@gltf-transform/extensions';

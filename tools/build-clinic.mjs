@@ -40,37 +40,29 @@ await save('clinic_pelvis');
 function branch(name, color, pts, r) {
   tube(null, pts, [[1, name, color, r, 0.012]], 10, 8);
 }
-// Cutaway with separate duct trees, terminal clusters and an adipose bed.
-grid('_adipose', '#d59951', 48, 18, (u, v) => {
+// Simple contoured surface areola and nipple papilla; ductal anatomy lives strictly inside mammary.glb.
+grid('_areola', '#a8736d', 36, 12, (u, v) => {
   const a = tau * u,
-    r = v * 0.079;
-  return [
-    new Vector3(cos(a) * r, sin(a) * r * 0.93, -0.043 * v * v - 0.009),
-    0.82 + 0.11 * cos(8 * a + v) * sin(13 * v),
-  ];
+    r = 0.004 + v * 0.0145;
+  const z = 0.0006 * (1 - v) - 0.0048 * v * v;
+  return [new Vector3(r * cos(a), r * sin(a), z), 0.96 - 0.06 * v];
 });
-for (let i = 0; i < 10; i++) {
-  const a = (tau * i) / 10;
-  const p = (r, t = 0, z = 0) => [r * cos(a + t), r * sin(a + t) * 0.93, -0.043 * (r / 0.079) ** 2 + z];
-  branch('_ducts', '#ffe1a9', [p(0.004), p(0.021, 0.08), p(0.039)], 0.002);
-  for (const s of [-1, 1]) {
-    branch('_ducts', '#ffe1a9', [p(0.039), p(0.048, s * 0.1), p(0.059, s * 0.15)], 0.0014);
-    for (let j = 0; j < 5; j++) {
-      const t = s * 0.15 + 0.082 * sin((j * tau) / 5);
-      const r = 0.061 + 0.006 * cos((j * tau) / 5);
-      grid('_lobules', '#d98781', 9, 7, (u, v) => {
-        const b = PI * v;
-        return [
-          new Vector3(...p(r, t)).add(
-            new Vector3(0.005 * cos(tau * u) * sin(b), 0.005 * sin(tau * u) * sin(b), 0.005 * cos(b)),
-          ),
-          0.86 + 0.14 * cos(b),
-        ];
-      });
-    }
+grid('_nipple', '#96615d', 28, 14, (u, v) => {
+  const a = tau * u;
+  const baseR = 0.006;
+  let r, z;
+  if (v <= 0.65) {
+    const t = v / 0.65;
+    r = baseR * (1 - 0.22 * t * t);
+    z = -0.0005 + 0.0045 * t;
+  } else {
+    const t = (v - 0.65) / 0.35;
+    const phi = t * (PI / 2);
+    r = baseR * 0.78 * cos(phi);
+    z = 0.004 + 0.0018 * sin(phi) - 0.0005 * t * t * t;
   }
-}
-rim('_duct_outlets', '#ffcc8c', 0, 0.006, 0.006, 0.002);
+  return [new Vector3(r * cos(a), r * sin(a), z), 0.92 + 0.08 * sin(PI * v)];
+});
 await save('clinic_mammary');
 // Enlarged longitudinal cutaway. One main duct opens into a terminal
 // duct-lobular unit. The viewing window is a deliberate dissection.
@@ -152,8 +144,8 @@ for (const who of ['linda', 'vixen']) {
   clinic.entrances.push({
     id: 'enter_mammary',
     bone: 'chest',
-    boneOffset: v ? [-0.077, 0.025, 0.175] : [-0.077, 0.009, -0.159],
-    position: v ? [-0.077, 1.075, -0.52] : [0.077, 1.05, -0.48],
+    boneOffset: v ? [-0.058, 0.029, 0.159] : [-0.058, 0.019, -0.140],
+    position: v ? [-0.058, 1.073, -0.53] : [0.058, 1.045, -0.49],
     to: 'mammary',
     radius: 0.021,
     maxBusScale: 0.17,

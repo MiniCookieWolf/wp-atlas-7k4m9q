@@ -2,6 +2,48 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-13 · claude · C5.18 Linda/Vixen clinic eye fixes, Maris blinking and Maris references
+
+All work was inspected with Blender renders (Blender MCP), then checked in the Gallery.
+- **Linda clinic eyelids** (`tools/linda-eyelids.mjs`, called by `tools/build-linda-clinic.mjs`):
+  - The old lid was a copy of the face triangles over each painted eye, so it copied the ~7 mm eyeball bulge and left jagged triangles sticking out.
+  - Each lid is now a polar-grid membrane ray-cast onto the face:
+    - its rim sits on the skin just outside the painted outline;
+    - the inside is a Laplace surface, lifted only enough to clear the eyeball;
+    - rim normals blend into the skin's normals;
+    - colour comes from the fur just outside (median-filtered so the painted outline never reaches the edge), with a curved lash line.
+  - Rebuild with `node --max-old-space-size=8192 tools/build-linda-clinic.mjs`. The body, mouth and pose are byte-identical to before; only `_linda_eyelids` changed (7,488 triangles).
+  - Gotcha: `MeshBVH` reorders the geometry index, so use `geo.index.array` for hit lookups.
+- **Vixen clinic white bleed** (`tools/fix-vixen-clinic-eyes.mjs`, run after `build-vixen-clinic.mjs`):
+  - Tripo painted sclera white onto the downward-facing edge of her heavy upper-lid ridges.
+  - The tool picks faces near the eyes that are light and grey, face downward and sit above the eye centre (99 faces). It repaints them in texture space with the ridge's own dark colour (68, 58, 61), with a 2 px grow and 2 px feather.
+  - Positions are quantized; the tool dequantizes them through the skin's inverse bind matrices.
+- **Maris blinking** (`tools/build-maris-eyelids.mjs`, run after `prepare-maris-preview.mjs`):
+  - Adds a `_maris_eyelids` mesh using the same lid builder, extended for side-facing eyes (`{centre, dir}`).
+  - It is computed at Linda's scale (÷ 30.3) so the builder's constants apply.
+  - Eye centres were ray-cast in Blender; the eye measures 1.86 × 1.58 m.
+  - `GalleryViewer.tsx` now treats `_maris_eyelids` like Linda's lids, so the Eyes control (Open / Blinking / Closed) appears for her.
+  - New test: `tests/maris-preview.test.ts`.
+- **Maris references:** appended to `public/gallery/refs.json` in the same format as before:
+  - her four Tripo input views;
+  - Gemini's `surf` and `dive` scene art, titled Coastal Shallows and Abyssal Blue;
+  - `maris-warm` and `maris-curious` under Comms portraits.
+- Not committed or pushed.
+
+## 2026-12-13 · gemini · v0.9.10 (Flush clinical areola & nipple surface model)
+
+- **Clinical Mammary Surface Model (`tools/build-clinic.mjs`, `public/models/linda/zones/clinic_mammary.glb`):**
+  - Removed the external cutaway `_adipose` bed, external `_ducts`, `_lobules`, and `_duct_outlets` from `clinic_mammary.glb` (internal ductal/lobular cutaway remains intact inside `mammary.glb`).
+  - Replaced `clinic_mammary.glb` with only a simple contoured `_areola` (`r = 0.004..0.0185 m`) + rounded central `_nipple` papilla (2 meshes, 1648 vertices, compact `<= 0.05 x 0.05 x 0.015 m` bounds).
+  - Updated `enter_mammary` `boneOffset` and fallback `position` for Linda (`[-0.058, 0.019, -0.140]` / `[0.058, 1.045, -0.49]`) and Vixen (`[-0.058, 0.029, 0.159]` / `[-0.058, 1.073, -0.53]`) to center on each breast dome.
+- **Live Morphed/Skinned Surface Tracking (`src/game/systems/clinicSurface.ts`, `src/game/scenes/ClinicAnatomy.tsx`):**
+  - Added `findBodySkinnedMesh`, `bindSurfaceVertex`, and `sampleSurfaceBinding` (zero per-frame heap allocations) to weld the paired `clinic_mammary.glb` attachments onto the nearest vertex + smoothed triangle normal of the character's breathing `SkinnedMesh` (`_linda_body_clinic` / `_vixen_body_clinic`) rather than a rigid chest-bone offset alone, preventing the `+6 mm` `breathe` morph from swallowing the areola during inhale.
+  - Normalized scale in `ClinicAnatomy.tsx` (`root.scale.set(1, 1, 1)`) and updated the `Clinic · Mammary glands` Settings hint in [SettingsControls.tsx](src/ui/menus/SettingsControls.tsx).
+- **Tests, Visual QA & Changelog (`tests/clinic.test.ts`, `src/data/changelog.ts`, `CHANGELOG.md`, `package.json`, `package-lock.json`):**
+  - Added GLB mesh/bounds assertions and a skinned+morphed decoy-rig surface-tracking test in [tests/clinic.test.ts](tests/clinic.test.ts).
+  - Verified live Playwright WebGL close-ups on both Linda and Vixen in the Clinical Exam Table scenario across opposite `clinic_breathe` phases (`0` console/page errors).
+  - Prepend `0.9.10` (`Flush Clinical Areola & Nipple Surface Model`) and synced via `npm run changelog`. Held locally (not committed/pushed).
+
 ## 2026-12-13 · gemini · v0.9.9 release (Autopilot overhaul + L1/L2 Linda anatomy + C5.17 Maris voices & 2D art)
 
 - **Autopilot Navigation Node Overhaul (`src/game/systems/{navGraph,autopilot,passage,flight,flightOrientation,busScale}.ts`, `src/game/scenes/useAutopilot.ts`):**

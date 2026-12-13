@@ -150,7 +150,7 @@ export function SettingsControls({ compact = false }: { compact?: boolean }) {
         />
         <Toggle
           label="Clinic · Mammary glands"
-          hint="Show paired duct and lobule cutaways. Hold Scan to locate the duct entrance even with models hidden."
+          hint="Show simple surface areola and nipple anatomy on the exam table. Hold Scan to locate the duct entrance into the internal mammary cutaway."
           checked={settings.clinicMammary}
           onChange={(clinicMammary) => settings.set({ clinicMammary })}
         />

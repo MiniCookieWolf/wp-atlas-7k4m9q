@@ -68,7 +68,7 @@ export const GALLERY_MODELS: GalleryModel[] = [
     path: 'models/maris/preview.glb',
     wetSkin: true,
     blurb:
-      'Coming classmate: a 50 m sperm whale, shown at full height. Built from her four-view reference sheet with 4K textures. Her skin is glossy when wet and turns matte as she dries in the air. Still a static preview: rigging, her blowhole and her scenes come next.',
+      'Coming classmate: a 50 m sperm whale, shown at full height. Built from her four-view reference sheet with 4K textures. Her skin is glossy when wet and turns matte as she dries in the air, and she blinks (try the Eyes control). Still a static preview: rigging, her blowhole and her scenes come next.',
   },
   {
     id: 'omnibus',

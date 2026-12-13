@@ -5,6 +5,8 @@ import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
 import * as T from 'three';
+import sharp from 'sharp';
+import { buildEyelids } from './linda-eyelids.mjs';
 import { bindTripo } from './vixen-skin.mjs';
 
 await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready]);
@@ -175,73 +177,52 @@ for (const prim of surface.listPrimitives()) {
 }
 
 // ---- closed eyelids (`_linda_eyelids`): the game and Gallery show this mesh while her eyes are shut ----
-// The eyes are painted into the Tripo texture, so the lids are a copy of the surface over each eye, lifted 1.5 mm
-// along the normal and coloured as fur with a curved dark lash line. Eye ellipses were measured in a front
-// projection of this export (rig metres): centres x -0.066 / 0.093, y 1.405; half-size 0.05 × 0.033.
-const EYES = [
-  { x: -0.066, y: 1.405 },
-  { x: 0.093, y: 1.405 },
-];
-const EYE_A = 0.05,
-  EYE_B = 0.033;
-const FUR = [190, 86, 36],
-  LASH = [38, 22, 16];
-const lin = (c) => ((c / 255) <= 0.04045 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4);
+// A smooth elliptical lid over each painted eye, built by tools/linda-eyelids.mjs (rim on the skin just outside the
+// painted outline, Laplace surface inside, raised only to clear the eyeball, fur-coloured with a curved lash line).
+// Eye centres and lid size were tuned against Blender renders of this export (rig metres).
 {
   const prim = surface.listPrimitives()[0];
-  const P = prim.getAttribute('POSITION').getArray(),
-    N = prim.getAttribute('NORMAL').getArray(),
-    J = prim.getAttribute('JOINTS_0').getArray(),
-    W = prim.getAttribute('WEIGHTS_0').getArray(),
-    I = prim.getIndices().getArray();
-  const eyeOf = (x, y) => EYES.findIndex((e) => ((x - e.x) / EYE_A) ** 2 + ((y - e.y) / EYE_B) ** 2 <= 1.15);
-  const remap = new Map(),
-    pos = [],
-    nrm = [],
-    js = [],
-    ws = [],
-    col = [],
-    idx = [];
-  const vert = (i) => {
-    if (remap.has(i)) return remap.get(i);
-    const [x, y, z] = [P[3 * i], P[3 * i + 1], P[3 * i + 2]],
-      n = [N[3 * i], N[3 * i + 1], N[3 * i + 2]];
-    pos.push(x + n[0] * 0.0015, y + n[1] * 0.0015, z + n[2] * 0.0015);
-    nrm.push(...n);
-    js.push(...J.slice(4 * i, 4 * i + 4));
-    ws.push(...W.slice(4 * i, 4 * i + 4));
-    const e = EYES.reduce((best, c) => (Math.abs(x - c.x) < Math.abs(x - best.x) ? c : best));
-    const u = (x - e.x) / EYE_A,
-      v = (y - e.y) / EYE_B;
-    const crease = -0.2 - 0.22 * (1 - u * u); // closed-lid line curves down in the middle
-    const t = Math.max(0, 1 - Math.abs(v - crease) / 0.13) * (1 - T.MathUtils.smoothstep(Math.abs(u), 0.8, 1.05));
-    col.push(...FUR.map((f, k) => lin(f + (LASH[k] - f) * t)), 1);
-    remap.set(i, pos.length / 3 - 1);
-    return pos.length / 3 - 1;
-  };
-  for (let f = 0; f < I.length; f += 3) {
-    const tri = [I[f], I[f + 1], I[f + 2]];
-    const cx = tri.reduce((s, i) => s + P[3 * i], 0) / 3,
-      cy = tri.reduce((s, i) => s + P[3 * i + 1], 0) / 3,
-      cz = tri.reduce((s, i) => s + P[3 * i + 2], 0) / 3,
-      nz = tri.reduce((s, i) => s + N[3 * i + 2], 0) / 3;
-    if (cz < 0.02 || nz < 0.1 || eyeOf(cx, cy) < 0) continue;
-    idx.push(...tri.map(vert));
-  }
+  const A = (k) => prim.getAttribute(k).getArray();
+  const tex = await sharp(Buffer.from(prim.getMaterial().getBaseColorTexture().getImage()))
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const L = buildEyelids(
+    {
+      P: A('POSITION'),
+      N: A('NORMAL'),
+      UV: A('TEXCOORD_0'),
+      J: A('JOINTS_0'),
+      W: A('WEIGHTS_0'),
+      I: prim.getIndices().getArray(),
+      tex: { data: tex.data, width: tex.info.width, height: tex.info.height },
+    },
+    {
+      eyes: [
+        { x: -0.067, y: 1.41, tilt: -0.2 },
+        { x: 0.093, y: 1.41, tilt: 0.2 },
+      ],
+      a: 0.062,
+      b: 0.042,
+      rimLift: 0.0003,
+      rings: 20,
+      segments: 96,
+    },
+  );
   const buf = r.listBuffers()[0];
   const acc = (type, a) => d.createAccessor().setBuffer(buf).setType(type).setArray(a);
-  const lidMat = d.createMaterial('linda_eyelids').setBaseColorFactor([1, 1, 1, 1]).setMetallicFactor(0).setRoughnessFactor(0.94).setDoubleSided(true);
+  const lidMat = d.createMaterial('linda_eyelids').setBaseColorFactor([1, 1, 1, 1]).setMetallicFactor(0).setRoughnessFactor(0.9).setDoubleSided(true);
   const lids = d
     .createPrimitive()
     .setMaterial(lidMat)
-    .setIndices(acc('SCALAR', new Uint32Array(idx)))
-    .setAttribute('POSITION', acc('VEC3', new Float32Array(pos)))
-    .setAttribute('NORMAL', acc('VEC3', new Float32Array(nrm)))
-    .setAttribute('JOINTS_0', acc('VEC4', new Uint16Array(js)))
-    .setAttribute('WEIGHTS_0', acc('VEC4', new Float32Array(ws)))
-    .setAttribute('COLOR_0', acc('VEC4', new Float32Array(col)));
+    .setIndices(acc('SCALAR', L.idx))
+    .setAttribute('POSITION', acc('VEC3', L.pos))
+    .setAttribute('NORMAL', acc('VEC3', L.nrm))
+    .setAttribute('JOINTS_0', acc('VEC4', L.js))
+    .setAttribute('WEIGHTS_0', acc('VEC4', L.ws))
+    .setAttribute('COLOR_0', acc('VEC4', L.col));
   r.listScenes()[0].addChild(d.createNode('_linda_eyelids').setMesh(d.createMesh('_linda_eyelids').addPrimitive(lids)).setSkin(skin));
-  console.log('eyelids', { triangles: idx.length / 3, vertices: pos.length / 3 });
+  console.log('eyelids', { triangles: L.idx.length / 3, vertices: L.pos.length / 3, eyes: L.report.map((e) => `${e.x}: eyeball ${e.bulgeMm} mm`) });
 }
 
 for (const items of [r.listMeshes(), r.listSkins(), r.listMaterials(), r.listTextures(), r.listAccessors()])

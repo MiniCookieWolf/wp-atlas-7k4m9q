@@ -5,6 +5,7 @@ import { Group, Vector3 } from 'three';
 import { assetUrl } from '../../data/loader';
 import type { ZoneEntrance } from '../../data/types';
 import { useSettings } from '../../state';
+import { bindSurfaceVertex, sampleSurfaceBinding, type SurfaceBinding } from '../systems/clinicSurface';
 import { resolveEntrancePosition, type BoneLookup } from '../systems/zones';
 
 interface Props {
@@ -29,6 +30,8 @@ function Section({
   const { scene } = useGLTF(assetUrl('models/linda/zones/clinic_' + (other ? 'pelvis' : 'mammary') + '.glb'));
   const model = useMemo(() => scene.clone(), [scene]);
   const delta = useMemo(() => new Vector3(), []);
+  const tmpPos = useMemo(() => new Vector3(), []);
+  const bindingRef = useRef<SurfaceBinding | null>(null);
   const anchor = useMemo(
     () =>
       mirrored && entrance.boneOffset
@@ -46,16 +49,27 @@ function Section({
   useFrame(() => {
     const root = ref.current;
     if (!root) return;
-    resolveEntrancePosition(anchor, bones.current, root.position);
     if (other) {
+      resolveEntrancePosition(anchor, bones.current, root.position);
       resolveEntrancePosition(other, bones.current, delta).sub(root.position);
       root.position.addScaledVector(delta, 0.5);
       root.scale.y = delta.length() / 0.046;
       root.rotation.x = Math.atan2(-delta.z, -delta.y);
       root.scale.x = -1;
     } else {
-      root.rotation.x = -Math.PI / 2;
-      root.scale.set(0.89, 0.89, 0.78);
+      const chestKey = anchor.bone?.toLowerCase().replace(/[^a-z0-9]/g, '');
+      const chestBone = chestKey ? bones.current?.get(chestKey) : undefined;
+      if (chestBone && bindingRef.current?.chestBone !== chestBone) {
+        resolveEntrancePosition(anchor, bones.current, tmpPos);
+        bindingRef.current = bindSurfaceVertex(chestBone, tmpPos);
+      }
+      if (bindingRef.current && sampleSurfaceBinding(bindingRef.current, root.position, root.quaternion, 0.0004)) {
+        root.scale.set(1, 1, 1);
+      } else {
+        resolveEntrancePosition(anchor, bones.current, root.position);
+        root.rotation.set(-Math.PI / 2, 0, 0);
+        root.scale.set(1, 1, 1);
+      }
     }
   });
   return (

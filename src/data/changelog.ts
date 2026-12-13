@@ -7,6 +7,27 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ReadonlyArray<ChangelogEntry> = [
   {
+    version: '0.9.11',
+    date: '2026-12-13',
+    title: 'Cleaner eyes for Linda and Vixen, Maris blinks',
+    items: [
+      "Linda's clinical model now closes her eyes with smooth, flush eyelids instead of the old domed patches with jagged edges.",
+      "Fixed the white streaks along Vixen's upper eyelids and at the outer corners of her eyes on her clinical model.",
+      'Maris blinks: try Open, Blinking and Closed under Eyes in Gallery → Maris · Preview.',
+      'Gallery → References → Maris now has her front, back and side views plus the Coastal Shallows and Abyssal Blue scene art, and her portraits are under Comms portraits.',
+    ],
+  },
+  {
+    version: '0.9.10',
+    date: '2026-12-13',
+    title: 'Flush Clinical Areola & Nipple Surface Model',
+    items: [
+      'Replaced the protruding external cutaway duct/lobule/fat-pad geometry on the clinical mammary model with a simple, compact surface areola and nipple model sitting strictly on the exterior chest surface.',
+      'Re-centered mammary anchor coordinates on Linda’s and Vixen’s breast domes and added live morphed/skinned surface tracking so the external areola and nipple stay welded flush to the breathing breast contour during the clinical exam pose.',
+      'Updated the Settings toggle description to clarify that internal ductal and lobular anatomy remains inside the mammary zone.',
+    ],
+  },
+  {
     version: '0.9.9',
     date: '2026-12-13',
     title: 'Smoother Autopilot, Invisible Pathing Nodes & Auto-Sizing',

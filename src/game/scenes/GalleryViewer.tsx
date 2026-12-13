@@ -87,11 +87,11 @@ function Model({
     });
     return list;
   }, [root]);
-  // Linda's eyelids are a separate mesh the game shows only while her eyes are shut; Vixen uses the blink morph
+  // Linda's and Maris's eyelids are a separate mesh shown only while the eyes are shut; Vixen uses the blink morph
   const lidMeshes = useMemo(() => {
     const list: THREE.Object3D[] = [];
     root.traverse((o) => {
-      if (o.name === '_linda_eyelids') list.push(o);
+      if (o.name === '_linda_eyelids' || o.name === '_maris_eyelids') list.push(o);
     });
     return list;
   }, [root]);
