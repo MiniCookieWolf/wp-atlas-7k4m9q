@@ -83,6 +83,12 @@ export function SettingsControls({ compact = false }: { compact?: boolean }) {
           value={settings.volume.sfx}
           onChange={(sfx) => settings.set({ volume: { ...settings.volume, sfx } })}
         />
+        <Slider
+          label="Voice Volume"
+          hint="Spoken dialogue from OMNI and your classmate"
+          value={settings.volume.voice ?? 1}
+          onChange={(voice) => settings.set({ volume: { ...settings.volume, voice } })}
+        />
       </Panel>
 
       <Panel>
@@ -163,7 +169,9 @@ export function SettingsControls({ compact = false }: { compact?: boolean }) {
           <div className="wp-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 6 }}>
             <label htmlFor="wp-ai-proxy" className="wp-row__label">
               <span className="wp-row__title">Optional LLM Proxy Endpoint</span>
-              <span className="wp-row__hint">Leave blank for offline atlas lookup; keys never ship in client</span>
+              <span className="wp-row__hint">
+                Leave blank for offline atlas lookup; keys never ship in client
+              </span>
             </label>
             <input
               id="wp-ai-proxy"
@@ -193,7 +201,9 @@ export function SettingsControls({ compact = false }: { compact?: boolean }) {
         <div className="wp-row">
           <div className="wp-row__label">
             <span className="wp-row__title">Field Journal Progress</span>
-            <span className="wp-row__hint">Clear scanned anatomy entries, zone discoveries, and replay the intro</span>
+            <span className="wp-row__hint">
+              Clear scanned anatomy entries, zone discoveries, and replay the intro
+            </span>
           </div>
           <Button variant="danger" onClick={() => setConfirmReset(true)}>
             Reset Progress
@@ -223,13 +233,23 @@ export function SettingsControls({ compact = false }: { compact?: boolean }) {
                   border: '1px solid rgba(244, 198, 122, 0.18)',
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                <div
+                  style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}
+                >
                   <strong style={{ color: 'var(--wp-accent-primary)', fontFamily: 'var(--wp-font-display)' }}>
                     v{rel.version} · {rel.title}
                   </strong>
                   <span style={{ fontSize: '0.78em', color: 'var(--wp-hud-muted)' }}>{rel.date}</span>
                 </div>
-                <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: '0.84em', lineHeight: 1.45, color: 'var(--wp-hud-ink)' }}>
+                <ul
+                  style={{
+                    margin: '6px 0 0',
+                    paddingLeft: 18,
+                    fontSize: '0.84em',
+                    lineHeight: 1.45,
+                    color: 'var(--wp-hud-ink)',
+                  }}
+                >
                   {rel.items.map((item, idx) => (
                     <li key={idx}>{item}</li>
                   ))}
@@ -242,8 +262,9 @@ export function SettingsControls({ compact = false }: { compact?: boolean }) {
 
       <Modal open={confirmDebug} title="Are you sure?" onClose={() => setConfirmDebug(false)}>
         <p style={{ margin: '0 0 16px', color: 'var(--wp-card-muted)', lineHeight: 1.45 }}>
-          Enabling Debug Unlock lets you Instant Teleport to undiscovered body areas and bypasses the 10% Clinical Exam
-          Table and 50% classmate unlock requirements. You can turn this back off anytime in Settings.
+          Enabling Debug Unlock lets you Instant Teleport to undiscovered body areas and bypasses the 10%
+          Clinical Exam Table and 50% classmate unlock requirements. You can turn this back off anytime in
+          Settings.
         </p>
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
           <Button variant="onCard" onClick={() => setConfirmDebug(false)}>
@@ -263,8 +284,8 @@ export function SettingsControls({ compact = false }: { compact?: boolean }) {
 
       <Modal open={confirmReset} title="Reset all progress?" onClose={() => setConfirmReset(false)}>
         <p style={{ margin: '0 0 16px', color: 'var(--wp-card-muted)', lineHeight: 1.45 }}>
-          This clears your Field Journal discoveries and resets the first-run intro flag on this device. Settings are
-          kept.
+          This clears your Field Journal discoveries and resets the first-run intro flag on this device.
+          Settings are kept.
         </p>
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
           <Button variant="onCard" onClick={() => setConfirmReset(false)}>

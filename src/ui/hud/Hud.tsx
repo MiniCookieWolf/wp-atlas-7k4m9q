@@ -1,3 +1,4 @@
+import {GravityControl} from './GravityControl';
 import { useEffect, useRef, useState } from 'react';
 import { loadClassmate } from '../../data/loader';
 import type { DialogueFile, ScenarioId } from '../../data/types';
@@ -9,6 +10,7 @@ import { AtlasModal } from './AtlasModal';
 import { DialogueChat } from './DialogueChat';
 import { buildDialogueMessage } from './dialogueFeed';
 import { Minimap } from './Minimap';
+import { useIdleChatter } from './useIdleChatter';
 import { PitchYawPad } from './PitchYawPad';
 import { ScanCard } from './ScanCard';
 import { VirtualJoystick } from './VirtualJoystick';
@@ -91,6 +93,7 @@ export function Hud() {
   const prevZoneRef = useRef(zoneId);
   const prevContextRef = useRef<{ zoneId: string; scenarioId: string } | null>(null);
   const pickerRef = useRef(new LinePicker());
+  useIdleChatter({ dialogue, pickerRef, classmateId, classmateName, scenarioId });
   const lvlPressRef = useRef(0);
   const hideHoldTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hideLongPressRef = useRef(false);
@@ -546,6 +549,7 @@ export function Hud() {
             onChange={(e) => setSpeed(Number(e.target.value))}
           />
         </label>
+        <GravityControl/>
       </div>
 
       {/* Bottom-left Virtual Joystick */}

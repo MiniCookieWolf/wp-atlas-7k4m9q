@@ -168,11 +168,11 @@ export function ZoneScene({
   const eating=scenarioId==='cafeteria'||scenarioId==='bar';
   const mealRef=useRef<ReturnType<typeof animateMealSurfaces>|null>(null);
   useLayoutEffect(()=>{
-   if(!scene||!eating||!['mouth','pharynx','trachea','esophagus'].includes(zone.id))return;
+   if(!scene||!['mouth','pharynx','trachea','esophagus'].includes(zone.id))return;
    const handle=animateMealSurfaces(scene,zone.id,()=>collision.refit());
    mealRef.current=handle;
    return ()=>{handle.dispose();mealRef.current=null};
-  },[scene,eating,zone.id,collision]);
+  },[scene,zone.id,collision]);
   const periRef = useRef<PeristalsisHandle | null>(null);
 
   useEffect(() => {
@@ -207,9 +207,9 @@ export function ZoneScene({
   const beamTarget = useMemo(() => new THREE.Object3D(), []);
   const elapsed = useRef(0);
   useFrame(({scene:world}, dt) => {
-    if (useSession.getState().paused) return;
+    if (useSession.getState().paused || useSession.getState().photoMode) return;
     elapsed.current += Math.min(dt, .05);
-    periRef.current?.update(elapsed.current);
+    periRef.current?.update(zone.id==='heart'?elapsed.current:currentMeal(world).seconds);
     mealRef.current?.update(currentMeal(world));
     if(scene && (zone.id.startsWith('middle_ear')||zone.id.startsWith('ear_canal'))){
       const osc=Math.sin(elapsed.current*21);

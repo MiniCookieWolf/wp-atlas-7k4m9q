@@ -921,6 +921,16 @@
   ]
  },
  {
+  "key": "31cd8d2a",
+  "voice": "linda",
+  "text": "Look between the pairs. That recess is the laryngeal ventricle.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "linda:vestibular_folds:aware"
+  ]
+ },
+ {
   "key": "32366de5",
   "voice": "linda",
   "text": "*swallows* Wait, mild peristaltic wave just rolled down out of nowhere!",
@@ -2492,6 +2502,16 @@
   "mode": "aware",
   "contexts": [
    "linda:renal_artery:aware"
+  ]
+ },
+ {
+  "key": "7ff31047",
+  "voice": "linda",
+  "text": "This ring marks the lower boundary of my voice box.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "linda:cricoid_cartilage:aware"
   ]
  },
  {
@@ -4860,6 +4880,17 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "0048dfe5",
+  "voice": "omni",
+  "text": "These folds sit above the true vocal folds and help close the larynx during swallowing.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:vestibular_folds:omni",
+   "vixen:vestibular_folds:omni"
   ]
  },
  {
@@ -10180,6 +10211,17 @@
   ]
  },
  {
+  "key": "54fc3b61",
+  "voice": "omni",
+  "text": "A complete ring of cartilage supports the lower larynx just above the first tracheal cartilage.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:cricoid_cartilage:omni",
+   "vixen:cricoid_cartilage:omni"
+  ]
+ },
+ {
   "key": "5528874f",
   "voice": "omni",
   "text": "Near Sternum. Centre the target before scanning.",
@@ -10826,6 +10868,16 @@
   ]
  },
  {
+  "key": "5e5660ab",
+  "voice": "omni",
+  "text": "Arrived at cricoid cartilage.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
   "key": "5e5b2554",
   "voice": "omni",
   "text": "Near Olfactory epithelium. Centre the target before scanning.",
@@ -11227,6 +11279,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "6650874b",
+  "voice": "omni",
+  "text": "Arrived at Cricoid cartilage.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -12297,6 +12359,16 @@
   ]
  },
  {
+  "key": "7bfc08f9",
+  "voice": "omni",
+  "text": "Arrived at vestibular folds.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
   "key": "7caf3e87",
   "voice": "omni",
   "text": "Dual endocrine powerhouse: cortical steroids on the outside, rapid catecholamine stress rockets in the medulla.",
@@ -12959,6 +13031,16 @@
   ]
  },
  {
+  "key": "8890d432",
+  "voice": "omni",
+  "text": "Vestibular folds (false vocal folds) in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "88926ae9",
   "voice": "omni",
   "text": "Hepatic artery (celiac branch) in sight. Tap Scan.",
@@ -13136,6 +13218,16 @@
   "key": "8b126104",
   "voice": "omni",
   "text": "External acoustic meatus (right) in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "8b13f569",
+  "voice": "omni",
+  "text": "Cricoid cartilage in sight. Tap Scan.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -13493,6 +13585,17 @@
   ]
  },
  {
+  "key": "90ab81fa",
+  "voice": "omni",
+  "text": "The cricoid is broader behind the airway than in front.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:cricoid_cartilage:omni",
+   "vixen:cricoid_cartilage:omni"
+  ]
+ },
+ {
   "key": "90c218b5",
   "voice": "omni",
   "text": "Hepatic veins emptying filtered liver outflow right into the caudal vena cava.",
@@ -13594,6 +13697,17 @@
   "contexts": [
    "linda:pyloric_antrum:omni",
    "vixen:pyloric_antrum:omni"
+  ]
+ },
+ {
+  "key": "92a3a133",
+  "voice": "omni",
+  "text": "The laryngeal ventricle is a recess between a vestibular fold and the true vocal fold below it.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "linda:vestibular_folds:omni",
+   "vixen:vestibular_folds:omni"
   ]
  },
  {
@@ -13988,6 +14102,16 @@
   "key": "99e9141b",
   "voice": "omni",
   "text": "Oral vestibule in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "9a04db9a",
+  "voice": "omni",
+  "text": "Arrived at Vestibular folds (false vocal folds).",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -16166,6 +16290,16 @@
    "linda:tympanic_cavity_right:omni",
    "vixen:tympanic_cavity_left:omni",
    "vixen:tympanic_cavity_right:omni"
+  ]
+ },
+ {
+  "key": "bca4994a",
+  "voice": "omni",
+  "text": "Near Cricoid cartilage. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -20048,6 +20182,16 @@
   ]
  },
  {
+  "key": "fdd4bfcd",
+  "voice": "omni",
+  "text": "Near Vestibular folds (false vocal folds). Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "fdf0dfcb",
   "voice": "omni",
   "text": "Arrived at trachea lumen.",
@@ -20300,216 +20444,6 @@
   ]
  },
  {
-  "key": "02fc9728",
-  "voice": "vixen",
-  "text": "So much surface area and I still have to eat between shifts.",
-  "expression": "curious",
-  "mode": "aware",
-  "contexts": [
-   "vixen:jejunum:aware"
-  ]
- },
- {
-  "key": "036ca1f9",
-  "voice": "vixen",
-  "text": "I hear you, Rumbler. Dinner soon.",
-  "expression": "warm",
-  "mode": "unaware",
-  "contexts": [
-   "vixen:unaware:enterZone:stomach@alley"
-  ]
- },
- {
-  "key": "1340d025",
-  "voice": "vixen",
-  "text": "All right, OMNI. Try to get my good side. Anatomically speaking.",
-  "expression": "warm",
-  "mode": "aware",
-  "contexts": [
-   "vixen:aware:scenario:clinic"
-  ]
- },
- {
-  "key": "1bb60fd6",
-  "voice": "vixen",
-  "text": "Foam on my nose again.",
-  "expression": "teasing",
-  "mode": "unaware",
-  "contexts": [
-   "vixen:unaware:enterZone:mouth@bar"
-  ]
- },
- {
-  "key": "2d435faf",
-  "voice": "vixen",
-  "text": "A glass, a lip seal and a surprising number of moving parts.",
-  "expression": "curious",
-  "mode": "aware",
-  "contexts": [
-   "vixen:lips:aware"
-  ]
- },
- {
-  "key": "36d95253",
-  "voice": "vixen",
-  "text": "Worth another look.",
-  "expression": "curious",
-  "mode": "aware",
-  "contexts": [
-   "vixen:aware:scan:repeat"
-  ]
- },
- {
-  "key": "45c1cc72",
-  "voice": "vixen",
-  "text": "Long shift. I might just sit here a minute.",
-  "expression": "warm",
-  "mode": "unaware",
-  "contexts": [
-   "vixen:unaware:scenario:bar"
-  ]
- },
- {
-  "key": "4c37da8f",
-  "voice": "vixen",
-  "text": "That better be my stomach and not the plumbing.",
-  "expression": "warm",
-  "mode": "unaware",
-  "contexts": [
-   "vixen:unaware:scanZone:stomach"
-  ]
- },
- {
-  "key": "4cd0f2ca",
-  "voice": "vixen",
-  "text": "A liquid still needs a coordinated swallow, OMNI.",
-  "expression": "curious",
-  "mode": "aware",
-  "contexts": [
-   "vixen:tongue_body:aware"
-  ]
- },
- {
-  "key": "55a9a9f8",
-  "voice": "vixen",
-  "text": "The Rumbler. My most vocal colleague.",
-  "expression": "curious",
-  "mode": "aware",
-  "contexts": [
-   "vixen:stomach_body:aware"
-  ]
- },
- {
-  "key": "5dfbc0e6",
-  "voice": "vixen",
-  "text": "Upper fourth premolar, lower first molar. My favorite pair of shears.",
-  "expression": "curious",
-  "mode": "aware",
-  "contexts": [
-   "vixen:carnassial_tooth:aware"
-  ]
- },
- {
-  "key": "6493ddc9",
-  "voice": "vixen",
-  "text": "Welcome to the Rumbler. It has strong opinions about my shifts.",
-  "expression": "warm",
-  "mode": "aware",
-  "contexts": [
-   "vixen:aware:enterZone:stomach"
-  ]
- },
- {
-  "key": "7028b938",
-  "voice": "vixen",
-  "text": "My commute has fewer coordinated movements.",
-  "expression": "curious",
-  "mode": "aware",
-  "contexts": [
-   "vixen:esophageal_lumen:aware"
-  ]
- },
- {
-  "key": "78cbff49",
-  "voice": "vixen",
-  "text": "Finally getting a chance to catch my breath.",
-  "expression": "warm",
-  "mode": "unaware",
-  "contexts": [
-   "vixen:unaware:scanZone:heart"
-  ]
- },
- {
-  "key": "82518bba",
-  "voice": "vixen",
-  "text": "Still a little bitter.",
-  "expression": "warm",
-  "mode": "unaware",
-  "contexts": [
-   "vixen:unaware:scanZone:mouth@bar"
-  ]
- },
- {
-  "key": "915bc853",
-  "voice": "vixen",
-  "text": "One down. What did you find?",
-  "expression": "curious",
-  "mode": "aware",
-  "contexts": [
-   "vixen:aware:scan:first"
-  ]
- },
- {
-  "key": "9f06b47e",
-  "voice": "vixen",
-  "text": "Drafty in here.",
-  "expression": "teasing",
-  "mode": "unaware",
-  "contexts": [
-   "vixen:unaware:bump"
-  ]
- },
- {
-  "key": "b7614dcc",
-  "voice": "vixen",
-  "text": "Two enzymes, two steps. I put that one on a flash card.",
-  "expression": "curious",
-  "mode": "aware",
-  "contexts": [
-   "vixen:liver_lobes:aware"
-  ]
- },
- {
-  "key": "c794401d",
-  "voice": "vixen",
-  "text": "See the valves shut before the ventricles eject? Watch the timing.",
-  "expression": "curious",
-  "mode": "aware",
-  "contexts": [
-   "vixen:aware:enterZone:heart"
-  ]
- },
- {
-  "key": "cb997861",
-  "voice": "vixen",
-  "text": "Quiet street. Loud stomach. Typical.",
-  "expression": "warm",
-  "mode": "unaware",
-  "contexts": [
-   "vixen:unaware:scenario:alley"
-  ]
- },
- {
-  "key": "f16a54c8",
-  "voice": "vixen",
-  "text": "I should probably pack a proper dinner.",
-  "expression": "warm",
-  "mode": "unaware",
-  "contexts": [
-   "vixen:unaware:scanZone:small_intestine"
-  ]
- },
- {
   "key": "00691cc9",
   "voice": "vixen",
   "text": "Legs ache. Twelve hours standing will do that.",
@@ -20541,6 +20475,16 @@
   ]
  },
  {
+  "key": "02fc9728",
+  "voice": "vixen",
+  "text": "So much surface area and I still have to eat between shifts.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:jejunum:aware"
+  ]
+ },
+ {
   "key": "03419339",
   "voice": "vixen",
   "text": "Vocal folds. That's what you're hearing right now. Rasp included, no extra charge.",
@@ -20548,6 +20492,16 @@
   "mode": "aware",
   "contexts": [
    "vixen:vocal_folds:aware"
+  ]
+ },
+ {
+  "key": "036ca1f9",
+  "voice": "vixen",
+  "text": "I hear you, Rumbler. Dinner soon.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:stomach@alley"
   ]
  },
  {
@@ -20792,6 +20746,16 @@
   ]
  },
  {
+  "key": "1340d025",
+  "voice": "vixen",
+  "text": "All right, OMNI. Try to get my good side. Anatomically speaking.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:scenario:clinic"
+  ]
+ },
+ {
   "key": "1410ed90",
   "voice": "vixen",
   "text": "Medulla. Breathing, heart rate, the vomiting reflex. Respect the medulla.",
@@ -20879,6 +20843,16 @@
   "mode": "unaware",
   "contexts": [
    "vixen:unaware:enterZone:nasal_cavity@bar"
+  ]
+ },
+ {
+  "key": "1bb60fd6",
+  "voice": "vixen",
+  "text": "Foam on my nose again.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:enterZone:mouth@bar"
   ]
  },
  {
@@ -21144,6 +21118,16 @@
   ]
  },
  {
+  "key": "2d435faf",
+  "voice": "vixen",
+  "text": "A glass, a lip seal and a surprising number of moving parts.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:lips:aware"
+  ]
+ },
+ {
   "key": "2e8e1cb0",
   "voice": "vixen",
   "text": "Something's cramping, just right of center.",
@@ -21181,6 +21165,16 @@
   "mode": "unaware",
   "contexts": [
    "vixen:duodenum:sensation"
+  ]
+ },
+ {
+  "key": "36d95253",
+  "voice": "vixen",
+  "text": "Worth another look.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:scan:repeat"
   ]
  },
  {
@@ -21365,6 +21359,16 @@
   ]
  },
  {
+  "key": "45c1cc72",
+  "voice": "vixen",
+  "text": "Long shift. I might just sit here a minute.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scenario:bar"
+  ]
+ },
+ {
   "key": "4931bfae",
   "voice": "vixen",
   "text": "*nose twitches in her sleep*",
@@ -21436,6 +21440,16 @@
   ]
  },
  {
+  "key": "4c37da8f",
+  "voice": "vixen",
+  "text": "That better be my stomach and not the plumbing.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:stomach"
+  ]
+ },
+ {
   "key": "4ca34f2d",
   "voice": "vixen",
   "text": "Red blood cells. No nucleus, all hemoglobin. Pure delivery drivers.",
@@ -21443,6 +21457,16 @@
   "mode": "aware",
   "contexts": [
    "vixen:erythrocytes:aware"
+  ]
+ },
+ {
+  "key": "4cd0f2ca",
+  "voice": "vixen",
+  "text": "A liquid still needs a coordinated swallow, OMNI.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:tongue_body:aware"
   ]
  },
  {
@@ -21567,6 +21591,16 @@
   ]
  },
  {
+  "key": "55a9a9f8",
+  "voice": "vixen",
+  "text": "The Rumbler. My most vocal colleague.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:stomach_body:aware"
+  ]
+ },
+ {
   "key": "565a2883",
   "voice": "vixen",
   "text": "Bone marrow. Makes new blood cells every day. Night shift, like me.",
@@ -21634,6 +21668,16 @@
   "mode": "unaware",
   "contexts": [
    "vixen:unaware:scanZone:pharynx"
+  ]
+ },
+ {
+  "key": "5dfbc0e6",
+  "voice": "vixen",
+  "text": "Upper fourth premolar, lower first molar. My favorite pair of shears.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:carnassial_tooth:aware"
   ]
  },
  {
@@ -21744,6 +21788,16 @@
   "mode": "unaware",
   "contexts": [
    "vixen:sinoatrial_node:sensation"
+  ]
+ },
+ {
+  "key": "6493ddc9",
+  "voice": "vixen",
+  "text": "Welcome to the Rumbler. It has strong opinions about my shifts.",
+  "expression": "warm",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:stomach"
   ]
  },
  {
@@ -21898,6 +21952,16 @@
   ]
  },
  {
+  "key": "7028b938",
+  "voice": "vixen",
+  "text": "My commute has fewer coordinated movements.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:esophageal_lumen:aware"
+  ]
+ },
+ {
   "key": "704947fd",
   "voice": "vixen",
   "text": "*swallows* Tickle in the back of my throat. Great. Just what I need.",
@@ -21998,6 +22062,16 @@
   ]
  },
  {
+  "key": "78cbff49",
+  "voice": "vixen",
+  "text": "Finally getting a chance to catch my breath.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:heart"
+  ]
+ },
+ {
   "key": "79090b50",
   "voice": "vixen",
   "text": "Smell receptors. A canid nose carries far more than a human one. I can smell who skipped a shower from the door.",
@@ -22085,6 +22159,16 @@
   "mode": "unaware",
   "contexts": [
    "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "82518bba",
+  "voice": "vixen",
+  "text": "Still a little bitter.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:mouth@bar"
   ]
  },
  {
@@ -22320,6 +22404,16 @@
   ]
  },
  {
+  "key": "915bc853",
+  "voice": "vixen",
+  "text": "One down. What did you find?",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:scan:first"
+  ]
+ },
+ {
   "key": "915fab3e",
   "voice": "vixen",
   "text": "Lump in my throat. Not emotional. Just weird.",
@@ -22467,6 +22561,16 @@
   "mode": "aware",
   "contexts": [
    "vixen:aware:enterZone:musculoskeletal"
+  ]
+ },
+ {
+  "key": "9f06b47e",
+  "voice": "vixen",
+  "text": "Drafty in here.",
+  "expression": "teasing",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:bump"
   ]
  },
  {
@@ -22683,6 +22787,16 @@
   ]
  },
  {
+  "key": "b7614dcc",
+  "voice": "vixen",
+  "text": "Two enzymes, two steps. I put that one on a flash card.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:liver_lobes:aware"
+  ]
+ },
+ {
   "key": "b7b46ebb",
   "voice": "vixen",
   "text": "Cervix. Connects the uterus to the vagina. Moving on.",
@@ -22865,6 +22979,16 @@
   ]
  },
  {
+  "key": "c794401d",
+  "voice": "vixen",
+  "text": "See the valves shut before the ventricles eject? Watch the timing.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:aware:enterZone:heart"
+  ]
+ },
+ {
   "key": "c7e85fd1",
   "voice": "vixen",
   "text": "Pulse feels loud. Too much coffee, too little sleep.",
@@ -22892,6 +23016,16 @@
   "mode": "aware",
   "contexts": [
    "vixen:aware:enterZone:bloodstream"
+  ]
+ },
+ {
+  "key": "cb997861",
+  "voice": "vixen",
+  "text": "Quiet street. Loud stomach. Typical.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scenario:alley"
   ]
  },
  {
@@ -23264,6 +23398,16 @@
   "mode": "unaware",
   "contexts": [
    "vixen:unaware:ramble@bar"
+  ]
+ },
+ {
+  "key": "f16a54c8",
+  "voice": "vixen",
+  "text": "I should probably pack a proper dinner.",
+  "expression": "warm",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:unaware:scanZone:small_intestine"
   ]
  },
  {

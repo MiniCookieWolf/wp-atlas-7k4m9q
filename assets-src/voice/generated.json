@@ -6797,7 +6797,7 @@
 "dur": 6.81,
 "seed": 1235228,
 "ok": true,
-"say": "[whispering] Pre-Bötzinger pacemaker sustaining calm, steady about 10 breaths per minute automatic ventilation."
+"say": "[whispering] Pre-B\u00f6tzinger pacemaker sustaining calm, steady about 10 breaths per minute automatic ventilation."
 },
 "3e4fb0c5": {
 "voice": "omni",
@@ -11069,7 +11069,7 @@
 "dur": 6.801,
 "seed": 14079993,
 "ok": true,
-"say": "Past Cannon-Böhm's point, vagus nerve control hands the baton to sacral parasympathetics."
+"say": "Past Cannon-B\u00f6hm's point, vagus nerve control hands the baton to sacral parasympathetics."
 },
 "a323c7c3": {
 "voice": "omni",
@@ -14205,7 +14205,7 @@
 "dur": 8.355,
 "seed": 9652891,
 "ok": true,
-"say": "Pre-Bötzinger complex for automatic breathing rhythm, N T S for baroreflexes, and pyramids for motor decussation."
+"say": "Pre-B\u00f6tzinger complex for automatic breathing rhythm, N T S for baroreflexes, and pyramids for motor decussation."
 },
 "ea3a32a1": {
 "voice": "omni",
@@ -16095,14 +16095,6 @@
 "ok": true,
 "say": "Portal vein. Everything I absorb, beer included, gets checked by the liver first."
 },
-"0651fbfe": {
-"voice": "vixen",
-"sig": "c5c21de0dca3",
-"dur": 7.283,
-"seed": 12960285,
-"ok": true,
-"say": "[happy] Closing time's the best part. Chairs up, lights down, city quiet. The whole place finally exhales."
-},
 "06f7a30e": {
 "voice": "vixen",
 "sig": "86dd7da37160",
@@ -16271,14 +16263,6 @@
 "ok": true,
 "say": "[sniff] Alley dust, or static up my nose?"
 },
-"131c0c59": {
-"voice": "vixen",
-"sig": "acd8177a6514",
-"dur": 3.511,
-"seed": 11327511,
-"ok": true,
-"say": "I've been awake so long I can hear colors. Mostly purple."
-},
 "1410ed90": {
 "voice": "vixen",
 "sig": "35add637e28b",
@@ -16302,14 +16286,6 @@
 "seed": 15723247,
 "ok": true,
 "say": "[whispering] Mmm..."
-},
-"15f2ac01": {
-"voice": "vixen",
-"sig": "af55fe14b708",
-"dur": 5.96,
-"seed": 11490814,
-"ok": true,
-"say": "[sarcastic] I keep flash cards in my locker. [chuckle] Liver enzymes on one side, bar tabs on the other."
 },
 "16522c7c": {
 "voice": "vixen",
@@ -16359,14 +16335,6 @@
 "ok": true,
 "say": "Chest feels tight. Cold air, probably."
 },
-"1e17b0e1": {
-"voice": "vixen",
-"sig": "bfd8f86cf897",
-"dur": 4.157,
-"seed": 12572920,
-"ok": true,
-"say": "[sarcastic] Note to self: buy groceries. Note from self: you won't."
-},
 "1e27d83c": {
 "voice": "vixen",
 "sig": "9e2409a1f0ba",
@@ -16399,14 +16367,6 @@
 "ok": true,
 "say": "[sarcastic] Upper sphincter. [chuckle] Closed by default, opens for a swallow. Strict door policy."
 },
-"1feaf6af": {
-"voice": "vixen",
-"sig": "815a40dcc6e8",
-"dur": 4.67,
-"seed": 8477248,
-"ok": true,
-"say": "[happy] Half this pint, then a glass of water. My liver and I made a deal."
-},
 "20ac6991": {
 "voice": "vixen",
 "sig": "a3fd2bdb239c",
@@ -16414,22 +16374,6 @@
 "seed": 10747179,
 "ok": true,
 "say": "Left ear canal. It bends down, then in. Don't knock. I'll hear it."
-},
-"2221884d": {
-"voice": "vixen",
-"sig": "7acd735ee025",
-"dur": 4.263,
-"seed": 8047987,
-"ok": true,
-"say": "Ever notice the bubbles always go up? At least something around here is optimistic."
-},
-"223f4007": {
-"voice": "vixen",
-"sig": "29c92afbbab6",
-"dur": 5.376,
-"seed": 2738474,
-"ok": true,
-"say": "[happy] Somebody left a scarf here three weeks ago. It lives behind the bar now. It's family."
 },
 "23d460ac": {
 "voice": "vixen",
@@ -16535,14 +16479,6 @@
 "ok": true,
 "say": "[sniff] Scroll bones, warm air and a ridiculous number of smell receptors. Welcome to my best feature."
 },
-"2af92cf3": {
-"voice": "vixen",
-"sig": "3c3f3592d0ee",
-"dur": 5.588,
-"seed": 3948341,
-"ok": true,
-"say": "Mom calls every Sunday to ask if I'm eating vegetables. Does the garnish count? It counts."
-},
 "2b9ec8e5": {
 "voice": "vixen",
 "sig": "9b18e5145adb",
@@ -16639,14 +16575,6 @@
 "ok": true,
 "say": "[sarcastic] Ground rules: nobody parks on my vagus nerve, and nobody touches my coffee after this."
 },
-"3c63d3a3": {
-"voice": "vixen",
-"sig": "b18f1d478de6",
-"dur": 5.775,
-"seed": 11636509,
-"ok": true,
-"say": "[sarcastic] The Rumbler and I have an understanding. [chuckle] It yells, I ignore it, and we both lose."
-},
 "3d42a70a": {
 "voice": "vixen",
 "sig": "a61b97f16881",
@@ -16694,14 +16622,6 @@
 "seed": 14698351,
 "ok": true,
 "say": "[sigh] Throat feels tight."
-},
-"3f1ffbef": {
-"voice": "vixen",
-"sig": "cf5bd25546d7",
-"dur": 6.638,
-"seed": 13589458,
-"ok": true,
-"say": "[sigh] Fun fact. Beer foam holds together because of proteins from the barley. I learned that instead of sleeping."
 },
 "3f5da0c2": {
 "voice": "vixen",
@@ -17015,14 +16935,6 @@
 "ok": true,
 "say": "[sigh] Roof of my mouth's itchy. Too-hot coffee. Again."
 },
-"63eb19da": {
-"voice": "vixen",
-"sig": "58db22276faa",
-"dur": 4.675,
-"seed": 5823266,
-"ok": true,
-"say": "[sigh] You know what nobody tells you about night shifts? The sun becomes a rumor."
-},
 "64237124": {
 "voice": "vixen",
 "sig": "d1ba0c272e47",
@@ -17095,14 +17007,6 @@
 "ok": true,
 "say": "[sigh] Long hallway, no elevator. The muscles do the walking."
 },
-"67a2a640": {
-"voice": "vixen",
-"sig": "5125c89ea8f9",
-"dur": 6.409,
-"seed": 5318088,
-"ok": true,
-"say": "[sigh] Landlord texted again. Says the radiator is charming. It clanks like a haunted pipe organ."
-},
 "6897e6fc": {
 "voice": "vixen",
 "sig": "e83ca5776600",
@@ -17134,14 +17038,6 @@
 "seed": 9692416,
 "ok": true,
 "say": "Neck feels a little tender. I'm not getting sick. I refuse."
-},
-"6de26dbf": {
-"voice": "vixen",
-"sig": "cefe8816d190",
-"dur": 6.644,
-"seed": 13565576,
-"ok": true,
-"say": "[chuckle] Broke up a fight tonight with one look. Years of practice. The eyebrow does the work."
 },
 "6e615819": {
 "voice": "vixen",
@@ -17247,14 +17143,6 @@
 "ok": true,
 "say": "[sarcastic] Smell receptors. A canid nose carries far more than a human one. I can smell who skipped a shower from the door."
 },
-"7a476d4e": {
-"voice": "vixen",
-"sig": "e7324772fb2d",
-"dur": 5.378,
-"seed": 15151687,
-"ok": true,
-"say": "There's a pigeon on the fire escape I named Gerald. Gerald is my most reliable coworker."
-},
 "7a6eed45": {
 "voice": "vixen",
 "sig": "c9e465210103",
@@ -17303,14 +17191,6 @@
 "ok": true,
 "say": "[groan] Oh, real subtle. Sounded like a subway train under my ribs."
 },
-"7eea7ad4": {
-"voice": "vixen",
-"sig": "73405ab6bec0",
-"dur": 4.264,
-"seed": 7553114,
-"ok": true,
-"say": "[sigh] Twelve hours on my feet. My boots have filed for divorce."
-},
 "82a1998c": {
 "voice": "vixen",
 "sig": "a244e1bf78e2",
@@ -17342,14 +17222,6 @@
 "seed": 10141971,
 "ok": true,
 "say": "[sarcastic] Fur's prickling. Static from this hoodie."
-},
-"84a900be": {
-"voice": "vixen",
-"sig": "9515a9ae607e",
-"dur": 6.859,
-"seed": 9770409,
-"ok": true,
-"say": "[happy] Hate to admit it, but I like this place. [chuckle] Sticky floors and all. Closest thing to home I've got."
 },
 "84f77d46": {
 "voice": "vixen",
@@ -17439,14 +17311,6 @@
 "ok": true,
 "say": "[whispering] Mmm..."
 },
-"8c8ec76d": {
-"voice": "vixen",
-"sig": "e75694572439",
-"dur": 9.238,
-"seed": 15160980,
-"ok": true,
-"say": "[happy] The regular at table four tells me the same fishing story every night. [chuckle] The fish gets bigger every time. I love that guy."
-},
 "8ccbebb9": {
 "voice": "vixen",
 "sig": "03dba9ccc1ec",
@@ -17486,14 +17350,6 @@
 "seed": 1014728,
 "ok": true,
 "say": "[sarcastic] Cerebellum. Balance and coordination. First thing to get sloppy after a few drinks."
-},
-"8fe7f82a": {
-"voice": "vixen",
-"sig": "bfbc856f23cd",
-"dur": 7.101,
-"seed": 12565637,
-"ok": true,
-"say": "[sigh] One day I'll take a vacation. Somewhere quiet, with a real bed and no jukebox playing the same three songs."
 },
 "915fab3e": {
 "voice": "vixen",
@@ -17615,14 +17471,6 @@
 "ok": true,
 "say": "[groan] All levers and tendons. Pretty elegant for something that aches this much."
 },
-"9f565685": {
-"voice": "vixen",
-"sig": "6f96789bc115",
-"dur": 2.46,
-"seed": 7313016,
-"ok": true,
-"say": "What? It's a good song. Don't judge me."
-},
 "a048fa3a": {
 "voice": "vixen",
 "sig": "8f0afe7e8921",
@@ -17654,14 +17502,6 @@
 "seed": 176747,
 "ok": true,
 "say": "[sarcastic] Uterus. Muscular organ. Textbook terms only, Omni."
-},
-"a2ab153b": {
-"voice": "vixen",
-"sig": "0fe10e09e0c4",
-"dur": 6.967,
-"seed": 1040654,
-"ok": true,
-"say": "[sarcastic] My sister says I should go back to school. Anatomy, maybe. I already know more about livers than I'd like."
 },
 "a3a3a114": {
 "voice": "vixen",
@@ -17862,14 +17702,6 @@
 "seed": 688201,
 "ok": true,
 "say": "[sarcastic] Left ear just popped. Weather's turning."
-},
-"bf71d45b": {
-"voice": "vixen",
-"sig": "775ab1ded376",
-"dur": 6.078,
-"seed": 7822001,
-"ok": true,
-"say": "Guy came in tonight, ordered a water, tipped in pennies. Honestly? Respect. Commitment to the bit."
 },
 "bf91f2a9": {
 "voice": "vixen",
@@ -18239,14 +18071,6 @@
 "ok": true,
 "say": "[sarcastic] Soft palate lifts when I swallow so nothing goes up my nose. Mostly."
 },
-"f163775e": {
-"voice": "vixen",
-"sig": "d9b798a83c10",
-"dur": 5.512,
-"seed": 14268312,
-"ok": true,
-"say": "I wanted to be a paramedic once. Now I just know where every bar keeps its first-aid kit."
-},
 "f299dcbe": {
 "voice": "vixen",
 "sig": "b6ccbea7ba8c",
@@ -18263,14 +18087,6 @@
 "ok": true,
 "say": "[sarcastic] Long roots, curved crowns. [chuckle] Built for gripping, not bottle caps. Ask my dentist."
 },
-"f2a2175a": {
-"voice": "vixen",
-"sig": "f763d6bbedef",
-"dur": 6.901,
-"seed": 16212950,
-"ok": true,
-"say": "[sarcastic] Somebody asked if the purple is natural. [laugh] Sure. I'm a rare tropical wolf. Very endangered."
-},
 "f2e02147": {
 "voice": "vixen",
 "sig": "304830e71c5b",
@@ -18278,14 +18094,6 @@
 "seed": 3164208,
 "ok": true,
 "say": "[groan] Churning. Lots of churning."
-},
-"f40b2200": {
-"voice": "vixen",
-"sig": "0282773ebb87",
-"dur": 6.289,
-"seed": 164471,
-"ok": true,
-"say": "[happy] Rent, phone bill, boot repair. [chuckle] And then there's this pint. This pint is self-care."
 },
 "f60256e5": {
 "voice": "vixen",
@@ -18382,5 +18190,309 @@
 "seed": 6005544,
 "ok": true,
 "say": "Okay. That's a deep, uncomfortable kind of gurgle."
+},
+"31cd8d2a": {
+"voice": "linda",
+"sig": "6cf273cf6a2a",
+"dur": 3.805,
+"seed": 7139955,
+"ok": true,
+"say": "Look between the pairs. That recess is the laryngeal ventricle."
+},
+"7ff31047": {
+"voice": "linda",
+"sig": "76a8f61a3362",
+"dur": 3.072,
+"seed": 7776502,
+"ok": true,
+"say": "This ring marks the lower boundary of my voice box."
+},
+"0048dfe5": {
+"voice": "omni",
+"sig": "ce2faea63829",
+"dur": 5.349,
+"seed": 13512622,
+"ok": true,
+"say": "These folds sit above the true vocal folds and help close the larynx during swallowing."
+},
+"54fc3b61": {
+"voice": "omni",
+"sig": "cad21b31393c",
+"dur": 6.176,
+"seed": 13292059,
+"ok": true,
+"say": "A complete ring of cartilage supports the lower larynx just above the first tracheal cartilage."
+},
+"5e5660ab": {
+"voice": "omni",
+"sig": "4d53727c9223",
+"dur": 2.449,
+"seed": 5067634,
+"ok": true,
+"say": "Arrived at cricoid cartilage."
+},
+"6650874b": {
+"voice": "omni",
+"sig": "08692e7f49be",
+"dur": 2.434,
+"seed": 551214,
+"ok": true,
+"say": "Arrived at Cricoid cartilage."
+},
+"7bfc08f9": {
+"voice": "omni",
+"sig": "e1baea68c348",
+"dur": 2.547,
+"seed": 14793450,
+"ok": true,
+"say": "Arrived at vestibular folds."
+},
+"8890d432": {
+"voice": "omni",
+"sig": "c211a18aebf3",
+"dur": 5.735,
+"seed": 12718497,
+"ok": true,
+"say": "Vestibular folds (false vocal folds) in sight. Tap Scan."
+},
+"8b13f569": {
+"voice": "omni",
+"sig": "537487038290",
+"dur": 3.183,
+"seed": 5469319,
+"ok": true,
+"say": "Cricoid cartilage in sight. Tap Scan."
+},
+"90ab81fa": {
+"voice": "omni",
+"sig": "85d060710e61",
+"dur": 3.06,
+"seed": 8769632,
+"ok": true,
+"say": "The cricoid is broader behind the airway than in front."
+},
+"92a3a133": {
+"voice": "omni",
+"sig": "fdd80d306075",
+"dur": 6.583,
+"seed": 16635917,
+"ok": true,
+"say": "The laryngeal ventricle is a recess between a vestibular fold and the true vocal fold below it."
+},
+"9a04db9a": {
+"voice": "omni",
+"sig": "efa20b267963",
+"dur": 3.932,
+"seed": 15704587,
+"ok": true,
+"say": "Arrived at Vestibular folds (false vocal folds)."
+},
+"bca4994a": {
+"voice": "omni",
+"sig": "327292e58868",
+"dur": 4.484,
+"seed": 3306130,
+"ok": true,
+"say": "Near Cricoid cartilage. Centre the target before scanning."
+},
+"fdd4bfcd": {
+"voice": "omni",
+"sig": "edd2327b9cbe",
+"dur": 6.853,
+"seed": 15585842,
+"ok": true,
+"say": "Near Vestibular folds (false vocal folds). Centre the target before scanning."
+},
+"0651fbfe": {
+"voice": "vixen",
+"sig": "c5c21de0dca3",
+"dur": 7.283,
+"seed": 12960285,
+"ok": true,
+"say": "[happy] Closing time's the best part. Chairs up, lights down, city quiet. The whole place finally exhales."
+},
+"131c0c59": {
+"voice": "vixen",
+"sig": "acd8177a6514",
+"dur": 3.511,
+"seed": 11327511,
+"ok": true,
+"say": "I've been awake so long I can hear colors. Mostly purple."
+},
+"15f2ac01": {
+"voice": "vixen",
+"sig": "af55fe14b708",
+"dur": 5.96,
+"seed": 11490814,
+"ok": true,
+"say": "[sarcastic] I keep flash cards in my locker. [chuckle] Liver enzymes on one side, bar tabs on the other."
+},
+"1e17b0e1": {
+"voice": "vixen",
+"sig": "bfd8f86cf897",
+"dur": 4.157,
+"seed": 12572920,
+"ok": true,
+"say": "[sarcastic] Note to self: buy groceries. Note from self: you won't."
+},
+"1feaf6af": {
+"voice": "vixen",
+"sig": "815a40dcc6e8",
+"dur": 4.67,
+"seed": 8477248,
+"ok": true,
+"say": "[happy] Half this pint, then a glass of water. My liver and I made a deal."
+},
+"2221884d": {
+"voice": "vixen",
+"sig": "7acd735ee025",
+"dur": 4.263,
+"seed": 8047987,
+"ok": true,
+"say": "Ever notice the bubbles always go up? At least something around here is optimistic."
+},
+"223f4007": {
+"voice": "vixen",
+"sig": "29c92afbbab6",
+"dur": 5.376,
+"seed": 2738474,
+"ok": true,
+"say": "[happy] Somebody left a scarf here three weeks ago. It lives behind the bar now. It's family."
+},
+"2af92cf3": {
+"voice": "vixen",
+"sig": "3c3f3592d0ee",
+"dur": 5.588,
+"seed": 3948341,
+"ok": true,
+"say": "Mom calls every Sunday to ask if I'm eating vegetables. Does the garnish count? It counts."
+},
+"3c63d3a3": {
+"voice": "vixen",
+"sig": "b18f1d478de6",
+"dur": 5.775,
+"seed": 11636509,
+"ok": true,
+"say": "[sarcastic] The Rumbler and I have an understanding. [chuckle] It yells, I ignore it, and we both lose."
+},
+"3f1ffbef": {
+"voice": "vixen",
+"sig": "cf5bd25546d7",
+"dur": 6.638,
+"seed": 13589458,
+"ok": true,
+"say": "[sigh] Fun fact. Beer foam holds together because of proteins from the barley. I learned that instead of sleeping."
+},
+"63eb19da": {
+"voice": "vixen",
+"sig": "58db22276faa",
+"dur": 4.675,
+"seed": 5823266,
+"ok": true,
+"say": "[sigh] You know what nobody tells you about night shifts? The sun becomes a rumor."
+},
+"67a2a640": {
+"voice": "vixen",
+"sig": "5125c89ea8f9",
+"dur": 6.409,
+"seed": 5318088,
+"ok": true,
+"say": "[sigh] Landlord texted again. Says the radiator is charming. It clanks like a haunted pipe organ."
+},
+"6de26dbf": {
+"voice": "vixen",
+"sig": "cefe8816d190",
+"dur": 6.644,
+"seed": 13565576,
+"ok": true,
+"say": "[chuckle] Broke up a fight tonight with one look. Years of practice. The eyebrow does the work."
+},
+"7a476d4e": {
+"voice": "vixen",
+"sig": "e7324772fb2d",
+"dur": 5.378,
+"seed": 15151687,
+"ok": true,
+"say": "There's a pigeon on the fire escape I named Gerald. Gerald is my most reliable coworker."
+},
+"7eea7ad4": {
+"voice": "vixen",
+"sig": "73405ab6bec0",
+"dur": 4.264,
+"seed": 7553114,
+"ok": true,
+"say": "[sigh] Twelve hours on my feet. My boots have filed for divorce."
+},
+"84a900be": {
+"voice": "vixen",
+"sig": "9515a9ae607e",
+"dur": 6.859,
+"seed": 9770409,
+"ok": true,
+"say": "[happy] Hate to admit it, but I like this place. [chuckle] Sticky floors and all. Closest thing to home I've got."
+},
+"8c8ec76d": {
+"voice": "vixen",
+"sig": "e75694572439",
+"dur": 9.238,
+"seed": 15160980,
+"ok": true,
+"say": "[happy] The regular at table four tells me the same fishing story every night. [chuckle] The fish gets bigger every time. I love that guy."
+},
+"8fe7f82a": {
+"voice": "vixen",
+"sig": "bfbc856f23cd",
+"dur": 7.101,
+"seed": 12565637,
+"ok": true,
+"say": "[sigh] One day I'll take a vacation. Somewhere quiet, with a real bed and no jukebox playing the same three songs."
+},
+"9f565685": {
+"voice": "vixen",
+"sig": "6f96789bc115",
+"dur": 2.46,
+"seed": 7313016,
+"ok": true,
+"say": "What? It's a good song. Don't judge me."
+},
+"a2ab153b": {
+"voice": "vixen",
+"sig": "0fe10e09e0c4",
+"dur": 6.967,
+"seed": 1040654,
+"ok": true,
+"say": "[sarcastic] My sister says I should go back to school. Anatomy, maybe. I already know more about livers than I'd like."
+},
+"bf71d45b": {
+"voice": "vixen",
+"sig": "775ab1ded376",
+"dur": 6.078,
+"seed": 7822001,
+"ok": true,
+"say": "Guy came in tonight, ordered a water, tipped in pennies. Honestly? Respect. Commitment to the bit."
+},
+"f163775e": {
+"voice": "vixen",
+"sig": "d9b798a83c10",
+"dur": 5.512,
+"seed": 14268312,
+"ok": true,
+"say": "I wanted to be a paramedic once. Now I just know where every bar keeps its first-aid kit."
+},
+"f2a2175a": {
+"voice": "vixen",
+"sig": "f763d6bbedef",
+"dur": 6.901,
+"seed": 16212950,
+"ok": true,
+"say": "[sarcastic] Somebody asked if the purple is natural. [laugh] Sure. I'm a rare tropical wolf. Very endangered."
+},
+"f40b2200": {
+"voice": "vixen",
+"sig": "0282773ebb87",
+"dur": 6.289,
+"seed": 164471,
+"ok": true,
+"say": "[happy] Rent, phone bill, boot repair. [chuckle] And then there's this pint. This pint is self-care."
 }
 }

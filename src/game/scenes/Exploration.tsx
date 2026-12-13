@@ -191,6 +191,7 @@ function World({
     },
     env,
     autopilotDrive,
+    config,
   );
   useTeleport({ classmateId, config, anatomy, anchors, collision, colliders, spawn, place });
   useAutopilot({
@@ -240,7 +241,7 @@ function World({
 
   return (
     <>
-      {(scenario.id==='cafeteria'||scenario.id==='bar')&&<MealClock liquid={scenario.id==='bar'}/>}
+      <MealClock liquid={scenario.id==='bar'}/>
       <PerfTelemetry quality={quality} />
       <color attach="background" args={[zone ? zoneFog(zone.system) : '#1d2440']} />
       {zone && <fog attach="fog" args={[zoneFog(zone.system), preset.fogNear, preset.fogFar]} />}

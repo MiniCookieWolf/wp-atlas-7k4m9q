@@ -1,3 +1,4 @@
+import {currentMeal} from './EatingCycle';
 import {HEART_GATES, leftHeartTarget} from '../systems/cardiacRoute';
 import {cardiacStore} from '../systems/cardiacClock';
 import { followPassage, type RouteTrack } from '../systems/passage';
@@ -132,7 +133,7 @@ export function useAutopilot(opts: {
     });
   }, [config, anatomy, scenarioId, spawn, place, drive]);
 
-  useFrame(({ camera }, rawDt) => {
+  useFrame(({ camera,scene }, rawDt) => {
     const plan = activePlan.current;
     const b = busRoot.current;
     if (!plan || plan.kind === 'fail' || !b || !config) {
@@ -219,6 +220,13 @@ export function useAutopilot(opts: {
       if (!collision.ready) {
         drive.current.direction = null;
         drive.current.throttle = 0;
+        return true;
+      }
+      if((session.zoneId==='trachea'||session.zoneId==='pharynx') && currentMeal(scene).protect>.01){
+        drive.current.direction=null;
+        drive.current.aimDirection=null;
+        drive.current.throttle=0;
+        if(session.autopilot?.guidance!=='waiting')session.reportAutopilot({...session.autopilot!,guidance:'waiting'});
         return true;
       }
       if(session.zoneId==='heart'){

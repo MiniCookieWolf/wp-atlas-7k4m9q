@@ -1,8 +1,9 @@
-import {useVixenEyes} from './vixenEyes';
-import type {ScenarioConfig} from '../../data/types';
-import {useSession} from '../../state';
-import {RoomScene} from './RoomModel';
-import {VixenRoom} from './VixenRoom';
+import { useVixenEyes } from './vixenEyes';
+import type { ScenarioConfig } from '../../data/types';
+import { currentMeal } from './EatingCycle';
+import { useSession } from '../../state';
+import { RoomScene } from './RoomModel';
+import { VixenRoom } from './VixenRoom';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, useGLTF } from '@react-three/drei';
 import { useLayoutEffect, useMemo, useRef } from 'react';
@@ -22,10 +23,22 @@ export const vixenPoses = {
 
 const breathsPerMinute = { alley: 15, bar: 16, nap_bench: 10, clinic: 12 };
 
-function Model({ pose, portrait, onPosed }: {onPosed?:(o:THREE.Object3D)=>void; pose: keyof typeof vixenPoses; portrait: boolean }) {
+function Model({
+  pose,
+  portrait,
+  onPosed,
+}: {
+  onPosed?: (o: THREE.Object3D) => void;
+  pose: keyof typeof vixenPoses;
+  portrait: boolean;
+}) {
   const beer = useRef<THREE.Group>(null);
   const bar = useRef<ReturnType<typeof createBarPerformance> | null>(null);
-  const { scene, animations } = useGLTF(assetUrl('models/vixen/exterior.glb'), false, true);
+  const { scene, animations } = useGLTF(
+    assetUrl(pose === 'clinic' ? 'models/vixen/clinic.glb' : 'models/vixen/exterior.glb'),
+    false,
+    true,
+  );
   const root = useMemo(() => clone(scene), [scene]);
 
   const channels = useMemo(() => {
@@ -45,11 +58,17 @@ function Model({ pose, portrait, onPosed }: {onPosed?:(o:THREE.Object3D)=>void; 
   useLayoutEffect(() => {
     const clip = THREE.AnimationClip.findByName(animations, vixenPoses[pose]);
     if (!clip) return;
-    mixer.clipAction(clip).play();
+    mixer.clipAction(clip).reset().play();
     mixer.update(0);
+    const grip = root.getObjectByName('_vixen_paw_L') as THREE.Mesh;
+    if (grip?.morphTargetInfluences) grip.morphTargetInfluences[0] = pose === 'bar' ? 1 : 0;
     const pivot = root.parent!;
     pivot.position.set(0, 0, 0);
-    pivot.rotation.set(!onPosed && pose === 'clinic' ? Math.PI / 2 : 0, pose === 'nap_bench' ? -Math.PI / 2 : 0, 0);
+    pivot.rotation.set(
+      !onPosed && pose === 'clinic' ? Math.PI / 2 : 0,
+      pose === 'nap_bench' ? -Math.PI / 2 : 0,
+      0,
+    );
     pivot.updateMatrixWorld(true);
     root.traverse((o) => {
       if (o.name === '_vixen_uvula') o.visible = false;
@@ -79,10 +98,12 @@ function Model({ pose, portrait, onPosed }: {onPosed?:(o:THREE.Object3D)=>void; 
         }
       }
     }
-    if(onPosed)onPosed(root);else {
-    pivot.position.copy(centre).negate();
-    camera.position.set(0, 0, distance);
-    camera.lookAt(0, 0, 0); }
+    if (onPosed) onPosed(root);
+    else {
+      pivot.position.copy(centre).negate();
+      camera.position.set(0, 0, distance);
+      camera.lookAt(0, 0, 0);
+    }
     if (pose === 'bar' && beer.current) bar.current = createBarPerformance(root, beer.current);
     return () => {
       bar.current?.dispose();
@@ -90,12 +111,12 @@ function Model({ pose, portrait, onPosed }: {onPosed?:(o:THREE.Object3D)=>void; 
       mixer.stopAllAction();
       mixer.uncacheRoot(root);
     };
-  }, [camera, size, pose, portrait, root, mixer, animations,onPosed]);
-  useVixenEyes(root,pose+String(portrait),size);
-  useFrame(({ clock }, dt) => {
-    if(onPosed && useSession.getState().paused)return;
-    mixer.update(dt);
-    const squint = bar.current?.update(dt) ?? 0;
+  }, [camera, size, pose, portrait, root, mixer, animations, onPosed]);
+  useVixenEyes(root, pose + String(portrait), size);
+  useFrame(({ clock, scene: world }, dt) => {
+    if (onPosed && useSession.getState().paused) return;
+    // These pose clips are single held frames. Only the procedural performance advances.
+    const squint = bar.current?.update(dt, onPosed ? currentMeal(world).seconds : undefined) ?? 0;
     const phase = clock.elapsedTime * (Math.PI / 30) * breathsPerMinute[pose];
     const wink = Math.max(0, 1 - Math.abs((clock.elapsedTime % 4.8) - 3.6) / 0.13);
     for (const { values, index, name } of channels)
@@ -115,11 +136,25 @@ function Model({ pose, portrait, onPosed }: {onPosed?:(o:THREE.Object3D)=>void; 
   );
 }
 
-export function VixenWorld({scenario,onPosed,onReady}:{scenario:ScenarioConfig;onPosed:(o:THREE.Object3D)=>void;onReady:()=>void}){
- return <>
- <Model pose={scenario.id as keyof typeof vixenPoses} portrait={false} onPosed={onPosed}/>
- {scenario.id==='clinic'?<RoomScene scenario={scenario} onReady={onReady}/>:<VixenRoom kind={scenario.id}/>}
- </>;
+export function VixenWorld({
+  scenario,
+  onPosed,
+  onReady,
+}: {
+  scenario: ScenarioConfig;
+  onPosed: (o: THREE.Object3D) => void;
+  onReady: () => void;
+}) {
+  return (
+    <>
+      <Model pose={scenario.id as keyof typeof vixenPoses} portrait={false} onPosed={onPosed} />
+      {scenario.id === 'clinic' ? (
+        <RoomScene scenario={scenario} onReady={onReady} />
+      ) : (
+        <VixenRoom kind={scenario.id} />
+      )}
+    </>
+  );
 }
 
 export default function VixenPreview({

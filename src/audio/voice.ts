@@ -6,7 +6,9 @@
 import { assetUrl } from '../data/loader';
 import { useSession, useSettings } from '../state';
 import type { VoiceId } from './animalese';
-import { audioEngine, effectiveGains } from './engine';
+import { audioEngine } from './engine';
+
+const clamp01 = (v: number) => Math.min(1, Math.max(0, Number.isFinite(v) ? v : 1));
 import { voiceKey } from './voiceKey';
 
 export interface VoiceManifest {
@@ -154,7 +156,8 @@ class VoicePlayer {
 
   private level(): number {
     const s = useSession.getState();
-    return s.paused ? 0 : effectiveGains(useSettings.getState().volume, false).sfx;
+    const { master, voice } = useSettings.getState().volume;
+    return s.paused ? 0 : clamp01(master) * clamp01(voice ?? 1);
   }
 
   private applyMuffle(p: Playing, zoneId: string | null, instant = false): void {

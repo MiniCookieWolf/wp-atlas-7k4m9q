@@ -4,6 +4,7 @@ import { lazy, Suspense, useCallback, useState } from 'react';
 import {
   GALLERY_MODELS,
   REST_POSE,
+  type GalleryEyes,
   type GalleryLighting,
   type GalleryModel,
   type GalleryPlayback,
@@ -14,6 +15,11 @@ import {
 const GalleryViewer = lazy(() => import('../../game/scenes/GalleryViewer'));
 const GROUPS: ModelGroup[] = ['Characters', 'The Omnibus', 'Rooms', 'Interior zones'];
 const FIRST: GalleryModel = GALLERY_MODELS[0]!;
+const EYE_OPTIONS: [GalleryEyes, string][] = [
+  ['open', 'Open'],
+  ['blink', 'Blinking'],
+  ['closed', 'Closed'],
+];
 
 function prettyClip(name: string) {
   return name
@@ -34,6 +40,7 @@ export default function ModelGallery() {
   });
   const [time, setTime] = useState(0);
   const [idleLife, setIdleLife] = useState(true);
+  const [eyes, setEyes] = useState<GalleryEyes>('blink');
   const [wireframe, setWireframe] = useState(false);
   const [xray, setXray] = useState(FIRST.group === 'Interior zones');
   const [spin, setSpin] = useState(false);
@@ -90,6 +97,7 @@ export default function ModelGallery() {
             model={model}
             playback={playback}
             idleLife={idleLife}
+            eyes={eyes}
             wireframe={wireframe}
             xray={xray}
             spin={spin}
@@ -225,10 +233,29 @@ export default function ModelGallery() {
             </label>
           </>
         )}
-        {stats && stats.morphs.length > 0 && (
+        {stats?.eyes && (
+          <>
+            <h3>Eyes</h3>
+            <div className="wpg-clips" role="radiogroup" aria-label="Eyes">
+              {EYE_OPTIONS.map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  role="radio"
+                  aria-checked={eyes === value}
+                  className={`wpg-chip${eyes === value ? ' is-active' : ''}`}
+                  onClick={() => setEyes(value)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+        {stats && stats.morphs.some((m) => m !== 'blink') && (
           <label className="wpg-row">
             <input type="checkbox" checked={idleLife} onChange={(e) => setIdleLife(e.target.checked)} />
-            Idle life ({stats.morphs.join(', ')})
+            Idle life ({stats.morphs.filter((m) => m !== 'blink').join(', ')})
           </label>
         )}
       </aside>

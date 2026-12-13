@@ -1,38 +1,266 @@
 {
   "omni": {
     "scenario:bar": ["Night shift over. Watch the rim, then follow a swallow from the mouth to the stomach."],
-    "scenario:alley": ["Between meals, waves of muscle activity sweep the digestive tract. Vixen calls this the Rumbler."],
-    "scenario:nap_bench": ["Resting profile. Watch one full breath and compare its timing with the heartbeat."],
+    "scenario:alley": [
+      "Between meals, waves of muscle activity sweep the digestive tract. Vixen calls this the Rumbler."
+    ],
+    "scenario:nap_bench": [
+      "Resting profile. Watch one full breath and compare its timing with the heartbeat."
+    ],
     "scenario:clinic": ["Clinical examination. Vixen is awake and ready for questions."],
     "enterZone:mouth": ["Follow the tongue toward the pharynx."],
-    "enterZone:pharynx": ["The airway lies in front of the esophageal inlet. Follow swallowed material behind it."],
+    "enterZone:pharynx": [
+      "The airway lies in front of the esophageal inlet. Follow swallowed material behind it."
+    ],
     "enterZone:esophagus": ["Watch the wall contract behind the swallow."],
     "enterZone:stomach": ["A muscular mixing chamber. Our next stop is the pylorus."],
     "enterZone:heart": ["Check the phase display. The valves open in response to pressure differences."],
     "enterZone:bloodstream": ["Arrows indicate blood flow. The Omnibus can travel in either direction."],
-    "enterZone:small_intestine": ["Most of the surface for absorption is here, folded into a surprisingly compact space."],
+    "enterZone:small_intestine": [
+      "Most of the surface for absorption is here, folded into a surprisingly compact space."
+    ],
     "enterZone:hepatobiliary": ["Follow the portal supply to the liver."],
     "scan:first": ["Recorded in the Field Atlas."],
     "scan:repeat": ["Retrieving your previous observation."]
   },
   "classmate": {
-    "scenario:clinic": ["All right, OMNI. Try to get my good side. Anatomically speaking."],
-    "enterZone:heart": ["See the valves shut before the ventricles eject? Watch the timing."],
-    "enterZone:stomach": ["Welcome to the Rumbler. It has strong opinions about my shifts."],
-    "scan:first": ["One down. What did you find?"],
-    "scan:repeat": ["Worth another look."]
+    "scenario:clinic": [
+      "All right, OMNI. Try to get my good side. Anatomically speaking.",
+      "Fluorescent lights, paper sheet, cold table. Very glamorous. Okay, tin can, let's learn something.",
+      "*stretches out on the table with a sigh* I'm off the clock. Ask me anything about guts and I'll actually answer.",
+      "Ground rules: nobody parks on my vagus nerve, and nobody touches my coffee after this."
+    ],
+    "enterZone:exterior": [
+      "Back outside already? I was just getting used to the company.",
+      "*cracks her neck* Out in the open again. Where to next, tin can?"
+    ],
+    "enterZone:mouth": [
+      "Mind the carnassials. They don't know you're a guest.",
+      "Welcome to the front door. Sorry about the coffee breath."
+    ],
+    "enterZone:pharynx": [
+      "Crossroads. Air goes front, food goes back. Pick the wrong lane and I'll cough you out.",
+      "*swallows carefully* Easy. This is the part that decides whether I choke."
+    ],
+    "enterZone:esophagus": [
+      "Long hallway, no elevator. The muscles do the walking.",
+      "Watch the wave behind you. That's peristalsis, not me being dramatic."
+    ],
+    "enterZone:stomach": [
+      "Welcome to the Rumbler. It has strong opinions about my shifts.",
+      "Acid, folds and a grudge. Don't touch anything."
+    ],
+    "enterZone:small_intestine": [
+      "This is the fine print. Every useful calorie I own gets signed for in here.",
+      "Villi everywhere. Like a shag carpet that actually pays the bills."
+    ],
+    "enterZone:large_intestine": [
+      "The back office. Water recovery, gut bacteria and very little glamour.",
+      "*deadpan* Yes, we're doing the colon. Medicine is not a glamorous job."
+    ],
+    "enterZone:hepatobiliary": [
+      "The liver. My hardest-working coworker, and it never calls in sick.",
+      "Say hi to my liver. It's had a long few years."
+    ],
+    "enterZone:nasal_cavity": [
+      "Careful up there. This nose clocks a burnt pot of coffee from two blocks away.",
+      "*sniffs* Scroll bones, warm air and a ridiculous number of smell receptors. Welcome to my best feature."
+    ],
+    "enterZone:trachea": [
+      "Airway. Don't tickle it unless you want to meet my cough reflex.",
+      "Cartilage rings in front, soft muscle in back. That's so my esophagus can bulge when I swallow."
+    ],
+    "enterZone:lungs": [
+      "*breathes in slowly* Count with me. That's what quiet lungs sound like.",
+      "Millions of tiny air sacs, all doing their job without complaining. Unlike me."
+    ],
+    "enterZone:heart": [
+      "See the valves shut before the ventricles eject? Watch the timing.",
+      "Hear that lub-dub? That's the valves closing, not the muscle squeezing. Free fact."
+    ],
+    "enterZone:brain": [
+      "Welcome to the control room. Don't touch anything labeled sleep debt.",
+      "*taps her temple* Running on four hours and caffeine. Be gentle up here."
+    ],
+    "enterZone:urinary": [
+      "Kidneys. They filter my blood all day, every day, and never get a thank-you.",
+      "The filtration plant. Very boring, very essential."
+    ],
+    "enterZone:reproductive_tract": [
+      "Reproductive tract. Textbook terms, textbook pace, OMNI.",
+      "Clinical voice, please. Name the structures and keep moving."
+    ],
+    "enterZone:musculoskeletal": [
+      "Bones and muscle. Everything that hauls crates at closing time.",
+      "*flexes a paw* All levers and tendons. Pretty elegant for something that aches this much."
+    ],
+    "enterZone:integumentary": [
+      "Skin and fur. The coat's real. The purple isn't.",
+      "Hair follicles, oil glands, sweat glands. My whole weatherproofing system."
+    ],
+    "enterZone:bloodstream": [
+      "Ride the current. And don't get swallowed by a white blood cell. They're thorough.",
+      "Mind the traffic. Red cells don't use turn signals."
+    ],
+    "enterZone:ear_canal_left": [
+      "Left ear canal. It bends down, then in. Don't knock. I'll hear it.",
+      "Bit of wax in there. It's supposed to be there, I swear."
+    ],
+    "enterZone:ear_canal_right": [
+      "Right ear. The one I point at the door when the bar gets rowdy.",
+      "Bit of wax in there. It's supposed to be there, I swear."
+    ],
+    "enterZone:middle_ear_left": [
+      "Three tiny bones. Hammer, anvil, stirrup. Smallest band in the city.",
+      "If you see my eardrum, wave. Gently."
+    ],
+    "enterZone:middle_ear_right": [
+      "Three tiny bones. Hammer, anvil, stirrup. Smallest band in the city.",
+      "If you see my eardrum, wave. Gently."
+    ],
+    "scan:first": [
+      "One down. What did you find?",
+      "Write that one down. It's on the exam.",
+      "Good catch. I'd buy you a drink if you were bigger."
+    ],
+    "scan:repeat": ["Worth another look.", "Again? Fine. Repetition is how it sticks."],
+    "bump": ["Hey. Indicators, tin can.", "*winces* Signal before you turn."]
   },
   "classmateUnaware": {
-    "scenario:alley": ["Quiet street. Loud stomach. Typical."],
-    "scenario:bar": ["Long shift. I might just sit here a minute."],
-    "scenario:nap_bench": ["Mmm… five more minutes."],
-    "enterZone:mouth@bar": ["Foam on my nose again."],
-    "enterZone:stomach@alley": ["I hear you, Rumbler. Dinner soon."],
-    "scanZone:stomach": ["That better be my stomach and not the plumbing."],
-    "scanZone:small_intestine": ["I should probably pack a proper dinner."],
+    "scenario:bar": [
+      "Long shift. I might just sit here a minute.",
+      "The bar's my home, beer's my fix, and life is awesome. Not really. But hell yeah, I'm living.",
+      "*raises the pint* To surviving another night of other people's problems.",
+      "First sip after a double shift. Don't talk to me for thirty seconds."
+    ],
+    "scenario:alley": [
+      "Quiet street. Loud stomach. Typical.",
+      "*leans back against the cold bricks* Fire escape, city hum, no customers. Best seat in town.",
+      "Ten minutes of break. Nobody needs anything from me for ten whole minutes."
+    ],
+    "scenario:nap_bench": [
+      "*snores faintly, ear flicking at a passing draft*",
+      "*mumbles something about last call and burrows into her hoodie*",
+      "*sighs in her sleep, tail curling tighter*"
+    ],
+    "enterZone:exterior": [
+      "Huh. That weird feeling's gone. Good.",
+      "*rolls her shoulders* Okay. Whatever that was, it's over."
+    ],
+    "enterZone:exterior@nap_bench": ["*shifts on the bench and settles again*"],
+    "enterZone:mouth": [
+      "Tastes like pennies. Weird.",
+      "*runs her tongue over her teeth* Something stuck in there?"
+    ],
+    "enterZone:mouth@bar": ["Foam on my nose again.", "*licks foam off her lip* Bitter. Perfect."],
+    "enterZone:mouth@alley": ["*smacks her lips* Mouth's dry. Should've grabbed water."],
+    "enterZone:mouth@nap_bench": ["*smacks her lips in her sleep*"],
+    "enterZone:pharynx": ["*swallows* Tickle in the back of my throat. Great. Just what I need."],
+    "enterZone:pharynx@bar": ["Did that go down the wrong pipe? No. Just a weird swallow."],
+    "enterZone:esophagus": ["*thumps her chest* Heartburn already? I haven't even ordered fries."],
+    "enterZone:esophagus@bar": ["That sip's taking the scenic route down."],
+    "enterZone:stomach": ["*pats her stomach* Easy, Rumbler. Easy."],
+    "enterZone:stomach@alley": [
+      "I hear you, Rumbler. Dinner soon.",
+      "*slaps a paw over her midriff* Oh, real subtle. Sounded like a subway train under my ribs."
+    ],
+    "enterZone:stomach@bar": ["Beer on an empty stomach. Classic me. Classic bad idea."],
+    "enterZone:stomach@nap_bench": ["*stomach gurgles; she doesn't stir*"],
+    "enterZone:small_intestine": ["Something's churning, low and steady. Digesting, I hope."],
+    "enterZone:large_intestine": ["*shifts in her seat* Okay. That's a deep, uncomfortable kind of gurgle."],
+    "enterZone:hepatobiliary": ["Dull ache under my right ribs. Probably slouching. Probably."],
+    "enterZone:hepatobiliary@bar": ["Right side feels heavy. My liver's filing a complaint."],
+    "enterZone:nasal_cavity": ["*sniffs sharply and rubs her snout* Alley dust, or static up my nose?"],
+    "enterZone:nasal_cavity@bar": ["*wrinkles her nose* Hops and spilled cider. Smells like home."],
+    "enterZone:nasal_cavity@nap_bench": ["*nose twitches in her sleep*"],
+    "enterZone:trachea": ["*clears her throat* Something's tickling down there."],
+    "enterZone:lungs": ["*takes a deep breath* Chest feels tight. Cold air, probably."],
+    "enterZone:lungs@nap_bench": ["*breathes out slowly, chest rising and falling*"],
+    "enterZone:heart": ["*presses a paw to her chest* Heart's doing a little drum solo. Too much coffee."],
+    "enterZone:brain": ["Weird pressure behind my eyes. I need nine hours of sleep. I'll get four."],
+    "enterZone:urinary": ["*shifts* Should've hit the restroom before I sat down."],
+    "enterZone:urinary@bar": [
+      "Beer goes in, restroom trips go up. Something about a hormone. I forget which."
+    ],
+    "enterZone:musculoskeletal": ["*rolls her shoulder* Everything aches. Hauling kegs will do that."],
+    "enterZone:integumentary": [
+      "*scratches her arm through the sleeve* Itchy. Cheap detergent or fleas. Rooting for detergent."
+    ],
+    "enterZone:bloodstream": ["Pulse is thumping in my ears. Lovely."],
+    "enterZone:ear_canal_left": ["*shakes her head, left ear flicking* Something's buzzing in there."],
+    "enterZone:ear_canal_left@nap_bench": ["*left ear flicks in her sleep*"],
+    "enterZone:ear_canal_right": ["*right ear twitches* A bug? Better not be a bug."],
+    "enterZone:ear_canal_right@nap_bench": ["*right ear flicks in her sleep*"],
+    "enterZone:middle_ear_left": ["Left ear just popped. Weather's turning."],
+    "enterZone:middle_ear_right": ["Right ear feels full. Like I'm underwater."],
+    "scanZone:exterior": ["*ear swivels* Thought I heard my name."],
+    "scanZone:mouth": ["*works her jaw* Teeth feel funny."],
     "scanZone:mouth@bar": ["Still a little bitter."],
-    "scanZone:heart": ["Finally getting a chance to catch my breath."],
-    "scanSystem:digestive@nap_bench": ["Mmm…"],
-    "bump": ["Drafty in here."]
+    "scanZone:pharynx": ["Throat's scratchy. Too much shouting over the jukebox."],
+    "scanZone:esophagus": ["*swallows twice* Something won't go down."],
+    "scanZone:stomach": ["That better be my stomach and not the plumbing.", "Hush, Rumbler. Nobody asked."],
+    "scanZone:small_intestine": [
+      "I should probably pack a proper dinner.",
+      "Little twist, low in my belly. Weird."
+    ],
+    "scanZone:large_intestine": ["Okay, gut. Calm down."],
+    "scanZone:hepatobiliary": ["Tiny pinch under my ribs. Nothing. Probably."],
+    "scanZone:nasal_cavity": ["*sniffs* Smells like rain on hot asphalt."],
+    "scanZone:trachea": ["*coughs once* Excuse me."],
+    "scanZone:lungs": ["Still catching my breath. Took the stairs like an idiot."],
+    "scanZone:heart": [
+      "Finally getting a chance to catch my breath.",
+      "Skipped a beat. Or I imagined it. Coffee does that."
+    ],
+    "scanZone:brain": ["Brain fog. Must be Tuesday."],
+    "scanZone:urinary": ["Low in my back. Something aches."],
+    "scanZone:musculoskeletal": ["*stretches until something cracks* Ahh. That's the one."],
+    "scanZone:integumentary": ["Goosebumps under all this fur. Cute."],
+    "scanZone:bloodstream": ["Pins and needles in my paw."],
+    "scanZone:ear_canal_left": ["Ear itches deep inside. The kind you can't reach."],
+    "scanZone:ear_canal_right": ["Ear itches deep inside. The kind you can't reach."],
+    "scanZone:middle_ear_left": ["*tilts her head* Sound went all muffled for a second."],
+    "scanZone:middle_ear_right": ["*tilts her head* Sound went all muffled for a second."],
+    "scanSystem:digestive": ["Stomach's making plans without me."],
+    "scanSystem:respiratory": ["*breathes deep* Air's cold tonight."],
+    "scanSystem:circulatory": ["Pulse feels loud. Too much coffee, too little sleep."],
+    "scanSystem:nervous": ["Tingly. Like when your foot falls asleep, except everywhere."],
+    "scanSystem:skeletal": ["Something creaked. Hopefully the bench."],
+    "scanSystem:muscular": ["Twitchy muscle. Happens when I'm running on empty."],
+    "scanSystem:urinary": ["Restroom soon. Mental note."],
+    "scanSystem:integumentary": ["Fur's standing up. Somebody walk over my grave?"],
+    "scanSystem:endocrine": ["Weird jolt of energy. Second wind, or adrenaline."],
+    "scanSystem:lymphatic": ["Neck feels a little tender. I'm not getting sick. I refuse."],
+    "scan:first": ["Huh. Weird little twinge."],
+    "bump": ["Drafty in here.", "*winces* Ow. Cramp, out of nowhere."],
+    "bump@alley": ["*flinches* Okay. What was that?"],
+    "bump@bar": ["*nearly sloshes her pint* Whoa. Steady, steady."],
+    "bump@nap_bench": ["*twitches and grumbles in her sleep*"],
+    "ramble@bar": [
+      "*takes a long sip* You know what nobody tells you about night shifts? The sun becomes a rumor.",
+      "Guy came in tonight, ordered a water, tipped in pennies. Honestly? Respect. Commitment to the bit.",
+      "Landlord texted again. Says the radiator is charming. It clanks like a haunted pipe organ.",
+      "*swirls the glass* I wanted to be a paramedic once. Now I just know where every bar keeps its first-aid kit.",
+      "Mom calls every Sunday to ask if I'm eating vegetables. Does the garnish count? It counts.",
+      "There's a pigeon on the fire escape I named Gerald. Gerald is my most reliable coworker.",
+      "*sighs into the foam* Twelve hours on my feet. My boots have filed for divorce.",
+      "Somebody asked if the purple is natural. Sure. I'm a rare tropical wolf. Very endangered.",
+      "Fun fact. Beer foam holds together because of proteins from the barley. I learned that instead of sleeping.",
+      "I keep flash cards in my locker. Liver enzymes on one side, bar tabs on the other.",
+      "*chuckles to herself* Broke up a fight tonight with one look. Years of practice. The eyebrow does the work.",
+      "One day I'll take a vacation. Somewhere quiet, with a real bed and no jukebox playing the same three songs.",
+      "The Rumbler and I have an understanding. It yells, I ignore it, and we both lose.",
+      "My sister says I should go back to school. Anatomy, maybe. I already know more about livers than I'd like.",
+      "*stares into the glass* Ever notice the bubbles always go up? At least something around here is optimistic.",
+      "Rent, phone bill, boot repair. And then there's this pint. This pint is self-care.",
+      "Closing time's the best part. Chairs up, lights down, city quiet. The whole place finally exhales.",
+      "*rubs her eyes* I've been awake so long I can hear colors. Mostly purple.",
+      "The regular at table four tells me the same fishing story every night. The fish gets bigger every time. I love that guy.",
+      "Somebody left a scarf here three weeks ago. It lives behind the bar now. It's family.",
+      "Half this pint, then a glass of water. My liver and I made a deal.",
+      "Hate to admit it, but I like this place. Sticky floors and all. Closest thing to home I've got.",
+      "Note to self: buy groceries. Note from self: you won't.",
+      "*hums along to the jukebox, badly* What? It's a good song. Don't judge me."
+    ]
   }
 }

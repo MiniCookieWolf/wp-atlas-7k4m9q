@@ -1,3 +1,5 @@
+import {downstream} from '../systems/transit';
+import {currentMeal} from './EatingCycle';
 import {consumePulmonaryArrival} from '../../ui/hud/vascularRoutes';
 import {PULMONARY_RETURN,leftHeartTarget} from '../systems/cardiacRoute';
 // C3.1 Seamless zone transitions (PLAN.md §4.2): preload neighbours, swept entrance triggers, auto-shrink/OOB guard,
@@ -111,12 +113,12 @@ export function useZoneTransitions(opts: {
     });
   }, [classmateId, config, scenarioId, library, env, roomBounds, place, whoosh]);
 
-  useFrame((_, rawDt) => {
+  useFrame(({scene}, rawDt) => {
     const b = busRoot.current;
     const e = env.current;
     if (!b || !e || !config) return;
     const session = useSession.getState();
-    if (session.paused) return;
+    if (session.paused || session.photoMode) return;
     const dt = Math.min(rawDt, 0.05);
 
     const phaseStep=autopilotDrive?.current?.phaseStep;
@@ -139,12 +141,14 @@ export function useZoneTransitions(opts: {
     const isInterior = session.zoneId !== 'exterior';
     const currentZoneCfg = isInterior ? config.zones.find((z) => z.id === session.zoneId) : undefined;
     const zoneSpawn = currentZoneCfg?.spawn.position ?? null;
+    const closed=currentMeal(scene).protect>.02;
     const list = resolveZoneEntrances(config, scenarioId, session.zoneId, characterBones?.current).filter(
-      (en) => en.to === 'exterior' || config.zones.some((z) => z.id === en.to),
+      (en) => !(closed && ((session.zoneId==='pharynx' && en.to==='trachea') || (session.zoneId==='trachea' && en.to==='pharynx'))) && (en.to === 'exterior' || config.zones.some((z) => z.id === en.to)),
     );
 
     const drive = autopilotDrive?.current ?? null;
-    const apNextZone = drive?.active ? (drive.targetNextZone ?? null) : null;
+    const passive=session.gravityOn&&session.naturalTransit?downstream(session.zoneId):undefined;
+    const apNextZone = drive?.active ? (drive.targetNextZone ?? null) : passive??null;
 
     let hit = null;
     const phase = state.current.phase;
@@ -152,7 +156,7 @@ export function useZoneTransitions(opts: {
 
     if (phase === 'idle' || phase === 'in') {
       // When Autopilot targets a specific next zone from a junction (e.g. pharynx -> esophagus), don't trigger a sibling portal!
-      const filteredList = drive?.active ? list.filter((en) => en.to === apNextZone) : list;
+      const filteredList = drive?.active || passive ? list.filter((en) => en.to === apNextZone) : list;
       const found = findEntrance(b.position, session.busScale, filteredList, apNextZone ? null : disarmed.current, {
         prevPos,
         isInterior,
@@ -199,7 +203,7 @@ export function useZoneTransitions(opts: {
       meshBox.current.zoneId === session.zoneId &&
       !meshBox.current.box.isEmpty()
     ) {
-      const portalCandidates = drive?.active ? list.filter((en) => en.to === apNextZone) : list;
+      const portalCandidates = drive?.active || passive ? list.filter((en) => en.to === apNextZone) : list;
       const guard = checkInteriorBounds(b.position, meshBox.current.box, portalCandidates.filter(en => (en.maxBusScale??1)>.01 || session.busScale<=(en.maxBusScale??1)));
       if (guard.kind === 'inside') {
         if (!lastSafePos.current) lastSafePos.current = b.position.clone();
@@ -251,13 +255,13 @@ export function useZoneTransitions(opts: {
         whoosh.current = 0;
       }
       if (session.portalHint !== null) session.setPortalHint(null);
-      if (reversing.current) {
+      if (reversing.current && !passive) {
         // Face back out of the zone, keep moving in.
         const p = a.position;
         const ahead = a.lookAt;
         const behind: Vec3 = [2 * p[0] - ahead[0], 2 * p[1] - ahead[1], 2 * p[2] - ahead[2]];
         place(p, behind, true, [ahead[0] - p[0], ahead[1] - p[1], ahead[2] - p[2]]);
-      } else place(a.position, a.lookAt, true);
+      } else place(a.position, a.lookAt, !passive);
       last.current = null;
       lastSafePos.current = null;
       disarmed.current = a.entranceId;

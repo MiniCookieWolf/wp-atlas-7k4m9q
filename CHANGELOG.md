@@ -2,6 +2,22 @@
 
 Find these notes in **Settings → View Changelog**.
 
+## v0.9.2 · Vixen, gravity and the airway
+
+2026-12-13
+
+- Classic Vixen has soft plum eyeshadow and rebuilt paws with separate fingers, pads, claws and a one-handed pint grip.
+- Vixen has a dedicated clinic model based on her four-view reference, with a continuous fur coat and breathing motion on the exam table.
+- Tap the falling icon below Speed to switch off anti-gravity. Hold it to toggle Natural peristalsis path. The default follows swallows and contractions from the mouth through the digestive tract, then restores hover outside.
+- The epiglottis now pivots from the inlet and seals during swallowing. The new voice box has moving true and false folds. Follow the C-shaped supports and flexible back wall down to the branching bronchi.
+- Vixen now reacts across all 22 zones. At the bar, on the fire escape and in her sleep, she blames each odd twinge on coffee, cold steel, sleep debt or the Rumbler.
+- On the clinic table she answers questions on 90 body parts, with dry jokes and sharp physiology, including what alcohol does to the liver, kidneys and brain.
+- Her delivery changes with each line: she groans at heartburn, sighs at the night shift, laughs at her own jokes and cheers up over a pint.
+- At the Night Bar, Vixen now rambles to herself between sips about her landlord, her regulars, a pigeon named Gerald and life on the night shift.
+- New Voice Volume slider in Settings controls spoken dialogue separately from sound effects.
+- Fixed the Gallery model disappearing after you choose a scenario pose. Poses now hold in place while you orbit around them.
+- Fixed Linda showing closed eyes in the Gallery. A new Eyes control sets Linda and Vixen to Open, Blinking or Closed.
+
 ## v0.9.1 · More voices and a landscape Gallery
 
 2026-12-13

@@ -34,7 +34,7 @@ function biteAt(t: number, index: number) {
     jaw: Math.max(bite, chewing),
     lateral: side * Math.sin(2 * Math.PI * cycles) * (1 - progress * 0.65),
     swallow: bell(release, -0.25, 0.12, 0.87, 1.18),
-    protect: bell(release, 0.01, 0.25, 0.82, 1.02),
+    protect: bell(release, -0.18, 0.11, 0.96, 1.16),
     tongue: bell(transfer, -0.28, 0.22, 0.53, 0.8),
     esophagus: (release - 0.98) / 5.6,
     gastric: release - 6.58,
@@ -86,8 +86,7 @@ export const mealRoutes = {
   ),
   stomach: curve(
     [-0.145, 1.914, 0.367],
-    [-0.39, 1, 0.03],
-    [-0.79, 0.45, -0.66],
+    [-.21,1.68,.22],[-.45,1.57,-.53],[-.97,1.36,-1.59],[-1.02,.18,-1.63],
     [-1.42, -0.62, -1.18],
     [-1.98, -0.85, -1.39],
     [-1.63, -0.48, -1.87],

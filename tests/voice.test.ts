@@ -26,3 +26,23 @@ describe('voice acting', () => {
     expect(MUFFLE_HZ).toBeGreaterThan(2000); // "just a little": speech stays intelligible
   });
 });
+
+describe('voice settings and idle chatter', () => {
+  it('has its own volume slider that defaults to full and survives old saves', async () => {
+    const { defaultSettings, useSettings } = await import('../src/state/settings');
+    expect(defaultSettings.volume.voice).toBe(1);
+    const persist = useSettings.persist.getOptions();
+    const migrated = persist.migrate!({ volume: { master: 0.5, music: 0.2, sfx: 0.3 } }, 1) as typeof defaultSettings;
+    expect(migrated.volume).toEqual({ master: 0.5, music: 0.2, sfx: 0.3, voice: 1 });
+  });
+
+  it('Vixen rambles only while awake and unaware at the bar', async () => {
+    const { eventLines, LinePicker } = await import('../src/game/systems/dialogue');
+    const dialogue = (await import('../public/content/vixen/dialogue.json')).default;
+    const picker = new LinePicker(() => 0.3);
+    expect(eventLines(picker, dialogue, 'ramble', { scenarioId: 'bar' }).classmateLine).toBeTruthy();
+    expect(eventLines(picker, dialogue, 'ramble', { scenarioId: 'clinic' }).classmateLine).toBeUndefined();
+    expect(eventLines(picker, dialogue, 'ramble', { scenarioId: 'nap_bench' }).classmateLine).toBeUndefined();
+    expect(eventLines(picker, dialogue, 'ramble', { scenarioId: 'alley' }).classmateLine).toBeUndefined();
+  });
+});

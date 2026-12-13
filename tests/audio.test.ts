@@ -23,11 +23,11 @@ describe('procedural Web Audio engine', () => {
   });
 
   it('respects master/music/sfx sliders and mutes ambience when paused', () => {
-    const active = effectiveGains({ master: 0.5, music: 0.6, sfx: 0.8 }, false);
+    const active = effectiveGains({ master: 0.5, music: 0.6, sfx: 0.8, voice: 1 }, false);
     expect(active.ambience).toBeCloseTo(0.3);
     expect(active.sfx).toBeCloseTo(0.4);
 
-    const paused = effectiveGains({ master: 1, music: 1, sfx: 1 }, true);
+    const paused = effectiveGains({ master: 1, music: 1, sfx: 1, voice: 1 }, true);
     expect(paused.ambience).toBe(0);
     expect(paused.sfx).toBe(1);
   });
@@ -47,7 +47,7 @@ describe('procedural Web Audio engine', () => {
     expect(syllable).not.toBeNull();
     expect(() => audioEngine.playSpeechSyllable(syllable!)).not.toThrow();
     expect(() =>
-      audioEngine.step(0.016, computeAudioParams({ zoneId: 'heart' }), { master: 0.8, music: 0.6, sfx: 0.8 }, false),
+      audioEngine.step(0.016, computeAudioParams({ zoneId: 'heart' }), { master: 0.8, music: 0.6, sfx: 0.8, voice: 1 }, false),
     ).not.toThrow();
   });
 });

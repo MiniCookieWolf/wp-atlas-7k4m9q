@@ -133,14 +133,14 @@ function barExpression(root: THREE.Object3D) {
       shader.fragmentShader =
         'varying vec3 cheek;\n' +
         shader.fragmentShader.replace(
-          '#include <map_fragment>',
-          `#include <map_fragment>
+          '#include <color_fragment>',
+          `#include <color_fragment>
         vec3 d=(vec3(abs(cheek.x),cheek.yz)-vec3(.071,.050,.071))/vec3(.047,.025,.054);
         float tint=exp(-dot(d,d)*1.25);
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.55,.085,.10),.27*tint);
         float mouth = abs(cheek.y-(.004+(.170-cheek.z)*.205));
         float lipLine = (1.-smoothstep(.0008,.0026,mouth))*smoothstep(.083,.114,cheek.z);
-        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.025,.009,.015),.72*lipLine);`,
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.025,.009,.015),0.72*lipLine);`,
         );
     };
     obj.material = mat;
@@ -223,8 +223,8 @@ export function createBarPerformance(root: THREE.Object3D, glass: THREE.Group) {
   const foam = liquidLayer(glass.getObjectByName('foam') as THREE.Mesh, true);
   let time = 0;
   return {
-    update(dt: number) {
-      time += Math.min(dt, 0.1);
+    update(dt: number, sharedTime?: number) {
+      time = sharedTime ?? time + Math.min(dt, 0.1);
       reset();
       root.updateWorldMatrix(true, true);
       const { lift, drinking, gulp } = barTiming(time);
@@ -254,13 +254,14 @@ export function createBarPerformance(root: THREE.Object3D, glass: THREE.Group) {
       // she straightens up, with the elbow anchored on the bar side.
       turn(upper, plant);
       const elbow = lower.getWorldPosition(new V());
-      const direction = new V(0.09, 1, -0.05).normalize().applyAxisAngle(X, lift * 1.54);
+      const direction = new V(0.128, 1, -0.093).normalize().applyAxisAngle(X, lift * 1.54);
       turn(
         lower,
         new Q().setFromUnitVectors(hand.getWorldPosition(new V()).sub(elbow).normalize(), direction),
       );
       hand.quaternion
         .copy(lower.getWorldQuaternion(new Q()).invert())
+        .multiply(new Q().setFromAxisAngle(new V(0, 1, 0), 2.12 * (1 - lift)))
         .multiply(new Q().setFromAxisAngle(Z, 0.65 * (1 - lift)))
         .multiply(new Q().setFromAxisAngle(X, -1.04 + 1.7 * lift))
         .multiply(orientation);

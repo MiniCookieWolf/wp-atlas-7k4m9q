@@ -91,6 +91,10 @@ export interface SessionState {
   autoLevel: boolean;
   holdingLevel: boolean;
   uiHidden: boolean;
+  gravityOn:boolean;
+  naturalTransit:boolean;
+  toggleGravity():void;
+  toggleTransit():void;
   headlampOn: boolean;
   activeSystem: string | null;
   lastScan: ScanResult | null;
@@ -207,6 +211,10 @@ export const useSession = create<SessionState>()((set, get) => ({
   autoLevel: false,
   holdingLevel: false,
   uiHidden: false,
+  gravityOn:false,
+  naturalTransit:true,
+  toggleGravity:()=>set(s=>({gravityOn:!s.gravityOn,autopilotTarget:null,autopilot:null})),
+  toggleTransit:()=>set(s=>({naturalTransit:!s.naturalTransit})),
   headlampOn: true,
   activeSystem: null,
   lastScan: null,
@@ -237,6 +245,7 @@ export const useSession = create<SessionState>()((set, get) => ({
         return {
           screen,
           zoneId: 'exterior',
+          gravityOn:false,
           busScale: 1,
           lastScan: null,
           dialogueLog: [],
@@ -308,7 +317,7 @@ export const useSession = create<SessionState>()((set, get) => ({
     }),
   clearDialogue: () => set({ dialogueLog: [] }),
   teleport: (target) => set({ teleportTarget: target, autopilotTarget: null, autopilot: null }),
-  startAutopilot: (target) => set({ autopilotTarget: target, teleportTarget: null }),
+  startAutopilot: (target) => set({ gravityOn:false,autopilotTarget: target, teleportTarget: null }),
   cancelAutopilot: () =>
     set((s) => ({
       autopilotTarget: null,
@@ -341,6 +350,7 @@ export const useSession = create<SessionState>()((set, get) => ({
 
   reportScan: (lastScan) => set((s) => (lastScan ? { lastScan } : { lastScan: null, scanMisses: s.scanMisses + 1 })),
   setZone: (zoneId) => set(s => ({
+    gravityOn: s.zoneId==='large_intestine' && zoneId==='exterior' && s.naturalTransit ? false : s.gravityOn,
     zoneId, entranceHint: null, portalHint: null,
     vascularOrigin: zoneId === 'bloodstream' ? s.zoneId : s.vascularOrigin,
   })),

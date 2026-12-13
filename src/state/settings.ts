@@ -8,7 +8,7 @@ export type CameraMode = 'third' | 'first';
 
 export interface SettingsValues {
   quality: Quality;
-  volume: { master: number; music: number; sfx: number }; // 0..1
+  volume: { master: number; music: number; sfx: number; voice: number }; // 0..1
   touchSensitivity: number; // 0.25..2, 1 = default
   invertY: boolean;
   defaultCamera: CameraMode;
@@ -28,7 +28,7 @@ export interface SettingsState extends SettingsValues {
 
 export const defaultSettings: SettingsValues = {
   quality: 'medium',
-  volume: { master: 0.8, music: 0.6, sfx: 0.8 },
+  volume: { master: 0.8, music: 0.6, sfx: 0.8, voice: 1 },
   touchSensitivity: 1,
   invertY: false,
   defaultCamera: 'third',
@@ -49,8 +49,18 @@ export const useSettings = create<SettingsState>()(
     }),
     {
       name: 'wanderpaw.settings',
-      version: 1,
+      version: 2,
       storage: safeJSONStorage,
+      // v2 added the voice dialogue slider; older saves keep their other volumes and get the default voice level
+      migrate: (saved, version) => {
+        const s = (saved ?? {}) as Partial<SettingsValues>;
+        if (version < 2) s.volume = { ...defaultSettings.volume, ...s.volume };
+        return s as SettingsValues;
+      },
+      merge: (saved, current) => {
+        const s = (saved ?? {}) as Partial<SettingsValues>;
+        return { ...current, ...s, volume: { ...defaultSettings.volume, ...s.volume } };
+      },
       partialize: ({ set: _set, resetProgress: _reset, ...values }) => values,
     },
   ),

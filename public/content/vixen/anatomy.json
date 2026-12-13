@@ -19,6 +19,9 @@
     },
     "lindaLines": [
       "A glass, a lip seal and a surprising number of moving parts."
+    ],
+    "sensationLines": [
+      "*licks her lips* Tingly. Weird."
     ]
   },
   "oral_vestibule": {
@@ -47,7 +50,10 @@
       "Notice the tight junctional collar around each cervical margin—no loose tissue allowed."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "sensationLines": [
+      "Gums feel sore. I should floss. I won't."
+    ]
   },
   "parotid_duct_papilla": {
     "name": "Parotid duct papilla",
@@ -61,7 +67,13 @@
       "Watch your windshield near Stensen's duct during lunch—secretory flow is not subtle."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Parotid opening. Smell food and it starts pumping saliva. Pavlov would love me."
+    ],
+    "sensationLines": [
+      "Mouth's watering. Somebody's frying onions nearby."
+    ]
   },
   "incisor_tooth": {
     "name": "Incisor tooth",
@@ -75,7 +87,10 @@
       "Periodontal mechanoreceptors in the socket can detect forces measured in fractions of a newton. Respect the feedback loop."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Small front teeth. Great for nibbling and grooming. Terrible for opening packages."
+    ]
   },
   "canine_tooth": {
     "name": "Canine tooth",
@@ -89,7 +104,13 @@
       "Four canines total, each anchored by a root longer than the visible crown."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Long roots, curved crowns. Built for gripping, not bottle caps. Ask my dentist."
+    ],
+    "sensationLines": [
+      "*runs her tongue over a fang* Tooth feels off. Did I chip it on that bottle?"
+    ]
   },
   "premolar_tooth": {
     "name": "Premolar tooth",
@@ -134,7 +155,10 @@
       "Broad occlusal surfaces built for mechanical comminution before swallowing."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "sensationLines": [
+      "Dull throb in my back teeth. Grinding them in my sleep again."
+    ]
   },
   "tooth_enamel": {
     "name": "Tooth enamel",
@@ -162,7 +186,13 @@
       "Innervated by hypoglossal motor fibers (CN XII) with high-resolution tactile feedback via CN V3."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Tip of the tongue. Lapping, tasting and pulling faces at customers."
+    ],
+    "sensationLines": [
+      "Tip of my tongue's tingling. Hot sauce from earlier?"
+    ]
   },
   "tongue_body": {
     "name": "Body of the tongue",
@@ -184,6 +214,9 @@
     },
     "lindaLines": [
       "A liquid still needs a coordinated swallow, OMNI."
+    ],
+    "sensationLines": [
+      "*works her tongue around* Something tastes like metal."
     ]
   },
   "filiform_papillae": {
@@ -198,7 +231,10 @@
       "Caudally angled micro-hooks designed to keep boluses moving in one socially acceptable direction."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Those rough little spikes give the tongue grip. Texture, not taste. No taste buds on them."
+    ]
   },
   "vallate_papillae": {
     "name": "Vallate (circumvallate) papillae",
@@ -212,7 +248,10 @@
       "Glossopharyngeal territory (CN IX) begins here—both taste and general sensation."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "The big ring of papillae at the back. Packed with taste buds, which is why a bitter finish hangs on."
+    ]
   },
   "lingual_frenulum": {
     "name": "Lingual frenulum",
@@ -240,7 +279,10 @@
       "An efficient structural ceiling keeping respiration and mastication on separate floors."
     ],
     "teleport": true,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "sensationLines": [
+      "Roof of my mouth's itchy. Too-hot coffee. Again."
+    ]
   },
   "palatine_rugae": {
     "name": "Palatine rugae (transverse palatine folds)",
@@ -254,7 +296,10 @@
       "Notice how pronounced they are on a wolf's rostrum—nature's built-in conveyor ribs."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Ridges on the palate. They help the tongue grip food. And yes, I burned them on pizza last week."
+    ]
   },
   "uvula": {
     "name": "Palatine uvula",
@@ -282,7 +327,13 @@
       "Elevated by levator veli palatini, tensed by tensor veli palatini. Two muscles, one clean seal."
     ],
     "teleport": true,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Soft palate lifts when I swallow so nothing goes up my nose. Mostly."
+    ],
+    "sensationLines": [
+      "*coughs* Tickle at the back of my throat."
+    ]
   },
   "nasopharynx": {
     "name": "Nasopharynx",
@@ -296,7 +347,10 @@
       "Strictly air traffic only—assuming the soft palate does its job during lunch."
     ],
     "teleport": true,
-    "minimapRegion": "neck"
+    "minimapRegion": "neck",
+    "sensationLines": [
+      "*snorts* Something's stuck behind my nose."
+    ]
   },
   "oropharynx": {
     "name": "Oropharynx",
@@ -310,7 +364,10 @@
       "Stratified squamous mucosa takes over here—cilia would not survive a single sandwich."
     ],
     "teleport": true,
-    "minimapRegion": "neck"
+    "minimapRegion": "neck",
+    "sensationLines": [
+      "*swallows hard* Throat's dry."
+    ]
   },
   "palatine_tonsil": {
     "name": "Palatine tonsil",
@@ -324,7 +381,13 @@
       "Note the mucosal crypts—increased surface area for immune surveillance."
     ],
     "teleport": false,
-    "minimapRegion": "neck"
+    "minimapRegion": "neck",
+    "lindaLines": [
+      "Tonsils. Lymphoid tissue checking IDs at the door."
+    ],
+    "sensationLines": [
+      "Throat's a little raw. Please don't be a cold."
+    ]
   },
   "laryngopharynx": {
     "name": "Laryngopharynx (hypopharynx)",
@@ -352,7 +415,13 @@
       "One misplaced millimeter and the cough reflex takes over. Evolution runs a tight ship."
     ],
     "teleport": true,
-    "minimapRegion": "neck"
+    "minimapRegion": "neck",
+    "lindaLines": [
+      "Epiglottis. It tips back over the airway when I swallow, but the larynx lifting does the real bouncing."
+    ],
+    "sensationLines": [
+      "*coughs* Something went down the wrong pipe."
+    ]
   },
   "upper_esophageal_sphincter": {
     "name": "Upper esophageal sphincter",
@@ -366,7 +435,13 @@
       "Preventing aerophagia with every breath you take. Quietly underappreciated musculature."
     ],
     "teleport": true,
-    "minimapRegion": "neck"
+    "minimapRegion": "neck",
+    "lindaLines": [
+      "Upper sphincter. Closed by default, opens for a swallow. Strict door policy."
+    ],
+    "sensationLines": [
+      "Lump in my throat. Not emotional. Just weird."
+    ]
   },
   "esophageal_lumen": {
     "name": "Esophageal lumen and wall",
@@ -388,6 +463,9 @@
     },
     "lindaLines": [
       "My commute has fewer coordinated movements."
+    ],
+    "sensationLines": [
+      "*swallows* That went down slow."
     ]
   },
   "lower_esophageal_sphincter": {
@@ -402,7 +480,13 @@
       "Right diaphragmatic crus lending external support. Beyond this threshold, the pH drops dramatically."
     ],
     "teleport": true,
-    "minimapRegion": "thorax"
+    "minimapRegion": "thorax",
+    "lindaLines": [
+      "Lower sphincter. Relax it at the wrong time and you get heartburn. Alcohol makes it sloppier."
+    ],
+    "sensationLines": [
+      "*thumps her sternum* Heartburn. Should've eaten first."
+    ]
   },
   "stomach_cardia": {
     "name": "Cardia of the stomach",
@@ -416,7 +500,10 @@
       "Named for its proximity to the heart across the diaphragm. Anatomy enjoys recycling thoracic vocabulary."
     ],
     "teleport": false,
-    "minimapRegion": "abdomen"
+    "minimapRegion": "abdomen",
+    "sensationLines": [
+      "Burning right under my sternum. Wonderful."
+    ]
   },
   "stomach_fundus": {
     "name": "Fundus of the stomach",
@@ -430,7 +517,13 @@
       "Receptive relaxation lets stomach volume climb sharply with minimal rise in intraluminal pressure."
     ],
     "teleport": true,
-    "minimapRegion": "abdomen"
+    "minimapRegion": "abdomen",
+    "lindaLines": [
+      "Fundus. That's where the gas bubble sits. Explains a lot about my evenings."
+    ],
+    "sensationLines": [
+      "*hiccups* Excuse me."
+    ]
   },
   "stomach_body": {
     "name": "Body of the stomach",
@@ -455,6 +548,10 @@
     },
     "lindaLines": [
       "The Rumbler. My most vocal colleague."
+    ],
+    "sensationLines": [
+      "*glares down at her stomach* Oh, real subtle.",
+      "*stomach gurgles*"
     ]
   },
   "gastric_rugae": {
@@ -469,7 +566,13 @@
       "Follow the straighter longitudinal channel along the lesser curvature if you prefer the liquid express lane."
     ],
     "teleport": false,
-    "minimapRegion": "abdomen"
+    "minimapRegion": "abdomen",
+    "lindaLines": [
+      "Rugae. The stomach folds up when empty and smooths out after a big meal. Rarely an issue for me."
+    ],
+    "sensationLines": [
+      "Stomach feels hollow and cranky."
+    ]
   },
   "pyloric_antrum": {
     "name": "Pyloric antrum",
@@ -483,7 +586,10 @@
       "Antral G-cells broadcasting gastrin into the circulation whenever amino acids show up."
     ],
     "teleport": false,
-    "minimapRegion": "abdomen"
+    "minimapRegion": "abdomen",
+    "sensationLines": [
+      "*groans quietly* Churning. Lots of churning."
+    ]
   },
   "pyloric_sphincter": {
     "name": "Pyloric sphincter",
@@ -497,7 +603,13 @@
       "If duodenal fat or acid spikes, CCK and secretin politely tap the brakes right here."
     ],
     "teleport": true,
-    "minimapRegion": "abdomen"
+    "minimapRegion": "abdomen",
+    "lindaLines": [
+      "Pylorus. Lets food through in small squirts. Fatty food slows it down. Fries before beer, people."
+    ],
+    "sensationLines": [
+      "Something's cramping, just right of center."
+    ]
   },
   "duodenum": {
     "name": "Duodenum",
@@ -511,7 +623,13 @@
       "Short, largely retroperitoneal, and responsible for receiving both hepatic bile and pancreatic enzymes."
     ],
     "teleport": true,
-    "minimapRegion": "abdomen"
+    "minimapRegion": "abdomen",
+    "lindaLines": [
+      "Duodenum. Bile and pancreatic juice show up here and neutralize the acid. Teamwork."
+    ],
+    "sensationLines": [
+      "Something's gurgling just under my ribs."
+    ]
   },
   "major_duodenal_papilla": {
     "name": "Major duodenal papilla",
@@ -547,6 +665,9 @@
     },
     "lindaLines": [
       "So much surface area and I still have to eat between shifts."
+    ],
+    "sensationLines": [
+      "Belly's busy. At least something in me is working."
     ]
   },
   "plicae_circulares": {
@@ -561,7 +682,10 @@
       "One of three nested surface-area multipliers turning a narrow tube into a massive absorptive surface."
     ],
     "teleport": false,
-    "minimapRegion": "abdomen"
+    "minimapRegion": "abdomen",
+    "lindaLines": [
+      "Circular folds. They slow things down so absorption can happen. Like the line at last call."
+    ]
   },
   "intestinal_villi": {
     "name": "Intestinal villi",
@@ -575,7 +699,10 @@
       "At capillary scale, these villi look like a dense, softly swaying forest."
     ],
     "teleport": true,
-    "minimapRegion": "abdomen"
+    "minimapRegion": "abdomen",
+    "lindaLines": [
+      "Villi. Tiny finger-like folds that multiply the surface area. Fold, fold, fold, like a bar towel."
+    ]
   },
   "ileum": {
     "name": "Ileum and Peyer's patches",
@@ -589,7 +716,10 @@
       "Multiple mesenteric arterial arcades and dense immune surveillance before the colonic border."
     ],
     "teleport": false,
-    "minimapRegion": "abdomen"
+    "minimapRegion": "abdomen",
+    "lindaLines": [
+      "Ileum. Vitamin B12 and bile salts get taken back here. The recycling program."
+    ]
   },
   "ileocecal_valve": {
     "name": "Ileocecal valve (junction)",
@@ -603,7 +733,13 @@
       "Triggered to relax by the gastroileal reflex whenever a new meal enters the stomach."
     ],
     "teleport": true,
-    "minimapRegion": "abdomen"
+    "minimapRegion": "abdomen",
+    "lindaLines": [
+      "Ileocecal valve. One-way door into the large intestine."
+    ],
+    "sensationLines": [
+      "Low right-side twinge. Weird."
+    ]
   },
   "cecum": {
     "name": "Cecum",
@@ -617,7 +753,10 @@
       "Short, tidy, and immediately handed over to water and electrolyte recovery."
     ],
     "teleport": false,
-    "minimapRegion": "abdomen"
+    "minimapRegion": "abdomen",
+    "sensationLines": [
+      "Gurgle, lower right. Okay then."
+    ]
   },
   "ascending_colon": {
     "name": "Ascending colon",
@@ -645,7 +784,10 @@
       "Past Cannon-Böhm's point, vagus nerve control hands the baton to sacral parasympathetics."
     ],
     "teleport": true,
-    "minimapRegion": "abdomen"
+    "minimapRegion": "abdomen",
+    "lindaLines": [
+      "The colon pulls water back out. Skip the water at the bar and this is who pays."
+    ]
   },
   "haustra_of_colon": {
     "name": "Haustra and teniae coli",
@@ -659,7 +801,10 @@
       "Slow, deliberate haustral churning—patience is built into the smooth muscle pacemaker."
     ],
     "teleport": false,
-    "minimapRegion": "abdomen"
+    "minimapRegion": "abdomen",
+    "lindaLines": [
+      "Haustra. The colon's little pouches. From in here, it looks like a row of bar stools."
+    ]
   },
   "rectum": {
     "name": "Rectum",
@@ -673,7 +818,10 @@
       "Strictly an observation deck today—we will reverse course back up the lumen shortly."
     ],
     "teleport": true,
-    "minimapRegion": "pelvis"
+    "minimapRegion": "pelvis",
+    "lindaLines": [
+      "Rectum. Textbook terms. Moving on."
+    ]
   },
   "liver_lobes": {
     "name": "Liver parenchyma and lobes",
@@ -709,7 +857,10 @@
       "Fenestrated sinusoids plus resident Kupffer macrophages—nothing enters systemic blood uninspected."
     ],
     "teleport": false,
-    "minimapRegion": "abdomen"
+    "minimapRegion": "abdomen",
+    "lindaLines": [
+      "Lobules. Tiny processing units. Blood flows toward the center, bile flows the other way."
+    ]
   },
   "portal_triad": {
     "name": "Portal triad",
@@ -723,7 +874,10 @@
       "Every corner of every lobule receives this exact three-part utility bundle."
     ],
     "teleport": false,
-    "minimapRegion": "abdomen"
+    "minimapRegion": "abdomen",
+    "lindaLines": [
+      "Portal triad. Artery, vein, bile duct. The classic trio, like beer, fries and regret."
+    ]
   },
   "gallbladder": {
     "name": "Gallbladder",
@@ -737,7 +891,13 @@
       "Simple columnar epithelium with microvilli actively pumping out salt and water to concentrate bile salts."
     ],
     "teleport": true,
-    "minimapRegion": "abdomen"
+    "minimapRegion": "abdomen",
+    "lindaLines": [
+      "Gallbladder. Stores and concentrates bile, then squeezes it out when fat shows up."
+    ],
+    "sensationLines": [
+      "*presses under her right ribs* Ugh. Too greasy."
+    ]
   },
   "common_bile_duct": {
     "name": "Common bile duct",
@@ -765,7 +925,10 @@
       "Centroacinar cells pumping bicarbonate to make the duodenum hospitable for pancreatic lipase."
     ],
     "teleport": true,
-    "minimapRegion": "abdomen"
+    "minimapRegion": "abdomen",
+    "lindaLines": [
+      "Pancreas. Digestive enzymes plus bicarbonate to cancel the acid. Unsung hero."
+    ]
   },
   "pancreatic_islets": {
     "name": "Pancreatic islets (islets of Langerhans)",
@@ -779,7 +942,10 @@
       "Beta cells lowering glucose, alpha cells raising it, delta cells telling both to pace themselves."
     ],
     "teleport": true,
-    "minimapRegion": "abdomen"
+    "minimapRegion": "abdomen",
+    "lindaLines": [
+      "Islets. Insulin and glucagon. The reason skipping dinner makes me shaky and cranky."
+    ]
   },
   "rhinarium": {
     "name": "Rhinarium (nasal planum)",
@@ -793,7 +959,13 @@
       "Every canid rhinarium carries a unique dermatoglyphic pattern. No two are identical."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "The wet nose. Moisture helps scent molecules stick. Also makes it cold in winter."
+    ],
+    "sensationLines": [
+      "*nose twitches*"
+    ]
   },
   "nasal_vestibule": {
     "name": "Nasal vestibule",
@@ -821,7 +993,10 @@
       "Dense submucosal arteriovenous plexuses along the septum warm inspired air rapidly."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "sensationLines": [
+      "*sneezes* Ugh. Dust."
+    ]
   },
   "nasal_conchae": {
     "name": "Nasal conchae (turbinates)",
@@ -835,7 +1010,13 @@
       "Notice the cavernous submucosal venous plexuses swelling and contracting to alternate nasal airflow."
     ],
     "teleport": true,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Scroll bones. They warm and filter air before it hits the lungs. City air needs all the help it can get."
+    ],
+    "sensationLines": [
+      "*sniffs* Stuffy. Annoying."
+    ]
   },
   "olfactory_epithelium": {
     "name": "Olfactory epithelium",
@@ -849,7 +1030,13 @@
       "Basal stem cells quietly replacing worn receptor neurons on a recurring schedule."
     ],
     "teleport": true,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Smell receptors. A canid nose carries far more than a human one. I can smell who skipped a shower from the door."
+    ],
+    "sensationLines": [
+      "*sniffs deeply* Rain's coming. I can smell it."
+    ]
   },
   "vomeronasal_organ": {
     "name": "Vomeronasal organ (Jacobson's organ)",
@@ -863,7 +1050,10 @@
       "Linked directly to the incisive papilla behind the upper incisors for sampling non-volatile cues."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Vomeronasal organ. Picks up chemical signals. In humans it's mostly vestigial."
+    ]
   },
   "paranasal_sinuses": {
     "name": "Paranasal sinuses",
@@ -877,7 +1067,10 @@
       "Cilia beating steadily toward the ostia to keep mucus from stagnating."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "sensationLines": [
+      "Pressure behind my eyes. Sinuses or sleep debt. Probably both."
+    ]
   },
   "thyroid_cartilage": {
     "name": "Larynx and thyroid cartilage",
@@ -905,7 +1098,13 @@
       "Adducted for phonation and airway protection, abducted cleanly when you fly past during inspiration."
     ],
     "teleport": true,
-    "minimapRegion": "neck"
+    "minimapRegion": "neck",
+    "lindaLines": [
+      "Vocal folds. That's what you're hearing right now. Rasp included, no extra charge."
+    ],
+    "sensationLines": [
+      "*clears her throat* Voice is going. Too much yelling at last call."
+    ]
   },
   "trachea_lumen": {
     "name": "Tracheal lumen and mucociliary escalator",
@@ -938,7 +1137,10 @@
       "nap_bench": [
         "Count the breaths between pauses. This resting scenario runs at ten per minute."
       ]
-    }
+    },
+    "sensationLines": [
+      "Throat feels tight."
+    ]
   },
   "trachealis_muscle": {
     "name": "Trachealis muscle",
@@ -966,7 +1168,13 @@
       "Pick a main bronchus cleanly; hovering on the ridge is impolite."
     ],
     "teleport": true,
-    "minimapRegion": "thorax"
+    "minimapRegion": "thorax",
+    "lindaLines": [
+      "Carina. Tickle that and I'll cough so hard you'll want a seatbelt."
+    ],
+    "sensationLines": [
+      "*coughs hard* Okay. Okay. I'm fine."
+    ]
   },
   "main_bronchus": {
     "name": "Main (primary) bronchus",
@@ -1036,7 +1244,10 @@
       "Half-micron blood-air barrier. Carbon dioxide exits and oxygen binds hemoglobin right across this film."
     ],
     "teleport": true,
-    "minimapRegion": "thorax"
+    "minimapRegion": "thorax",
+    "lindaLines": [
+      "Alveoli. Oxygen crosses into my blood here. Walls thinner than my patience."
+    ]
   },
   "pulmonary_hilum": {
     "name": "Pulmonary hilum",
@@ -1064,7 +1275,10 @@
       "Notice the cardiac notch carving room along the left medial border for the heart."
     ],
     "teleport": false,
-    "minimapRegion": "thorax"
+    "minimapRegion": "thorax",
+    "sensationLines": [
+      "*deep breath* Chest feels heavy."
+    ]
   },
   "visceral_pleura": {
     "name": "Pleura and pleural cavity",
@@ -1078,7 +1292,10 @@
       "Zero somatic pain fibers on the visceral sheet; parietal pleura carries all the intercostal and phrenic alerts."
     ],
     "teleport": false,
-    "minimapRegion": "thorax"
+    "minimapRegion": "thorax",
+    "lindaLines": [
+      "Pleura. Slick layers so the lungs slide when I breathe. No friction, no drama."
+    ]
   },
   "diaphragm": {
     "name": "Thoracic diaphragm",
@@ -1092,7 +1309,13 @@
       "T8, T10, T12: caval opening, esophageal hiatus, and aortic hiatus, neatly spaced from front to back."
     ],
     "teleport": true,
-    "minimapRegion": "thorax"
+    "minimapRegion": "thorax",
+    "lindaLines": [
+      "Diaphragm. Main breathing muscle. Also the reason hiccups exist."
+    ],
+    "sensationLines": [
+      "*hiccups* Oh, great. Hiccups."
+    ]
   },
   "right_atrium": {
     "name": "Right atrium",
@@ -1106,7 +1329,10 @@
       "Note the fossa ovalis on the interatrial septum—a tidy anatomical souvenir from fetal circulation."
     ],
     "teleport": true,
-    "minimapRegion": "thorax"
+    "minimapRegion": "thorax",
+    "sensationLines": [
+      "*presses a paw to her chest* Fluttery."
+    ]
   },
   "tricuspid_valve": {
     "name": "Tricuspid valve (right atrioventricular valve)",
@@ -1190,7 +1416,10 @@
       "Fibrous continuity directly links the anterior mitral leaflet to the aortic valve annulus."
     ],
     "teleport": false,
-    "minimapRegion": "thorax"
+    "minimapRegion": "thorax",
+    "lindaLines": [
+      "Mitral valve. Two leaflets. Its closing is part of the first heart sound."
+    ]
   },
   "left_ventricle": {
     "name": "Left ventricle",
@@ -1204,7 +1433,10 @@
       "Helical myocardial wringing motion makes ejection remarkably energy-efficient."
     ],
     "teleport": true,
-    "minimapRegion": "thorax"
+    "minimapRegion": "thorax",
+    "lindaLines": [
+      "Left ventricle. Thickest wall in the heart. Pushes blood around the whole body, all night, no breaks."
+    ]
   },
   "papillary_muscles": {
     "name": "Papillary muscles",
@@ -1246,7 +1478,10 @@
       "Sinus vortices prevent the leaflets from sticking to the aortic wall at peak ejection."
     ],
     "teleport": false,
-    "minimapRegion": "thorax"
+    "minimapRegion": "thorax",
+    "sensationLines": [
+      "Chest flutters. Weird."
+    ]
   },
   "ascending_aorta": {
     "name": "Ascending aorta",
@@ -1288,7 +1523,10 @@
       "Notice the epicardial course before perforating branches dive deep into the subendocardium."
     ],
     "teleport": false,
-    "minimapRegion": "thorax"
+    "minimapRegion": "thorax",
+    "lindaLines": [
+      "Coronary arteries. The heart feeds itself first. Smart."
+    ]
   },
   "sinoatrial_node": {
     "name": "Sinoatrial (SA) node",
@@ -1302,7 +1540,13 @@
       "Vagal tone brakes the funny current; sympathetic tone accelerates it."
     ],
     "teleport": true,
-    "minimapRegion": "thorax"
+    "minimapRegion": "thorax",
+    "lindaLines": [
+      "SA node. My built-in pacemaker. Coffee leans on it pretty hard."
+    ],
+    "sensationLines": [
+      "Heart just skipped. Too much coffee."
+    ]
   },
   "atrioventricular_node": {
     "name": "Atrioventricular (AV) node",
@@ -1400,7 +1644,10 @@
       "Flexible spectrin scaffolding lets them squeeze single-file through capillaries narrower than their resting width."
     ],
     "teleport": false,
-    "minimapRegion": "thorax"
+    "minimapRegion": "thorax",
+    "lindaLines": [
+      "Red blood cells. No nucleus, all hemoglobin. Pure delivery drivers."
+    ]
   },
   "frontal_lobe": {
     "name": "Frontal lobe",
@@ -1414,7 +1661,10 @@
       "Motor homunculus real estate scales with dexterity, not muscle weight."
     ],
     "teleport": true,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "sensationLines": [
+      "Headache, right behind the forehead. Ugh."
+    ]
   },
   "parietal_lobe": {
     "name": "Parietal lobe",
@@ -1484,7 +1734,10 @@
       "If you recall tonight's landmarks tomorrow, thank CA1–CA3 synaptic plasticity."
     ],
     "teleport": true,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Hippocampus. Memory formation. Enough alcohol blocks it, which is why some nights have blank pages."
+    ]
   },
   "amygdala": {
     "name": "Amygdala (amygdaloid body)",
@@ -1498,7 +1751,10 @@
       "Direct olfactory inputs bypass neocortical bureaucracy to flag meaningful scents fast."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Amygdala. Threat detector. Working the door late at night keeps it busy."
+    ]
   },
   "thalamus": {
     "name": "Thalamus",
@@ -1526,7 +1782,10 @@
       "Lateral (hunger) and ventromedial/arcuate (satiety) hypothalamic circuits are paying close attention whenever lunch arrives."
     ],
     "teleport": true,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Hypothalamus. Hunger, thirst, temperature and sleep. Basically my whole job description."
+    ]
   },
   "pituitary_gland": {
     "name": "Pituitary gland (hypophysis)",
@@ -1554,7 +1813,10 @@
       "Watch it sit neatly above the midbrain colliculi—small, pine-cone-shaped, and punctual."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Pineal gland. Melatonin. It thinks I should be asleep right now. It's not wrong."
+    ]
   },
   "olfactory_bulb": {
     "name": "Olfactory bulb",
@@ -1568,7 +1830,10 @@
       "Each glomerulus pools signals from thousands of receptor neurons expressing the same odorant receptor."
     ],
     "teleport": true,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Olfactory bulb. Big one, for a canid. My nose has its own office upstairs."
+    ]
   },
   "cerebellum": {
     "name": "Cerebellum",
@@ -1582,7 +1847,10 @@
       "Deep cerebellar nuclei compare intended commands against proprioceptive feedback in milliseconds."
     ],
     "teleport": true,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Cerebellum. Balance and coordination. First thing to get sloppy after a few drinks."
+    ]
   },
   "midbrain": {
     "name": "Midbrain (mesencephalon)",
@@ -1624,7 +1892,10 @@
       "Essential autonomic housekeeping runs smoothly down here without conscious supervision."
     ],
     "teleport": true,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Medulla. Breathing, heart rate, the vomiting reflex. Respect the medulla."
+    ]
   },
   "reticular_activating_system": {
     "name": "Reticular activating system (ascending arousal)",
@@ -1638,7 +1909,10 @@
       "Mutual-inhibition flip-flop architecture prevents awkward half-awake transitions."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Reticular activating system. The part keeping me awake. Running on fumes."
+    ]
   },
   "ventricles_of_brain": {
     "name": "Cerebral ventricles and CSF",
@@ -1694,7 +1968,10 @@
       "After migrating through the uterine tube, an embryo reaches the uterine cavity for implantation."
     ],
     "teleport": true,
-    "minimapRegion": "pelvis"
+    "minimapRegion": "pelvis",
+    "lindaLines": [
+      "Uterus. Muscular organ. Textbook terms only, OMNI."
+    ]
   },
   "cervix_uteri": {
     "name": "Uterine cervix",
@@ -1708,7 +1985,10 @@
       "Note the epithelial shift toward the external os: simple columnar glands meeting stratified squamous epithelium."
     ],
     "teleport": true,
-    "minimapRegion": "pelvis"
+    "minimapRegion": "pelvis",
+    "lindaLines": [
+      "Cervix. Connects the uterus to the vagina. Moving on."
+    ]
   },
   "vagina": {
     "name": "Vagina",
@@ -1764,7 +2044,10 @@
       "Anchored via mesovarium, proper ovarian ligament, and suspensory ligament of the ovary."
     ],
     "teleport": false,
-    "minimapRegion": "pelvis"
+    "minimapRegion": "pelvis",
+    "lindaLines": [
+      "Ovaries. Hormones and follicles. Next structure."
+    ]
   },
   "ovary_right": {
     "name": "Right ovary",
@@ -1778,7 +2061,10 @@
       "Outer cortex for folliculogenesis and endocrine hormone output; inner vascular medulla entering at the hilum."
     ],
     "teleport": true,
-    "minimapRegion": "pelvis"
+    "minimapRegion": "pelvis",
+    "lindaLines": [
+      "Ovaries. Hormones and follicles. Next structure."
+    ]
   },
   "cranium": {
     "name": "Cranium (neurocranium and viscerocranium)",
@@ -1806,7 +2092,10 @@
       "In canids, a persistent fibrocartilaginous mandibular symphysis joins the left and right halves."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Mandible. Long jaw, strong hinge. Built for grip."
+    ]
   },
   "cervical_vertebrae": {
     "name": "Cervical vertebrae (C1–C7)",
@@ -1820,7 +2109,10 @@
       "Transverse foramina carry the vertebral arteries cleanly upward toward the posterior cranial fossa."
     ],
     "teleport": false,
-    "minimapRegion": "neck"
+    "minimapRegion": "neck",
+    "sensationLines": [
+      "*cracks her neck* Stiff."
+    ]
   },
   "thoracic_rib_cage": {
     "name": "Thoracic cage and ribs",
@@ -1834,7 +2126,10 @@
       "Twelve rib pairs in classic human anatomy versus thirteen pairs in Vulpes vulpes."
     ],
     "teleport": true,
-    "minimapRegion": "thorax"
+    "minimapRegion": "thorax",
+    "sensationLines": [
+      "Rib aches when I breathe in. Slept wrong."
+    ]
   },
   "sternum": {
     "name": "Sternum",
@@ -1862,7 +2157,13 @@
       "Trace the mobile segments to the tip of the tail. Compare them with the fused elements of a human coccyx."
     ],
     "teleport": true,
-    "minimapRegion": "tail"
+    "minimapRegion": "tail",
+    "lindaLines": [
+      "Tail vertebrae. Lots of small, mobile bones. Humans get a fused coccyx. Tough luck."
+    ],
+    "sensationLines": [
+      "*tail twitches* Tail's jumpy tonight."
+    ]
   },
   "diaphragm_muscle": {
     "name": "Thoracic diaphragm",
@@ -1890,7 +2191,13 @@
       "Deep masseteric fossa on the canid mandible anchors massive bite stability at the carnassials."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Masseter. Big chewing muscle. Mine's strong from biting back comments."
+    ],
+    "sensationLines": [
+      "Jaw's sore. Clenching again."
+    ]
   },
   "temporalis_muscle": {
     "name": "Temporalis muscle",
@@ -1904,7 +2211,10 @@
       "Largest jaw muscle in carnivores—notice how it dominates the temporal fossa behind her orbits."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "sensationLines": [
+      "Temples are throbbing. Tension headache."
+    ]
   },
   "intercostal_muscles": {
     "name": "Intercostal muscles",
@@ -1946,7 +2256,13 @@
       "Two heads with strong supination leverage in humans versus a single elongated head in running canids."
     ],
     "teleport": false,
-    "minimapRegion": "limbs"
+    "minimapRegion": "limbs",
+    "lindaLines": [
+      "Biceps. Lifting crates, lifting pints. Same muscle."
+    ],
+    "sensationLines": [
+      "Arm's sore from hauling crates."
+    ]
   },
   "quadriceps_femoris": {
     "name": "Quadriceps femoris",
@@ -1960,7 +2276,10 @@
       "Essential anti-gravity extensor keeping limb posture locked or launching a leap."
     ],
     "teleport": false,
-    "minimapRegion": "limbs"
+    "minimapRegion": "limbs",
+    "sensationLines": [
+      "Legs ache. Twelve hours standing will do that."
+    ]
   },
   "mystacial_vibrissae": {
     "name": "Mystacial vibrissae (whiskers)",
@@ -1974,7 +2293,13 @@
       "Notice their broad spread—ideal for judging narrow clearances in dim light."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Whiskers. Touch sensors at the follicle. Brush one and I'll know."
+    ],
+    "sensationLines": [
+      "*whiskers twitch* Something brushed my whiskers."
+    ]
   },
   "pinna_auricle": {
     "name": "External ear (pinna / auricle)",
@@ -1988,7 +2313,14 @@
       "Follow the inner curve toward the external acoustic meatus."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Ears swivel independently. I've followed three conversations at once behind the bar."
+    ],
+    "sensationLines": [
+      "*ear swivels* Thought I heard my name.",
+      "*ear flicks*"
+    ]
   },
   "digital_footpads": {
     "name": "Metacarpal and digital footpads",
@@ -2002,7 +2334,13 @@
       "One of the rare anatomical spots in a wolf carrying merocrine eccrine sweat glands."
     ],
     "teleport": false,
-    "minimapRegion": "limbs"
+    "minimapRegion": "limbs",
+    "lindaLines": [
+      "Paw pads. Thick, tough skin. I walk over more broken glass than I'd like."
+    ],
+    "sensationLines": [
+      "Paws itch. These boots run too warm."
+    ]
   },
   "left_kidney": {
     "name": "Left kidney",
@@ -2016,7 +2354,10 @@
       "Houses cortical and juxtamedullary nephrons regulating electrolytes and blood pressure."
     ],
     "teleport": true,
-    "minimapRegion": "abdomen"
+    "minimapRegion": "abdomen",
+    "lindaLines": [
+      "Kidneys. Alcohol blocks ADH, so they let more water go. Hence the restroom line."
+    ]
   },
   "right_kidney": {
     "name": "Right kidney",
@@ -2030,7 +2371,10 @@
       "High-pressure glomerular capillaries feed Bowman's capsules inside this bean-shaped cortex."
     ],
     "teleport": false,
-    "minimapRegion": "abdomen"
+    "minimapRegion": "abdomen",
+    "lindaLines": [
+      "Kidneys. They filter my blood all day long. No overtime pay."
+    ]
   },
   "renal_cortex": {
     "name": "Renal cortex",
@@ -2100,7 +2444,10 @@
       "Parasympathetic pelvic splanchnic input coordinates voiding when stretch receptors signal readiness."
     ],
     "teleport": true,
-    "minimapRegion": "pelvis"
+    "minimapRegion": "pelvis",
+    "lindaLines": [
+      "Bladder. Stretchy storage. Moving on, professionally."
+    ]
   },
   "spleen": {
     "name": "Spleen",
@@ -2128,7 +2475,10 @@
       "Parafollicular C-cells tuck in right beside the follicles to secrete calcium-lowering calcitonin."
     ],
     "teleport": true,
-    "minimapRegion": "neck"
+    "minimapRegion": "neck",
+    "lindaLines": [
+      "Thyroid. Sets the metabolic pace. Mine's permanently on night shift."
+    ]
   },
   "parathyroid_glands": {
     "name": "Parathyroid glands",
@@ -2198,7 +2548,13 @@
       "Aldosterone from the zona glomerulosa tunes sodium retention in the nephrons right next door."
     ],
     "teleport": true,
-    "minimapRegion": "abdomen"
+    "minimapRegion": "abdomen",
+    "lindaLines": [
+      "Adrenals. Adrenaline and cortisol. Closing time with a rowdy crowd lights these right up."
+    ],
+    "sensationLines": [
+      "Sudden jolt of energy. Weird."
+    ]
   },
   "bladder_trigone": {
     "name": "Bladder trigone",
@@ -2296,7 +2652,10 @@
       "Essential structural floor supporting urinary bladder, uterus, and rectum alike."
     ],
     "teleport": false,
-    "minimapRegion": "pelvis"
+    "minimapRegion": "pelvis",
+    "lindaLines": [
+      "Pelvic floor. The muscles holding everything up. Underrated."
+    ]
   },
   "bone_marrow": {
     "name": "Red bone marrow",
@@ -2310,7 +2669,10 @@
       "Trabecular spongy bone struts cradle fenestrated venous sinusoids where mature blood cells enter circulation."
     ],
     "teleport": true,
-    "minimapRegion": "thorax"
+    "minimapRegion": "thorax",
+    "lindaLines": [
+      "Bone marrow. Makes new blood cells every day. Night shift, like me."
+    ]
   },
   "epidermis": {
     "name": "Epidermis",
@@ -2352,7 +2714,10 @@
       "Sympathetic arrector pili contraction traps air layers rapidly in cold weather."
     ],
     "teleport": false,
-    "minimapRegion": "limbs"
+    "minimapRegion": "limbs",
+    "sensationLines": [
+      "Fur's prickling. Static from this hoodie."
+    ]
   },
   "sebaceous_gland": {
     "name": "Sebaceous gland",
@@ -2366,7 +2731,10 @@
       "Cells literally disintegrate into their own lipid droplets before basal stem cells replace them."
     ],
     "teleport": false,
-    "minimapRegion": "limbs"
+    "minimapRegion": "limbs",
+    "lindaLines": [
+      "Oil glands. They keep the coat water-resistant. That's why I don't fully drown in the rain."
+    ]
   },
   "eccrine_sweat_gland": {
     "name": "Eccrine (merocrine) sweat gland",
@@ -2380,7 +2748,10 @@
       "Cholinergic sympathetic fibers trigger rapid sweat secretion on exertion or stress."
     ],
     "teleport": false,
-    "minimapRegion": "limbs"
+    "minimapRegion": "limbs",
+    "lindaLines": [
+      "In canids, most sweat glands sit in the paw pads. Panting does the real cooling."
+    ]
   },
   "thoracic_aorta": {
     "name": "Thoracic aorta",
@@ -2422,7 +2793,10 @@
       "Tight endothelial junctions ahead filter every solute bound for the brain parenchyma."
     ],
     "teleport": true,
-    "minimapRegion": "neck"
+    "minimapRegion": "neck",
+    "sensationLines": [
+      "Pulse is thumping in my neck."
+    ]
   },
   "internal_jugular_vein": {
     "name": "Internal jugular vein",
@@ -2506,7 +2880,10 @@
       "Two capillary beds in series—absorptive villi on one end, metabolic triage hepatocytes on the other."
     ],
     "teleport": true,
-    "minimapRegion": "abdomen"
+    "minimapRegion": "abdomen",
+    "lindaLines": [
+      "Portal vein. Everything I absorb, beer included, gets checked by the liver first."
+    ]
   },
   "hepatic_vein": {
     "name": "Hepatic veins",
@@ -2590,7 +2967,13 @@
       "Note how peripheral vasodilation routes heat here—follow it outward to inspect the integument."
     ],
     "teleport": true,
-    "minimapRegion": "limbs"
+    "minimapRegion": "limbs",
+    "lindaLines": [
+      "Skin vessels. Alcohol opens them up. That's why I go warm and flushed after a pint."
+    ],
+    "sensationLines": [
+      "Face feels warm. It's the room. Definitely the room."
+    ]
   },
   "external_acoustic_meatus_left": {
     "name": "External acoustic meatus (left)",
@@ -2604,7 +2987,13 @@
       "The change from a vertical to a horizontal canal makes a straight view of the eardrum difficult."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "A canid ear canal runs down, then turns inward. Makes it a pain to clean."
+    ],
+    "sensationLines": [
+      "*ear flicks* Buzzing in my ear."
+    ]
   },
   "cerumen_left": {
     "name": "Cerumen (left)",
@@ -2618,7 +3007,13 @@
       "Cerumen is normally transported outward along the canal."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Earwax. It's protective. I'm not embarrassed. You're embarrassed."
+    ],
+    "sensationLines": [
+      "Ear itches. Deep in."
+    ]
   },
   "tympanic_membrane_left": {
     "name": "Tympanic membrane (left)",
@@ -2632,7 +3027,13 @@
       "An intact eardrum has no open passage. Phase travel is a simulation."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Eardrum. Thin as paper. Please don't knock."
+    ],
+    "sensationLines": [
+      "*shakes her head* Ear feels plugged."
+    ]
   },
   "tympanic_cavity_left": {
     "name": "Tympanic cavity (left)",
@@ -2646,7 +3047,10 @@
       "The tympanic bulla forms an expanded ventral space in the canid middle ear."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "sensationLines": [
+      "Ear feels full. Like I'm underwater."
+    ]
   },
   "malleus_left": {
     "name": "Malleus (left)",
@@ -2688,7 +3092,13 @@
       "Two slender crura connect the head to the footplate."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Stapes. Smallest bone in my body. Pushes on the oval window like a tiny doorman."
+    ],
+    "sensationLines": [
+      "Ear's ringing. Stood too close to the speakers."
+    ]
   },
   "oval_window_left": {
     "name": "Oval window (left)",
@@ -2730,7 +3140,13 @@
       "The cartilaginous part is normally closed at rest. This model keeps a channel open for the bus."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Auditory tube. Equalizes pressure. Swallow or yawn and it opens."
+    ],
+    "sensationLines": [
+      "*yawns* Ears popped."
+    ]
   },
   "external_acoustic_meatus_right": {
     "name": "External acoustic meatus (right)",
@@ -2744,7 +3160,13 @@
       "The change from a vertical to a horizontal canal makes a straight view of the eardrum difficult."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "A canid ear canal runs down, then turns inward. Makes it a pain to clean."
+    ],
+    "sensationLines": [
+      "*ear flicks* Buzzing in my ear."
+    ]
   },
   "cerumen_right": {
     "name": "Cerumen (right)",
@@ -2758,7 +3180,13 @@
       "Cerumen is normally transported outward along the canal."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Earwax. It's protective. I'm not embarrassed. You're embarrassed."
+    ],
+    "sensationLines": [
+      "Ear itches. Deep in."
+    ]
   },
   "tympanic_membrane_right": {
     "name": "Tympanic membrane (right)",
@@ -2772,7 +3200,13 @@
       "An intact eardrum has no open passage. Phase travel is a simulation."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Eardrum. Thin as paper. Please don't knock."
+    ],
+    "sensationLines": [
+      "*shakes her head* Ear feels plugged."
+    ]
   },
   "tympanic_cavity_right": {
     "name": "Tympanic cavity (right)",
@@ -2786,7 +3220,10 @@
       "The tympanic bulla forms an expanded ventral space in the canid middle ear."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "sensationLines": [
+      "Ear feels full. Like I'm underwater."
+    ]
   },
   "malleus_right": {
     "name": "Malleus (right)",
@@ -2828,7 +3265,13 @@
       "Two slender crura connect the head to the footplate."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Stapes. Smallest bone in my body. Pushes on the oval window like a tiny doorman."
+    ],
+    "sensationLines": [
+      "Ear's ringing. Stood too close to the speakers."
+    ]
   },
   "oval_window_right": {
     "name": "Oval window (right)",
@@ -2870,7 +3313,13 @@
       "The cartilaginous part is normally closed at rest. This model keeps a channel open for the bus."
     ],
     "teleport": false,
-    "minimapRegion": "head"
+    "minimapRegion": "head",
+    "lindaLines": [
+      "Auditory tube. Equalizes pressure. Swallow or yawn and it opens."
+    ],
+    "sensationLines": [
+      "*yawns* Ears popped."
+    ]
   },
   "external_cervical_os": {
     "name": "External cervical os",
@@ -2949,5 +3398,36 @@
     "teleport": true,
     "minimapRegion": "thorax",
     "funFact": "Pectinate refers to their comb-like arrangement."
+  },
+  "vestibular_folds": {
+    "name": "Vestibular folds (false vocal folds)",
+    "latin": "Plicae vestibulares",
+    "zone": "trachea",
+    "system": "respiratory",
+    "function": "These folds sit above the true vocal folds and help close the larynx during swallowing.",
+    "funFact": "The laryngeal ventricle is a recess between a vestibular fold and the true vocal fold below it.",
+    "omniLines": [
+      "These folds sit above the true vocal folds and help close the larynx during swallowing.",
+      "The laryngeal ventricle is a recess between a vestibular fold and the true vocal fold below it."
+    ],
+    "minimapRegion": "neck",
+    "teleport": true
+  },
+  "cricoid_cartilage": {
+    "name": "Cricoid cartilage",
+    "latin": "Cartilago cricoidea",
+    "zone": "trachea",
+    "system": "respiratory",
+    "function": "A complete ring of cartilage supports the lower larynx just above the first tracheal cartilage.",
+    "funFact": "The cricoid is broader behind the airway than in front.",
+    "omniLines": [
+      "A complete ring of cartilage supports the lower larynx just above the first tracheal cartilage.",
+      "The cricoid is broader behind the airway than in front."
+    ],
+    "minimapRegion": "neck",
+    "teleport": true,
+    "lindaLines": [
+      "Cricoid. The only complete cartilage ring in the airway. Clinicians use it as a landmark."
+    ]
   }
 }

@@ -11,12 +11,13 @@ function motion(name: string, p: T.Vector3) {
   const zero = new T.Vector3();
   if (name === 'soft_palate')
     return [new T.Vector3(0, 0.34, -0.22).multiplyScalar(1 - smooth(z, 0.3, 0.95)), zero, zero];
-  if (name === 'epiglottis') {
-    const tip = smooth(y, -1.08, -0.36);
-    return [new T.Vector3(0, 0.115 - 0.5 * tip, -0.42 * tip), zero, zero];
+  if (name === 'vocal_folds' || name === 'vestibular_folds') {
+    const seal =
+      name === 'vocal_folds'
+        ? smooth(y, 1.975, 2.04) * (1 - smooth(y, 2.1, 2.155))
+        : smooth(y, 2.34, 2.415) * (1 - smooth(y, 2.415, 2.47));
+    return [new T.Vector3(-x * seal, 0, 0), zero, zero];
   }
-  if (name === 'vocal_folds')
-    return [new T.Vector3(-x * (1 - smooth(Math.abs(x), 0.05, 0.34)) * 0.93, 0, 0), zero, zero];
   const tongue = /tongue|papillae|frenulum/.test(name);
   const tooth = /tooth/.test(name);
   const weight = tooth ? (y < 0.085 ? 1 : 0) : 1 - smooth(y, -0.24, 0.28);
@@ -48,7 +49,7 @@ export function animateMealSurfaces(root: T.Object3D, zone: string, refit: () =>
     if (!(
       zone === 'mouth' ||
       (zone === 'pharynx' && ['soft_palate', 'epiglottis'].includes(name)) ||
-      (zone === 'trachea' && name === 'vocal_folds') ||
+      (zone === 'trachea' && ['vocal_folds', 'vestibular_folds'].includes(name)) ||
       zone === 'esophagus'
     ))
       return;
@@ -56,6 +57,44 @@ export function animateMealSurfaces(root: T.Object3D, zone: string, refit: () =>
     const position = original.getAttribute('position');
     if (!position) return;
     const geo = original.clone();
+    // Keep the petiole fixed at the anterior collar, rotating the entire leaf
+    // instead of interpolating its endpoints through the centre of the inlet.
+    if (name === 'epiglottis') {
+      const hinge = new T.Vector3(0, -1.7, 0.45)
+        .addScaledVector(new T.Vector3(0, 1, -0.35).normalize(), 0.365)
+        .addScaledVector(new T.Vector3(0, 0.35, 1).normalize(), 0.334);
+      const axis = new T.Vector3(1, 0, 0),
+        inverse = mesh.matrixWorld.clone().invert();
+      const points = Array.from({ length: position.count }, (_, i) =>
+        new T.Vector3().fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld).sub(hinge),
+      );
+      const attr = new T.BufferAttribute(new Float32Array(position.count * 3), 3).setUsage(
+        T.DynamicDrawUsage,
+      );
+      const p = new T.Vector3();
+      const rotate = (f: number) => {
+        points.forEach((point, i) => {
+          p.copy(point)
+            .applyAxisAngle(axis, -1.24 * f)
+            .add(hinge)
+            .applyMatrix4(inverse);
+          attr.setXYZ(i, p.x, p.y, p.z);
+        });
+        attr.needsUpdate = true;
+        geo.computeVertexNormals();
+      };
+      geo.setAttribute('position', attr);
+      rotate(0);
+      geo.computeBoundingSphere();
+      geo.boundingSphere!.radius += 1;
+      mesh.geometry = geo;
+      apply.push((frame) => rotate(frame.protect));
+      cleanup.push(() => {
+        mesh.geometry = original;
+        geo.dispose();
+      });
+      return;
+    }
     const local = new T.Matrix3().setFromMatrix4(mesh.matrixWorld).invert();
     const base = new Float32Array(position.count * 3);
     const d1 = new Float32Array(base.length),
@@ -88,7 +127,7 @@ export function animateMealSurfaces(root: T.Object3D, zone: string, refit: () =>
     mesh.geometry = geo;
     apply.push((frame) => {
       const oral = zone === 'mouth';
-      const closure = zone === 'trachea' || name === 'epiglottis' ? frame.protect : frame.swallow;
+      const closure = zone === 'trachea' ? frame.protect : frame.swallow;
       for (let i = 0; i < position.count; i++) {
         let a = oral ? frame.jaw : closure;
         let c = 0;
@@ -105,6 +144,7 @@ export function animateMealSurfaces(root: T.Object3D, zone: string, refit: () =>
           attr.array[j] = base[j]! + a * d1[j]! + frame.lateral * d2[j]! + c * d3[j]!;
       }
       attr.needsUpdate = true;
+      if (zone === 'trachea') geo.computeVertexNormals();
     });
     cleanup.push(() => {
       mesh.geometry = original;

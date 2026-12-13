@@ -1,5 +1,8 @@
 /// <reference types="node" />
 // @vitest-environment node
+import { buildTransit, carry, downstream, gravityStep, supportTongue, waveSpeed } from '../src/game/systems/transit';
+import { arrival, INTERIOR_CAPTURE_SCALE } from '../src/game/systems/zones';
+import { animateMealSurfaces } from '../src/game/systems/lindaMealSurfaces';
 import { it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { Vector3 as V, BoxGeometry, Mesh } from 'three';
@@ -9,13 +12,13 @@ import { CollisionWorld } from '../src/game/systems/collision';
 import { safeRejoin, routeAround, ProgressWatch } from '../src/game/systems/passage';
 import { cardiacCycle } from '../src/game/systems/cardiacClock';
 import { attachCardiac } from '../src/game/systems/cardiacMotion';
-import { mealPosition, sampleMeal } from '../src/game/systems/lindaMeal';
+import { mealRoutes, mealPosition, sampleMeal } from '../src/game/systems/lindaMeal';
 import { buildSmoothZoneTrack, findZonePath } from '../src/game/systems/autopilot';
 import type { ClassmateConfig } from '../src/data/types';
 import config from '../public/content/linda/classmate.json';
 import vixen from '../public/content/vixen/classmate.json';
 
-const bounds = { min: [-10, -10, -10], max: [10, 10, 10] } as const;
+const bounds: import('../src/game/systems/flight').FlightBounds = { min: [-10, -10, -10], max: [10, 10, 10] };
 async function load(id: string) {
   const b = readFileSync('public/models/linda/zones/' + id + '.glb');
   const { scene } = await new GLTFLoader()
@@ -121,4 +124,108 @@ it('connects all available zones without a direct ear shortcut', () => {
           expect(findZonePath(c, sc.id, a.id, b.id), sc.id + a.id + b.id).not.toBeNull();
     }
   }
+});
+
+it.each(['pharynx', 'trachea'])(
+  'opens, seals and reopens the %s airway with live collisions',
+  async (zone) => {
+    const { w, scene } = await load(zone);
+    const anim = animateMealSurfaces(scene, zone, () => w.refit());
+    w.build([scene]);
+    const inlet = zone === 'pharynx';
+    const center = inlet
+      ? new V(0, -1.7, 0.45).addScaledVector(new V(0, 1, -0.35).normalize(), 0.365)
+      : new V(0, 2.27, 0);
+    const axis = inlet ? new V(0, 1, -0.35).normalize() : new V(0, 1, 0);
+    const front = new V(1, 0, 0).cross(axis);
+    const clear = (x = 0, z = 0, r = 0.035) => {
+      const p = center.clone().addScaledVector(front, z);
+      p.x = x;
+      const len = inlet ? 0.21 : 0.36;
+      return w.passageClear(p.clone().addScaledVector(axis, len), p.clone().addScaledVector(axis, -len), r);
+    };
+    expect(clear()).toBe(true);
+    anim.update(sampleMeal(9.56));
+    for (let x = -0.28; x <= 0.28; x += 0.035)
+      for (let z = -0.28; z <= 0.28; z += 0.035) {
+        if (Math.hypot(x, z) < 0.286) expect(clear(x, z, 0.001), [x, z].join(',')).toBe(false);
+      }
+    anim.update(sampleMeal(11));
+    expect(clear()).toBe(true);
+    anim.dispose();
+    w.dispose();
+  },
+);
+
+it('accelerates downward at a frame-independent rate and limits interior fall speed', () => {
+  const slow = new V(1, 0, 2),
+    fast = slow.clone();
+  for (let i = 0; i < 30; i++) gravityStep(slow, 1 / 30, 1);
+  for (let i = 0; i < 120; i++) gravityStep(fast, 1 / 120, 1);
+  expect(slow.y).toBeLessThan(-7);
+  expect(slow.distanceTo(fast)).toBeLessThan(1e-6);
+  expect(slow.x).toBe(1);
+  const tiny = new V();
+  gravityStep(tiny, 3, 0.02);
+  expect(tiny.y).toBeGreaterThanOrEqual(-1.85);
+  expect(waveSpeed('mouth', 'cafeteria', sampleMeal(3), tiny)).toBe(0);
+  expect(waveSpeed('mouth', 'cafeteria', sampleMeal(8.9), tiny)).toBeGreaterThan(4);
+});
+it('runs downstream to the exit without selecting a side branch', async () => {
+  const cfg = config as unknown as ClassmateConfig;
+  let zone = 'mouth',
+    time = 3,
+    prev = '';
+  const dt = 1 / 30;
+  const spawn = (id: string) => cfg.zones.find((z) => z.id === id)!.spawn;
+  while (zone !== 'exterior') {
+    const next = downstream(zone)!;
+    const { w } = await load(zone);
+    const pos = new V(
+      ...(prev ? arrival(cfg, 'cafeteria', prev, zone, spawn).position : spawn(zone).position),
+    );
+    const en = cfg.zones.find((z) => z.id === zone)!.entrances!.find((e) => e.to === next)!;
+    const end = new V(...en.position);
+    const track = buildTransit(zone, pos, end),
+      vel = new V(),
+      normal = new V(),
+      delta = new V(),
+      dir = new V(0, 0, -1);
+    const start = time;
+    while (time - start < 85 && pos.distanceTo(end) > en.radius * INTERIOR_CAPTURE_SCALE) {
+      const pulse = waveSpeed(zone, 'cafeteria', sampleMeal(time), pos);
+      if (pulse > 0.01) carry(track, w, pos, 0.032, bounds, dt, pulse, vel);
+      else gravityStep(vel, dt, 0.016);
+      normal.setScalar(0);
+      w.moveHull(pos, delta.copy(vel).multiplyScalar(dt), dir, 0.032, normal);
+      if (vel.dot(normal) < 0) vel.addScaledVector(normal, -vel.dot(normal));
+      time += dt;
+    }
+    expect(track.nav?.recoveries, zone).toBe(0);
+    expect(pos.distanceTo(end), zone).toBeLessThanOrEqual(en.radius * INTERIOR_CAPTURE_SCALE);
+    w.dispose();
+    prev = zone;
+    zone = next;
+  }
+}, 20000);
+
+it('keeps gastric transit and the food trajectory clear of folds', async () => {
+  const { w } = await load('stomach');
+  const pts = mealRoutes.stomach.getSpacedPoints(64);
+  for (let i = 1; i < pts.length; i++)
+    expect(w.passageClear(pts[i - 1]!, pts[i]!, 0.05), String(i)).toBe(true);
+  w.dispose();
+});
+
+it('catches a tiny hull when the animated tongue has crossed its position',async()=>{
+ const {w,scene}=await load('mouth');
+ const anim=animateMealSurfaces(scene,'mouth',()=>w.refit());
+ w.build([scene]);
+ const pos=new V(0,-1.5,1.32),vel=new V(0,-1,0);
+ for(const t of [3,5,8.9]){
+ anim.update(sampleMeal(t));supportTongue(w,pos,.0094,vel);
+ expect(pos.y).toBeGreaterThan(-.72);
+ expect(vel.y).toBeGreaterThanOrEqual(0);
+ }
+ anim.dispose();w.dispose();
 });

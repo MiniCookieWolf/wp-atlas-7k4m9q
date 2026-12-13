@@ -44,6 +44,14 @@ export const GALLERY_MODELS: GalleryModel[] = [
     hide: ['_vixen_uvula'],
   },
   {
+    id: 'vixen-clinic',
+    title: 'Vixen · Clinical exam',
+    group: 'Characters',
+    path: 'models/vixen/clinic.glb',
+    blurb:
+      'Clinical reference model with a full fur coat. Select the exam pose to inspect the supine posture.',
+  },
+  {
     id: 'omnibus',
     title: 'Omnibus exterior',
     group: 'The Omnibus',
@@ -181,6 +189,8 @@ export const VOICE_CATEGORY_ORDER = [
 
 // ---- model viewer contract (UI panel ⇄ src/game/scenes/GalleryViewer.tsx) ----
 export type GalleryLighting = 'studio' | 'warm' | 'night';
+/** Character eyes in the viewer: open with no blink, idle blinking, or closed. */
+export type GalleryEyes = 'open' | 'blink' | 'closed';
 
 export interface ModelStats {
   meshes: number;
@@ -189,6 +199,7 @@ export interface ModelStats {
   clips: { name: string; duration: number }[];
   morphs: string[];
   skinned: boolean; // rigged: the rest (bind) pose can be shown
+  eyes: boolean; // has eyelids (mesh or blink morph): the Eyes control applies
 }
 
 /** Pseudo clip: the rig's rest/bind pose (the A-pose the characters were modelled and rigged in). */
@@ -205,6 +216,7 @@ export interface GalleryViewerProps {
   model: GalleryModel;
   playback: GalleryPlayback;
   idleLife: boolean;
+  eyes: GalleryEyes;
   wireframe: boolean;
   xray: boolean;
   spin: boolean;

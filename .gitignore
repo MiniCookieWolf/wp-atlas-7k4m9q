@@ -14,3 +14,5 @@ docs/qa/pass*/
 test-results/
 playwright-report/
 
+
+assets-src/models/vixen/tripo-*-4k.glb

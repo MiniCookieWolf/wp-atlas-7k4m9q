@@ -1,3 +1,6 @@
+import { currentMeal } from '../scenes/EatingCycle';
+import {buildTransit,carry,downstream,gravityStep,waveSpeed,supportTongue} from './transit';
+import type {ClassmateConfig} from '../../data/types';
 // C1.2 flight + C1.3 cameras (upgraded to full 360° 6-DOF quaternion flight + Autopilot unlocked free-look).
 // Input comes only from useSession().input (keyboard/mouse adapter or Gemini's touch HUD).
 import { useFrame } from '@react-three/fiber';
@@ -76,6 +79,7 @@ export function useFlight(
   onMapUpdate?: (pos: THREE.Vector3, yaw: number) => void,
   env?: RefObject<FlightEnv>,
   autopilotDrive?: RefObject<AutopilotDrive | null>,
+  config?:ClassmateConfig|null,
 ) {
   const st = useRef({
     quat: new THREE.Quaternion(),
@@ -83,6 +87,7 @@ export function useFlight(
     roll: 0,
     vel: new THREE.Vector3(),
     len: 0,
+    transit:null as null|ReturnType<typeof buildTransit>,
     mapTimer: 0,
     mode: '',
     snapCamera: true,
@@ -104,6 +109,7 @@ export function useFlight(
     if (!b) return;
     const s = st.current;
     const lengthsPerSecond = carry && s.len > 0 ? s.vel.length() / s.len : 0;
+    s.transit=null;
     b.position.set(...position);
     const targetLook = lookAt ?? [0, position[1], 0];
     s.quat.copy(orientationFromLookAt(position, targetLook));
@@ -223,12 +229,33 @@ export function useFlight(
       want.multiplyScalar(speed);
     }
 
-    s.vel.lerp(want, 1 - Math.exp(-dt * (autoActive ? 13 : ACCEL)));
+    const falling=session.gravityOn&&!autoActive;
+    const next=falling&&session.naturalTransit?downstream(session.zoneId):undefined;
+    if(falling && session.zoneId==='mouth' && collision.ready && !e?.hold && !session.photoMode){
+      supportTongue(collision,b.position,radius,s.vel);
+    }
+    const pulse=next?waveSpeed(session.zoneId,session.scenarioId??'',currentMeal(frame.scene),b.position):0;
+    const manual=Math.hypot(move.x,move.y,altitude)>.1;
+    if(!next||manual)s.transit=null;
+    else if(!s.transit){
+      const exit=config?.zones.find(z=>z.id===session.zoneId)?.entrances?.find(en=>en.to===next);
+      if(exit)s.transit=buildTransit(session.zoneId,b.position,new THREE.Vector3(...exit.position));
+    }
+    if(falling && s.transit && pulse>.01 && collision.ready && !session.photoMode && !e?.hold && dt>0){
+      const stuck=carry(s.transit,collision,b.position,radius,box,dt,pulse,s.vel);
+      if(stuck && session.busScale>.08)session.setBusScale(Math.max(.08,session.busScale-dt*.18));
+    }else if(falling&&!collision.ready){
+      s.vel.setScalar(0);
+    }else if(falling){
+      s.vel.x=THREE.MathUtils.damp(s.vel.x,want.x,ACCEL,dt);
+      s.vel.z=THREE.MathUtils.damp(s.vel.z,want.z,ACCEL,dt);
+      gravityStep(s.vel,dt,unit);
+    }else s.vel.lerp(want, 1 - Math.exp(-dt * (autoActive ? 13 : ACCEL)));
     // Brake at the observation point. Residual cruise speed can carry the nose
     // through a thin landmark before the scanner has turned toward it.
     if (autoActive && drive?.aimDirection) s.vel.set(0, 0, 0);
     // Cap to the current size's speed, so momentum from a big bus can't fling a tiny one.
-    if (s.vel.length() > speed * 1.05) s.vel.setLength(speed);
+    if (!falling && s.vel.length() > speed * 1.05) s.vel.setLength(speed);
 
     if (e?.hold || session.photoMode) s.vel.set(0, 0, 0); // waiting in tunnel or paused in photo mode
     if (drive) drive.wallHitAge += dt;

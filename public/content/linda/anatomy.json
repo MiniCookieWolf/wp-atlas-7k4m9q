@@ -4034,5 +4034,39 @@
     "teleport": true,
     "minimapRegion": "thorax",
     "funFact": "Pectinate refers to their comb-like arrangement."
+  },
+  "vestibular_folds": {
+    "name": "Vestibular folds (false vocal folds)",
+    "latin": "Plicae vestibulares",
+    "zone": "trachea",
+    "system": "respiratory",
+    "function": "These folds sit above the true vocal folds and help close the larynx during swallowing.",
+    "funFact": "The laryngeal ventricle is a recess between a vestibular fold and the true vocal fold below it.",
+    "omniLines": [
+      "These folds sit above the true vocal folds and help close the larynx during swallowing.",
+      "The laryngeal ventricle is a recess between a vestibular fold and the true vocal fold below it."
+    ],
+    "lindaLines": [
+      "Look between the pairs. That recess is the laryngeal ventricle."
+    ],
+    "minimapRegion": "neck",
+    "teleport": true
+  },
+  "cricoid_cartilage": {
+    "name": "Cricoid cartilage",
+    "latin": "Cartilago cricoidea",
+    "zone": "trachea",
+    "system": "respiratory",
+    "function": "A complete ring of cartilage supports the lower larynx just above the first tracheal cartilage.",
+    "funFact": "The cricoid is broader behind the airway than in front.",
+    "omniLines": [
+      "A complete ring of cartilage supports the lower larynx just above the first tracheal cartilage.",
+      "The cricoid is broader behind the airway than in front."
+    ],
+    "lindaLines": [
+      "This ring marks the lower boundary of my voice box."
+    ],
+    "minimapRegion": "neck",
+    "teleport": true
   }
 }

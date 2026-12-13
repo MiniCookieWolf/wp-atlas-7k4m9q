@@ -9,6 +9,7 @@ import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { assetUrl } from '../../data/loader';
 import { stepClip } from '../systems/clipPlayback';
+import { eyeClosure, lidsShown } from '../systems/galleryEyes';
 import { REST_POSE, type GalleryLighting, type GalleryViewerProps } from '../../ui/gallery/catalog';
 
 const LIGHTS: Record<
@@ -26,6 +27,7 @@ function Model({
   model,
   playback,
   idleLife,
+  eyes,
   wireframe,
   xray,
   frameToken,
@@ -81,6 +83,14 @@ function Model({
     });
     return list;
   }, [root]);
+  // Linda's eyelids are a separate mesh the game shows only while her eyes are shut; Vixen uses the blink morph
+  const lidMeshes = useMemo(() => {
+    const list: THREE.Object3D[] = [];
+    root.traverse((o) => {
+      if (o.name === '_linda_eyelids') list.push(o);
+    });
+    return list;
+  }, [root]);
 
   useLayoutEffect(() => {
     let tris = 0;
@@ -106,8 +116,9 @@ function Model({
         });
         return s;
       })(),
+      eyes: lidMeshes.length > 0 || morphs.some((m) => m.name === 'blink'),
     });
-  }, [root, animations, morphs, onStats]);
+  }, [root, animations, morphs, lidMeshes, onStats]);
 
   useLayoutEffect(() => {
     mixer.stopAllAction();
@@ -195,11 +206,13 @@ function Model({
       }
     }
     const t = clock.elapsedTime;
+    const closure = eyeClosure(eyes, t);
     for (const { values, index, name } of morphs) {
-      if (!idleLife) values[index] = 0;
+      if (name === 'blink') values[index] = closure;
+      else if (!idleLife) values[index] = 0;
       else if (name === 'breathe') values[index] = 0.5 - 0.5 * Math.cos(t * (Math.PI / 30) * 14);
-      else if (name === 'blink') values[index] = Math.max(0, 1 - Math.abs((t % 4.2) - 3.2) / 0.12);
     }
+    for (const lids of lidMeshes) lids.visible = lidsShown(closure);
   });
 
   return <primitive object={root} />;

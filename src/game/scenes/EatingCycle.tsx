@@ -1,6 +1,6 @@
 import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
-import { Group, type Scene } from 'three';
+import { Group, MathUtils, type Scene } from 'three';
 import { useSession } from '../../state';
 import { sampleMeal, mealPosition, type MealFrame } from '../systems/lindaMeal';
 
@@ -9,10 +9,15 @@ export const currentMeal = (scene: Scene) => frames.get(scene) ?? sampleMeal(0);
 export function MealClock({ liquid }: { liquid: boolean }) {
   const time = useRef(0);
   useFrame(({ scene }, dt) => {
-    if (useSession.getState().paused) return;
-    time.current += Math.min(0.1, dt);
+    const state = useSession.getState();
+    if (state.paused || state.photoMode) return;
+    time.current += Math.min(0.05, dt);
     const t = time.current;
     const meal = sampleMeal(t);
+    if (!liquid && state.scenarioId !== 'cafeteria') {
+      meal.jaw = 0;
+      meal.lateral = 0;
+    }
     if (liquid) {
       // Three swallows aligned to the pint's three gulps.
       const local = t % 10.5;
@@ -26,8 +31,9 @@ export function MealClock({ liquid }: { liquid: boolean }) {
         progress: 1,
         lateral: 0,
         jaw: 0,
-        swallow: age < 1.15 ? 1 : 0,
-        protect: age < 1.15 ? 1 : 0,
+        swallow: MathUtils.smoothstep(since, 0, 0.25) * (1 - MathUtils.smoothstep(age, 1.33, 1.58)),
+        protect: MathUtils.smoothstep(since, 0, 0.25) * (1 - MathUtils.smoothstep(age, 1.33, 1.58)),
+        tongue: MathUtils.smoothstep(age, 0, 0.2) * (1 - MathUtils.smoothstep(age, 0.34, 0.63)),
         esophagus: (age - 1.34) / 5.6,
         gastric: age - 6.94,
       });

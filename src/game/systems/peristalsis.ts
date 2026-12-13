@@ -1,8 +1,52 @@
 // Traveling smooth-muscle peristaltic wave for tubular digestive zones (esophagus, stomach, small/large intestine).
 import * as THREE from 'three';
+import { ZONE_RAILS } from './autopilot';
+
+// Measure contraction phase along the folded bowel, never along a global axis
+// that would reverse the wave every time a loop turns back on itself.
+function centreline(id: string) {
+  const points = ZONE_RAILS[id]!.map((p) => new THREE.Vector3(...p));
+  let distance = 0;
+  return points.slice(1).map((end, i) => {
+    const start = points[i]!,
+      dir = end.clone().sub(start),
+      len = dir.length(),
+      offset = distance;
+    distance += len;
+    return { start, dir: dir.normalize(), len, offset };
+  });
+}
+const lines: Record<string, ReturnType<typeof centreline>> = {
+  small_intestine: centreline('small_intestine'),
+  large_intestine: centreline('large_intestine'),
+  stomach: centreline('stomach'),
+};
+const diff = new THREE.Vector3();
+export function wavePhase(params: PeristalsisParams, point: THREE.Vector3, radial?: THREE.Vector3) {
+  const line = lines[params.zone ?? ''];
+  if (!line) {
+    const [x, y, z] = params.axis;
+    return ((point.x * x + point.y * y + point.z * z) * params.waveNumber) / Math.hypot(x, y, z);
+  }
+  let nearest = Infinity,
+    along = 0;
+  for (const seg of line) {
+    diff.subVectors(point, seg.start);
+    const d = THREE.MathUtils.clamp(diff.dot(seg.dir), 0, seg.len);
+    diff.addScaledVector(seg.dir, -d);
+    const dist = diff.lengthSq();
+    if (dist < nearest) {
+      nearest = dist;
+      along = seg.offset + d;
+      radial?.copy(diff);
+    }
+  }
+  return along * params.waveNumber;
+}
 
 export interface PeristalsisParams {
   active: boolean;
+  zone?: string;
   amplitude: number;
   frequency: number;
   waveNumber: number;
@@ -32,6 +76,7 @@ export function getPeristalsisParams(zoneId: string, scenarioId: string): Perist
   const ampMul = scenarioId === 'cafeteria' ? 1.3 : scenarioId === 'sleeping' ? 0.65 : 1.0;
   return {
     active: true,
+    zone: zoneId,
     axis: base.axis,
     waveNumber: base.waveNumber,
     amplitude: base.amplitude * ampMul,
@@ -91,9 +136,10 @@ export function attachPeristalsis(
       point.applyMatrix4(obj.matrixWorld).sub(centre);
       const along = point.dot(axisVec);
       radial.copy(point).addScaledVector(axisVec, -along);
+      const phase = wavePhase(params, point.add(centre), radial);
       // Bound the excursion in zone units, including on very large loops.
       radial.multiplyScalar(params.amplitude / Math.sqrt(1 + radial.lengthSq())).applyMatrix3(local);
-      const phase = along * params.waveNumber;
+
       point
         .copy(radial)
         .multiplyScalar(Math.sin(phase))

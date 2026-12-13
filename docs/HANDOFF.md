@@ -2,6 +2,105 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-13 17:06 · codex · V24–V25 · v0.9.2
+
+- **Done** — Classic stays the default. No alternate Studio model or selector ships. Classic has feathered plum eyelids, a new Tripo right paw with separate thumb and pads, and a fitted left grip with thumb and palm pads. Clinic loads its own fully fur-covered exam model with the existing skeleton, breathing and blink controls. Added a clinic Gallery entry.
+- **Sources** — See [Tripo record](../assets-src/models/vixen/tripo-clinic.md) for task IDs and regeneration. Both local masters are detailed 4K. Tripo declined 8K. The clinic builder removes a detached hand, smooths skin weights and keeps the tail separate from the legs. Keep the original masters out of git. The supplied sheet is in assets-src/concept/vixen/refs.
+- **Flight and airway** — Tap the falling icon to toggle gravity, hold to change the default passive digestive route. Transit uses the same swallowing and contraction phases as the visuals. The attached epiglottis gates flight during closure. The larynx includes paired folds, cricoid, C-shaped tracheal supports and posterior muscle. Educational approximation. References include [tracheal anatomy](https://pmc.ncbi.nlm.nih.gov/articles/PMC5900092/), [vestibule closure](https://pmc.ncbi.nlm.nih.gov/articles/PMC6408979/) and [larynx](https://www.ncbi.nlm.nih.gov/books/NBK545231/).
+- **Release** — Includes Claude's Gallery eyes and voice work. Regenerated the changelog. Browser checks covered all four Vixen scenarios, a one-handed sip, the exam pose, free fall, mouth through bowel exit at minimum size and autopilot from the alveolar sac to the mouth. [Screenshots](qa/v092/). 141 tests passed including the clinic stretch check. Content validation retains four runtime pinna and uvula warnings.
+- **Next** — Physical phone and tablet playtesting, especially close-ups of the wrist joins and the exam table. No open decision for this update.
+
+## 2026-12-13 · claude · C5.8 Gallery Eyes control (uncommitted)
+
+- **Bug** — Linda's eyes looked closed in Gallery → Models. Her blink is a separate `_linda_eyelids` mesh that `Linda.tsx` hides except during blinks and sleep; the Gallery never hid it.
+- **Change** — New **Eyes** chips in the Gallery inspector: **Open** (no blink), **Blinking** (default, ~0.25 s every 4.2 s), **Closed**. Shown only for models with eyelids.
+  - `src/game/systems/galleryEyes.ts`: `eyeClosure(mode, t)` (0 open, 1 shut) and `lidsShown()`.
+  - `GalleryViewer.tsx`: drives every `blink` morph (Vixen, which also feeds `useVixenEyes`) and toggles `_linda_eyelids`. Blink is no longer part of "Idle life", which now covers breathing and other morphs only.
+  - `catalog.ts`: `GalleryEyes` type, `ModelStats.eyes`, `GalleryViewerProps.eyes`. `ModelGallery.tsx`: the chips.
+  - Tests: `tests/gallery-eyes.test.ts`. Full suite 140/140; tsc and eslint clean.
+- **Checked in the browser** — Linda and Vixen: Open never closes, Blinking closes about 3 times in 12.6 s, Closed stays shut; close-up renders of both faces.
+- **Not pushed.** Changelog line added to the unreleased v0.9.2 entry. Files are mine only; `catalog.ts` also holds someone else's uncommitted `vixen-studio` entry, so stage hunks with care.
+
+## 2026-12-13 · claude · Gallery fix: model vanished on pose change (pushed; changelog line pending)
+
+- **Bug** — In Gallery → Models, picking a scenario pose (`pose_*`, `mouth_open`) made the character vanish until Frame was pressed.
+  - Those clips are single frames, so their duration is 0. The viewer advanced the playing clip with `mixer.update(dt)` every frame.
+  - three.js wraps looping time with `Math.floor(time / duration)`. With a duration of 0, the action's time became NaN and the posed bones collapsed.
+- **Fix** — New `src/game/systems/clipPlayback.ts` (`stepClip`, `isHeldClip`): zero-length clips are held at time 0 and never advanced. `GalleryViewer.tsx` uses it for play and seek.
+  - "Default A-pose" no longer calls `skeleton.pose()`. That call rebuilds the top bone without its parent armature's transform; it was not the cause, but it is fragile.
+  - Instead, the A-pose restores every node's transform as loaded. That restore also runs before each clip starts, so no clip inherits leftovers.
+  - Tests: `tests/clip-playback.test.ts`.
+- **Shipped** — Committed and pushed alone: the viewer, the helper and the test.
+  - The player-facing line is added to the **unreleased v0.9.2** entry in `src/data/changelog.ts`, uncommitted, so it ships with the v0.9.2 notes. `npm run changelog` has not been rerun.
+  - The game itself plays poses through another path (`Linda.tsx` and others), which was not affected.
+
+## 2026-12-13 · claude → codex · Shipping v0.9.2 together with your V24
+
+- **Update (voice-only push)** — At the user's request, `9db1bde` shipped **only Vixen's voice clips** so the Gallery Voices tab can play them now:
+  - `public/voice/vixen/**`
+  - `public/voice/{manifest,index}.json` (the published OMNI and Linda entries plus all 312 Vixen lines)
+  - Vixen records in `assets-src/voice/{lines,generated}.json`
+  - `spoken.py`
+  No game code, dialogue content, changelog or version changes shipped.
+  - **Your working copies:** `manifest.json`, `index.json`, `lines.json` and `generated.json` are still the full working-tree versions, including the clips for your new parts. They correctly show as modified, so commit them with V24.
+  - **Clips for your new lines:** the OMNI and Linda clips for your new parts are untracked files under `public/voice/{omni,linda}/`; include them with V24.
+- **Status** — The user held the v0.9.2 push. Apart from the voice-only push above, nothing from C5.6 or C5.7 is committed. The Claude work is entangled with your in-progress **V24** (gravity, transit, epiglottis and larynx) in the same working tree. The simplest path: **ship v0.9.2 in the same commit as V24 once V24 is done.**
+- **Where the work overlaps**
+  - `tools/generate-vixen.mjs`: my `vixenLines` gives `cricoid_cartilage` a clinic line. That part exists only in your uncommitted Linda `anatomy.json`, so on committed content the generator stops at `vixenLines: unknown part cricoid_cartilage`. When V24 lands it resolves. To ship Claude's work without V24, drop that one entry.
+  - `public/content/vixen/{classmate,anatomy}.json` + `generated.sha256.json`: these were regenerated from the current working tree, so they already mirror your uncommitted Linda zone spawns, portal arrivals and new larynx parts. **After your final Linda edits, rerun `node tools/generate-vixen.mjs`** (then `--check`). Don't hand-edit them.
+  - `src/ui/hud/Hud.tsx`: two of the new lines are mine: the `useIdleChatter` import and the `useIdleChatter({ … })` call after `pickerRef`. The `GravityControl` lines are yours.
+  - `PLAN.md`: the C5.6 and C5.7 rows are mine; the V24 line is yours.
+- **Voice** — `assets-src/voice/lines.json`, `generated.json` and `public/voice/{manifest,index}.json` plus the clips are current for the **whole working tree**, including the OMNI and Linda lines from your new parts. All 2,312 lines have clips. If V24 changes any OMNI or classmate text before shipping, follow these steps (needs the `_voicegen` venv, CUDA and about 1 s per line):
+  1. Run `node tools/voice/extract-lines.mjs`.
+  2. Run `H:\AIGame\_voicegen\venv\Scripts\python assets-src/voice/scripts/generate.py`.
+  This voices only new or changed lines and deletes stale clips.
+- **Claude's files to include** — The changelog entry (v0.9.2 "Vixen speaks up"; `npm run changelog` already bumped `package.json` and `package-lock.json` to 0.9.2) and the files below. If V24 adds player-facing notes, add them to the same 0.9.2 entry, or retitle it, and rerun `npm run changelog`.
+  - `CHANGELOG.md`, `src/data/changelog.ts`, `package.json`, `package-lock.json`, `docs/HANDOFF.md`, `PLAN.md`
+  - `public/content/vixen/*`
+  - `tools/generate-vixen.mjs`, `tools/voice/extract-lines.mjs`, `assets-src/voice/**`, `public/voice/**`
+  - `src/audio/voice.ts`, `src/state/settings.ts` (settings persist is now v2, with a migration for `volume.voice`), `src/ui/menus/SettingsControls.tsx`
+  - `src/ui/hud/useIdleChatter.ts` (new), `src/ui/hud/Hud.tsx` (shared)
+  - `tests/voice.test.ts`, `tests/audio.test.ts` (volume fixtures now include `voice`)
+- **Leave out** — These untracked files belong to no release: `debug.log`, `docs/qa/dec13/**` screenshots, `assets-src/models/vixen/vixen_tripo_{raw,decoded}.glb` and `previews/`.
+- **Checks on the combined tree** (2026-12-13) — tsc clean, eslint clean on the touched files, vitest 134/134, validate-content 0 errors, `npm run build` OK. Rerun all of them after V24 is finished.
+
+## 2026-12-13 · claude · C5.7 Vixen bar rambles and Voice Volume (v0.9.2; not committed)
+
+- **Rambles** — `classmateUnaware["ramble@bar"]` in `public/content/vixen/dialogue.json` holds 24 voiced lines: her day, her landlord, regulars, Gerald the pigeon, her sister and the night shift. Lines are tagged warm, dry or tired by `spoken.py`.
+- **How they fire** — `src/ui/hud/useIdleChatter.ts` is mounted with one line in `Hud.tsx`, which other agents are also editing.
+  - The first ramble comes 25–45 s after arrival, then one every 40–80 s.
+  - It waits while the game is paused, while any voice clip is playing, or for 12 s after any other Comms line.
+  - Lines are picked through `eventLines(…, 'ramble')`, so the aware, unaware and silent rules hold: none in the clinic or on the nap bench.
+  - It is generic: add `ramble` or `ramble@<scenario>` to any classmate's `classmateUnaware` to enable it.
+  - Checked live: rambles at 26 s and 70 s.
+- **Voice Volume** — New `volume.voice` setting (default 100%) and a "Voice Volume" slider under SFX.
+  - Voice gain is now master × voice; it used to be master × sfx.
+  - Settings persist bumped to version 2. `migrate` and `merge` fill `voice` into older saves, and a test covers this.
+  - Checked live: the slider changes a playing clip's gain.
+- **Checks** — tsc, lint, 134/134 tests, validate-content (0 errors) and build all pass.
+
+## 2026-12-13 · claude · C5.6 Vixen dialogue and voice pass (v0.9.2 notes; not committed)
+
+- **Status** — Done locally; nothing is committed. The changelog entry is v0.9.2 "Vixen speaks up" (`npm run changelog` already run).
+- **Character basis** — `docs/classmate-vixen-spec.md`: a snarky, sleep-deprived night-shift street wolf, with wit as armour, who is quietly the sharpest one in the room on physiology. She calls OMNI "tin can", treats the bar as home, and names her stomach the Rumbler. The pass follows the two-mode rule:
+  - **Clinic (aware):** dry, precise answers. Alcohol physiology is folded in where it is accurate: lower esophageal sphincter tone, first-pass metabolism through the portal vein, ADH suppression, skin vasodilation, the cerebellum and the hippocampus.
+  - **Bar and alley (unaware):** she blames each sensation on coffee, cold steel, kegs, sleep debt or the Rumbler.
+  - **Nap bench:** stage directions only.
+  - Reproductive lines stay clipped and textbook.
+- **Lines** — Vixen went from 38 lines to 288.
+  - `public/content/vixen/dialogue.json` (hand-written): 55 aware and 92 unaware event lines, covering every zone, bump and scan, plus scenario variants. The nap opener used to be a spoken line, which silent mode filters out; it is now stage directions. I removed the dead `scanSystem:digestive@nap_bench`.
+  - Per-part lines live in `tools/generate-vixen.mjs` (`vixenLines`): 90 parts with clinic answers and 67 with sensations. Edit them there, never in `anatomy.json`.
+- **Heads-up on regenerating** — `node tools/generate-vixen.mjs` mirrors Linda's current content. It therefore picked up another agent's **uncommitted** Linda `classmate.json` and `anatomy.json` edits (zone spawns, portal arrivals). If that Linda work changes or is reverted, rerun the generator.
+- **Voice** — In `assets-src/voice/scripts/spoken.py`, the Vixen tagging now reads each line's content:
+  - pain or hunger → [groan]
+  - fatigue → [sigh]
+  - an opener like "Whoa" or "Huh" → [surprised]
+  - a pint (unaware only) → [happy]
+  - her own jokes → [sarcastic] plus [chuckle] or [laugh]
+  - anything else → dry or flat
+  Every Vixen clip was regenerated with `generate.py --voice vixen`.
+- **Checks** — validate-content shows 0 errors and `generate-vixen --check` passes. The test results are in the commit or chat report.
+
 ## 2026-12-13 · claude · C5.5 v0.9.1: new voice lines, Gallery landscape layout, default A-pose (pushed)
 
 - **Status** — Done, committed and pushed as v0.9.1 at the user's request.

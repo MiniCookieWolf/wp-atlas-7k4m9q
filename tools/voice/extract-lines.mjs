@@ -128,7 +128,7 @@ const zoneName = (id) => zoneTitleById.get(id) ?? spaced(id);
 const scen = (id) => (id ? scenarioTitle.get(id) ?? spaced(id) : null);
 const EVENT = {
   'scan:first': 'First scan', 'scan:repeat': 'Scanning again', 'scan:miss': 'Missed scan', bump: 'Bump',
-  idle: 'Idle', 'scale:shrink': 'Shrinking', 'scale:grow': 'Growing',
+  idle: 'Idle', ramble: 'Rambling', 'scale:shrink': 'Shrinking', 'scale:grow': 'Growing',
 };
 function describe(label) {
   const parts = label.split(':');
