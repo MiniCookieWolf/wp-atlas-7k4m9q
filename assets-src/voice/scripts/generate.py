@@ -26,11 +26,13 @@ SR_OUT = 24000
 CAST = {
     'omni': {'deadpan': 'omni_calm', 'scanning': 'omni_calm', 'alert': 'omni_alert'},
     'linda': {'warm': 'linda_warm', 'teasing': 'linda_teasing', 'curious': 'linda_curious', 'sleepy': 'linda_warm'},
-    # refs/vixen.wav is a fixed master (user-directed line, 2026-12-13); make_refs.py does not rebuild it
+    # refs/vixen.wav & refs/maris.wav are fixed masters; make_refs.py does not rebuild them
     'vixen': {'*': 'vixen'},
+    'maris': {'*': 'maris'},
 }
-TEMP = {'deadpan': 0.62, 'scanning': 0.65, 'alert': 0.7, 'warm': 0.75, 'teasing': 0.85, 'curious': 0.8, 'sleepy': 0.6}
-LUFS = {'omni': -19.0, 'linda': -18.0, 'vixen': -18.5}
+TEMP = {'deadpan': 0.62, 'scanning': 0.65, 'alert': 0.70, 'warm': 0.72, 'teasing': 0.78, 'curious': 0.76, 'sleepy': 0.60}
+TOP_P = {'deadpan': 0.88, 'scanning': 0.89, 'alert': 0.90, 'warm': 0.91, 'teasing': 0.90, 'curious': 0.90, 'sleepy': 0.85}
+LUFS = {'omni': -19.0, 'linda': -18.0, 'vixen': -18.5, 'maris': -18.5}
 SLEEPY_LUFS = -27.0
 
 
@@ -90,6 +92,22 @@ def colour(voice, wav, sr, sleepy=False):
     if sleepy:
         wav = sosfilt(butter(2, 3800, 'lowpass', fs=sr, output='sos'), wav)
     return wav.astype(np.float32)
+
+
+def max_internal_gap(wav, sr, db=-40.0):
+    """Longest silent pause inside a trimmed clip (catches Turbo stalling mid-sentence)."""
+    if len(wav) < int(sr * 0.2):
+        return 0.0
+    win = max(1, int(sr * 0.02))
+    env = np.convolve(np.abs(wav), np.ones(win) / win, mode='same')
+    thr = 10 ** (db / 20) * max(1e-6, float(np.max(np.abs(wav))))
+    silent = env <= thr
+    cur = best = 0
+    for s in silent:
+        cur = cur + 1 if s else 0
+        if cur > best:
+            best = cur
+    return best / sr
 
 
 def sane(dur, text):
@@ -177,16 +195,29 @@ def main():
             model.prepare_conditionals(ref)
             cur_ref = ref
         best = None
+        best_score = (1, 99.0)
         for attempt in range(4):
             seed = int(sig[:6], 16) + attempt * 7919
             random.seed(seed); np.random.seed(seed % 2**32); torch.manual_seed(seed)
+            expr = l['expression']
             with torch.inference_mode():
-                wav = model.generate(say, temperature=TEMP.get(l['expression'], 0.75))
+                wav = model.generate(
+                    say,
+                    temperature=TEMP.get(expr, 0.72),
+                    top_p=TOP_P.get(expr, 0.90),
+                    top_k=80,
+                    repetition_penalty=1.18,
+                )
             wav = wav.squeeze().detach().cpu().numpy().astype(np.float32)
             wav = trim(wav, sr)
             dur = len(wav) / sr
-            best = (wav, dur, seed)
-            if sane(dur, say):
+            gap = max_internal_gap(wav, sr)
+            ok = sane(dur, say)
+            score = (0 if ok else 1, gap)
+            if best is None or score < best_score:
+                best = (wav, dur, seed)
+                best_score = score
+            if ok and gap <= 0.95:
                 break
         wav, dur, seed = best
         wav = colour(l['voice'], wav, sr, sleepy)

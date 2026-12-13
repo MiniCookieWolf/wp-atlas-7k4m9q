@@ -24,6 +24,7 @@ DIGITS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'
 
 WORDS = [  # whole-word replacements (case-sensitive)
     (r'\bpH\b', 'P H'), (r'\bmmHg\b', 'millimetres of mercury'), (r'\bBPM\b', 'beats per minute'),
+    (r'\bBiconcave\b', 'Bi-concave'), (r'\bbiconcave\b', 'bi-concave'),
     (r'\bbpm\b', 'beats per minute'), (r'\bNREM\b', 'non-REM'), (r'\bREM\b', 'rem'), (r'\bATPase\b', 'A T P-ase'),
     (r'\bGABAergic\b', 'gaba-ergic'), (r'\bGABA\b', 'gaba'), (r'\bGLUT1\b', 'glute one'), (r'\bRBCs\b', 'red blood cells'),
     (r'\bRBC\b', 'red blood cell'), (r'\b3D\b', 'three-D'), (r'\bOMNI\b', 'Omni'), (r'\be\.g\.', 'for example'),
@@ -79,6 +80,7 @@ def spoken(text, expression='warm'):
     t = re.sub(r',\s*,', ',', t)
     t = re.sub(r'^\s*[,.;:]\s*', '', t)
     t = re.sub(r'\s+', ' ', t).strip()
+    t = re.sub(r'\[clear throat\]\s*,?\s*ahem[,!]?\s*', '[clear throat] ', t, flags=re.I)
     words = re.sub(r'\[[a-z ]+\]', '', t).strip(' ,.;:')
     return t, bool(re.search(r'[A-Za-z]', words))
 
@@ -133,7 +135,10 @@ def _has_style(t):
 
 
 def _prefix(t, tag):
-    return t if tag in t else f'{tag} {t}'
+    # Never stack two bracket tags back-to-back (e.g. "[happy] [sigh]"): Turbo turns stacked tags into harsh noise.
+    if tag in t or re.match(r'^\s*\[[a-z ]+\]', t):
+        return t
+    return f'{tag} {t}'
 
 
 def _suffix_first_sentence(t, tag):
@@ -175,8 +180,7 @@ def expressive(say, voice, expression, mode='aware', notice=False, contexts=()):
         if re.search(VIXEN_JOKE, t, re.I) or 'Rumbler' in t:
             if sound:
                 return _prefix(t, '[sarcastic]')
-            tag = '[laugh]' if _pick(t, 4) == 0 else '[chuckle]'
-            return _suffix_first_sentence(_prefix(t, '[sarcastic]'), tag)
+            return _suffix_first_sentence(_prefix(t, '[sarcastic]'), '[chuckle]')
         if re.search(VIXEN_TIRED, t, re.I):
             return t if sound else _prefix(t, '[sigh]')
         if sound:
@@ -185,6 +189,15 @@ def expressive(say, voice, expression, mode='aware', notice=False, contexts=()):
             return _prefix(t, '[sarcastic]') if _pick(t, 3) else t  # dry by default, sometimes just flat
         # unaware muttering to herself: half flat, the rest dry or worn out
         return [t, t, _prefix(t, '[sarcastic]'), _prefix(t, '[sigh]')][_pick(t, 4)]
+    if voice == 'maris':
+        if contexts and any('dive' in c for c in contexts) and mode != 'aware':
+            return _prefix(t, '[whispering]')
+        sound = next((s for s in VIXEN_SOUND if s in t), None)
+        if expression == 'teasing' or re.search(r'bite-sized|gobble|tiny pilot|tickl|haha|hehe', t, re.I):
+            return t if sound else _suffix_first_sentence(t, '[chuckle]')
+        if re.search(r'surf|waves|breath|sun|relax|stretch|quiet', t, re.I) and _pick(t, 3) == 0:
+            return t if sound else _prefix(t, '[sigh]')
+        return t
     # linda
     if re.search(OPENER, t):
         return _prefix(t, '[surprised]')

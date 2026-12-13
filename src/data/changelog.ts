@@ -9,9 +9,11 @@ export const CHANGELOG: ReadonlyArray<ChangelogEntry> = [
   {
     version: '0.9.6',
     date: '2026-12-13',
-    title: 'Wet and dry skin for Maris',
+    title: 'Maris wet and dry skin, plus clearer voice acting',
     items: [
       'Maris now has wet and dry skin: glossy and a little darker fresh out of the water, turning matte in patches as she dries in the air. Try the new Skin slider and the 💧 splash button in Gallery → Maris · Preview.',
+      'Voiced Vixen’s newest oral cavity landmarks (fungiform papillae, foliate papillae, soft palate oral surface and human uvula comparison) along with the newest OMNI notices.',
+      'Polished 40 existing Linda, Vixen and OMNI Comms clips by removing stacked delivery tags, softening Vixen’s dry wit to understated chuckles and fixing pronunciation.',
     ],
   },
   {

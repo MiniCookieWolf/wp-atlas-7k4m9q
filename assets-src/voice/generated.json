@@ -417,11 +417,11 @@
 },
 "1c0faf02": {
 "voice": "linda",
-"sig": "77e1a2e495f0",
-"dur": 4.421,
-"seed": 7856546,
+"sig": "2dfcab2974bc",
+"dur": 4.313,
+"seed": 3013803,
 "ok": true,
-"say": "[clear throat] Ahem, dry spot right in the back of my throat came out of nowhere."
+"say": "[clear throat] dry spot right in the back of my throat came out of nowhere."
 },
 "1c82d97c": {
 "voice": "linda",
@@ -473,11 +473,11 @@
 },
 "22929089": {
 "voice": "linda",
-"sig": "c25ea493dd2e",
-"dur": 5.697,
-"seed": 12738212,
+"sig": "e3eaae0dde80",
+"dur": 5.949,
+"seed": 14936750,
 "ok": true,
-"say": "[surprised] [chuckle] Huh, warm churning sensation right under my ribs. Guess my stomach has opinions today."
+"say": "[chuckle] Huh, warm churning sensation right under my ribs. Guess my stomach has opinions today."
 },
 "24310e97": {
 "voice": "linda",
@@ -905,11 +905,11 @@
 },
 "48da03c2": {
 "voice": "linda",
-"sig": "ce48650a157d",
-"dur": 3.133,
-"seed": 13518949,
+"sig": "562458b7605b",
+"dur": 3.6,
+"seed": 5645400,
 "ok": true,
-"say": "[surprised] [sniff] Huh... sudden phantom sneeze itch high up in my snout."
+"say": "[sniff] Huh... sudden phantom sneeze itch high up in my snout."
 },
 "48dfb466": {
 "voice": "linda",
@@ -1089,11 +1089,11 @@
 },
 "59fe6976": {
 "voice": "linda",
-"sig": "7e6736756cf8",
-"dur": 5.869,
-"seed": 8283958,
+"sig": "034c96db0cc4",
+"dur": 6.706,
+"seed": 224133,
 "ok": true,
-"say": "[surprised] [sniff] One side of my nose suddenly feels weirdly open and breezy, nasal cycle switching shifts?"
+"say": "[sniff] One side of my nose suddenly feels weirdly open and breezy, nasal cycle switching shifts?"
 },
 "5c0e5fab": {
 "voice": "linda",
@@ -1393,11 +1393,11 @@
 },
 "75309fde": {
 "voice": "linda",
-"sig": "c1f6d7e3e9c9",
-"dur": 6.078,
-"seed": 12711639,
+"sig": "18225d9b5cd0",
+"dur": 5.775,
+"seed": 1581661,
 "ok": true,
-"say": "[happy] [laugh] Okay, stomach, stop churning so enthusiastically, it's just regular food down there."
+"say": "[laugh] Okay, stomach, stop churning so enthusiastically, it's just regular food down there."
 },
 "75374e97": {
 "voice": "linda",
@@ -1625,11 +1625,11 @@
 },
 "855b6360": {
 "voice": "linda",
-"sig": "31e371b3fe91",
-"dur": 5.954,
-"seed": 3269489,
+"sig": "ea2f3ab78854",
+"dur": 4.396,
+"seed": 15347514,
 "ok": true,
-"say": "[happy] [chuckle] Lower-right rumble right when the room gets quiet. Never fails."
+"say": "[chuckle] Lower-right rumble right when the room gets quiet. Never fails."
 },
 "858aa7b2": {
 "voice": "linda",
@@ -1849,19 +1849,19 @@
 },
 "9eb24e5d": {
 "voice": "linda",
-"sig": "aad67442c3b8",
-"dur": 5.006,
-"seed": 11196020,
+"sig": "6bf7de5e7392",
+"dur": 5.876,
+"seed": 7075806,
 "ok": true,
-"say": "[surprised] [sniff] Wait, cold breeze inside my nose? And there's not even a fan on."
+"say": "[sniff] Wait, cold breeze inside my nose? And there's not even a fan on."
 },
 "9f6e57c3": {
 "voice": "linda",
-"sig": "281cdcd5a36e",
-"dur": 3.556,
-"seed": 2628828,
+"sig": "ebc7070211f8",
+"dur": 4.701,
+"seed": 15451911,
 "ok": true,
-"say": "[surprised] [sniff] Weird pins-and-needles tingle deep inside my nasal passage."
+"say": "[sniff] Weird pins-and-needles tingle deep inside my nasal passage."
 },
 "a1879a55": {
 "voice": "linda",
@@ -1905,11 +1905,11 @@
 },
 "a3ca8182": {
 "voice": "linda",
-"sig": "f4938b8d7527",
-"dur": 5.902,
-"seed": 16028555,
+"sig": "5220e7578669",
+"dur": 6.278,
+"seed": 5382375,
 "ok": true,
-"say": "[surprised] [chuckle] Whoa, strong wave down there! Smelling food must have kicked my gastric juices into gear."
+"say": "[chuckle] Whoa, strong wave down there! Smelling food must have kicked my gastric juices into gear."
 },
 "a3e307f4": {
 "voice": "linda",
@@ -2177,11 +2177,11 @@
 },
 "be6f28ca": {
 "voice": "linda",
-"sig": "bc9b40acd226",
-"dur": 5.222,
-"seed": 12360512,
+"sig": "8ac017122789",
+"dur": 4.789,
+"seed": 9093143,
 "ok": true,
-"say": "[surprised] [sniff] Wait... swear I just got a phantom whiff of rain and cedar from nowhere."
+"say": "[sniff] Wait... swear I just got a phantom whiff of rain and cedar from nowhere."
 },
 "bec7d32c": {
 "voice": "linda",
@@ -2793,11 +2793,11 @@
 },
 "18fa03a4": {
 "voice": "linda",
-"sig": "9fb482c43802",
-"dur": 4.952,
-"seed": 10466434,
+"sig": "a632ea995edd",
+"dur": 3.87,
+"seed": 10892010,
 "ok": true,
-"say": "[surprised] [sniff] Funny, almost felt like warm steam curled right past my turbinates."
+"say": "[sniff] Funny, almost felt like warm steam curled right past my turbinates."
 },
 "19c9426b": {
 "voice": "linda",
@@ -2897,11 +2897,11 @@
 },
 "3e9fefc0": {
 "voice": "linda",
-"sig": "2e2506f260b1",
-"dur": 4.865,
-"seed": 3024134,
+"sig": "1517d982a42b",
+"dur": 4.637,
+"seed": 1382361,
 "ok": true,
-"say": "[happy] [clear throat] Ahem, that faint tickle at the back of my throat came out of nowhere."
+"say": "[clear throat] that faint tickle at the back of my throat came out of nowhere."
 },
 "40cb9f49": {
 "voice": "linda",
@@ -3017,11 +3017,11 @@
 },
 "77a79e0d": {
 "voice": "linda",
-"sig": "4f80f66ecd32",
-"dur": 4.046,
-"seed": 5210358,
+"sig": "22170b2270e1",
+"dur": 4.245,
+"seed": 2234123,
 "ok": true,
-"say": "[surprised] [sigh] Funny little tickle underneath my sternum, right as I breathed in."
+"say": "[sigh] Funny little tickle underneath my sternum, right as I breathed in."
 },
 "7bf7c220": {
 "voice": "linda",
@@ -3145,27 +3145,27 @@
 },
 "a40fe548": {
 "voice": "linda",
-"sig": "2018c9e0f268",
-"dur": 4.919,
-"seed": 2103497,
+"sig": "b91bca8be4c2",
+"dur": 5.236,
+"seed": 12131274,
 "ok": true,
-"say": "[surprised] [sigh] Weird, felt like cold air brushed right past my molars with my mouth shut."
+"say": "[sigh] Weird, felt like cold air brushed right past my molars with my mouth shut."
 },
 "a412c1f2": {
 "voice": "linda",
-"sig": "7b77fc01bb2a",
-"dur": 5.509,
-"seed": 8091644,
+"sig": "a423e22cff51",
+"dur": 6.123,
+"seed": 10757090,
 "ok": true,
-"say": "[happy] [sigh] Quiet colonic shift down there. Nothing glamorous, just biology keeping schedule."
+"say": "[sigh] Quiet colonic shift down there. Nothing glamorous, just biology keeping schedule."
 },
 "a45f49f2": {
 "voice": "linda",
-"sig": "505141c66ee2",
-"dur": 3.466,
-"seed": 5263681,
+"sig": "bb91da069fd1",
+"dur": 2.646,
+"seed": 12292570,
 "ok": true,
-"say": "[surprised] [sigh] Funny cool-air feeling deep inside my chest."
+"say": "[sigh] Funny cool-air feeling deep inside my chest."
 },
 "a55ba150": {
 "voice": "linda",
@@ -3249,11 +3249,11 @@
 },
 "d7f5ddd3": {
 "voice": "linda",
-"sig": "9194822c3502",
-"dur": 4.331,
-"seed": 9540738,
+"sig": "3290cf083640",
+"dur": 4.328,
+"seed": 3313871,
 "ok": true,
-"say": "[surprised] [clear throat] Funny vibrating warmth right behind my thyroid cartilage."
+"say": "[clear throat] Funny vibrating warmth right behind my thyroid cartilage."
 },
 "07574104": {
 "voice": "linda",
@@ -3265,11 +3265,11 @@
 },
 "3c43db93": {
 "voice": "linda",
-"sig": "1719670f8348",
-"dur": 4.539,
-"seed": 1513831,
+"sig": "ede23baccab8",
+"dur": 5.256,
+"seed": 15589947,
 "ok": true,
-"say": "[happy] [cough] Excuse me, felt like one rogue speck of chalk dust went down my windpipe."
+"say": "[cough] Excuse me, felt like one rogue speck of chalk dust went down my windpipe."
 },
 "0467b47d": {
 "voice": "omni",
@@ -3353,11 +3353,11 @@
 },
 "d802308b": {
 "voice": "linda",
-"sig": "3fb3d836dad6",
-"dur": 4.595,
-"seed": 4174808,
+"sig": "a3f3fea4ff02",
+"dur": 4.673,
+"seed": 10744830,
 "ok": true,
-"say": "[happy] [laugh] My stomach is treating that sandwich like a major holiday event."
+"say": "[laugh] My stomach is treating that sandwich like a major holiday event."
 },
 "d87c363d": {
 "voice": "linda",
@@ -3425,11 +3425,11 @@
 },
 "e3e64370": {
 "voice": "linda",
-"sig": "2005fb8e4d8f",
-"dur": 6.138,
-"seed": 2098683,
+"sig": "d1a68382e9bf",
+"dur": 5.487,
+"seed": 13739651,
 "ok": true,
-"say": "[surprised] [cough] Whoa, easy, soft palate, don't randomly set off a gag reflex while I'm just sitting here."
+"say": "[cough] Whoa, easy, soft palate, don't randomly set off a gag reflex while I'm just sitting here."
 },
 "e460d5e9": {
 "voice": "linda",
@@ -3473,11 +3473,11 @@
 },
 "eb0f55f4": {
 "voice": "linda",
-"sig": "ba47acacefd6",
-"dur": 5.398,
-"seed": 12208044,
+"sig": "a37567bb341a",
+"dur": 6.064,
+"seed": 10712423,
 "ok": true,
-"say": "[surprised] [clear throat] Funny feathery itch straight down my windpipe, nope, false alarm, no cough."
+"say": "[clear throat] Funny feathery itch straight down my windpipe, nope, false alarm, no cough."
 },
 "edce9b53": {
 "voice": "linda",
@@ -3617,11 +3617,11 @@
 },
 "36a257ff": {
 "voice": "linda",
-"sig": "b431031ca65a",
-"dur": 4.273,
-"seed": 11809027,
+"sig": "013801939c03",
+"dur": 3.331,
+"seed": 79873,
 "ok": true,
-"say": "[happy] [sigh] Post-lunch digestive symphony is officially underway."
+"say": "[sigh] Post-lunch digestive symphony is officially underway."
 },
 "37fc0b3c": {
 "voice": "linda",
@@ -3665,11 +3665,11 @@
 },
 "49762456": {
 "voice": "linda",
-"sig": "96b822bbaf00",
-"dur": 4.771,
-"seed": 9877538,
+"sig": "491728539f8d",
+"dur": 5.232,
+"seed": 4790056,
 "ok": true,
-"say": "[happy] [clear throat] Feels like I need a sip of water; my soft palate just buzzed weirdly."
+"say": "[clear throat] Feels like I need a sip of water; my soft palate just buzzed weirdly."
 },
 "4bab5972": {
 "voice": "linda",
@@ -3745,11 +3745,11 @@
 },
 "aa9e0f4c": {
 "voice": "linda",
-"sig": "47afe08a9aed",
-"dur": 3.71,
-"seed": 4698080,
+"sig": "5da825e9d06e",
+"dur": 3.641,
+"seed": 6137893,
 "ok": true,
-"say": "[happy] [laugh] Note to self: smaller bites when you're hungry."
+"say": "[laugh] Note to self: smaller bites when you're hungry."
 },
 "adf3814a": {
 "voice": "linda",
@@ -12921,11 +12921,11 @@
 },
 "ce223e50": {
 "voice": "omni",
-"sig": "24677eca19a6",
-"dur": 9.499,
-"seed": 2409547,
-"ok": false,
-"say": "Biconcave, anucleate, and mitochondrion-free, pure hemoglobin delivery drones running on anaerobic glycolysis."
+"sig": "45965c46810a",
+"dur": 8.61,
+"seed": 4576314,
+"ok": true,
+"say": "Bi-concave, anucleate, and mitochondrion-free, pure hemoglobin delivery drones running on anaerobic glycolysis."
 },
 "ce387794": {
 "voice": "omni",
@@ -15321,11 +15321,11 @@
 },
 "b7614dcc": {
 "voice": "vixen",
-"sig": "d148d2c30c9a",
-"dur": 4.628,
-"seed": 13715666,
+"sig": "070b300f7117",
+"dur": 4.681,
+"seed": 461616,
 "ok": true,
-"say": "[sarcastic] Two enzymes, two steps. [laugh] I put that one on a flash card."
+"say": "[sarcastic] Two enzymes, two steps. [chuckle] I put that one on a flash card."
 },
 "0b5f8ba3": {
 "voice": "linda",
@@ -16321,11 +16321,11 @@
 },
 "1b9b159d": {
 "voice": "vixen",
-"sig": "69c4f14070f0",
-"dur": 3.258,
-"seed": 6931697,
+"sig": "353721985a7a",
+"dur": 3.182,
+"seed": 3487521,
 "ok": true,
-"say": "[happy] [sniff] Hops and spilled cider. Smells like home."
+"say": "[sniff] Hops and spilled cider. Smells like home."
 },
 "1d9f6385": {
 "voice": "vixen",
@@ -16537,11 +16537,11 @@
 },
 "37af53cb": {
 "voice": "vixen",
-"sig": "a3342fd09a6c",
-"dur": 5.553,
-"seed": 10695727,
+"sig": "e5b67794f96d",
+"dur": 5.703,
+"seed": 15054455,
 "ok": true,
-"say": "[sarcastic] Reticular activating system. [laugh] The part keeping me awake. Running on fumes."
+"say": "[sarcastic] Reticular activating system. [chuckle] The part keeping me awake. Running on fumes."
 },
 "3837469a": {
 "voice": "vixen",
@@ -16849,11 +16849,11 @@
 },
 "5b7f803a": {
 "voice": "vixen",
-"sig": "800ddbd82cee",
-"dur": 1.934,
-"seed": 8392155,
+"sig": "aaf97f07d015",
+"dur": 2.153,
+"seed": 11204991,
 "ok": true,
-"say": "[surprised] [gasp] Okay. What was that?"
+"say": "[gasp] Okay. What was that?"
 },
 "5bdb5459": {
 "voice": "vixen",
@@ -16977,11 +16977,11 @@
 },
 "66bf8d58": {
 "voice": "vixen",
-"sig": "a130ba00716a",
-"dur": 5.918,
-"seed": 10563770,
+"sig": "3ab54c8a6353",
+"dur": 5.124,
+"seed": 3847500,
 "ok": true,
-"say": "[sarcastic] Earwax. [laugh] It's protective. I'm not embarrassed. You're embarrassed."
+"say": "[sarcastic] Earwax. [chuckle] It's protective. I'm not embarrassed. You're embarrassed."
 },
 "675abd1e": {
 "voice": "vixen",
@@ -17281,11 +17281,11 @@
 },
 "8a5f9c57": {
 "voice": "vixen",
-"sig": "4c3537954728",
-"dur": 7.872,
-"seed": 4994359,
+"sig": "b86f5e3d01d6",
+"dur": 9.779,
+"seed": 12087134,
 "ok": true,
-"say": "[sarcastic] Pylorus. [laugh] Lets food through in small squirts. Fatty food slows it down. Fries before beer, people."
+"say": "[sarcastic] Pylorus. [chuckle] Lets food through in small squirts. Fatty food slows it down. Fries before beer, people."
 },
 "8a8a0102": {
 "voice": "vixen",
@@ -17433,11 +17433,11 @@
 },
 "98a1472b": {
 "voice": "vixen",
-"sig": "5d28c5a328d2",
-"dur": 7.155,
-"seed": 6105285,
+"sig": "42fe102d97c3",
+"dur": 7.906,
+"seed": 4390416,
 "ok": true,
-"say": "[sarcastic] Hippocampus. [laugh] Memory formation. Enough alcohol blocks it, which is why some nights have blank pages."
+"say": "[sarcastic] Hippocampus. [chuckle] Memory formation. Enough alcohol blocks it, which is why some nights have blank pages."
 },
 "9c11993d": {
 "voice": "vixen",
@@ -17553,11 +17553,11 @@
 },
 "aabf333f": {
 "voice": "vixen",
-"sig": "d406b58527e9",
-"dur": 8.444,
-"seed": 13895349,
+"sig": "c9a772b288c6",
+"dur": 7.905,
+"seed": 13223521,
 "ok": true,
-"say": "[sarcastic] Stapes. [laugh] Smallest bone in my body. Pushes on the oval window like a tiny doorman."
+"say": "[sarcastic] Stapes. [chuckle] Smallest bone in my body. Pushes on the oval window like a tiny doorman."
 },
 "ab8493e4": {
 "voice": "vixen",
@@ -17689,11 +17689,11 @@
 },
 "bd620f1e": {
 "voice": "vixen",
-"sig": "2a6a388bc2e6",
-"dur": 6.542,
-"seed": 2779704,
+"sig": "d12ef7895ff9",
+"dur": 6.676,
+"seed": 13709047,
 "ok": true,
-"say": "[sarcastic] Hear that lub-dub? [laugh] That's the valves closing, not the muscle squeezing. Free fact."
+"say": "[sarcastic] Hear that lub-dub? [chuckle] That's the valves closing, not the muscle squeezing. Free fact."
 },
 "bf361d7f": {
 "voice": "vixen",
@@ -17841,11 +17841,11 @@
 },
 "d474aa27": {
 "voice": "vixen",
-"sig": "ddc9a9a9da05",
-"dur": 5.18,
-"seed": 14535081,
+"sig": "f2db2117e4c0",
+"dur": 5.38,
+"seed": 15915809,
 "ok": true,
-"say": "[sarcastic] Itchy. [laugh] Cheap detergent or fleas. Rooting for detergent."
+"say": "[sarcastic] Itchy. [chuckle] Cheap detergent or fleas. Rooting for detergent."
 },
 "d5650651": {
 "voice": "vixen",
@@ -17889,11 +17889,11 @@
 },
 "d788a508": {
 "voice": "vixen",
-"sig": "506b6255beb2",
-"dur": 10.011,
-"seed": 5270370,
+"sig": "9f5997120126",
+"dur": 9.809,
+"seed": 10443159,
 "ok": true,
-"say": "[sarcastic] Fluorescent lights, paper sheet, cold table. [laugh] Very glamorous. Okay, tin can, let's learn something."
+"say": "[sarcastic] Fluorescent lights, paper sheet, cold table. [chuckle] Very glamorous. Okay, tin can, let's learn something."
 },
 "d8b273cb": {
 "voice": "vixen",
@@ -18017,11 +18017,11 @@
 },
 "e8146504": {
 "voice": "vixen",
-"sig": "2eb21cd233c1",
-"dur": 7.383,
-"seed": 3060252,
+"sig": "cf9b51b88b4f",
+"dur": 7.021,
+"seed": 13605713,
 "ok": true,
-"say": "[sarcastic] Olfactory bulb. [laugh] Big one, for a canid. My nose has its own office upstairs."
+"say": "[sarcastic] Olfactory bulb. [chuckle] Big one, for a canid. My nose has its own office upstairs."
 },
 "e9ef6d1f": {
 "voice": "vixen",
@@ -18121,11 +18121,11 @@
 },
 "f7bb02bb": {
 "voice": "vixen",
-"sig": "2e5078a1489c",
-"dur": 7.717,
-"seed": 3035256,
+"sig": "3cb62354bcba",
+"dur": 8.127,
+"seed": 3978787,
 "ok": true,
-"say": "[sarcastic] Epiglottis. [laugh] It tips back over the airway when I swallow, but the larynx lifting does the real bouncing."
+"say": "[sarcastic] Epiglottis. [chuckle] It tips back over the airway when I swallow, but the larynx lifting does the real bouncing."
 },
 "f8b3977b": {
 "voice": "vixen",
@@ -18137,11 +18137,11 @@
 },
 "f8f7316d": {
 "voice": "vixen",
-"sig": "20928a156e69",
-"dur": 4.944,
-"seed": 2134666,
+"sig": "c66fcd46cf1e",
+"dur": 5.363,
+"seed": 13004749,
 "ok": true,
-"say": "[sarcastic] Villi everywhere. [laugh] Like a shag carpet that actually pays the bills."
+"say": "[sarcastic] Villi everywhere. [chuckle] Like a shag carpet that actually pays the bills."
 },
 "fa32f203": {
 "voice": "vixen",
@@ -18481,11 +18481,11 @@
 },
 "f2a2175a": {
 "voice": "vixen",
-"sig": "f763d6bbedef",
-"dur": 6.901,
-"seed": 16212950,
+"sig": "20027b344f10",
+"dur": 7.918,
+"seed": 2097787,
 "ok": true,
-"say": "[sarcastic] Somebody asked if the purple is natural. [laugh] Sure. I'm a rare tropical wolf. Very endangered."
+"say": "[sarcastic] Somebody asked if the purple is natural. [chuckle] Sure. I'm a rare tropical wolf. Very endangered."
 },
 "f40b2200": {
 "voice": "vixen",
@@ -18494,5 +18494,253 @@
 "seed": 164471,
 "ok": true,
 "say": "[happy] Rent, phone bill, boot repair. [chuckle] And then there's this pint. This pint is self-care."
+},
+"0552a899": {
+"voice": "omni",
+"sig": "7d3a69605212",
+"dur": 4.375,
+"seed": 8206953,
+"ok": true,
+"say": "Near Foliate papillae. Centre the target before scanning."
+},
+"107f86d3": {
+"voice": "omni",
+"sig": "26c91db7ec38",
+"dur": 3.363,
+"seed": 2541853,
+"ok": true,
+"say": "Arrived at Soft palate \u00b7 oral surface."
+},
+"16ed5f9b": {
+"voice": "omni",
+"sig": "ab69ecb07d1e",
+"dur": 3.279,
+"seed": 11233772,
+"ok": true,
+"say": "Fungiform papillae in sight. Tap Scan."
+},
+"1e7701d9": {
+"voice": "omni",
+"sig": "1d5bd08a027b",
+"dur": 4.435,
+"seed": 1924048,
+"ok": true,
+"say": "Soft palate \u00b7 oral surface in sight. Tap Scan."
+},
+"2c50bf51": {
+"voice": "omni",
+"sig": "15008e7958c1",
+"dur": 4.291,
+"seed": 1376398,
+"ok": true,
+"say": "Look on the opposite side of the tongue for a matching row of folds."
+},
+"3e631cf0": {
+"voice": "omni",
+"sig": "1d50b2c175b9",
+"dur": 6.019,
+"seed": 1921202,
+"ok": true,
+"say": "Look for the round red caps among the fine spikes. Those caps contain taste buds."
+},
+"4a3b5114": {
+"voice": "omni",
+"sig": "c3b9089ddc34",
+"dur": 7.127,
+"seed": 12826888,
+"ok": true,
+"say": "The soft palate lifts during swallowing. The hanging uvula in this lesson illustrates the human comparison."
+},
+"53699872": {
+"voice": "omni",
+"sig": "7724fe44c329",
+"dur": 3.813,
+"seed": 7808254,
+"ok": true,
+"say": "Foliate papillae in sight. Tap Scan."
+},
+"56421e3f": {
+"voice": "omni",
+"sig": "8109e601ecec",
+"dur": 2.43,
+"seed": 8456678,
+"ok": true,
+"say": "Arrived at oral velum."
+},
+"5a5fa520": {
+"voice": "omni",
+"sig": "b30aa05b4aaa",
+"dur": 4.285,
+"seed": 11733664,
+"ok": true,
+"say": "Near Fungiform papillae. Centre the target before scanning."
+},
+"6c0b6a8b": {
+"voice": "omni",
+"sig": "fd5f20120327",
+"dur": 6.134,
+"seed": 16604960,
+"ok": true,
+"say": "Compare a smooth dome with the nearby pointed filiform papillae, which grip food."
+},
+"819a72e1": {
+"voice": "omni",
+"sig": "0a5000010346",
+"dur": 5.15,
+"seed": 675840,
+"ok": true,
+"say": "Try a gentle bump near the tip, then back away to watch the swing settle."
+},
+"85b9ffb5": {
+"voice": "omni",
+"sig": "ad84289e17bc",
+"dur": 2.507,
+"seed": 11371560,
+"ok": true,
+"say": "Arrived at fungiform papillae."
+},
+"908a7aeb": {
+"voice": "omni",
+"sig": "d1e61bc7013c",
+"dur": 4.405,
+"seed": 13771769,
+"ok": true,
+"say": "Oral Cavity \u00b7 Vixen in sight. Tap Scan."
+},
+"93648cfe": {
+"voice": "omni",
+"sig": "09d98143f645",
+"dur": 6.229,
+"seed": 645505,
+"ok": true,
+"say": "This hanging structure is a human comparison feature. Wolves normally have a smooth soft palate."
+},
+"9949e6f4": {
+"voice": "omni",
+"sig": "d70cd8253948",
+"dur": 6.826,
+"seed": 14093528,
+"ok": true,
+"say": "These short rows mark the sides of the tongue near its root. The grooves shelter taste buds."
+},
+"9e7a72cf": {
+"voice": "omni",
+"sig": "b2f360f68e85",
+"dur": 6.204,
+"seed": 11727712,
+"ok": true,
+"say": "Watch the flexible roof rise during a swallow. Follow the opening beneath it to the pharynx."
+},
+"a76cf6ff": {
+"voice": "omni",
+"sig": "1ef2f18e8889",
+"dur": 4.275,
+"seed": 2028273,
+"ok": true,
+"say": "Fly forward along the roof to find the firm ridges of the hard palate."
+},
+"ab5815ee": {
+"voice": "omni",
+"sig": "bfcd348623f4",
+"dur": 2.875,
+"seed": 12569908,
+"ok": true,
+"say": "Arrived at foliate papillae."
+},
+"b7544caa": {
+"voice": "omni",
+"sig": "674401fa57c1",
+"dur": 5.438,
+"seed": 6767617,
+"ok": true,
+"say": "Near Soft palate \u00b7 oral surface. Centre the target before scanning."
+},
+"c2299e55": {
+"voice": "omni",
+"sig": "e2b3c6ae4f00",
+"dur": 2.558,
+"seed": 14857158,
+"ok": true,
+"say": "Arrived at Fungiform papillae."
+},
+"d0be180e": {
+"voice": "omni",
+"sig": "7c8c0217e7b1",
+"dur": 3.187,
+"seed": 8162306,
+"ok": true,
+"say": "Arrived at Foliate papillae."
+},
+"e8793e65": {
+"voice": "omni",
+"sig": "1a0e9bf3b5dd",
+"dur": 3.237,
+"seed": 1707675,
+"ok": true,
+"say": "Arrived at Oral Cavity \u00b7 Vixen."
+},
+"fb8d59a8": {
+"voice": "omni",
+"sig": "c5ec6048516c",
+"dur": 5.28,
+"seed": 12971104,
+"ok": true,
+"say": "Near Oral Cavity \u00b7 Vixen. Centre the target before scanning."
+},
+"00a2b0c6": {
+"voice": "vixen",
+"sig": "2844c5286cd9",
+"dur": 6.178,
+"seed": 2639045,
+"ok": true,
+"say": "My soft palate lifts cleanly without a uvula. That extra pendant is just your textbook overlay."
+},
+"127d7ae0": {
+"voice": "vixen",
+"sig": "2830133a9afc",
+"dur": 3.087,
+"seed": 2633747,
+"ok": true,
+"say": "[groan] Sharp tang along the back edges of my tongue."
+},
+"31d6e988": {
+"voice": "vixen",
+"sig": "92f263451325",
+"dur": 5.053,
+"seed": 9630307,
+"ok": true,
+"say": "[surprised] Wait, did you attach a human uvula to my soft palate? Flattered, I guess."
+},
+"438ead9f": {
+"voice": "vixen",
+"sig": "fd88258aa375",
+"dur": 6.369,
+"seed": 16615461,
+"ok": true,
+"say": "Little red mushrooms near the tip. Sweet, salty, sour, bitter, those are my flavor detectors."
+},
+"4c2721e9": {
+"voice": "vixen",
+"sig": "8e77fc0205c4",
+"dur": 3.614,
+"seed": 9336828,
+"ok": true,
+"say": "Tongue feels buzzy near the tip. Salt rim on the glass?"
+},
+"65ac44d3": {
+"voice": "vixen",
+"sig": "d99bcea41612",
+"dur": 4.336,
+"seed": 14261198,
+"ok": true,
+"say": "[sarcastic] Leaf-shaped folds tucked at the back edges. Sour stuff hits there first."
+},
+"e61cd814": {
+"voice": "vixen",
+"sig": "72f3c5efb00f",
+"dur": 2.586,
+"seed": 7533509,
+"ok": true,
+"say": "Soft palate twitched. Dry bar air."
 }
 }

@@ -204,3 +204,54 @@ Plan for Maris's levels:
 - **Precision:** 50 m bodies with millimetre-scale passages stay well within float32 range, but keep the camera near plane proportional to bus size, not fixed.
 - **Clinic:** Maris lying on a big empty beach near the ocean (D-M3). Build a large open beach and shoreline at true scale; the ground is the exam surface.
 
+## 11. Detailed Level & Entry Plan (4 Scenarios at 50 m Scale)
+
+All four scenarios run at true **`50 m`** scale (`sizeScale ≈ 30.3`, `busScale` scaled proportionally, `AGENTS.md #6` non-sexual clinical education tone, one-piece navy/teal swimsuit in every exterior scene). Shared interior zone GLBs reuse Maris's deep oceanic rose-plum internal tissue tone (`tissuePalette.ts`: `hueShiftDeg: -10, saturationScale: 0.92, lightnessScale: 0.78`, uvula `#b8586e`, ambient `#f0ecf5`, fog hue shifted `-10°`) to reflect sperm whale high-myoglobin visceral/mucosal shading without duplicating shared GLB files.
+
+| Scenario | Environment & Skin State | Pose, Physiology & Vitals | Exterior Portals (Bone-Attached) |
+| --- | --- | --- | --- |
+| `surf` **Coastal Shallows** | Wading waist-deep off a sunny coastal beach town (~1.6 m boardwalk buildings/figures for scale); `wetSkin` transitions `1.0 → 0.5` with splashing water droplets. | `pose_surf`: upright wading, gentle torso sway, blowhole active. Post-dive surface recovery (`28 BPM`, `5 breaths/min`). Bus spawns off her left cheek/shoulder facing the box head. | `enter_blowhole` (front-left top of head, animated open on exhale/inhale), `enter_mouth`, `enter_ear_left`, `enter_ear_right`, `enter_integumentary`. |
+| `lounge` **Sunlit Beach** | Reclining peacefully on warm dry sand along the sunny boardwalk; `wetSkin ≈ 0.15` (patchy matte drying along upper back, damp belly/flukes). | `pose_lounge`: propping on elbows or stretched on warm sand, steady gentle breathing (`18 BPM`, `3 breaths/min`). Focus: basking thermoregulation & countercurrent fluke heat exchange. | `enter_blowhole`, `enter_mouth`, `enter_ear_left`, `enter_ear_right`, `enter_integumentary`. |
+| `dive` **Abyssal Blue** | Submerged deep-water volume (`wetSkin = 1.0`, glossy dark slate), twilight blue depth fog, muffled low-pass ambiance, periodic visible/audible echolocation click pulses (`230 dB` stylized beam from `phonic_lips` → `junk`). | `pose_dive`: graceful swimming horizontal pitch, fluke strokes. Dive reflex bradycardia (`8 BPM`, breath-hold). Blowhole stays **tightly sealed underwater** so airway entry happens underwater only via `mouth` or interior, or open surface scenarios. | `enter_mouth` (suction-feeding jaw gap), `enter_ear_left`, `enter_ear_right` (low mandible `acoustic_fat` portal), `enter_integumentary` (blubber & high-myoglobin muscle). |
+| `clinic` **Empty Ocean Beach** (unlocks at 50% Vixen) | Vast empty ocean beach (D-M3, zero buildings/table); dry matte slate skin with damp surf line near flukes. | `pose_clinic`: calm supine clinical rest (`16 BPM`, `3 breaths/min`), full 360° anatomical access across all 11 systems including textbook clinical reproductive anatomy. | `enter_blowhole`, `enter_mouth`, `enter_ear_left`, `enter_ear_right`, `enter_integumentary`, `enter_pelvis` (`reproductive_tract`, clinical only). |
+
+## 12. Maris Dialogue Architecture & Script Plan
+
+### Voice & Personality Bible
+- **Voice timbre:** Native deep velvety contralto chest voice (`assets-src/voice/refs/maris.wav`, ~2 semitones below bright soprano leads, calm unhurried `~0.9×` phrasing, close studio clarity). Warm, curious, softly amused — *the unhurried poise of the open ocean*. Never snarky (`vixen`) or jittery; never menacing.
+- **Two-Mode Rule:**
+  1. **Unaware (`surf`, `lounge`, `dive`):** Completely unaware of OMNI or the mini Omnibus. Explains odd sensations naturally via ocean physics, surf mist, beach sand, cold thermoclines, swallowed squid, or click echoes. Zero forbidden meta-words (`omnibus`, `pilot`, `scanner`, `hull`, `shrink`, `teleport`).
+  2. **Aware (`clinic`):** Welcomes OMNI as an explorer guest, asks fascinated physiological questions back, and occasionally mixes in warm, lighthearted giant-vs-tiny humor (clean PG warmth — charmed by how tiny/shiny you are, reassuringly gentle).
+- **Strict Whale Anatomy Rule on Smell/Nostrils:** Maris has **zero** olfactory bulbs, nostrils, or sniffing lines (`[sniff]` must NEVER be used on Maris). Nasal-passage sensations in `blowhole` / `nasal_complex` reference **salt spray, valve pressure, air sacs, or resonant click echoes** instead!
+- **Dive (`dive` scenario) rule:** While submerged in `dive`, spoken lines stay hushed or use `*stage directions*` (`[whispering]` murmured hums, soft ocean sighs) interspersed with echolocation click cues.
+
+### Dialogue Keys & Representative Sample Bank
+- `dialogue.json` sections: `omni`, `classmate` (clinic aware), `classmateUnaware` (`scenario:surf`, `scenario:lounge`, `scenario:dive`, `enterZone:*`, `scanZone:*`, `scanSystem:*`, `ramble@lounge`, `ramble@surf`, `idle`, `bump`).
+- Signature audition bank (captured cleanly in [maris.wav](assets-src/voice/refs/maris.wav)):
+  - `scenario:surf` (unaware): *"Easy there, little waves... nothing beats sun, salt spray, and a good deep breath."*
+  - `scenario:lounge` (unaware): *"Mm, something tickled near my nose. Probably sand again."*
+  - `scenario:dive` (unaware, serene): *"Down past the sunlight, it's just slow heartbeats... and my clicks echoing back."*
+  - `spermaceti_organ` (`clinic`, aware): *"Inside my forehead? Go gently—that big oil chamber makes my voice."*
+  - `greeting / exterior` (`clinic`, aware playful): *"Oh, look how tiny and cute you are down there! You look just bite-sized enough I might gobble you right up... Don't worry, tiny pilot, I'm gentle."*
+
+## 13. Chatterbox Turbo Voice Production Guide (For All Agents)
+
+Verified directly against `H:\AIGame\_voicegen\venv\Lib\site-packages\chatterbox\tts_turbo.py`:
+
+1. **Reference Audio Length & Quality:**
+   - `ChatterboxTurboTTS.prepare_conditionals()` slices **`DEC_COND_LEN = 10 s`** for `S3Gen` decoder timbre and **`ENC_COND_LEN = 15 s`** (`max 375 tokens`) for `T3` prosody conditioning, while averaging `VoiceEncoder` embeddings over the clip.
+   - Keep `assets-src/voice/refs/maris.wav` as Maris's full audition master (`48.11 s`), and ensure the first 10–15 s contain clean, steady, well-paced chest voice without long dead air (or derive a trimmed 14 s dense cut before batch-generating 300+ Maris lines).
+   - **Never DSP pitch-shift or time-stretch TTS outputs** (`librosa.effects.time_stretch` or phase-vocoder pitch shifts introduce metallic/robotic grain). Sculpt vocal depth natively in the reference WAV via **Gemini 3.8 Voice Design** (`POST /v1beta/voices`) or Kokoro pitch-shift *prior* to Turbo cloning polish (`make_refs.py` 2-pass Turbo polish).
+2. **Active Generation Hyperparameters:**
+   - Note: `cfg_weight`, `exaggeration`, and `min_p` are **ignored** by `ChatterboxTurboTTS` (see warning in `tts_turbo.py`).
+   - Controls that actually shape expressiveness & cleanliness:
+     - `temperature`: `0.62–0.68` for crisp deadpan/calm/sleepy clarity; `0.72–0.78` for warm/teasing/curious expressiveness (avoid `>= 0.85` on long clinical sentences, which causes trailing vocal fry/babble).
+     - `top_p`: `0.88–0.92` (`0.95` default admits rare off-timbre glitches).
+     - `top_k`: `80–120` keeps articulation sharp while preserving lively prosody.
+     - `repetition_penalty`: `1.18–1.20` prevents stuttering or word loops without clipping short pauses.
+3. **Paralinguistic Tag & Normalization Discipline (`spoken.py`):**
+   - **Never stack two bracket tags side by side** (e.g., `[happy] [sigh]` or `[surprised] [sniff]`): Turbo often turns consecutive tags into an abrupt synthetic grunt or cuts off the first syllable. Always keep at most one leading delivery/sound tag, or place sound tags naturally at sentence boundaries.
+   - Reserve `[laugh]` for explicit cheerful laughter (`linda`, explicit `*laughs*`); use `[chuckle]` for dry wit (`vixen`) and warm amused sighs (`maris`) so laughter stays natural instead of wheezy/drawn-out.
+   - Add phonetic spellings for compound medical words Turbo stumbles on (`Biconcave` → `Bi-concave`, cranial nerves, units, acronyms) in `spoken.py`.
+   - Score multi-seed attempts in `generate.py` by **both** word-rate `sane(dur, say)` AND max internal gap (`<= 0.95 s`) so dead-air hallucinations are rejected automatically.
+

@@ -2,6 +2,40 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-13 · claude → codex · L1 Linda anatomy overhaul + urinary tract route
+
+**Codex, this one is yours.** The user asked for:
+- an overhaul of Linda's anatomy, fixing what's broken, clipping and inaccuracies;
+- a rebuilt urinary level that flies from the blood vessels to the glomerulus, the nephron, the renal pelvis, the ureter, the bladder (with urine flowing) and the urethra, then out of the body, with an exterior entrance too;
+- all of it anatomically accurate.
+
+Full brief: **`docs/codex-linda-anatomy-overhaul.md`**. Claim **L1** in PLAN §9.
+
+Highlights:
+- **Already found:**
+  - The urinary zone is a cutaway diorama, not a route. The cortex is a sphere outside the kidney, the medulla is loose cones, the pelvis is two spheres, and the ureters and urethra are capped tubes.
+  - Spleen (lymphatic) and adrenals (endocrine) sit in the urinary zone, and an unused `_portal_to_exterior` ring is exported.
+  - Several `anatomy.json` errors (renal_artery, renal_pelvis, renal_cortex, female urethra sphincters).
+  - Missing `uvula` and `pinna_auricle` meshes behind the 4 validate-content warnings.
+- **Phase A:** build `tools/audit-linda-zones.mjs` plus a test (interpenetration, organs outside containers, flight clearance, dead ends, mesh ↔ content), then fix and run an accuracy pass on every zone.
+- **Phase C:** a new route over three zones (`renal_vessels`, `nephron`, rebuilt `urinary`), with sizes, flow physiology, the one-way filtration "phase", ureter peristalsis, a filling bladder, and micturition-reflex framing for the exit.
+  - The nephron needs a per-zone minimum bus size of about 3–4 µm (§3.5).
+- **Exterior entrance:** `enter_urethra` as a portal ring only. The proposed default is the Clinical Exam Table only; ask the user. Keep PLAN §7.5: human torso layout with fox notes.
+- **Content rule:** clinical, non-sexual, no bathroom humour.
+- **Don't touch:** Maris and Vixen work in flight.
+
+## 2026-12-13 · gemini → all agents · IMPORTANT NOTE + v0.9.6 release (Maris plan/voice ref + voice polish + C5.16)
+
+- **CRITICAL VERSIONING RULE FOR ALL AGENTS (Claude, Codex, Gemini):** **Do NOT bump to or describe any update as `1.0` until the user explicitly tells us to.** Keep releases on `0.9.x` (`0.9.6`, `0.9.7`, etc.).
+- **Maris Levels, Dialogue & Chatterbox Production Guide (`docs/classmate-maris-plan.md` §11–§13):**
+  - Expanded Maris's full 4-scenario level plan at `50 m` (`sizeScale ≈ 30.3`: `surf`, `lounge`, `dive`, `clinic` on empty ocean beach), bone-attached exterior entrances (blowhole-only airway in air; sealed underwater in `dive`), and internal `tissuePalette` tone (`hueShiftDeg: -10, saturationScale: 0.92, lightnessScale: 0.78`).
+  - Documented Maris's two-mode dialogue bible (no smell/nostril/sniffing lines; blowhole mist, pressure & click echoes instead) and placed her native deep contralto chest-voice reference at `assets-src/voice/refs/maris.wav` (`24 kHz` mono, built via Gemini 3.8 Flash TTS Voice Design with zero DSP pitch-shifting).
+  - Documented verified `ChatterboxTurboTTS` internals in §13 (`DEC_COND_LEN = 10 s`, `ENC_COND_LEN = 15 s`, active `temperature`/`top_p`/`top_k`/`repetition_penalty` vs ignored `cfg_weight`/`exaggeration`/`min_p`, single-tag discipline).
+- **Voice Acting Audit, Polish & Missing Clips (`assets-src/voice/scripts/{spoken,generate}.py`):**
+  - Eliminated 25 stacked bracket-tag collisions (guard in `_prefix()` + `[clear throat]` `"Ahem"` cleanup), replaced Vixen's wheezy `[laugh]` jokes with `[chuckle]` (13 clips), fixed `Bi-concave` pronunciation on OMNI (`ce223e50`), tuned Turbo sampling (`top_p`, `top_k=80`, `repetition_penalty=1.18`, lower teasing temp `0.78`), added `max_internal_gap()` stalling rejection, and registered `'maris'` in `CAST`, `LUFS`, and `expressive()`.
+  - Re-extracted `2,343` lines (`public/voice/index.json`) and generated all `71` missing/improved clips on CUDA (`2,343/2,343` voiced, `flagged: 0`). Auditioned OMNI, Linda, Vixen, and a live Chatterbox test with `refs/maris.wav`.
+- **v0.9.6 Release:** Ships alongside Claude's **C5.16** (Maris wet/dry skin in Gallery) + Gemini's `docs/classmate-maris-plan.md`, `refs/maris.wav`, voice pipeline polish, and `public/voice/**` updates. Ran `npm run changelog`, `validate-content` (`0` errors / `4` known runtime warnings), `typecheck`, `lint`, `test`, and `build`; pushed to `origin/main` leaving out `.codex-attachments/`, `debug.log`, `docs/qa/dec13/**`, Tripo masters/previews.
+
 ## 2026-12-13 · claude · C5.16 Maris wet / dry skin (shipped in v0.9.6)
 
 - **Drying curve** (`src/game/systems/wetness.ts`, pure, shared by the UI and the game):

@@ -5158,6 +5158,16 @@
   ]
  },
  {
+  "key": "0552a899",
+  "voice": "omni",
+  "text": "Near Foliate papillae. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "05a48d16",
   "voice": "omni",
   "text": "Parallel ridges of atrial muscle are prominent in the right atrium and the auricles.",
@@ -5722,6 +5732,16 @@
   ]
  },
  {
+  "key": "107f86d3",
+  "voice": "omni",
+  "text": "Arrived at Soft palate · oral surface.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "10ab00ad",
   "voice": "omni",
   "text": "Arrived at Tympanic cavity (left).",
@@ -6213,6 +6233,16 @@
   ]
  },
  {
+  "key": "16ed5f9b",
+  "voice": "omni",
+  "text": "Fungiform papillae in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "16fb4312",
   "voice": "omni",
   "text": "Near Internal carotid artery & blood–brain barrier route. Centre the target before scanning.",
@@ -6557,6 +6587,16 @@
   "mode": "host",
   "contexts": [
    "vixen:caudal_vertebrae:omni"
+  ]
+ },
+ {
+  "key": "1e7701d9",
+  "voice": "omni",
+  "text": "Soft palate · oral surface in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -7560,6 +7600,16 @@
   "contexts": [
    "linda:pulmonary_trunk:omni",
    "vixen:pulmonary_trunk:omni"
+  ]
+ },
+ {
+  "key": "2c50bf51",
+  "voice": "omni",
+  "text": "Look on the opposite side of the tongue for a matching row of folds.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "vixen:foliate_papillae:omni"
   ]
  },
  {
@@ -8723,6 +8773,16 @@
   ]
  },
  {
+  "key": "3e631cf0",
+  "voice": "omni",
+  "text": "Look for the round red caps among the fine spikes. Those caps contain taste buds.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "vixen:fungiform_papillae:omni"
+  ]
+ },
+ {
   "key": "3e63f75c",
   "voice": "omni",
   "text": "Jejunum in sight. Tap Scan.",
@@ -9471,6 +9531,16 @@
   ]
  },
  {
+  "key": "4a3b5114",
+  "voice": "omni",
+  "text": "The soft palate lifts during swallowing. The hanging uvula in this lesson illustrates the human comparison.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "vixen:soft_palate:omni"
+  ]
+ },
+ {
   "key": "4a775199",
   "voice": "omni",
   "text": "Near Cerebellum. Centre the target before scanning.",
@@ -10140,6 +10210,16 @@
   ]
  },
  {
+  "key": "53699872",
+  "voice": "omni",
+  "text": "Foliate papillae in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "539b83c9",
   "voice": "omni",
   "text": "Arrived at Thalamus.",
@@ -10319,6 +10399,16 @@
   "key": "561a2b3e",
   "voice": "omni",
   "text": "Arrived at internal carotid artery.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
+  ]
+ },
+ {
+  "key": "56421e3f",
+  "voice": "omni",
+  "text": "Arrived at oral velum.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -10589,6 +10679,16 @@
   "contexts": [
    "linda:hippocampus:omni",
    "vixen:hippocampus:omni"
+  ]
+ },
+ {
+  "key": "5a5fa520",
+  "voice": "omni",
+  "text": "Near Fungiform papillae. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
   ]
  },
  {
@@ -11550,6 +11650,16 @@
   "mode": "host",
   "contexts": [
    "linda:omni:scenario:couch"
+  ]
+ },
+ {
+  "key": "6c0b6a8b",
+  "voice": "omni",
+  "text": "Compare a smooth dome with the nearby pointed filiform papillae, which grip food.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "vixen:fungiform_papillae:omni"
   ]
  },
  {
@@ -12654,6 +12764,16 @@
   ]
  },
  {
+  "key": "819a72e1",
+  "voice": "omni",
+  "text": "Try a gentle bump near the tip, then back away to watch the swing settle.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "vixen:uvula:omni"
+  ]
+ },
+ {
   "key": "81ca1a4f",
   "voice": "omni",
   "text": "Paranasal sinuses in sight. Tap Scan.",
@@ -12886,6 +13006,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "85b9ffb5",
+  "voice": "omni",
+  "text": "Arrived at fungiform papillae.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
   ]
  },
  {
@@ -13575,6 +13705,16 @@
   ]
  },
  {
+  "key": "908a7aeb",
+  "voice": "omni",
+  "text": "Oral Cavity · Vixen in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "90a93f2e",
   "voice": "omni",
   "text": "Follow the inner curve toward the external acoustic meatus.",
@@ -13790,6 +13930,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "93648cfe",
+  "voice": "omni",
+  "text": "This hanging structure is a human comparison feature. Wolves normally have a smooth soft palate.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "vixen:uvula:omni"
   ]
  },
  {
@@ -14076,6 +14226,16 @@
   "mode": "host",
   "contexts": [
    "notice:teleport"
+  ]
+ },
+ {
+  "key": "9949e6f4",
+  "voice": "omni",
+  "text": "These short rows mark the sides of the tongue near its root. The grooves shelter taste buds.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "vixen:foliate_papillae:omni"
   ]
  },
  {
@@ -14373,6 +14533,16 @@
   "mode": "host",
   "contexts": [
    "vixen:mystacial_vibrissae:omni"
+  ]
+ },
+ {
+  "key": "9e7a72cf",
+  "voice": "omni",
+  "text": "Watch the flexible roof rise during a swallow. Follow the opening beneath it to the pharynx.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "vixen:oral_velum:omni"
   ]
  },
  {
@@ -14917,6 +15087,16 @@
   ]
  },
  {
+  "key": "a76cf6ff",
+  "voice": "omni",
+  "text": "Fly forward along the roof to find the firm ridges of the hard palate.",
+  "expression": "scanning",
+  "mode": "host",
+  "contexts": [
+   "vixen:oral_velum:omni"
+  ]
+ },
+ {
   "key": "a7878755",
   "voice": "omni",
   "text": "Red bone marrow in sight. Tap Scan.",
@@ -14944,8 +15124,7 @@
   "expression": "scanning",
   "mode": "host",
   "contexts": [
-   "linda:uvula:omni",
-   "vixen:uvula:omni"
+   "linda:uvula:omni"
   ]
  },
  {
@@ -15129,6 +15308,16 @@
   "mode": "host",
   "contexts": [
    "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "ab5815ee",
+  "voice": "omni",
+  "text": "Arrived at foliate papillae.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:teleport"
   ]
  },
  {
@@ -15945,6 +16134,16 @@
   ]
  },
  {
+  "key": "b7544caa",
+  "voice": "omni",
+  "text": "Near Soft palate · oral surface. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "b774cd8a",
   "voice": "omni",
   "text": "Warm food aromas are sweeping smoothly up toward the caudal ethmoturbinates.",
@@ -16003,8 +16202,7 @@
   "expression": "scanning",
   "mode": "host",
   "contexts": [
-   "linda:uvula:omni",
-   "vixen:uvula:omni"
+   "linda:uvula:omni"
   ]
  },
  {
@@ -16224,8 +16422,7 @@
   "expression": "scanning",
   "mode": "host",
   "contexts": [
-   "linda:soft_palate:omni",
-   "vixen:soft_palate:omni"
+   "linda:soft_palate:omni"
   ]
  },
  {
@@ -16553,6 +16750,16 @@
   "key": "c20855f2",
   "voice": "omni",
   "text": "tail in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "c2299e55",
+  "voice": "omni",
+  "text": "Arrived at Fungiform papillae.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -17427,6 +17634,16 @@
   "key": "d0ab54f7",
   "voice": "omni",
   "text": "neck in sight. Tap Scan.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
+  "key": "d0be180e",
+  "voice": "omni",
+  "text": "Arrived at Foliate papillae.",
   "expression": "deadpan",
   "mode": "host",
   "contexts": [
@@ -18836,6 +19053,16 @@
   ]
  },
  {
+  "key": "e8793e65",
+  "voice": "omni",
+  "text": "Arrived at Oral Cavity · Vixen.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "e89a8a1d",
   "voice": "omni",
   "text": "Near abdomen. Centre the target before scanning.",
@@ -20089,6 +20316,16 @@
   ]
  },
  {
+  "key": "fb8d59a8",
+  "voice": "omni",
+  "text": "Near Oral Cavity · Vixen. Centre the target before scanning.",
+  "expression": "deadpan",
+  "mode": "host",
+  "contexts": [
+   "notice:autopilot:arrived"
+  ]
+ },
+ {
   "key": "fbe26393",
   "voice": "omni",
   "text": "Arrived at pelvis.",
@@ -20454,6 +20691,16 @@
   ]
  },
  {
+  "key": "00a2b0c6",
+  "voice": "vixen",
+  "text": "My soft palate lifts cleanly without a uvula. That extra pendant is just your textbook overlay.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:oral_velum:aware"
+  ]
+ },
+ {
   "key": "017c76e2",
   "voice": "vixen",
   "text": "*coughs* Tickle at the back of my throat.",
@@ -20733,6 +20980,16 @@
   "mode": "unaware",
   "contexts": [
    "vixen:unaware:enterZone:nasal_cavity"
+  ]
+ },
+ {
+  "key": "127d7ae0",
+  "voice": "vixen",
+  "text": "*winces slightly* Sharp tang along the back edges of my tongue.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:foliate_papillae:sensation"
   ]
  },
  {
@@ -21148,6 +21405,16 @@
   ]
  },
  {
+  "key": "31d6e988",
+  "voice": "vixen",
+  "text": "Wait — did you attach a human uvula to my soft palate? Flattered, I guess.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:uvula:aware"
+  ]
+ },
+ {
   "key": "3379d1e9",
   "voice": "vixen",
   "text": "*smacks her lips in her sleep*",
@@ -21359,6 +21626,16 @@
   ]
  },
  {
+  "key": "438ead9f",
+  "voice": "vixen",
+  "text": "Little red mushrooms near the tip. Sweet, salty, sour, bitter — those are my flavor detectors.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:fungiform_papillae:aware"
+  ]
+ },
+ {
   "key": "45c1cc72",
   "voice": "vixen",
   "text": "Long shift. I might just sit here a minute.",
@@ -21427,6 +21704,16 @@
   "mode": "aware",
   "contexts": [
    "vixen:mandible:aware"
+  ]
+ },
+ {
+  "key": "4c2721e9",
+  "voice": "vixen",
+  "text": "Tongue feels buzzy near the tip. Salt rim on the glass?",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:fungiform_papillae:sensation"
   ]
  },
  {
@@ -21818,6 +22105,16 @@
   "mode": "unaware",
   "contexts": [
    "vixen:unaware:enterZone:mouth"
+  ]
+ },
+ {
+  "key": "65ac44d3",
+  "voice": "vixen",
+  "text": "Leaf-shaped folds tucked at the back edges. Sour stuff hits there first.",
+  "expression": "curious",
+  "mode": "aware",
+  "contexts": [
+   "vixen:foliate_papillae:aware"
   ]
  },
  {
@@ -23308,6 +23605,16 @@
   "mode": "aware",
   "contexts": [
    "vixen:portal_triad:aware"
+  ]
+ },
+ {
+  "key": "e61cd814",
+  "voice": "vixen",
+  "text": "*swallows* Soft palate twitched. Dry bar air.",
+  "expression": "curious",
+  "mode": "unaware",
+  "contexts": [
+   "vixen:oral_velum:sensation"
   ]
  },
  {
