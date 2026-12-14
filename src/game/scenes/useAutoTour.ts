@@ -5,6 +5,7 @@ import { audioEngine } from '../../audio';
 import { voicePlayer } from '../../audio/voice';
 import type { AnatomyDatabase, ClassmateConfig, DialogueFile, ScenarioId } from '../../data/types';
 import { LinePicker, scanLines } from '../systems/dialogue';
+import { isMarisSleeping } from '../systems/marisRoutine';
 import { buildDialogueMessage } from '../../ui/hud/dialogueFeed';
 import { useProgress, useSession } from '../../state';
 
@@ -65,10 +66,12 @@ export function useAutoTour(opts: {
           text: `Milestone: ${nextPct}% anatomy discovered! Next Classmate slot unlocked on the Roster!`,
         });
       }
+      const sleeping = isMarisSleeping(classmateId, scenarioId);
       const lines = scanLines(pickerRef.current, anatomyId, entry, {
         scenarioId,
         firstScan,
         dialogue,
+        sleeping,
       });
       s.flashAnatomyPart(anatomyId);
       s.reportScan({ anatomyId, ...lines });
@@ -98,6 +101,7 @@ export function useAutoTour(opts: {
                 eventKey: 'scan:hit',
                 scenarioId,
                 text: replyText,
+                sleeping,
               }),
             );
           }, 850);

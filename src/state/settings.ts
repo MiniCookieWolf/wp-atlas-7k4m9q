@@ -19,7 +19,7 @@ export interface SettingsValues {
   clinicPelvis: boolean;
   clinicMammary: boolean;
   hideBusInCleanView: boolean;
-  /** Debug toggle: bypasses discovery lock on Instant Teleport, 10% Clinical Exam Table, and 50% classmate unlock. */
+  /** Debug toggle: bypasses discovery lock on Instant Teleport, 10% Clinical Exam Table, and 25% classmate unlock. */
   debugUnlockAll: boolean;
 }
 

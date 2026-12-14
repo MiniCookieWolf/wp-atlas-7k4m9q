@@ -8,26 +8,37 @@ export function ScanCard() {
   const classmateId = useSession((s) => s.classmateId) ?? 'linda';
   const zoneId = useSession((s) => s.zoneId);
   const lastScan = useSession((s) => s.lastScan);
+  const autoTourActive = useSession((s) => Boolean(s.autoTour?.active));
   const clearScan = useSession((s) => s.clearScan);
   const subtitles = useSettings((s) => s.subtitles);
   const [cbSafe] = useColorBlindSafe();
 
   const [anatomy, setAnatomy] = useState<AnatomyDatabase | null>(null);
+  const [loadedDisplayName, setLoadedDisplayName] = useState<{ id: string; name: string } | null>(null);
   const [showMiss, setShowMiss] = useState(false);
+
+  const fallbackName = classmateId.charAt(0).toUpperCase() + classmateId.slice(1);
+  const displayName = loadedDisplayName?.id === classmateId ? loadedDisplayName.name : fallbackName;
 
   useEffect(() => {
     let active = true;
     loadClassmate(classmateId)
       .then((loaded) => {
-        if (active) setAnatomy(loaded.anatomy);
+        if (active) {
+          setAnatomy(loaded.anatomy);
+          setLoadedDisplayName({ id: classmateId, name: loaded.config.displayName || fallbackName });
+        }
       })
       .catch(() => {
-        if (active) setAnatomy(null);
+        if (active) {
+          setAnatomy(null);
+          setLoadedDisplayName({ id: classmateId, name: fallbackName });
+        }
       });
     return () => {
       active = false;
     };
-  }, [classmateId]);
+  }, [classmateId, fallbackName]);
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -46,6 +57,8 @@ export function ScanCard() {
       if (timer) clearTimeout(timer);
     };
   }, []);
+
+  if (autoTourActive) return null;
 
   if (!lastScan) {
     if (!showMiss) return null;
@@ -150,7 +163,7 @@ export function ScanCard() {
             )}
             {lastScan.lindaLine && (
               <p style={{ margin: 0, color: '#a94417' }}>
-                <strong>Linda:</strong> {lastScan.lindaLine}
+                <strong>{displayName}:</strong> {lastScan.lindaLine}
               </p>
             )}
           </div>

@@ -706,6 +706,41 @@ function pickNearestNode(
 }
 
 export const MARIS_NAV_GRAPHS = marisRails as unknown as Record<string, ZoneNavGraph>;
+
+/** Return the zone's interior navigation graph for `classmateId`, falling back to shared graphs. */
+export function getZoneNavGraph(zoneId: string, classmateId?: string): ZoneNavGraph | undefined {
+  return (classmateId === 'maris' && MARIS_NAV_GRAPHS[zoneId]) || ZONE_NAV_GRAPHS[zoneId];
+}
+
+/** Sample all nodes and intermediate non-membrane chord positions strictly inside a zone's nav graph. */
+export function sampleNavGraphPoints(
+  graph: ZoneNavGraph,
+  opts?: { zoneId?: string; busPos?: THREE.Vector3; maxStep?: number },
+): THREE.Vector3[] {
+  const maxStep = Math.max(0.1, opts?.maxStep ?? 0.45);
+  let nodes = graph.nodes;
+  let edges = graph.edges;
+  if (opts?.zoneId === 'heart' && opts.busPos) {
+    const prefix = opts.busPos.x > 0 ? 'l' : 'r';
+    nodes = graph.nodes.filter((n) => n.id.startsWith(prefix));
+    edges = graph.edges.filter((e) => e.a.startsWith(prefix) && e.b.startsWith(prefix));
+  }
+  const byId = new Map(nodes.map((n) => [n.id, new THREE.Vector3(...n.pos)]));
+  const out: THREE.Vector3[] = [];
+  for (const v of byId.values()) out.push(v.clone());
+  for (const e of edges) {
+    if (e.membrane) continue;
+    const va = byId.get(e.a);
+    const vb = byId.get(e.b);
+    if (!va || !vb) continue;
+    const dist = va.distanceTo(vb);
+    const steps = Math.floor(dist / maxStep);
+    for (let s = 1; s < steps; s++) {
+      out.push(va.clone().lerp(vb, s / steps));
+    }
+  }
+  return out;
+}
 export interface ZoneGraphPathOptions {
   classmateId?: string;
   collision?: CollisionWorld;

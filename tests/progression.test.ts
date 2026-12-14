@@ -36,7 +36,7 @@ describe('Discovery progression, debug override & milestone thresholds', () => {
     expect(useProgress.getState().discoveredZones).toEqual({});
   });
 
-  it('enforces 10% clinical exam table unlock and 50% next classmate unlock', () => {
+  it('enforces 10% clinical exam table unlock and 25% next classmate unlock', () => {
     const config = lindaConfigJson as unknown as ClassmateConfig;
     const anatomy = lindaAnatomyJson as unknown as AnatomyDatabase;
     const roster = classmatesJson as unknown as ClassmateList;
@@ -45,7 +45,7 @@ describe('Discovery progression, debug override & milestone thresholds', () => {
     expect(clinic?.unlockAtPercent).toBe(10);
 
     const c2 = roster.classmates.find((c) => c.id === 'vixen');
-    expect(c2?.unlockAfter).toEqual({ classmateId: 'linda', percent: 50 });
+    expect(c2?.unlockAfter).toEqual({ classmateId: 'linda', percent: 25 });
 
     const parts: Record<string, BodySystem> = {};
     for (const [id, e] of Object.entries(anatomy)) parts[id] = e.system;
@@ -56,9 +56,9 @@ describe('Discovery progression, debug override & milestone thresholds', () => {
     for (let i = 0; i < n10; i++) useProgress.getState().markScanned('linda', ids[i]!);
     expect(Math.round(useProgress.getState().completion('linda') * 100)).toBeGreaterThanOrEqual(10);
 
-    const n50 = Math.ceil(ids.length * 0.5);
-    for (let i = n10; i < n50; i++) useProgress.getState().markScanned('linda', ids[i]!);
-    expect(Math.round(useProgress.getState().completion('linda') * 100)).toBeGreaterThanOrEqual(50);
+    const n25 = Math.ceil(ids.length * 0.25);
+    for (let i = n10; i < n25; i++) useProgress.getState().markScanned('linda', ids[i]!);
+    expect(Math.round(useProgress.getState().completion('linda') * 100)).toBeGreaterThanOrEqual(25);
   });
 
   it('allows any anatomy part in Body Map navigation when allowAnyAnatomy is true', () => {
@@ -84,7 +84,7 @@ describe('Discovery progression, debug override & milestone thresholds', () => {
     expect(CHANGELOG[0]?.version).toBe(APP_VERSION);
   });
 
-  it('covers all 11 body systems inside built interior zones and has Vixen slotted at 50%', () => {
+  it('covers all 11 body systems inside built interior zones and has Vixen slotted at 25%', () => {
     const config = lindaConfigJson as unknown as ClassmateConfig;
     const anatomy = lindaAnatomyJson as unknown as AnatomyDatabase;
     const roster = classmatesJson as unknown as ClassmateList;
@@ -97,6 +97,6 @@ describe('Discovery progression, debug override & milestone thresholds', () => {
 
     const vixen = roster.classmates.find((c) => c.id === 'vixen');
     expect(vixen?.displayName).toBe('Vixen');
-    expect(vixen?.unlockAfter).toEqual({ classmateId: 'linda', percent: 50 });
+    expect(vixen?.unlockAfter).toEqual({ classmateId: 'linda', percent: 25 });
   });
 });

@@ -158,15 +158,39 @@
     "scan:first": [
       "One down. What did you find?",
       "Write that one down. It's on the exam.",
-      "Good catch. I'd buy you a drink if you were bigger."
+      "Good catch. I'd buy you a drink if you were bigger.",
+      "Documented. Keep moving before my coffee gets cold.",
+      "See? Not everything under this jacket is caffeine damage."
     ],
     "scan:repeat": [
       "Worth another look.",
-      "Again? Fine. Repetition is how it sticks."
+      "Again? Fine. Repetition is how it sticks.",
+      "Double-checking the landmarks? I respect thorough work."
+    ],
+    "idle": [
+      "Still breathing. Still awake. Take your time, tin can.",
+      "*taps a scuffed boot against the exam table* Found anything weird yet?",
+      "If my Rumbler interrupts your readings, charge it rent."
     ],
     "bump": [
       "Hey. Indicators, tin can.",
-      "*winces* Signal before you turn."
+      "*winces* Signal before you turn.",
+      "Careful, those cuffs cost extra.",
+      "*flicks an ear* Easy on the brakes—I still need those tissues later."
+    ],
+    "ramble": [
+      "*stares at the ceiling panels* You know what’s nice about an exam table? Nobody yells for two more tequila shots.",
+      "Keep flipping through my tissues like study cards. Half of me misses paramedic prep anyway.",
+      "Between closing bar inventory and biology tours, tonight’s officially the weirdest shift I’ve worked.",
+      "*rests an elbow behind her head* Tell me when you hit my caffeine receptors. Should look like a crowded subway.",
+      "My combat boots are still dusty from the alley stairs—just try not to scan the treads.",
+      "Look at you checking every landmark in order. Gives my EMT quiz stack some competition.",
+      "If my Rumbler drowns out your microphone, blame four-hour-old bar pretzels.",
+      "*smirks faintly* Admit it—wolf anatomy beats boring textbook diagrams by a mile.",
+      "Don't bother hunting for my legal name on any chart. Dropped it somewhere behind three rainstorms ago.",
+      "Yes, the fishnet sleeves stayed on. No, I’m not freezing. Mostly out of stubbornness.",
+      "Remind me to teach Gerald the pigeon a clinical greeting before I clock back in tomorrow.",
+      "*yawns behind a gloved wrist* Four hours of sleep and a guided organ tour. Classic Tuesday."
     ],
     "enterZone:mammary": [
       "A branching duct system. I can follow that on the monitor."
@@ -177,12 +201,16 @@
       "Long shift. I might just sit here a minute.",
       "The bar's my home, beer's my fix, and life is awesome. Not really. But hell yeah, I'm living.",
       "*raises the pint* To surviving another night of other people's problems.",
-      "First sip after a double shift. Don't talk to me for thirty seconds."
+      "First sip after a double shift. Don't talk to me for thirty seconds.",
+      "Tip jar held three bus tokens and a paperclip. Living large.",
+      "*leans elbows on the counter* Give me quiet glassware and cold hops any night."
     ],
     "scenario:alley": [
       "Quiet street. Loud stomach. Typical.",
       "*leans back against the cold bricks* Fire escape, city hum, no customers. Best seat in town.",
-      "Ten minutes of break. Nobody needs anything from me for ten whole minutes."
+      "Ten minutes of break. Nobody needs anything from me for ten whole minutes.",
+      "Damp brick, distant neon, and the Rumbler complaining right on schedule.",
+      "Should've grabbed a street noodle bowl before the corner cart rolled home."
     ],
     "scenario:nap_bench": [
       "*snores faintly, ear flicking at a passing draft*",
@@ -414,16 +442,37 @@
     ],
     "bump": [
       "Drafty in here.",
-      "*winces* Ow. Cramp, out of nowhere."
+      "*winces* Ow. Cramp, out of nowhere.",
+      "Tiny weird twitch right inside my ribs—must’ve slept crooked."
     ],
     "bump@alley": [
-      "*flinches* Okay. What was that?"
+      "*flinches* Okay. What was that?",
+      "*patts her ribs* Cold wind cuts straight through worn denim."
     ],
     "bump@bar": [
-      "*nearly sloshes her pint* Whoa. Steady, steady."
+      "*nearly sloshes her pint* Whoa. Steady, steady.",
+      "Okay, who bumped my elbow? Wait—nobody’s sitting there."
     ],
     "bump@nap_bench": [
       "*twitches and grumbles in her sleep*"
+    ],
+    "ramble@alley": [
+      "*leans against cold brick, watching rain drip off the fire escape* Two shifts to pay rent, one thunderstorm to ruin my dry boots.",
+      "*pats her stomach pouch* Empty pouch, louder Rumbler. Classic alley economics.",
+      "Street noodle cart closed ten minutes before I got off shift. Timing’s always out to get me.",
+      "Hey, Gerald. Still hogging the third-floor awning? Smart bird.",
+      "*pulls her hoodie tighter* Purple dye doesn't wash off in acid rain, at least. Small victories.",
+      "Every lock down this corridor rattles loose when the subway passes underneath.",
+      "Looked for spare keys in my jacket pocket; found two coffee stirrers and a guitar pick.",
+      "Cold pavement doesn't care how cool your combat boots look. Ankles still complain.",
+      "Three alley shortcuts memorize faster than anyone’s map—helpful when tipping dogs chase cabs.",
+      "Smell that grease vent upstairs? Someone’s frying dumplings while I’m chewing ice cubes.",
+      "*lets out a slow frosted breath* Nobody asks for extra limes out here. Best acoustics in town.",
+      "Swear my Rumbler’s auditioning for the bass section tonight. Hush up already.",
+      "Two stray cats owe me tuna favors, and honestly, they’re the most reliable tenants on this block.",
+      "Streetlamp buzzes at exactly sixty hertz. Somehow calmer than closing time.",
+      "*checks her wristwatch* Ten minutes until my boots go back behind the sticky oak bar.",
+      "If bad luck paid royalties, I’d own three blocks and a dry laundromat."
     ],
     "ramble@bar": [
       "*takes a long sip* You know what nobody tells you about night shifts? The sun becomes a rumor.",
@@ -449,7 +498,15 @@
       "Half this pint, then a glass of water. My liver and I made a deal.",
       "Hate to admit it, but I like this place. Sticky floors and all. Closest thing to home I've got.",
       "Note to self: buy groceries. Note from self: you won't.",
-      "*hums along to the jukebox, badly* What? It's a good song. Don't judge me."
+      "*hums along to the jukebox, badly* What? It's a good song. Don't judge me.",
+      "Wiped the mahogany twice and still found lime seeds from Tuesday. Bar ghosts are messy.",
+      "Someone tipped with a bus pass that expired in April. Still smoother than Monday’s crowd.",
+      "Always keep spare hairpins in the register tray—mostly for picking broken jukebox latches.",
+      "Cold lager beats cold alley rain, even when the keg sputters on the last pour.",
+      "Table six tried arguing pharmacology with me. Pulled out two bar napkins and drew a liver lobule.",
+      "If my purple undercut ever fades to grey, tell customers it’s silver streak camouflage.",
+      "Last patron left ten minutes ago. Now it’s just fridge hum, neon glare, and me.",
+      "Toast to cheap stool cushions—terrible ergonomics, great eavesdropping posture."
     ],
     "enterZone:mammary": [
       "Just taking a slow breath."

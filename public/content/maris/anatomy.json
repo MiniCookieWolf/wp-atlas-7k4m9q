@@ -9,6 +9,13 @@
     "omniLines": [
       "Upper conical teeth. These erupted upper teeth are a Maris hybrid feature.",
       "Real sperm whales generally lack visible upper teeth."
+    ],
+    "lindaLines": [
+      "Always funny seeing my erupted upper row—pure hybrid quirk, since wild sperm whales barely show upper crowns.",
+      "Smooth ivory cones all the way back! Handy for gripping slippery prey without even chewing."
+    ],
+    "sensationLines": [
+      "Quick cold tingle running across my upper tooth tips—like biting crisp surf spray."
     ]
   },
   "lower_mandibular_teeth": {
@@ -21,6 +28,13 @@
     "omniLines": [
       "Lower mandibular teeth. Conical lower teeth line the narrow mandible.",
       "Real sperm whales can capture squid by suction."
+    ],
+    "lindaLines": [
+      "My sturdy lower pegs! Narrow jaw, heavy enamel, built for seizing fast deep-water squid.",
+      "Notice how each lower cone stands spaced apart? Designed to snag, never to grind."
+    ],
+    "sensationLines": [
+      "A faint hum pulsing up my lower jaw teeth—my mouth feels weirdly alert."
     ]
   },
   "palatal_tooth_sockets": {
@@ -33,6 +47,13 @@
     "omniLines": [
       "Palatal tooth sockets. These recesses mark the opposing arcade.",
       "In sperm whales, lower teeth fit into upper sockets."
+    ],
+    "lindaLines": [
+      "Cozy gum sockets cradling the opposite bite whenever my jaw snaps closed.",
+      "Mind the shallow ridges beside the sockets—keeps every conical tooth aligned smoothly."
+    ],
+    "sensationLines": [
+      "Gentle pressure tickle tucked right into the roof pockets behind my gums."
     ]
   },
   "narrow_mandible": {
@@ -45,6 +66,13 @@
     "omniLines": [
       "Narrow mandible. The lower jaw supports the tooth rows.",
       "Its posterior fat bodies also conduct underwater sound."
+    ],
+    "lindaLines": [
+      "Slender lower jawbone! Sleek enough to cut clean through deep ocean current.",
+      "Wait till you check the back half—this skinny mandible cradles an underwater acoustic pipeline."
+    ],
+    "sensationLines": [
+      "Warm resonance running along the slim underside of my lower jaw."
     ]
   },
   "suction_tongue": {
@@ -57,6 +85,13 @@
     "omniLines": [
       "Suction tongue. Tongue retraction increases oral volume and draws prey inward.",
       "Nearby on this map — Hard palate. The bony palate braces the oral roof."
+    ],
+    "lindaLines": [
+      "Thick, piston-strong tongue—retract it fast and seawater plus prey rush straight in.",
+      "Don’t mind the smooth rugae! This tongue acts like a giant marine vacuum pump."
+    ],
+    "sensationLines": [
+      "Heh… felt a sudden playful tickle across the broad curve of my tongue."
     ]
   },
   "hard_palate": {
@@ -69,6 +104,13 @@
     "omniLines": [
       "Hard palate. The bony palate braces the oral roof.",
       "Nearby on this map — Soft palate. The muscular rear palate borders the pharynx."
+    ],
+    "lindaLines": [
+      "Firm, arched bone ceiling over the tongue—solid enough to handle whole squid tentacles.",
+      "Ridged palatal mucosa up here gives me crisp traction whenever I hold something in mouth."
+    ],
+    "sensationLines": [
+      "Smooth, pleasant tingle right up against the hard arch of my palate."
     ]
   },
   "soft_palate": {
@@ -81,6 +123,13 @@
     "omniLines": [
       "Soft palate. The muscular rear palate borders the pharynx.",
       "Nearby on this map — Faucial pillars. Paired folds frame the passage into the pharynx."
+    ],
+    "lindaLines": [
+      "Springy muscular curtain sealing off the nasal dome from the lower throat.",
+      "Flexes nicely, doesn’t it? Keeps every swallow smooth and seawater strictly where I want it."
+    ],
+    "sensationLines": [
+      "Soft little shiver brushing the back ceiling of my mouth."
     ]
   },
   "faucial_pillars": {
@@ -93,6 +142,13 @@
     "omniLines": [
       "Faucial pillars. Paired folds frame the passage into the pharynx.",
       "Nearby on this map — Uvula. This mobile palatal landmark is part of the hybrid teaching model."
+    ],
+    "lindaLines": [
+      "Twin mucosal arches flanking the back door of the mouth—nice wide threshold.",
+      "Watch those muscular pillars narrow slightly whenever I swallow down a meal."
+    ],
+    "sensationLines": [
+      "Mild, fleeting swallow itch along the arches framing the back of my mouth."
     ]
   },
   "uvula": {
@@ -105,6 +161,13 @@
     "omniLines": [
       "Uvula. This mobile palatal landmark is part of the hybrid teaching model.",
       "It swings when touched by the Omnibus."
+    ],
+    "lindaLines": [
+      "Heh—careful bumping my uvula! Even a hybrid whale has a soft spot right at the back of her mouth.",
+      "Swing it gently! Part of my unique hybrid anatomy—still triggers a funny tickle every time."
+    ],
+    "sensationLines": [
+      "Aha! A sudden goofy gag-free tickle right at the little weight in the back of my throat!"
     ]
   },
   "blowhole_valve": {
@@ -117,6 +180,14 @@
     "omniLines": [
       "Blowhole valve. The single blowhole lies left of the midline.",
       "It seals during a dive."
+    ],
+    "lindaLines": [
+      "Left-offset valve tight, muscular, and salt-proof. One sharp exhale clears the whole crest!",
+      "Mind that thick muscular lip at the blowhole—it slams shut before a single wave crests over me."
+    ],
+    "sensationLines": [
+      "Mmm—just caught a little salt-breeze tickle right along the left rim of my blowhole.",
+      "Felt a quick, light flutter at my blowhole rim, like ocean spray settling on the valve."
     ]
   },
   "vestibular_sac": {
@@ -129,6 +200,14 @@
     "omniLines": [
       "Vestibular sac. The vestibule leads into asymmetrical passageways.",
       "Nearby on this map — Left nasal passage. This is the principal route for respiratory air."
+    ],
+    "lindaLines": [
+      "Wait till you feel that vestibular dome—every big surface breath buffers right here before heading down.",
+      "Soft, stretchy mucosa in the vestibule—keeps seawater trapped away from the deeper airways."
+    ],
+    "sensationLines": [
+      "Ooh, a cozy warm tickle right behind my blowhole… makes me want to take a deep, slow breath.",
+      "Tiny flutter inside my upper nasal dome—feels like warm air swirling after a big exhale."
     ]
   },
   "left_nasal_passage": {
@@ -141,6 +220,14 @@
     "omniLines": [
       "Left nasal passage. This is the principal route for respiratory air.",
       "Nearby on this map — Right nasal passage. This branch supplies the sound production apparatus."
+    ],
+    "lindaLines": [
+      "That’s my main expressway for fresh air—wide open and clear whenever I’m catching my breath on the beach.",
+      "Follow the wider left tube straight down; that’s the airway carrying every full breath to my lungs."
+    ],
+    "sensationLines": [
+      "Feels like a soft, cool draught tickling down the left side of my head.",
+      "Mmm, a gentle tingle sliding down my left airway—makes my next inhale feel extra brisk."
     ]
   },
   "right_nasal_passage": {
@@ -153,6 +240,14 @@
     "omniLines": [
       "Right nasal passage. This branch supplies the sound production apparatus.",
       "Nearby on this map — Nasal plug. Muscle controls airflow through the nasal complex."
+    ],
+    "lindaLines": [
+      "Narrower here on the right, isn’t it? All that compressed dive air works the sonar instead of the lungs.",
+      "Watch your steering down the right branch—that canyon belongs to my deep-water clicking rig."
+    ],
+    "sensationLines": [
+      "A tiny, quiet tickle along my right nasal passage—almost like air wants to click on its own.",
+      "Weird little flutter tucked in my right passage, right where the dive pressure usually builds."
     ]
   },
   "nasal_plug": {
@@ -165,6 +260,14 @@
     "omniLines": [
       "Nasal plug. Muscle controls airflow through the nasal complex.",
       "Nearby on this map — Phonic lips. Pulses of air drive tissue vibration to generate clicks."
+    ],
+    "lindaLines": [
+      "Feel how dense that muscular plug is—nothing floods my lower tracts while it seals the door.",
+      "Strong, springy muscle there! Pulling the nasal plug back is how I open up for a giant breath."
+    ],
+    "sensationLines": [
+      "My nasal seal just twitched a tiny bit on its own, like a reflex before a dive.",
+      "Just felt a firm little thrum deep behind my forehead, like my breath valves stretching."
     ]
   },
   "phonic_lips": {
@@ -177,6 +280,14 @@
     "omniLines": [
       "Phonic lips. Pulses of air drive tissue vibration to generate clicks.",
       "Nearby on this map — Distal air sac. An air interface near the sound source helps redirect acoustic energy."
+    ],
+    "lindaLines": [
+      "Careful by the phonic lips—one puff of pressurized air and you’ll hear every click in the county.",
+      "Those little lip pads are my ocean voice box! That’s how I range-find squid in pitch darkness."
+    ],
+    "sensationLines": [
+      "Heh… got an itchy little buzz behind my phonic pads, like a tiny click trying to slip out.",
+      "Ooh, a crisp feather-light tremble right at my acoustic lips—makes my jaw hum."
     ]
   },
   "distal_air_sac": {
@@ -189,6 +300,14 @@
     "omniLines": [
       "Distal air sac. An air interface near the sound source helps redirect acoustic energy.",
       "Nearby on this map — Frontal air sac. This posterior interface reflects sound toward the front of the head."
+    ],
+    "lindaLines": [
+      "Look at that silver-lined pocket—every stray wave bounces right back forward into the spermaceti beam.",
+      "Handy little air cushion right up front; keeps my sonar focused ahead instead of rattling my nose."
+    ],
+    "sensationLines": [
+      "Feels like a warm air bubble rustling softly near the front of my forehead.",
+      "Tiny, bubbly tickle up near my brow—almost like surfacing through calm fizz."
     ]
   },
   "frontal_air_sac": {
@@ -201,6 +320,14 @@
     "omniLines": [
       "Frontal air sac. This posterior interface reflects sound toward the front of the head.",
       "Nearby on this map — Supracranial basin. The skull supports the specialized nasal tissues."
+    ],
+    "lindaLines": [
+      "Right against the skull bone—that flat air mirror reflects every click forward toward the acoustic lens.",
+      "Neat, isn’t it? Two reflections off the frontal sac give my sperm whale click its signature echo pulse."
+    ],
+    "sensationLines": [
+      "A soft, hollow drumbeat against my forehead—must be leftover air shifting back there.",
+      "Feels like a gentle ripple along the back of my brow cavity, warm and quiet."
     ]
   },
   "supracranial_basin": {
@@ -213,6 +340,14 @@
     "omniLines": [
       "Supracranial basin. The skull supports the specialized nasal tissues.",
       "Nearby on this map — Blowhole valve. The single blowhole lies left of the midline."
+    ],
+    "lindaLines": [
+      "Wide, dish-shaped bone cradling the whole headworks—built to hold gallons of oil and acoustic bounce.",
+      "Notice how asymmetric that cranial bowl is? Perfectly tailored to keep sound off the braincase."
+    ],
+    "sensationLines": [
+      "Hmm, a steady, grounded ache-free thrum across my cranial dish—feels solid as rock.",
+      "Warm little hum resting along the heavy bone bowl beneath my forehead."
     ]
   },
   "spermaceti_case": {
@@ -225,6 +360,13 @@
     "omniLines": [
       "Spermaceti case. A connective tissue case surrounds the spermaceti organ.",
       "Nearby on this map — Spermaceti oil chamber. Sound propagates through the wax-rich organ toward the frontal sac."
+    ],
+    "lindaLines": [
+      "Tough, fibrous tendon sheath holding over a ton of shimmering acoustic wax together.",
+      "Feel how tight that dorsal dome wraps—nothing leaks out even under crushing abyssal pressure."
+    ],
+    "sensationLines": [
+      "Steady, buoyant warmth tingling across the heavy crown above my eyes."
     ]
   },
   "spermaceti_oil_chamber": {
@@ -237,6 +379,13 @@
     "omniLines": [
       "Spermaceti oil chamber. Sound propagates through the wax-rich organ toward the frontal sac.",
       "Nearby on this map — Junk lenses. Stacked fat bodies below the case help shape outgoing clicks."
+    ],
+    "lindaLines": [
+      "Liquid golden acoustic oil! Cool it down during a dive and it helps adjust my neutral buoyancy.",
+      "Watch that oil shimmer—sound clicks race through it toward the frontal mirror and bounce back clean."
+    ],
+    "sensationLines": [
+      "Ooh, a velvety, warm slosh drifting softly inside my forehead… makes me feel extra buoyant."
     ]
   },
   "junk_lenses": {
@@ -249,6 +398,13 @@
     "omniLines": [
       "Junk lenses. Stacked fat bodies below the case help shape outgoing clicks.",
       "Nearby on this map — Melonic connective septa. Fibrous partitions separate acoustic fat bodies."
+    ],
+    "lindaLines": [
+      "Stacked golden fat baffles shaping clicks into one razor-focused sonar beam ahead of my brow.",
+      "Each tilted lipid cushion guides sound waves like precision glass lenses."
+    ],
+    "sensationLines": [
+      "Gentle ripple pulsing through the layered pads behind my brow."
     ]
   },
   "melonic_connective_septa": {
@@ -261,6 +417,13 @@
     "omniLines": [
       "Melonic connective septa. Fibrous partitions separate acoustic fat bodies.",
       "Nearby on this map — Anterior acoustic lens. The anterior fat complex helps direct acoustic energy."
+    ],
+    "lindaLines": [
+      "Crisp collagen walls separating every acoustic fat lens so nothing shifts out of alignment.",
+      "Even when I breach at high speed, those partitions hold the junk steady."
+    ],
+    "sensationLines": [
+      "Faint, elastic tug deep inside the cushioned front of my head."
     ]
   },
   "anterior_acoustic_lens": {
@@ -273,6 +436,13 @@
     "omniLines": [
       "Anterior acoustic lens. The anterior fat complex helps direct acoustic energy.",
       "Nearby on this map — Echolocation focus zone. These rings illustrate a directional sound beam."
+    ],
+    "lindaLines": [
+      "Right at the forehead bow—every outgoing ocean ping leaves cleanly through this soft window.",
+      "Feel how supple the front fat lens stays even in icy deep water."
+    ],
+    "sensationLines": [
+      "A clear, forward-leaning tingle right at the crest of my forehead."
     ]
   },
   "echolocation_focus_zone": {
@@ -285,6 +455,13 @@
     "omniLines": [
       "Echolocation focus zone. These rings illustrate a directional sound beam.",
       "They are a teaching aid, not a tissue."
+    ],
+    "lindaLines": [
+      "Look at that beam convergence! That’s where my clicks sharpen to resolve a squid tentacle half a mile out.",
+      "Helpful little acoustic guide showing exactly how the frontal lens focuses energy."
+    ],
+    "sensationLines": [
+      "Tiny warm shimmer floating near the tip of my forehead, clear as a tuning fork."
     ]
   },
   "epiglottic_spool": {
@@ -297,6 +474,14 @@
     "omniLines": [
       "Epiglottic spool. The elongated epiglottis contributes to the projecting larynx.",
       "Nearby on this map — Goosebeak larynx. The laryngeal projection fits into the nasal route."
+    ],
+    "lindaLines": [
+      "Tall, springy cartilage cone—locks straight up into the soft palate so water stays out while swallowing.",
+      "That rolled epiglottic tip seals the airway tight even if I’m swallowing a whole slippery haul."
+    ],
+    "sensationLines": [
+      "Just got a funny throat tickle at the base of my breath spool—made me swallow twice.",
+      "Soft, elastic flutter deep in my throat where air and food take completely separate lanes."
     ]
   },
   "goosebeak_larynx": {
@@ -309,6 +494,14 @@
     "omniLines": [
       "Goosebeak larynx. The laryngeal projection fits into the nasal route.",
       "The model separates the air and food passages."
+    ],
+    "lindaLines": [
+      "The famous cetacean goosebeak! Keeps breathing and swallowing separated like two locked corridors.",
+      "Isn’t the goosebeak clever? No vocal cords tearing up at depth—just a solid, streamlined airway column."
+    ],
+    "sensationLines": [
+      "A gentle throat-clearing urge right at my larynx column—everything feels warm and snug.",
+      "Heh, little tickle along my throat pillar… tempted to hum just to shake it loose."
     ]
   },
   "arytenoid_cartilage_tube": {
@@ -321,6 +514,14 @@
     "omniLines": [
       "Arytenoid cartilage tube. The arytenoid cartilages support the airway.",
       "Nearby on this map — Piriform food channels. Prey can travel on either side of the larynx."
+    ],
+    "lindaLines": [
+      "Stiff, paired cartilages holding my laryngeal spout upright inside the pharynx.",
+      "Tap lightly there—those fused arytenoid rods keep the goosebeak from folding shut under sea pressure."
+    ],
+    "sensationLines": [
+      "Tiny taut buzz down my deep throat cartilage—almost feels like a purr waiting to happen.",
+      "A crisp little tingle right around my lower laryngeal spout, warm and steady."
     ]
   },
   "piriform_food_channels": {
@@ -333,6 +534,14 @@
     "omniLines": [
       "Piriform food channels. Prey can travel on either side of the larynx.",
       "Nearby on this map — Cricopharyngeus. Muscle regulates entry into the esophagus."
+    ],
+    "lindaLines": [
+      "Sweep around either side of the goosebeak—twin food highways big enough for whole fish to glide past.",
+      "Smart routing, right? Dinner slides safely past the left or right gutter without brushing the airway."
+    ],
+    "sensationLines": [
+      "Got an odd, smooth ripple down the side groove of my throat… makes me weirdly hungry.",
+      "Soft swallow-reflex tingle sliding down the paired side channels in my throat."
     ]
   },
   "cricopharyngeus": {
@@ -345,6 +554,14 @@
     "omniLines": [
       "Cricopharyngeus. Muscle regulates entry into the esophagus.",
       "Nearby on this map — Palatopharyngeal sphincter. This muscular ring embraces the laryngeal projection."
+    ],
+    "lindaLines": [
+      "That sphincter stays pinched shut unless food’s coming through—keeps ocean brine out of my chest.",
+      "Good, strong muscular cuff there guarding the top of my esophagus from stray seawater."
+    ],
+    "sensationLines": [
+      "A brief, tight little squeeze at the back of my throat, like an involuntary dry swallow.",
+      "Tiny warm ring-twitch low in my neck—settled right down again."
     ]
   },
   "palatopharyngeal_sphincter": {
@@ -357,6 +574,14 @@
     "omniLines": [
       "Palatopharyngeal sphincter. This muscular ring embraces the laryngeal projection.",
       "Nearby on this map — Epiglottic spool. The elongated epiglottis contributes to the projecting larynx."
+    ],
+    "lindaLines": [
+      "Feels like a snug collar, doesn’t it? It wraps right around the goosebeak to lock air into the blowhole.",
+      "That muscular sling seals the pharynx so tightly I can breathe calmly with cold seawater across my lips."
+    ],
+    "sensationLines": [
+      "Hmm, felt a gentle collar-like hug high in my throat, soft and steady.",
+      "A warm squeeze along my upper palate ring—always anchors me before a big breath."
     ]
   },
   "pinna_canal_inlet": {
@@ -369,6 +594,13 @@
     "omniLines": [
       "Pinna canal inlet. Maris has external pinnae for hearing on land.",
       "Real whales lack external ear flaps."
+    ],
+    "lindaLines": [
+      "One of my favorite hybrid perks—expressive outer ears for beachside chatter before heading offshore.",
+      "My left pinna always catches ocean wind first while basking on the sand."
+    ],
+    "sensationLines": [
+      "Ooh, a feathery tickle right inside the fold of my left ear!"
     ]
   },
   "muscular_dive_seal": {
@@ -381,6 +613,13 @@
     "omniLines": [
       "Muscular dive seal. This hybrid canal narrows underwater. Use the jaw pathway instead.",
       "Nearby on this map — Ceruminous plug fold. Wax accumulates in cetacean ear canals."
+    ],
+    "lindaLines": [
+      "Pulls shut tight the moment I wade deep—keeping sand, brine, and abyssal pressure out of the drum.",
+      "Smooth sphincter ring along the ear wall; switches my hearing over to the jaw route underwater."
+    ],
+    "sensationLines": [
+      "Left ear canal feels like it’s briefly popping closed and relaxing again."
     ]
   },
   "ceruminous_plug_fold": {
@@ -393,6 +632,13 @@
     "omniLines": [
       "Ceruminous plug fold. Wax accumulates in cetacean ear canals.",
       "Nearby on this map — External auditory meatus. This hybrid passage conducts sound in air."
+    ],
+    "lindaLines": [
+      "Layered earwax bands! Fun fact—cetacean ear plugs preserve growth rings like an old ocean oak.",
+      "Dense, amber-tinted wax fold lining the hybrid auditory passage."
+    ],
+    "sensationLines": [
+      "A dull, waxy pressure itch muffled deep inside my left ear."
     ]
   },
   "external_auditory_meatus": {
@@ -405,6 +651,13 @@
     "omniLines": [
       "External auditory meatus. This hybrid passage conducts sound in air.",
       "Nearby on this map — Tympanic conus. The membrane marks the boundary of the middle ear."
+    ],
+    "lindaLines": [
+      "Slender sound tunnel bridging land voices down to my recessed tympanic membrane.",
+      "Nice, cozy acoustics inside the left canal when I’m resting ashore."
+    ],
+    "sensationLines": [
+      "Hollow seashell hum echoing softly down my left ear tube."
     ]
   },
   "tympanic_conus": {
@@ -417,6 +670,13 @@
     "omniLines": [
       "Tympanic conus. The membrane marks the boundary of the middle ear.",
       "Crossing it is simulated."
+    ],
+    "lindaLines": [
+      "Steep, cone-shaped drum! Reinforced enough to take air chatter ashore and pressure shifts below.",
+      "That taut membrane vibrates cleanly—just mind your clearance on the threshold!"
+    ],
+    "sensationLines": [
+      "Soft little thump against my left eardrum, like surface water popping clear."
     ]
   },
   "acoustic_fat_body": {
@@ -429,6 +689,13 @@
     "omniLines": [
       "Acoustic fat body. Specialized fats transmit underwater vibrations toward the ear.",
       "Nearby on this map — Mandibular pan bone. The thin jaw wall borders the acoustic fat body."
+    ],
+    "lindaLines": [
+      "Crystal-clear sound fat channeling deep-water clicks straight up my lower jaw into the ear bone.",
+      "Way faster than air! Acoustic fat brings ocean echoes directly to the left bulla."
+    ],
+    "sensationLines": [
+      "A smooth, silky thrum humming down my left jawline into my ear."
     ]
   },
   "mandibular_pan_bone": {
@@ -441,6 +708,13 @@
     "omniLines": [
       "Mandibular pan bone. The thin jaw wall borders the acoustic fat body.",
       "Nearby on this map — Tympanoperiotic bulla. Dense bones enclose the hearing apparatus."
+    ],
+    "lindaLines": [
+      "Paper-thin acoustic window in the lower jaw—lets submarine sound waves pass right inside.",
+      "Tap softly—that translucent bone window acts like my underwater hydrophone diaphragm."
+    ],
+    "sensationLines": [
+      "Faint, glassy vibration humming against the thin side of my left jaw."
     ]
   },
   "tympanoperiotic_bulla": {
@@ -453,6 +727,13 @@
     "omniLines": [
       "Tympanoperiotic bulla. Dense bones enclose the hearing apparatus.",
       "Nearby on this map — Malleus. The hammer transfers vibration to the incus."
+    ],
+    "lindaLines": [
+      "Dense, ivory-hard ear shell suspended in foam so echoes reach my left cochlea undistorted.",
+      "Hardest bone in the body—floating clear of the skull so sound arrives crisply in stereo."
+    ],
+    "sensationLines": [
+      "Warm, heavy stillness humming deep behind my left jaw hinge."
     ]
   },
   "malleus": {
@@ -465,6 +746,13 @@
     "omniLines": [
       "Malleus. The hammer transfers vibration to the incus.",
       "Nearby on this map — Incus. The anvil links malleus and stapes."
+    ],
+    "lindaLines": [
+      "Chunky left hammer bone fused solidly to the ear plate—tuned for loud underwater echoes.",
+      "Stiff, heavy ossicle! Keeps high-frequency whale clicks sharp instead of muddying."
+    ],
+    "sensationLines": [
+      "Tiny, crisp metallic tap vibrating deep in my left inner ear."
     ]
   },
   "incus": {
@@ -477,6 +765,13 @@
     "omniLines": [
       "Incus. The anvil links malleus and stapes.",
       "Nearby on this map — Stapes. The stirrup acts at the oval window."
+    ],
+    "lindaLines": [
+      "Compact anvil joint bridging the hammer cleanly toward my left oval window.",
+      "Solid little lever keeping every acoustic impulse crisp and aligned."
+    ],
+    "sensationLines": [
+      "Faint, delicate click-like flutter tucked deep inside my left ear."
     ]
   },
   "stapes": {
@@ -489,6 +784,13 @@
     "omniLines": [
       "Stapes. The stirrup acts at the oval window.",
       "Nearby on this map — Tympanic sinus foam. The surrounding sinus system helps isolate the ear acoustically."
+    ],
+    "lindaLines": [
+      "Short, stout stirrup piston—drives left-side vibrations straight into the fluid spiral.",
+      "Small as a pebble, yet it handles every booming click in the trench."
+    ],
+    "sensationLines": [
+      "Subtle rhythmic tap-tap deep behind my left jawbone."
     ]
   },
   "tympanic_sinus_foam": {
@@ -501,6 +803,13 @@
     "omniLines": [
       "Tympanic sinus foam. The surrounding sinus system helps isolate the ear acoustically.",
       "Nearby on this map — Cochlea spiral. Sensory cells convert mechanical vibration into nerve signals."
+    ],
+    "lindaLines": [
+      "Bubbly air-and-mucus cushion wrapping the left ear bone to block out my own skull echoes.",
+      "Clever acoustic insulation! Stops clicks bouncing through bone and keeps directional hearing sharp."
+    ],
+    "sensationLines": [
+      "Gentle frothy hush bubbling quietly around the base of my left ear."
     ]
   },
   "cochlea_spiral": {
@@ -513,6 +822,13 @@
     "omniLines": [
       "Cochlea spiral. Sensory cells convert mechanical vibration into nerve signals.",
       "Nearby on this map — Eustachian orifice. The auditory tube connects with the pharynx."
+    ],
+    "lindaLines": [
+      "Wide, coiled frequency organ tuned for both crisp ultrasonic sonar and deep bass rumbles.",
+      "Every hair cell lining this left spiral maps a pitch straight to my auditory brain."
+    ],
+    "sensationLines": [
+      "Brief high, crystalline ring drifting softly in my left ear—clear as a distant whistle."
     ]
   },
   "eustachian_orifice": {
@@ -525,6 +841,13 @@
     "omniLines": [
       "Eustachian orifice. The auditory tube connects with the pharynx.",
       "Nearby on this map — Acoustic fat body. Specialized fats transmit underwater vibrations toward the ear."
+    ],
+    "lindaLines": [
+      "Left equalization vent linking straight back into the pharynx to balance ear pressure fast.",
+      "Wide, reliable vent—no earaches for me even on rapid vertical ascents!"
+    ],
+    "sensationLines": [
+      "Satisfying little pop behind my left palate, like my ears just cleared cleanly."
     ]
   },
   "pinna_canal_inlet_right": {
@@ -537,6 +860,13 @@
     "omniLines": [
       "Pinna canal inlet right. Maris has external pinnae for hearing on land.",
       "Real whales lack external ear flaps."
+    ],
+    "lindaLines": [
+      "Matches the left side—my right hybrid ear stays perked for gentle surf or clinic talk.",
+      "Clean, flared inlet guiding surface sound safely toward the right dive seal."
+    ],
+    "sensationLines": [
+      "A quick, ticklish brush along the warm rim of my right ear."
     ]
   },
   "muscular_dive_seal_right": {
@@ -549,6 +879,13 @@
     "omniLines": [
       "Muscular dive seal right. This hybrid canal narrows underwater. Use the jaw pathway instead.",
       "Nearby on this map — Ceruminous plug fold right. Wax accumulates in cetacean ear canals."
+    ],
+    "lindaLines": [
+      "Quick-closing valve on the right canal—locks out ocean surge in a fraction of a second.",
+      "Strong circular muscle protecting the right drum whenever I slip beneath the waves."
+    ],
+    "sensationLines": [
+      "Gentle tightening sensation deep in my right ear passage."
     ]
   },
   "ceruminous_plug_fold_right": {
@@ -561,6 +898,13 @@
     "omniLines": [
       "Ceruminous plug fold right. Wax accumulates in cetacean ear canals.",
       "Nearby on this map — External auditory meatus right. This hybrid passage conducts sound in air."
+    ],
+    "lindaLines": [
+      "My right-side waxy cushion—helps seal out stray drops and keep the canal supple.",
+      "Neat, dark-amber ridge curled securely along the right passage."
+    ],
+    "sensationLines": [
+      "Warm, slightly muffled itch deep inside my right ear canal."
     ]
   },
   "external_auditory_meatus_right": {
@@ -573,6 +917,13 @@
     "omniLines": [
       "External auditory meatus right. This hybrid passage conducts sound in air.",
       "Nearby on this map — Tympanic conus right. The membrane marks the boundary of the middle ear."
+    ],
+    "lindaLines": [
+      "Snug pink corridor funneling sound straight toward my right ear plate.",
+      "Easy curve down the right side, though much quieter underwater."
+    ],
+    "sensationLines": [
+      "Distant breezy murmur echoing softly inside my right ear."
     ]
   },
   "tympanic_conus_right": {
@@ -585,6 +936,13 @@
     "omniLines": [
       "Tympanic conus right. The membrane marks the boundary of the middle ear.",
       "Crossing it is simulated."
+    ],
+    "lindaLines": [
+      "Right conical eardrum—elastic enough for air chatter and solid for sea changes.",
+      "Clean, translucent cone separating outer ear air from the middle chamber."
+    ],
+    "sensationLines": [
+      "Tiny, gentle flutter right against my right eardrum."
     ]
   },
   "acoustic_fat_body_right": {
@@ -597,6 +955,13 @@
     "omniLines": [
       "Acoustic fat body right. Specialized fats transmit underwater vibrations toward the ear.",
       "Nearby on this map — Mandibular pan bone right. The thin jaw wall borders the acoustic fat body."
+    ],
+    "lindaLines": [
+      "Twin fat channel running up my right jaw—pairs with the left so I pinpoint squid in 3D.",
+      "Soft, golden lipid highway bringing abyssal vibrations cleanly to the right ear bone."
+    ],
+    "sensationLines": [
+      "Smooth, warm resonance humming along the right side of my lower jaw."
     ]
   },
   "mandibular_pan_bone_right": {
@@ -609,6 +974,13 @@
     "omniLines": [
       "Mandibular pan bone right. The thin jaw wall borders the acoustic fat body.",
       "Nearby on this map — Tympanoperiotic bulla right. Dense bones enclose the hearing apparatus."
+    ],
+    "lindaLines": [
+      "Wafer-thin jaw wall acting as my right underwater sound window.",
+      "Notice how the lipid channel meets the right bone cleanly with zero skull interference."
+    ],
+    "sensationLines": [
+      "Faint, glassy tingle down the thin rear plate of my right mandible."
     ]
   },
   "tympanoperiotic_bulla_right": {
@@ -621,6 +993,13 @@
     "omniLines": [
       "Tympanoperiotic bulla right. Dense bones enclose the hearing apparatus.",
       "Nearby on this map — Malleus right. The hammer transfers vibration to the incus."
+    ],
+    "lindaLines": [
+      "Porcelain-dense right ear bone suspended cleanly in acoustic foam.",
+      "Paired right-side sound vault—essential for stereo timing down in the trench."
+    ],
+    "sensationLines": [
+      "Deep, calm humming stillness tucked right behind my right jaw."
     ]
   },
   "malleus_right": {
@@ -633,6 +1012,13 @@
     "omniLines": [
       "Malleus right. The hammer transfers vibration to the incus.",
       "The handle is a landmark visible through the tympanic membrane."
+    ],
+    "lindaLines": [
+      "Sturdy right hammer ossicle locked directly onto the dense bulla wall.",
+      "Built solid to carry ocean echoes cleanly without buzzing loose."
+    ],
+    "sensationLines": [
+      "Crisp, tiny micro-tap ticking gently in my right inner ear."
     ]
   },
   "incus_right": {
@@ -645,6 +1031,13 @@
     "omniLines": [
       "Incus right. The anvil links malleus and stapes.",
       "Its long process ends in a small lenticular process at the incudostapedial joint."
+    ],
+    "lindaLines": [
+      "Clean right anvil link passing every acoustic pulse down toward the stirrup.",
+      "Snug ossicular joint humming smoothly along the right side."
+    ],
+    "sensationLines": [
+      "Delicate, quiet buzz ticking inside my right middle ear."
     ]
   },
   "stapes_right": {
@@ -657,6 +1050,13 @@
     "omniLines": [
       "Stapes right. The stirrup acts at the oval window.",
       "Two slender crura connect the head to the footplate."
+    ],
+    "lindaLines": [
+      "Right stirrup piston tapping smoothly against the inner fluid window.",
+      "Small and rock-steady—translating ocean roar into crystal-clear ripples."
+    ],
+    "sensationLines": [
+      "Soft little pulse deep inside the inner corner of my right ear."
     ]
   },
   "tympanic_sinus_foam_right": {
@@ -669,6 +1069,13 @@
     "omniLines": [
       "Tympanic sinus foam right. The surrounding sinus system helps isolate the ear acoustically.",
       "Nearby on this map — Cochlea spiral right. Sensory cells convert mechanical vibration into nerve signals."
+    ],
+    "lindaLines": [
+      "Spongy acoustic foam wrapping my right ear bone so left and right echoes never blur.",
+      "Bubbly shock-absorber insulating the right cochlea from my own clicks."
+    ],
+    "sensationLines": [
+      "Soft, bubbly quiet cushion tingling around my right inner ear."
     ]
   },
   "cochlea_spiral_right": {
@@ -681,6 +1088,13 @@
     "omniLines": [
       "Cochlea spiral right. Sensory cells convert mechanical vibration into nerve signals.",
       "Nearby on this map — Eustachian orifice right. The auditory tube connects with the pharynx."
+    ],
+    "lindaLines": [
+      "Coiled right sensory spiral mapping every deep groan and crisp ultrasonic click.",
+      "Paired with the left cochlea, it paints a complete three-dimensional soundscape in total dark."
+    ],
+    "sensationLines": [
+      "Clean, fleeting harmonic ring twinkling in my right ear."
     ]
   },
   "eustachian_orifice_right": {
@@ -693,6 +1107,13 @@
     "omniLines": [
       "Eustachian orifice right. The auditory tube connects with the pharynx.",
       "Nearby on this map — Acoustic fat body right. Specialized fats transmit underwater vibrations toward the ear."
+    ],
+    "lindaLines": [
+      "Right equalization opening draining smoothly down into the nasal pharynx.",
+      "Wide, pressure-balanced vent—keeps both ears comfortable whether basking or diving."
+    ],
+    "sensationLines": [
+      "Quick, relieving ear pop right above the right corner of my throat."
     ]
   },
   "cartilage_rings": {
@@ -705,6 +1126,14 @@
     "omniLines": [
       "Cartilage rings. Cartilage resists airway collapse.",
       "Nearby on this map — Tracheal bronchus. A separate branch leaves above the main fork for the right lung."
+    ],
+    "lindaLines": [
+      "Thick, bouncy hyaline arches lining the whole trachea—won’t buckle even when I dive two kilometers down.",
+      "Count those sturdy rings! They brace the main windpipe while letting my neck flex smoothly."
+    ],
+    "sensationLines": [
+      "Felt a faint, rhythmic shiver ripple right down my windpipe rings… feels oddly soothing.",
+      "Mmm, a warm little tickle tracing the ribs of my windpipe down into my chest."
     ]
   },
   "tracheal_bronchus": {
@@ -717,6 +1146,14 @@
     "omniLines": [
       "Tracheal bronchus. A separate branch leaves above the main fork for the right lung.",
       "Nearby on this map — Right main bronchus. This branch supplies the right lung."
+    ],
+    "lindaLines": [
+      "Spot that extra side branch? A classic cetacean shortcut feeding my upper right lung well above the main fork.",
+      "My early right-side airway! Lets the cranial lung fill fast the instant I roll up for air."
+    ],
+    "sensationLines": [
+      "Ooh, a quick airy tickle high on the right side of my windpipe, clear and cool.",
+      "Tiny flutter tucked in my upper right chest branch—almost like taking an extra sip of breeze."
     ]
   },
   "right_main_bronchus": {
@@ -729,6 +1166,14 @@
     "omniLines": [
       "Right main bronchus. This branch supplies the right lung.",
       "Nearby on this map — Left main bronchus. This branch supplies the left lung."
+    ],
+    "lindaLines": [
+      "Smooth descent into the right chest cavity—armored with cartilage plates clear past the fork.",
+      "Wide, sturdy right bronchus! Notice how straight the lining meets the main windpipe."
+    ],
+    "sensationLines": [
+      "A deep, cozy chest tickle spreading along my right bronchial branch.",
+      "Feels like cool sea air gliding warmly down into my right lung."
     ]
   },
   "left_main_bronchus": {
@@ -741,6 +1186,14 @@
     "omniLines": [
       "Left main bronchus. This branch supplies the left lung.",
       "Nearby on this map — Carina. A ridge divides the main bronchial entrances."
+    ],
+    "lindaLines": [
+      "Heading left from the fork now—slick, dark-pink mucosa wrapping sturdy bronchial rings.",
+      "That’s my left main airway carrying massive bursts of oxygen back out on every surface exhale."
+    ],
+    "sensationLines": [
+      "Warm, airy hush tingling deep down the left branch of my chest.",
+      "Just felt a gentle flutter down my left airway… nearly made me sigh aloud."
     ]
   },
   "carina": {
@@ -753,6 +1206,14 @@
     "omniLines": [
       "Carina. A ridge divides the main bronchial entrances.",
       "Nearby on this map — Cartilage rings. Cartilage resists airway collapse."
+    ],
+    "lindaLines": [
+      "Right at the split! The carina saddle stays super touch-sensitive so even one stray droplet triggers a clear cough.",
+      "Sharp little ridge splitting the stream left and right—no wonder breathing in down here feels so crisp."
+    ],
+    "sensationLines": [
+      "Heh—got a sharp little throat-deep cough tickle dead center in my chest! Just a false alarm.",
+      "Ooh, tiny feather-light nudge right at the fork of my chest… almost made me clear my airway."
     ]
   },
   "unlobed_lung_parenchyma": {
@@ -765,6 +1226,14 @@
     "omniLines": [
       "Unlobed lung parenchyma. The lung tissue contains compressible air spaces.",
       "Compression at depth can limit nitrogen uptake but does not eliminate diving risks."
+    ],
+    "lindaLines": [
+      "Deep, spongy vault without external fissures—empties fast on deck and collapses cleanly when I dive deep.",
+      "Feel how elastic my unlobed lungs are! One surface breath swaps nearly ninety percent of the air inside."
+    ],
+    "sensationLines": [
+      "A rich, heavy warmth swelling gently deep inside my chest… calm as a slow tide.",
+      "Mmm, soft spongy expansion through my whole ribcage with every unhurried breath."
     ]
   },
   "pleural_dome": {
@@ -777,6 +1246,14 @@
     "omniLines": [
       "Pleural dome. A serous covering permits sliding during ventilation.",
       "Nearby on this map — Reinforced bronchioles. Support extends into small cetacean airways."
+    ],
+    "lindaLines": [
+      "Slick pleural canopy up top—lets those elastic lungs glide smoothly with zero friction.",
+      "Nice, glassy sheen along the upper pleural vault! Cushions the whole chest during deep dives."
+    ],
+    "sensationLines": [
+      "A silky, cool glide high under my collarbone whenever my chest rises.",
+      "Tiny smooth shimmer near the top of my chest… feels remarkably relaxed."
     ]
   },
   "reinforced_bronchioles": {
@@ -789,6 +1266,14 @@
     "omniLines": [
       "Reinforced bronchioles. Support extends into small cetacean airways.",
       "Nearby on this map — Alveolar sphincters. These rings illustrate muscular control of distal airways."
+    ],
+    "lindaLines": [
+      "Notice the extra muscle and cartilage woven clear out to the small airways? Keeps gas exchange open until the alveoli fold.",
+      "Armored bronchioles are pure cetacean engineering—letting air drain cleanly before dive compression kicks in."
+    ],
+    "sensationLines": [
+      "Subtle, firm ripples weaving through the deeper branches of my chest.",
+      "A tiny springy pulse across my fine lung twigs, steady and unhurried."
     ]
   },
   "alveolar_sphincters": {
@@ -801,6 +1286,14 @@
     "omniLines": [
       "Alveolar sphincters. These rings illustrate muscular control of distal airways.",
       "The narrowing during a dive is schematic."
+    ],
+    "lindaLines": [
+      "Little muscular cuffs guarding the deepest air pockets—helping pace oxygen release across the lung wall.",
+      "Right on cue, those rings tighten gently at depth while blood perfusion keeps running smoothly."
+    ],
+    "sensationLines": [
+      "Feels like tiny velvet rings pulsing softly deep within my chest.",
+      "Warm, fluttery micro-twitches clear at the bottom of a long exhale."
     ]
   },
   "pulmonary_capillary_bed": {
@@ -813,6 +1306,14 @@
     "omniLines": [
       "Pulmonary capillary bed. Blood exchanges gases across thin tissue barriers.",
       "Nearby on this map — Unlobed lung parenchyma. The lung tissue contains compressible air spaces."
+    ],
+    "lindaLines": [
+      "Twin capillary sheets draping every alveolar wall—double the contact surface to charge my blood on one breath.",
+      "Rich crimson lattice! Every molecule of oxygen jumps straight from my air sacs into myoglobin and blood."
+    ],
+    "sensationLines": [
+      "A pleasant, glowing warmth deep in my chest—like sunlight soaking straight into my blood.",
+      "Deep inside, my lungs feel wonderfully flushed with fresh ocean air."
     ]
   },
   "cerebral_hemispheres": {
@@ -825,6 +1326,13 @@
     "omniLines": [
       "Cerebral hemispheres. Deep folds increase cortical surface area.",
       "Nearby on this map — Acoustic auditory cortex. Auditory circuits process returning echoes."
+    ],
+    "lindaLines": [
+      "Wait till you see all those deep folds—the largest brain on Earth, wired for ocean memory and echolocation.",
+      "Richly folded cortex! Every gyrus packs extra surface for deep-sea navigation and song."
+    ],
+    "sensationLines": [
+      "Warm, dreamy stillness washing smoothly across my thoughts… almost feels like floating."
     ]
   },
   "acoustic_auditory_cortex": {
@@ -837,6 +1345,13 @@
     "omniLines": [
       "Acoustic auditory cortex. Auditory circuits process returning echoes.",
       "Nearby on this map — Cerebellum. The cerebellum coordinates movement."
+    ],
+    "lindaLines": [
+      "Hyper-dense auditory lobes turning returning echoes into vivid mental pictures.",
+      "Sound is basically eyesight for me down in the dark—all decoded right here."
+    ],
+    "sensationLines": [
+      "Faint, pleasant echo of surf rolling rhythmically through the quiet back of my mind."
     ]
   },
   "cerebellum": {
@@ -849,6 +1364,13 @@
     "omniLines": [
       "Cerebellum. The cerebellum coordinates movement.",
       "Unlike cerebral hemispheres (which control the contralateral body), cerebellar hemispheres coordinate the ipsilateral side via double-crossed superior cerebellar peduncle and corticospinal pathways."
+    ],
+    "lindaLines": [
+      "Folded coordination hub balancing both swimming flukes and sandy beach steps.",
+      "Working extra time right now keeping a fifty-meter body graceful ashore and afloat!"
+    ],
+    "sensationLines": [
+      "A calm, centered wave of balance settling quietly at the base of my skull."
     ]
   },
   "brainstem": {
@@ -861,6 +1383,13 @@
     "omniLines": [
       "Brainstem. Brainstem circuits regulate vital functions.",
       "Nearby on this map — Pituitary gland. This endocrine gland releases hormones under hypothalamic control."
+    ],
+    "lindaLines": [
+      "Deep autonomic rhythm keeper—paces my dive bradycardia down to single digits per minute.",
+      "Even when I sleep on the sand, this stem reminds my blowhole to take conscious breaths."
+    ],
+    "sensationLines": [
+      "Slow, reassuring pulse of steadiness down the core of my neck—steady as deep tide."
     ]
   },
   "pituitary_gland": {
@@ -873,6 +1402,13 @@
     "omniLines": [
       "Pituitary gland. This endocrine gland releases hormones under hypothalamic control.",
       "Because the optic chiasm sits immediately superior to the sella turcica, upward pituitary enlargement classically compresses crossing nasal retinal fibers, producing bitemporal hemianopia."
+    ],
+    "lindaLines": [
+      "Tiny master gland tucked cleanly under the forebrain—balancing water salt and metabolism.",
+      "Essential endocrine control keeping a diving giant hydrated on raw squid alone!"
+    ],
+    "sensationLines": [
+      "Barely a whisper—just a tiny, centered warmth deep behind the bridge of my brow."
     ]
   },
   "rete_caroticum_plexus": {
@@ -885,6 +1421,13 @@
     "omniLines": [
       "Rete caroticum plexus. Arterial networks may buffer pressure changes associated with swimming.",
       "Nearby on this map — Blood brain barrier. Specialized capillaries regulate exchange with nervous tissue."
+    ],
+    "lindaLines": [
+      "Tangled cranial vessel net smoothing out sharp heartbeats before blood reaches brain tissue.",
+      "Clever hydraulic shock-absorber protecting delicate cortex on every fluke stroke."
+    ],
+    "sensationLines": [
+      "Soft, even warmth pulsing steadily under the base of my braincase."
     ]
   },
   "blood_brain_barrier": {
@@ -897,6 +1440,13 @@
     "omniLines": [
       "Blood brain barrier. Specialized capillaries regulate exchange with nervous tissue.",
       "The portal simulates crossing this barrier."
+    ],
+    "lindaLines": [
+      "Tight endothelial wall guarding neural tissue—nothing crosses uninvited into cranial fluid.",
+      "Strict selective filter here! Keeps my giant brain bathed only in clean plasma."
+    ],
+    "sensationLines": [
+      "A cool, crisp sense of clarity calming the quiet space behind my eyes."
     ]
   },
   "esophageal_mucosa": {
@@ -909,6 +1459,13 @@
     "omniLines": [
       "Esophageal mucosa. Longitudinal folds allow expansion around prey.",
       "Nearby on this map — Muscularis wall. Coordinated contractions propel prey toward the stomach."
+    ],
+    "lindaLines": [
+      "Long, silky pleats stretching wide enough to swallow big cephalopods whole without chewing.",
+      "Smooth pink folds lining an impressively roomy chute."
+    ],
+    "sensationLines": [
+      "Mild, cozy warmth slipping down the length of my throat… makes me think of lunch."
     ]
   },
   "muscularis_wall": {
@@ -921,6 +1478,13 @@
     "omniLines": [
       "Muscularis wall. Coordinated contractions propel prey toward the stomach.",
       "Nearby on this map — Lower esophageal sphincter. The distal muscular boundary helps limit reflux."
+    ],
+    "lindaLines": [
+      "Thick layered muscle bands driving smooth peristaltic waves down toward the forestomach.",
+      "Strong, steady muscular rings—even a wriggling squid doesn’t swim back up."
+    ],
+    "sensationLines": [
+      "A slow, rolling squeeze easing smoothly down behind my breastbone."
     ]
   },
   "lower_esophageal_sphincter": {
@@ -933,6 +1497,13 @@
     "omniLines": [
       "Lower esophageal sphincter. The distal muscular boundary helps limit reflux.",
       "The abrupt transition from pale stratified squamous esophageal mucosa to pink simple columnar gastric epithelium creates the clinically important Z-line (ora serrata) viewed on upper endoscopy."
+    ],
+    "lindaLines": [
+      "Firm muscular gate separating esophageal pleats from the tough grinding forestomach.",
+      "Holds tight after every swallow so strong gastric churning stays down below."
+    ],
+    "sensationLines": [
+      "Tiny warm pinch high beneath my ribs, settling softly after a deep breath."
     ]
   },
   "forestomach_chamber": {
@@ -945,6 +1516,13 @@
     "omniLines": [
       "Forestomach chamber. This muscular first chamber handles mechanical breakdown.",
       "Nearby on this map — Main fundic stomach. Glandular tissue supplies digestive secretions."
+    ],
+    "lindaLines": [
+      "Welcome to stomach room one! Thick muscular walls mill whole squid cleanly before acid even touches them.",
+      "Zero digestive glands here—just pure heavyweight muscular crushing."
+    ],
+    "sensationLines": [
+      "Low, heavy rumble starting up deep under my ribs—good thing lunch isn’t far off."
     ]
   },
   "main_fundic_stomach": {
@@ -957,6 +1535,13 @@
     "omniLines": [
       "Main fundic stomach. Glandular tissue supplies digestive secretions.",
       "Nearby on this map — Connecting channel. A narrow passage joins glandular chambers."
+    ],
+    "lindaLines": [
+      "Chamber two—thick rose mucosa pouring gastric acid and enzymes over macerated prey.",
+      "Warm, richly vascular glandular wall doing the heavy chemical breakdown."
+    ],
+    "sensationLines": [
+      "Toasty, settled warmth bubbling softly deep in my middle."
     ]
   },
   "connecting_channel": {
@@ -969,6 +1554,13 @@
     "omniLines": [
       "Connecting channel. A narrow passage joins glandular chambers.",
       "Nearby on this map — Pyloric stomach. This chamber regulates delivery to the duodenum."
+    ],
+    "lindaLines": [
+      "Tidy narrow sluice regulating digested chyme from the fundic dome toward the pylorus.",
+      "Keeps hard scraps pacing gently instead of flooding the lower bowel at once."
+    ],
+    "sensationLines": [
+      "Soft little gurgle sliding slowly across my deep belly."
     ]
   },
   "pyloric_stomach": {
@@ -981,6 +1573,13 @@
     "omniLines": [
       "Pyloric stomach. This chamber regulates delivery to the duodenum.",
       "Nearby on this map — Gastric rugae. Folds allow the stomach to distend."
+    ],
+    "lindaLines": [
+      "Chamber three—smooth mucous lining neutralizing acid before food meets the duodenum.",
+      "Final gastric checkpoint ensuring everything leaves velvety and ready to absorb."
+    ],
+    "sensationLines": [
+      "Calm, gentle wave drifting right beneath my lower stomach curve."
     ]
   },
   "gastric_rugae": {
@@ -993,6 +1592,13 @@
     "omniLines": [
       "Gastric rugae. Folds allow the stomach to distend.",
       "Because gastric rugae flatten as the stomach fills, they are reserve pleats for distension rather than permanent absorptive structures like small-intestinal plicae circulares."
+    ],
+    "lindaLines": [
+      "Deep accordion pleats letting my stomach expand dramatically after a lucky abyssal hunt.",
+      "Lots of slack folded up right now—wait until after dinner!"
+    ],
+    "sensationLines": [
+      "Playful little fold-flutter down in my belly, almost asking for another fish."
     ]
   },
   "squid_beaks_cluster": {
@@ -1005,6 +1611,13 @@
     "omniLines": [
       "Squid beaks cluster. Hard squid beaks resist digestion.",
       "Nearby on this map — Forestomach chamber. This muscular first chamber handles mechanical breakdown."
+    ],
+    "lindaLines": [
+      "Haha, found my souvenir pile! Indigestible chitin squid beaks waiting to clear safely.",
+      "Every whale collects a few glossy giant squid beaks down here after a deep hunt."
+    ],
+    "sensationLines": [
+      "Faint, pebbles-on-sand rustle rolling lazily deep inside my upper belly."
     ]
   },
   "duodenal_ampulla": {
@@ -1017,6 +1630,13 @@
     "omniLines": [
       "Duodenal ampulla. The model marks the entry of digestive secretions.",
       "Nearby on this map — Jejunal folds. Mucosal folds increase absorptive surface area."
+    ],
+    "lindaLines": [
+      "Expanded welcoming pouch where liver bile and pancreatic enzymes blend smoothly into food.",
+      "Nice, roomy mixing bowl right below the pylorus."
+    ],
+    "sensationLines": [
+      "Cozy, syrupy warmth settling quietly below my ribs."
     ]
   },
   "jejunal_folds": {
@@ -1029,6 +1649,13 @@
     "omniLines": [
       "Jejunal folds. Mucosal folds increase absorptive surface area.",
       "Nearby on this map — Intestinal villi. Nutrients cross the epithelium to enter blood or lymph."
+    ],
+    "lindaLines": [
+      "Plush spiral folds multiplying surface area across hundreds of feet of sleek gut.",
+      "Velvety waves soaking up every ounce of squid protein and ocean fat."
+    ],
+    "sensationLines": [
+      "Soft, meandering warmth rippling quietly through my midsection."
     ]
   },
   "intestinal_villi": {
@@ -1041,6 +1668,13 @@
     "omniLines": [
       "Intestinal villi. Nutrients cross the epithelium to enter blood or lymph.",
       "While portal venous capillaries carry absorbed sugars and peptides straight to the liver, dietary long-chain lipids packaged as chylomicrons bypass the portal vein via lacteals into the thoracic duct."
+    ],
+    "lindaLines": [
+      "Millions of tiny velvet fingers pulling nutrients straight across into portal blood.",
+      "Gentle brushed-velvet carpet feeding an entire ocean giant!"
+    ],
+    "sensationLines": [
+      "Feather-soft tingling tucked somewhere deep inside my lower abdomen."
     ]
   },
   "ileocolic_junction": {
@@ -1053,6 +1687,13 @@
     "omniLines": [
       "Ileocolic junction. This transition leads into the large intestine without a prominent cecal pouch.",
       "Nearby on this map — Duodenal ampulla. The model marks the entry of digestive secretions."
+    ],
+    "lindaLines": [
+      "Clean transition straight into the colon—unlike grazing mammals, sperm whales skip a prominent cecum.",
+      "Tidy muscular valve keeping lower gut bacteria right where they belong."
+    ],
+    "sensationLines": [
+      "Gentle, brief flutter low on the right side of my belly."
     ]
   },
   "colon_lumen": {
@@ -1065,6 +1706,13 @@
     "omniLines": [
       "Colon lumen. The large intestine reclaims water and electrolytes.",
       "Nearby on this map — Ambergris concretion. This teaching specimen illustrates a rare intestinal concretion."
+    ],
+    "lindaLines": [
+      "Wide, muscular large intestine reclaiming precious freshwater out of a salty ocean diet.",
+      "Nothing goes to waste down here—every drop of moisture gets pulled back into blood."
+    ],
+    "sensationLines": [
+      "Slow, comfortable rumble drifting quietly along my lower gut."
     ]
   },
   "ambergris_concretion": {
@@ -1077,6 +1725,13 @@
     "omniLines": [
       "Ambergris concretion. This teaching specimen illustrates a rare intestinal concretion.",
       "One hypothesis links ambergris to indigestible prey fragments."
+    ],
+    "lindaLines": [
+      "Ooh, the famous ambergris specimen! Waxy intestinal coating wrapped safely around tough beak splinters.",
+      "Rare find—solid marine-scented resin formed naturally around indigestible fragments."
+    ],
+    "sensationLines": [
+      "Curious, solid little weight shifting softly in my lower gut."
     ]
   },
   "bilobed_liver": {
@@ -1089,6 +1744,13 @@
     "omniLines": [
       "Bilobed liver. The liver processes absorbed nutrients and produces bile.",
       "Nearby on this map — Hepatic portal sinus. Portal blood delivers nutrients from the gut."
+    ],
+    "lindaLines": [
+      "Massive dark-mahogany lobes filtering portal blood, storing glycogen, and brewing fresh bile.",
+      "Twin metabolic powerhouses tucked snugly beneath my diaphragm."
+    ],
+    "sensationLines": [
+      "Deep, comforting warmth resting solidly beneath my lower ribcage."
     ]
   },
   "hepatic_portal_sinus": {
@@ -1101,6 +1763,13 @@
     "omniLines": [
       "Hepatic portal sinus. Portal blood delivers nutrients from the gut.",
       "Nearby on this map — Common bile duct. Bile drains toward the intestine."
+    ],
+    "lindaLines": [
+      "Deep plum venous river funneling fresh gut nutrients straight through the liver lobes.",
+      "High-traffic chemical highway before fuel even hits general circulation."
+    ],
+    "sensationLines": [
+      "Steady, unhurried tide pulsing warmly under my upper ribs."
     ]
   },
   "common_bile_duct": {
@@ -1113,6 +1782,13 @@
     "omniLines": [
       "Common bile duct. Bile drains toward the intestine.",
       "This cetacean model has no gallbladder."
+    ],
+    "lindaLines": [
+      "Direct pipeline from liver to gut—no gallbladder needed when bile flows continuously!",
+      "Golden-green bile track keeping rich deep-sea lipids emulsified cleanly."
+    ],
+    "sensationLines": [
+      "Tiny, subtle tickle sliding smoothly below my right rib margin."
     ]
   },
   "pancreas": {
@@ -1125,6 +1801,13 @@
     "omniLines": [
       "Pancreas. The pancreas provides digestive enzymes and endocrine hormones.",
       "Nearby on this map — Dive spleen. Splenic tissue filters blood and participates in immune responses."
+    ],
+    "lindaLines": [
+      "Lobulated gland juggling powerful protein enzymes alongside blood-sugar hormones.",
+      "Tucked neatly behind the duodenum, keeping feast and fasting energy rock-steady."
+    ],
+    "sensationLines": [
+      "Quiet, warm fullness deep beneath the center of my stomach."
     ]
   },
   "dive_spleen": {
@@ -1137,6 +1820,13 @@
     "omniLines": [
       "Dive spleen. Splenic tissue filters blood and participates in immune responses.",
       "Blood storage capacity differs among diving mammals."
+    ],
+    "lindaLines": [
+      "Compact, plum-toned organ filtering red cells and boosting immune defense while diving.",
+      "Neat comparative model right next to my hepatobiliary vessels."
+    ],
+    "sensationLines": [
+      "Calm little throb tucked quietly on my left flank."
     ]
   },
   "epidermis_wrinkled_layer": {
@@ -1149,6 +1839,13 @@
     "omniLines": [
       "Epidermis wrinkled layer. The outer skin forms a protective barrier.",
       "Nearby on this map — Blubber hypodermis. Blubber provides insulation and energy storage."
+    ],
+    "lindaLines": [
+      "Smooth, subtly rippled ocean skin—hydrodynamic, slick, and renewing constantly.",
+      "Feels sleek as wet slate! Reduces micro-turbulence when I sprint after giant squid."
+    ],
+    "sensationLines": [
+      "Pleasant tingle racing across my damp skin—like sunbeams drying sea spray."
     ]
   },
   "blubber_hypodermis": {
@@ -1161,6 +1858,13 @@
     "omniLines": [
       "Blubber hypodermis. Blubber provides insulation and energy storage.",
       "Nearby on this map — Collagen fiber lattice. Collagen resists tension in the skin."
+    ],
+    "lindaLines": [
+      "Plush, golden collagen-and-lipid blanket keeping me toasty down in near-freezing abyssal water.",
+      "Equal parts thermal wetsuit, energy reserve, and streamlined body armor."
+    ],
+    "sensationLines": [
+      "Deep, cozy warmth wrapping comfortably right beneath my outer skin."
     ]
   },
   "collagen_fiber_lattice": {
@@ -1173,6 +1877,13 @@
     "omniLines": [
       "Collagen fiber lattice. Collagen resists tension in the skin.",
       "Nearby on this map — Subdermal vasoconstrictor plexus. Blood flow near the skin changes heat loss."
+    ],
+    "lindaLines": [
+      "Cross-braced white tendon mesh giving blubber its springy snap on every tail stroke.",
+      "Woven like braided rigging—stores elastic recoil every time my tail bends."
+    ],
+    "sensationLines": [
+      "Crisp, springy stretch tingling softly beneath my hide."
     ]
   },
   "subdermal_vasoconstrictor_plexus": {
@@ -1185,6 +1896,13 @@
     "omniLines": [
       "Subdermal vasoconstrictor plexus. Blood flow near the skin changes heat loss.",
       "Nearby on this map — Fluke countercurrent vessels. Adjacent arteries and veins transfer heat between opposing flows."
+    ],
+    "lindaLines": [
+      "Smart surface vessels! Clamp shut in deep cold to save heat, open wide ashore under the sun.",
+      "My built-in thermostat tuning heat exchange across the entire skin sheet."
+    ],
+    "sensationLines": [
+      "Warm blush tingling gently under my skin as my vessels open up."
     ]
   },
   "fluke_countercurrent_vessels": {
@@ -1197,6 +1915,13 @@
     "omniLines": [
       "Fluke countercurrent vessels. Adjacent arteries and veins transfer heat between opposing flows.",
       "Nearby on this map — Epidermis wrinkled layer. The outer skin forms a protective barrier."
+    ],
+    "lindaLines": [
+      "Arteries surrounded by cool returning veins—reclaiming body heat before blood hits my tail fin.",
+      "Pure thermal magic: zero wasted warmth even with ice-cold water rushing over the flukes."
+    ],
+    "sensationLines": [
+      "Toasty tingle radiating smoothly right down toward my tail fins."
     ]
   },
   "spermaceti_supracranial_skull": {
@@ -1209,6 +1934,13 @@
     "omniLines": [
       "Spermaceti supracranial skull. The cranial basin supports acoustic tissues.",
       "Nearby on this map — Floating ribs. Flexible rib attachments accommodate changes in chest volume."
+    ],
+    "lindaLines": [
+      "Broad, towering cranial amphitheater anchoring my massive forehead musculature.",
+      "Hefty ivory vault built like an ocean-going acoustic dish."
+    ],
+    "sensationLines": [
+      "Solid, grounded stillness resting right along the crown of my skull."
     ]
   },
   "floating_ribs": {
@@ -1221,6 +1953,13 @@
     "omniLines": [
       "Floating ribs. Flexible rib attachments accommodate changes in chest volume.",
       "Nearby on this map — Thoracic vertebrae. These vertebrae articulate with ribs."
+    ],
+    "lindaLines": [
+      "Flexible, hinged ribs bowing gracefully inward under deep dive water pressure without cracking.",
+      "Notice how they swing cleanly! Freedom for chest compression during deep hunts."
+    ],
+    "sensationLines": [
+      "Easy, supple flex along my lower ribcage every time I take a long breath."
     ]
   },
   "thoracic_vertebrae": {
@@ -1233,6 +1972,13 @@
     "omniLines": [
       "Thoracic vertebrae. These vertebrae articulate with ribs.",
       "Nearby on this map — Humanoid limb bones. Maris has hybrid limbs."
+    ],
+    "lindaLines": [
+      "Sturdy spinal blocks bearing tall ridges for my deep swimming muscles.",
+      "Solid vertebrae holding torso and ribcage aligned smoothly ashore and at sea."
+    ],
+    "sensationLines": [
+      "Warm, upright ease stretching gently down the middle of my back."
     ]
   },
   "humanoid_limb_bones": {
@@ -1245,6 +1991,13 @@
     "omniLines": [
       "Humanoid limb bones. Maris has hybrid limbs.",
       "Real whales lack weight-bearing hind limbs."
+    ],
+    "lindaLines": [
+      "Smooth hybrid limb framing—gives me crisp beach walking balance plus strong swimming reach!",
+      "Bipedal gait on the sand, full cetacean propulsion the moment I wade into deep water."
+    ],
+    "sensationLines": [
+      "Light, springy warmth down through my arms and long legs—ready to walk or dive."
     ]
   },
   "caudal_vertebrae": {
@@ -1257,6 +2010,13 @@
     "omniLines": [
       "Caudal vertebrae. The tail vertebrae transmit swimming forces.",
       "Nearby on this map — Fibrous fluke core. Dense connective tissue supports the flukes without bones."
+    ],
+    "lindaLines": [
+      "Articulated tail chain powering huge vertical sweeps through open ocean water.",
+      "Strong, tapered bones carrying tons of propulsive thrust right to the fluke."
+    ],
+    "sensationLines": [
+      "Playful, heavy sway running right down the length of my tail spine."
     ]
   },
   "fibrous_fluke_core": {
@@ -1269,6 +2029,13 @@
     "omniLines": [
       "Fibrous fluke core. Dense connective tissue supports the flukes without bones.",
       "Nearby on this map — Myoglobin epaxial muscle. Myoglobin binds oxygen in swimming muscle."
+    ],
+    "lindaLines": [
+      "Zero bones inside the tail fin! Just razor-tough braided collagen keeping the blade stiff and fast.",
+      "Smooth, boneless foil snapping effortlessly up and down through cold current."
+    ],
+    "sensationLines": [
+      "Crisp, supple flex fluttering softly right along the wide edge of my fluke."
     ]
   },
   "myoglobin_epaxial_muscle": {
@@ -1281,6 +2048,13 @@
     "omniLines": [
       "Myoglobin epaxial muscle. Myoglobin binds oxygen in swimming muscle.",
       "Nearby on this map — Spermaceti supracranial skull. The cranial basin supports acoustic tissues."
+    ],
+    "lindaLines": [
+      "Deep plum-red oxygen-packed muscle—ten times the myoglobin of land mammals for hour-long dives!",
+      "Thick twin power cables along my spine! Stores oxygen directly inside the fibers."
+    ],
+    "sensationLines": [
+      "Deep, glowing readiness humming through the big muscles along my back."
     ]
   },
   "urogenital_slit": {
@@ -1293,6 +2067,9 @@
     "omniLines": [
       "Urogenital slit. The external fold protects the urogenital openings.",
       "Nearby on this map — Vaginal mucosa folds. Mucosal folds line this muscular passage."
+    ],
+    "lindaLines": [
+      "Clean, streamlined longitudinal fold shielding internal pelvic ducts against water drag during dives."
     ]
   },
   "vaginal_mucosa_folds": {
@@ -1305,6 +2082,9 @@
     "omniLines": [
       "Vaginal mucosa folds. Mucosal folds line this muscular passage.",
       "Nearby on this map — Cervix. The cervical canal connects the vagina and uterine body."
+    ],
+    "lindaLines": [
+      "Protective, multi-folded marine mucosa forming a natural barrier against seawater entry."
     ]
   },
   "cervix": {
@@ -1317,6 +2097,9 @@
     "omniLines": [
       "Cervix. The cervical canal connects the vagina and uterine body.",
       "Nearby on this map — Bicornuate uterus. The short uterine body branches into paired horns."
+    ],
+    "lindaLines": [
+      "Firm fibromuscular ring keeping the lower vaginal canal isolated cleanly from the upper uterine tract."
     ]
   },
   "bicornuate_uterus": {
@@ -1329,6 +2112,9 @@
     "omniLines": [
       "Bicornuate uterus. The short uterine body branches into paired horns.",
       "Nearby on this map — Uterine horns. Each horn extends toward an oviduct."
+    ],
+    "lindaLines": [
+      "Compact uterine body dividing symmetrically into two arched cetacean uterine horns."
     ]
   },
   "uterine_horns": {
@@ -1341,6 +2127,9 @@
     "omniLines": [
       "Uterine horns. Each horn extends toward an oviduct.",
       "Nearby on this map — Ovaries. Ovaries produce oocytes and secrete hormones."
+    ],
+    "lindaLines": [
+      "Left and right uterine branches curving upward along the dorsal pelvic wall."
     ]
   },
   "ovaries": {
@@ -1353,6 +2142,9 @@
     "omniLines": [
       "Ovaries. Ovaries produce oocytes and secrete hormones.",
       "Nearby on this map — Urogenital slit. The external fold protects the urogenital openings."
+    ],
+    "lindaLines": [
+      "Smooth paired ovaries nestled at each horn tip—regulating seasonal cycles and hormones."
     ]
   },
   "mammary_slit": {
@@ -1365,6 +2157,9 @@
     "omniLines": [
       "Mammary slit. Paired recesses flank the urogenital region in female cetaceans.",
       "Nearby on this map — Mammary cistern. This enlarged teaching section illustrates a collecting space for milk."
+    ],
+    "lindaLines": [
+      "Paired, streamlined flank pockets keeping mammary ducts tucked flush for zero ocean drag."
     ]
   },
   "mammary_cistern": {
@@ -1377,6 +2172,9 @@
     "omniLines": [
       "Mammary cistern. This enlarged teaching section illustrates a collecting space for milk.",
       "Nearby on this map — Alveolar lobules. Secretory units drain into branching mammary ducts."
+    ],
+    "lindaLines": [
+      "Expandable lactiferous reservoir designed to deliver high-fat marine milk rapidly underwater."
     ]
   },
   "alveolar_lobules": {
@@ -1389,6 +2187,9 @@
     "omniLines": [
       "Alveolar lobules. Secretory units drain into branching mammary ducts.",
       "Nearby on this map — Mammary slit. Paired recesses flank the urogenital region in female cetaceans."
+    ],
+    "lindaLines": [
+      "Richly vascular secretory clusters draining cleanly into the central cistern through branching ducts."
     ]
   },
   "reniculate_lobules": {
@@ -1401,6 +2202,13 @@
     "omniLines": [
       "Reniculate lobules. Many small reniculi form each kidney.",
       "Each has its own cortex and medullary tissue. Counts here are illustrative."
+    ],
+    "lindaLines": [
+      "Hundreds of grape-like mini-kidneys clustered together—built to flush ocean salt cleanly without freshwater!",
+      "Look at all those glossy reniculi! Each tiny lobule runs its own little filtration unit."
+    ],
+    "sensationLines": [
+      "Calm, warm tingle high along my deep lower back where the kidney clusters sit."
     ]
   },
   "renicular_calyces": {
@@ -1413,6 +2221,12 @@
     "omniLines": [
       "Renicular calyces. Small collecting spaces drain the individual reniculi.",
       "Nearby on this map — Internal urethral orifice. Connects the bladder neck to the urethra."
+    ],
+    "lindaLines": [
+      "Golden branching funnels collecting urine droplets out of every individual kidney lobule."
+    ],
+    "sensationLines": [
+      "Subtle, cool trickle drifting quietly through my deep mid-back."
     ]
   },
   "internal_urethral_orifice": {
@@ -1426,7 +2240,13 @@
       "Internal urethral orifice. Connects the bladder neck to the urethra.",
       "It is the inferior vertex of the trigone."
     ],
-    "funFact": "It is the inferior vertex of the trigone."
+    "funFact": "It is the inferior vertex of the trigone.",
+    "lindaLines": [
+      "Smooth sphincter ring guarding the exit of the urinary bladder trigone."
+    ],
+    "sensationLines": [
+      "Mild, fleeting pinch low inside my lower pelvis."
+    ]
   },
   "urinary_bladder": {
     "name": "Urinary bladder",
@@ -1439,7 +2259,13 @@
       "Urinary bladder. Hollow distensible pelvic reservoir formed by woven smooth-muscle detrusor bundles and folded transitional urothelium (rugae + umbrella cells) capable of accommodating large volume changes at low internal pressure.",
       "Surface umbrella cells deploy fusiform vesicles into the apical membrane as the bladder expands, maintaining a watertight osmotic barrier across the urothelium."
     ],
-    "funFact": "Surface umbrella cells deploy fusiform vesicles into the apical membrane as the bladder expands, maintaining a watertight osmotic barrier across the urothelium."
+    "funFact": "Surface umbrella cells deploy fusiform vesicles into the apical membrane as the bladder expands, maintaining a watertight osmotic barrier across the urothelium.",
+    "lindaLines": [
+      "Smooth muscular reservoir expanding evenly as renicular drainage arrives."
+    ],
+    "sensationLines": [
+      "Gentle, comfortable fullness deep inside my lower pelvis."
+    ]
   },
   "bladder_trigone": {
     "name": "Bladder trigone",
@@ -1452,7 +2278,13 @@
       "Bladder trigone. Smooth-walled triangular mucosal region on the posterior bladder base bounded by the paired ureteral orifices superiorly and the internal urethral orifice inferiorly.",
       "Unlike the folded detrusor dome whose rugae flatten during filling, the trigone remains smooth regardless of bladder distension, funneling urine toward the urethra."
     ],
-    "funFact": "Unlike the folded detrusor dome whose rugae flatten during filling, the trigone remains smooth regardless of bladder distension, funneling urine toward the urethra."
+    "funFact": "Unlike the folded detrusor dome whose rugae flatten during filling, the trigone remains smooth regardless of bladder distension, funneling urine toward the urethra.",
+    "lindaLines": [
+      "Smooth, non-wrinkled triangular floor linking both ureter ports cleanly to the outlet."
+    ],
+    "sensationLines": [
+      "Soft, settled pressure low across my pelvic floor."
+    ]
   },
   "detrusor_muscle": {
     "name": "Detrusor muscle",
@@ -1465,7 +2297,13 @@
       "Detrusor muscle. Smooth muscle of the bladder wall contracts during voiding.",
       "Parasympathetic pelvic nerves stimulate its contraction."
     ],
-    "funFact": "Parasympathetic pelvic nerves stimulate its contraction."
+    "funFact": "Parasympathetic pelvic nerves stimulate its contraction.",
+    "lindaLines": [
+      "Woven smooth-muscle coat wrapping the bladder wall—contracts smoothly and relaxes completely at rest."
+    ],
+    "sensationLines": [
+      "Slow, relaxed tension easing low inside my abdomen."
+    ]
   },
   "adrenal_glands": {
     "name": "Adrenal (suprarenal) glands",
@@ -1478,7 +2316,13 @@
       "Adrenal (suprarenal) glands. Paired retroperitoneal caps resting atop each kidney, combining an outer steroidogenic cortex (mineralocorticoids, glucocorticoids, androgens) with a sympathetic chromaffin medulla releasing epinephrine and norepinephrine.",
       "Though perched on the superior renal pole, the adrenal gland sits in a separate compartment of renal fascia and receives its own triple arterial supply."
     ],
-    "funFact": "Though perched on the superior renal pole, the adrenal gland sits in a separate compartment of renal fascia and receives its own triple arterial supply."
+    "funFact": "Though perched on the superior renal pole, the adrenal gland sits in a separate compartment of renal fascia and receives its own triple arterial supply.",
+    "lindaLines": [
+      "Warm endocrine caps tucked beside the kidneys—tuning salt retention and dive readiness."
+    ],
+    "sensationLines": [
+      "Quick spark of bright energy warming my mid-back for half a heartbeat."
+    ]
   },
   "renal_papilla": {
     "name": "Renal papilla",
@@ -1491,7 +2335,13 @@
       "Renal papilla. Delivers urine from papillary ducts into a minor calyx.",
       "The openings form the area cribrosa."
     ],
-    "funFact": "The openings form the area cribrosa."
+    "funFact": "The openings form the area cribrosa.",
+    "lindaLines": [
+      "Sleek conical tips of each kidney pyramid dripping concentrated filtrate into the calyx cup."
+    ],
+    "sensationLines": [
+      "Tiny, quiet trickle feeling deep under my lower ribs."
+    ]
   },
   "minor_calyx": {
     "name": "Minor calyx",
@@ -1504,7 +2354,13 @@
       "Minor calyx. Collects urine around a renal papilla.",
       "Nearby on this map — Major calyx. Channels urine from minor calyces into the renal pelvis."
     ],
-    "funFact": "Nearby on this map — Major calyx. Channels urine from minor calyces into the renal pelvis."
+    "funFact": "Nearby on this map — Major calyx. Channels urine from minor calyces into the renal pelvis.",
+    "lindaLines": [
+      "Neat collecting funnel cradling a single papillary tip and guiding fluid onward."
+    ],
+    "sensationLines": [
+      "Faint, cool pulse deep inside my flank."
+    ]
   },
   "major_calyx": {
     "name": "Major calyx",
@@ -1517,7 +2373,13 @@
       "Major calyx. Channels urine from minor calyces into the renal pelvis.",
       "Several small cups converge into a larger channel."
     ],
-    "funFact": "Several small cups converge into a larger channel."
+    "funFact": "Several small cups converge into a larger channel.",
+    "lindaLines": [
+      "Merging golden channels gathering multiple minor cups toward the main pelvic funnel."
+    ],
+    "sensationLines": [
+      "Warm, unhurried flow feeling along my deep kidney line."
+    ]
   },
   "renal_pelvis": {
     "name": "Renal pelvis & calyces",
@@ -1530,7 +2392,13 @@
       "Renal pelvis & calyces. Receives urine from major calyces and funnels it into the ureter.",
       "Smooth muscle waves move urine onward even against gravity."
     ],
-    "funFact": "Smooth muscle waves move urine onward even against gravity."
+    "funFact": "Smooth muscle waves move urine onward even against gravity.",
+    "lindaLines": [
+      "Joined collecting chamber funneling concentrated saltwater filtrate cleanly down toward the ureters."
+    ],
+    "sensationLines": [
+      "Smooth, gentle flow tingling quietly along my lower back."
+    ]
   },
   "ureteropelvic_junction": {
     "name": "Ureteropelvic junction",
@@ -1543,7 +2411,13 @@
       "Ureteropelvic junction. Funnels urine from the renal pelvis into the ureter.",
       "This transition is a common site of obstruction."
     ],
-    "funFact": "This transition is a common site of obstruction."
+    "funFact": "This transition is a common site of obstruction.",
+    "lindaLines": [
+      "Tapered funnel neck where peristaltic waves start pushing urine steadily downward."
+    ],
+    "sensationLines": [
+      "Tiny, gentle wave moving downward through my mid-flank."
+    ]
   },
   "ureters": {
     "name": "Ureters",
@@ -1556,7 +2430,13 @@
       "Ureters. Paired muscular retroperitoneal conduits lined by distensible transitional epithelium that transport urine via smooth-muscle peristalsis from each renal pelvis obliquely into the bladder trigone.",
       "Because the ureters tunnel obliquely through the detrusor muscle wall, rising intravesical bladder pressure flattens the intramural segments into functional one-way check valves."
     ],
-    "funFact": "Because the ureters tunnel obliquely through the detrusor muscle wall, rising intravesical bladder pressure flattens the intramural segments into functional one-way check valves."
+    "funFact": "Because the ureters tunnel obliquely through the detrusor muscle wall, rising intravesical bladder pressure flattens the intramural segments into functional one-way check valves.",
+    "lindaLines": [
+      "Slender twin muscular tubes pacing steady waves from renicular pelvis clear down to the bladder."
+    ],
+    "sensationLines": [
+      "Faint, rhythmic wave easing cleanly from flank toward pelvis."
+    ]
   },
   "ureteric_orifice": {
     "name": "Ureteric orifice",
@@ -1569,7 +2449,13 @@
       "Ureteric orifice. Admits intermittent jets of urine into the bladder.",
       "The oblique intramural course helps limit reflux during filling."
     ],
-    "funFact": "The oblique intramural course helps limit reflux during filling."
+    "funFact": "The oblique intramural course helps limit reflux during filling.",
+    "lindaLines": [
+      "Angled one-way slit guarding the bladder wall so fluid flows in cleanly without reflux."
+    ],
+    "sensationLines": [
+      "Tiny flutter deep in the back of my lower pelvis."
+    ]
   },
   "urethra": {
     "name": "Urethra",
@@ -1582,7 +2468,13 @@
       "Urethra. Conducts urine from bladder to vestibule. Female continence involves bladder-neck smooth muscle, the striated urethral sphincter and pelvic support.",
       "There is no separate ring equivalent to the male internal urethral sphincter."
     ],
-    "funFact": "There is no separate ring equivalent to the male internal urethral sphincter."
+    "funFact": "There is no separate ring equivalent to the male internal urethral sphincter.",
+    "lindaLines": [
+      "Short muscular outflow channel leading cleanly down to the external orifice."
+    ],
+    "sensationLines": [
+      "Calm, warm stillness along my lower pelvic outlet."
+    ]
   },
   "external_urethral_orifice": {
     "name": "External urethral orifice",
@@ -1595,7 +2487,13 @@
       "External urethral orifice. Opens from the urethra into the vestibule.",
       "Nearby on this map — Reniculate lobules. Many small reniculi form each kidney."
     ],
-    "funFact": "Nearby on this map — Reniculate lobules. Many small reniculi form each kidney."
+    "funFact": "Nearby on this map — Reniculate lobules. Many small reniculi form each kidney.",
+    "lindaLines": [
+      "Final outlet aperture tucked cleanly alongside the streamlined pelvic fold."
+    ],
+    "sensationLines": [
+      "Light breeze brushing across my sheltered lower edge."
+    ]
   },
   "renicular_arteries": {
     "name": "Renicular arteries",
@@ -1607,6 +2505,12 @@
     "omniLines": [
       "Renicular arteries. Arterial branches supply individual kidney lobules.",
       "Nearby on this map — Renal artery. Carries blood through segmental, interlobar, arcuate and cortical radiate arteries to the afferent arterioles."
+    ],
+    "lindaLines": [
+      "Dedicated arterial twigs feeding each tiny reniculus independently with brisk crimson blood."
+    ],
+    "sensationLines": [
+      "Crisp, steady pulse thumping quietly deep beneath my back."
     ]
   },
   "renal_artery": {
@@ -1620,7 +2524,13 @@
       "Renal artery. Carries blood through segmental, interlobar, arcuate and cortical radiate arteries to the afferent arterioles.",
       "Afferent and efferent resistance both influence glomerular capillary pressure."
     ],
-    "funFact": "Afferent and efferent resistance both influence glomerular capillary pressure."
+    "funFact": "Afferent and efferent resistance both influence glomerular capillary pressure.",
+    "lindaLines": [
+      "Heavy high-pressure branch straight off the aorta—sends massive blood flow through the kidneys."
+    ],
+    "sensationLines": [
+      "Strong, confident heartbeat thrumming along my mid-spine."
+    ]
   },
   "renal_segmental_artery": {
     "name": "Segmental artery",
@@ -1633,7 +2543,13 @@
       "Segmental artery. Supplies one vascular segment of the kidney.",
       "Neighbouring segments have limited collateral supply."
     ],
-    "funFact": "Neighbouring segments have limited collateral supply."
+    "funFact": "Neighbouring segments have limited collateral supply.",
+    "lindaLines": [
+      "First clean fork inside the kidney capsule dividing arterial supply into neat compartments."
+    ],
+    "sensationLines": [
+      "Even, warm throb humming deep inside my kidney region."
+    ]
   },
   "interlobar_artery": {
     "name": "Interlobar artery",
@@ -1646,7 +2562,13 @@
       "Interlobar artery. Carries blood between adjacent medullary pyramids.",
       "These arteries run through the renal columns."
     ],
-    "funFact": "These arteries run through the renal columns."
+    "funFact": "These arteries run through the renal columns.",
+    "lindaLines": [
+      "Crimson arches climbing cleanly between adjacent kidney pyramids toward the outer cortex."
+    ],
+    "sensationLines": [
+      "Soft arterial pulse climbing quietly along my back."
+    ]
   },
   "arcuate_artery": {
     "name": "Arcuate artery",
@@ -1659,7 +2581,13 @@
       "Arcuate artery. Arches along the corticomedullary boundary.",
       "Small cortical radiate arteries arise along the arch."
     ],
-    "funFact": "Small cortical radiate arteries arise along the arch."
+    "funFact": "Small cortical radiate arteries arise along the arch.",
+    "lindaLines": [
+      "Smooth vascular curves sweeping right across the cortex-to-medulla boundary."
+    ],
+    "sensationLines": [
+      "Warm, arched shimmer pulsing gently deep in my flank."
+    ]
   },
   "cortical_radiate_artery": {
     "name": "Cortical radiate artery",
@@ -1672,7 +2600,13 @@
       "Cortical radiate artery. Distributes arterial blood into the cortex and gives off afferent arterioles.",
       "Interlobular artery is another name for this branch."
     ],
-    "funFact": "Interlobular artery is another name for this branch."
+    "funFact": "Interlobular artery is another name for this branch.",
+    "lindaLines": [
+      "Fine straight branches feeding crisp arterial pressure into rows of afferent arterioles."
+    ],
+    "sensationLines": [
+      "Delicate upward tingle thrumming softly in my kidney tissue."
+    ]
   },
   "afferent_arteriole": {
     "name": "Afferent arteriole",
@@ -1685,7 +2619,13 @@
       "Afferent arteriole. Delivers blood to a glomerular capillary tuft.",
       "Changes in arteriolar tone help stabilize glomerular filtration."
     ],
-    "funFact": "Changes in arteriolar tone help stabilize glomerular filtration."
+    "funFact": "Changes in arteriolar tone help stabilize glomerular filtration.",
+    "lindaLines": [
+      "Smart muscular throttle tuning filtration pressure right before blood meets the glomerulus!"
+    ],
+    "sensationLines": [
+      "Microscopic steady rhythm deep inside my mid-back."
+    ]
   },
   "glomerulus": {
     "name": "Glomerular capillary tuft",
@@ -1698,7 +2638,13 @@
       "Glomerular capillary tuft. Filters plasma water and small solutes under pressure into the capsular space.",
       "Glomerular capillaries lie between two arterioles."
     ],
-    "funFact": "Glomerular capillaries lie between two arterioles."
+    "funFact": "Glomerular capillaries lie between two arterioles.",
+    "lindaLines": [
+      "Tangled crimson capillary knot forcing clean filtrate across—amazing how fast blood clears salt here!"
+    ],
+    "sensationLines": [
+      "Warm, buoyant flush tingling deep through my lower back."
+    ]
   },
   "efferent_arteriole": {
     "name": "Efferent arteriole",
@@ -1711,7 +2657,13 @@
       "Efferent arteriole. Drains the glomerulus toward a second capillary bed.",
       "Juxtamedullary efferent arterioles give rise to the vasa recta."
     ],
-    "funFact": "Juxtamedullary efferent arterioles give rise to the vasa recta."
+    "funFact": "Juxtamedullary efferent arterioles give rise to the vasa recta.",
+    "lindaLines": [
+      "Narrow outlet vessel keeping glomerular filtration pressure crisp while feeding lower nephron loops."
+    ],
+    "sensationLines": [
+      "Steady, fine pulse running smoothly deep inside my flank."
+    ]
   },
   "glomerular_filtration_barrier": {
     "name": "Glomerular filtration barrier",
@@ -1724,7 +2676,13 @@
       "Glomerular filtration barrier. Fenestrated endothelium, glomerular basement membrane and podocyte slit diaphragms restrict passage of cells and large proteins.",
       "The real slits are much narrower than the ship. The one-way crossing is a simulation."
     ],
-    "funFact": "The real slits are much narrower than the ship. The one-way crossing is a simulation."
+    "funFact": "The real slits are much narrower than the ship. The one-way crossing is a simulation.",
+    "lindaLines": [
+      "Triple-layered microscopic sieve—lets ocean salts and water cross while holding back large plasma proteins."
+    ],
+    "sensationLines": [
+      "Fresh, clean lightness washing softly through my blood."
+    ]
   },
   "podocytes": {
     "name": "Podocytes",
@@ -1737,7 +2695,13 @@
       "Podocytes. Wrap the capillaries with interlocking foot processes separated by filtration slits.",
       "Slit diaphragms span the gaps between neighbouring foot processes."
     ],
-    "funFact": "Slit diaphragms span the gaps between neighbouring foot processes."
+    "funFact": "Slit diaphragms span the gaps between neighbouring foot processes.",
+    "lindaLines": [
+      "Interlocking foot cells wrapping capillaries like lacy gloves—guarding every single filtration slit."
+    ],
+    "sensationLines": [
+      "Gentle, silky stillness deep inside my kidney cortex."
+    ]
   },
   "renicular_vasa_recta": {
     "name": "Renicular vasa recta",
@@ -1749,6 +2713,12 @@
     "omniLines": [
       "Renicular vasa recta. These vessels help maintain medullary concentration gradients.",
       "Nearby on this map — Bowman’s capsule. Collects glomerular filtrate in the space between visceral and parietal layers."
+    ],
+    "lindaLines": [
+      "Countercurrent loops inside my reniculi—preserving ultra-salty gradients so I concentrate urine past seawater!"
+    ],
+    "sensationLines": [
+      "Calm, warm balance hum pulsing deep along my flanks."
     ]
   },
   "bowman_capsule": {
@@ -1762,7 +2732,13 @@
       "Bowman’s capsule. Collects glomerular filtrate in the space between visceral and parietal layers.",
       "A renal corpuscle consists of a glomerulus and its capsule."
     ],
-    "funFact": "A renal corpuscle consists of a glomerulus and its capsule."
+    "funFact": "A renal corpuscle consists of a glomerulus and its capsule.",
+    "lindaLines": [
+      "Translucent glass-like cup catching fresh ultrafiltrate off every tiny glomerulus tuft."
+    ],
+    "sensationLines": [
+      "Light, refreshing whisper deep inside my mid-back."
+    ]
   },
   "urinary_pole": {
     "name": "Urinary pole",
@@ -1775,7 +2751,13 @@
       "Urinary pole. Conducts filtrate from the capsule into the proximal tubule.",
       "The vascular pole is where the arterioles enter and leave."
     ],
-    "funFact": "The vascular pole is where the arterioles enter and leave."
+    "funFact": "The vascular pole is where the arterioles enter and leave.",
+    "lindaLines": [
+      "Funnel exit of Bowman’s cup pouring clear fresh filtrate into the proximal tubule."
+    ],
+    "sensationLines": [
+      "Tiny, brisk trickle sensation tucked deep in my flank."
+    ]
   },
   "proximal_convoluted_tubule": {
     "name": "Proximal convoluted tubule",
@@ -1788,7 +2770,13 @@
       "Proximal convoluted tubule. Reabsorbs most filtered sodium and water and normally almost all filtered glucose.",
       "The brush border increases the area available for transport."
     ],
-    "funFact": "The brush border increases the area available for transport."
+    "funFact": "The brush border increases the area available for transport.",
+    "lindaLines": [
+      "Golden brush-bordered coil reclaiming glucose, amino acids, and bulk water right away."
+    ],
+    "sensationLines": [
+      "Warm, cozy reclaiming hush deep in my mid-back."
+    ]
   },
   "proximal_straight_tubule": {
     "name": "Proximal straight tubule",
@@ -1801,7 +2789,13 @@
       "Proximal straight tubule. Continues reabsorption and secretion on the way to the thin limb.",
       "This segment is also called the thick descending limb."
     ],
-    "funFact": "This segment is also called the thick descending limb."
+    "funFact": "This segment is also called the thick descending limb.",
+    "lindaLines": [
+      "Straightened tubule plunge heading down into the salty renal medulla."
+    ],
+    "sensationLines": [
+      "Smooth, downward trickle feeling deep inside my flank."
+    ]
   },
   "loop_of_henle_descending_thin": {
     "name": "Thin descending limb",
@@ -1814,7 +2808,13 @@
       "Thin descending limb. Water leaves permeable portions of this limb into the concentrated medullary interstitium.",
       "Long loops extend deep into the medulla."
     ],
-    "funFact": "Long loops extend deep into the medulla."
+    "funFact": "Long loops extend deep into the medulla.",
+    "lindaLines": [
+      "Paper-thin hairpin channel letting water slip out freely into the concentrated medulla."
+    ],
+    "sensationLines": [
+      "Cool, refreshing pull soaking gently into my flanks."
+    ]
   },
   "loop_of_henle_ascending_thin": {
     "name": "Thin ascending limb",
@@ -1827,7 +2827,13 @@
       "Thin ascending limb. Permits passive sodium chloride movement with little water permeability.",
       "A thin ascending segment is characteristic of long loops."
     ],
-    "funFact": "A thin ascending segment is characteristic of long loops."
+    "funFact": "A thin ascending segment is characteristic of long loops.",
+    "lindaLines": [
+      "Watertight upward turn letting salts diffuse cleanly into surrounding medullary space."
+    ],
+    "sensationLines": [
+      "Crisp, clean turnaround deep in my mid-back."
+    ]
   },
   "thick_ascending_limb": {
     "name": "Thick ascending limb",
@@ -1840,7 +2846,13 @@
       "Thick ascending limb. Reabsorbs salt through the NKCC2 cotransporter while remaining poorly permeable to water.",
       "Salt transport here helps generate the medullary osmotic gradient."
     ],
-    "funFact": "Salt transport here helps generate the medullary osmotic gradient."
+    "funFact": "Salt transport here helps generate the medullary osmotic gradient.",
+    "lindaLines": [
+      "Busy cellular pump hauling salt out actively—essential for flushing excess marine sodium!"
+    ],
+    "sensationLines": [
+      "Steady, energized buzz tingling softly in my lower back."
+    ]
   },
   "macula_densa": {
     "name": "Macula densa",
@@ -1853,7 +2865,13 @@
       "Macula densa. Senses tubular sodium chloride delivery near the vascular pole.",
       "Its signals influence afferent arteriolar tone and renin release."
     ],
-    "funFact": "Its signals influence afferent arteriolar tone and renin release."
+    "funFact": "Its signals influence afferent arteriolar tone and renin release.",
+    "lindaLines": [
+      "Clever salt-sensor patch tasting tubular sodium and tuning blood flow right next door."
+    ],
+    "sensationLines": [
+      "Subtle, balanced pause pulsing quietly behind my ribs."
+    ]
   },
   "distal_convoluted_tubule": {
     "name": "Distal convoluted tubule",
@@ -1866,7 +2884,13 @@
       "Distal convoluted tubule. Fine-tunes sodium chloride and calcium reabsorption.",
       "Its brush border is much less prominent than in the proximal tubule."
     ],
-    "funFact": "Its brush border is much less prominent than in the proximal tubule."
+    "funFact": "Its brush border is much less prominent than in the proximal tubule.",
+    "lindaLines": [
+      "Final fine-tuning coil dialing electrolytes cleanly under hormone signals."
+    ],
+    "sensationLines": [
+      "Quiet, smooth tuning sensation deep inside my flank."
+    ]
   },
   "connecting_tubule": {
     "name": "Connecting tubule",
@@ -1879,7 +2903,13 @@
       "Connecting tubule. Connects the distal tubule to the collecting system and regulates electrolytes.",
       "Multiple nephrons ultimately share collecting ducts."
     ],
-    "funFact": "Multiple nephrons ultimately share collecting ducts."
+    "funFact": "Multiple nephrons ultimately share collecting ducts.",
+    "lindaLines": [
+      "Tidy arched junction guiding finalized filtrate smoothly into a shared collecting duct."
+    ],
+    "sensationLines": [
+      "Soft little merge deep inside my lower back."
+    ]
   },
   "collecting_duct": {
     "name": "Collecting duct",
@@ -1892,7 +2922,13 @@
       "Collecting duct. Controls final water recovery and helps regulate acid–base balance.",
       "Vasopressin recruits aquaporin-2 channels to principal cell membranes."
     ],
-    "funFact": "Vasopressin recruits aquaporin-2 channels to principal cell membranes."
+    "funFact": "Vasopressin recruits aquaporin-2 channels to principal cell membranes.",
+    "lindaLines": [
+      "Tall vertical pipe concentrating final urine drops as they descend through salty tissue."
+    ],
+    "sensationLines": [
+      "Steady, calm trickle flowing straight down my kidney core."
+    ]
   },
   "papillary_duct": {
     "name": "Papillary duct",
@@ -1905,7 +2941,13 @@
       "Papillary duct. Drains converging collecting ducts into a minor calyx.",
       "These ducts open at the perforated area on the renal papilla."
     ],
-    "funFact": "These ducts open at the perforated area on the renal papilla."
+    "funFact": "These ducts open at the perforated area on the renal papilla.",
+    "lindaLines": [
+      "Final broad outlet dripping concentrated filtrate neatly off the pyramid tip."
+    ],
+    "sensationLines": [
+      "Tiny, peaceful drop-like hush deep inside my flank."
+    ]
   },
   "vasa_recta": {
     "name": "Straight vessels",
@@ -1918,7 +2960,13 @@
       "Straight vessels. Perfuse the medulla while limiting loss of its osmotic gradient.",
       "Hairpin vessels act as countercurrent exchangers."
     ],
-    "funFact": "Hairpin vessels act as countercurrent exchangers."
+    "funFact": "Hairpin vessels act as countercurrent exchangers.",
+    "lindaLines": [
+      "Hairpin blood vessels running alongside the nephron loop—reclaiming water without washing out the salt gradient."
+    ],
+    "sensationLines": [
+      "Gentle, warm circulation drifting slowly through my deep back."
+    ]
   },
   "peritubular_capillaries": {
     "name": "Peritubular capillaries",
@@ -1931,7 +2979,13 @@
       "Peritubular capillaries. Receive water and solutes reabsorbed from renal tubules.",
       "They arise downstream of the glomerulus."
     ],
-    "funFact": "They arise downstream of the glomerulus."
+    "funFact": "They arise downstream of the glomerulus.",
+    "lindaLines": [
+      "Fine crimson-and-violet net cradling kidney tubules to carry reclaimed water back into veins."
+    ],
+    "sensationLines": [
+      "Toasty, settled warmth circulating smoothly across my mid-back."
+    ]
   },
   "juxtaglomerular_apparatus": {
     "name": "Juxtaglomerular apparatus",
@@ -1944,7 +2998,13 @@
       "Juxtaglomerular apparatus. Coordinates tubular feedback and renin secretion.",
       "It includes macula densa, granular cells and extraglomerular mesangial cells."
     ],
-    "funFact": "It includes macula densa, granular cells and extraglomerular mesangial cells."
+    "funFact": "It includes macula densa, granular cells and extraglomerular mesangial cells.",
+    "lindaLines": [
+      "Pressure-and-salt feedback hub adjusting renin release whenever I switch from basking to diving."
+    ],
+    "sensationLines": [
+      "Even, steady pressure settling smoothly behind my ribs."
+    ]
   },
   "aortic_bulb": {
     "name": "Aortic bulb",
@@ -1956,6 +3016,13 @@
     "omniLines": [
       "Aortic bulb. The elastic arterial wall stores energy during ejection and recoils between beats.",
       "Nearby on this map — Thoracic retia mirabilia. These arterial networks may damp pressure pulses during swimming."
+    ],
+    "lindaLines": [
+      "Balloon-elastic root of my aorta! Stores systolic pressure so dive heartbeats as slow as eight BPM still flow evenly.",
+      "Feel that thick, springy recoil—smoothing every giant heartbeat across a whole minute!"
+    ],
+    "sensationLines": [
+      "Long, rolling chest thrum—like a slow deep-ocean swell carrying on between heartbeats."
     ]
   },
   "thoracic_retia_mirabilia": {
@@ -1968,6 +3035,12 @@
     "omniLines": [
       "Thoracic retia mirabilia. These arterial networks may damp pressure pulses during swimming.",
       "Nearby on this map — Coronary sulcus. This groove marks the boundary between atria and ventricles."
+    ],
+    "lindaLines": [
+      "Sprawling vascular mesh behind the chest wall—cushions pressure spikes and supplies oxygen up toward the head!"
+    ],
+    "sensationLines": [
+      "Warm, velvety pulse spreading gently across my upper back."
     ]
   },
   "coronary_sulcus": {
@@ -1980,6 +3053,12 @@
     "omniLines": [
       "Coronary sulcus. This groove marks the boundary between atria and ventricles.",
       "Nearby on this map — Right atrium. Low-pressure receiving chamber collecting systemic venous blood from the superior vena cava, inferior vena cava, and coronary sinus. Its smooth sinus venarum contrasts with the ridged pectinate muscles of the right auricle across the crista terminalis."
+    ],
+    "lindaLines": [
+      "Clean, fat-cushioned groove circling the outside border between atria and powerful ventricles."
+    ],
+    "sensationLines": [
+      "Warm, heavy heartbeat settling comfortably low inside my chest."
     ]
   },
   "right_atrium": {
@@ -1993,7 +3072,13 @@
       "Right atrium. Low-pressure receiving chamber collecting systemic venous blood from the superior vena cava, inferior vena cava, and coronary sinus. Its smooth sinus venarum contrasts with the ridged pectinate muscles of the right auricle across the crista terminalis.",
       "A shallow depression on the interatrial septum—the fossa ovalis—marks the closed embryonic foramen ovale that shunted oxygenated placental blood straight to the left atrium before birth."
     ],
-    "funFact": "A shallow depression on the interatrial septum—the fossa ovalis—marks the closed embryonic foramen ovale that shunted oxygenated placental blood straight to the left atrium before birth."
+    "funFact": "A shallow depression on the interatrial septum—the fossa ovalis—marks the closed embryonic foramen ovale that shunted oxygenated placental blood straight to the left atrium before birth.",
+    "lindaLines": [
+      "Smooth venous chamber welcoming deoxygenated blood back after a long deep-water glide."
+    ],
+    "sensationLines": [
+      "Calm, returning tide filling softly behind my breastbone."
+    ]
   },
   "sinoatrial_node": {
     "name": "Sinoatrial (SA) node",
@@ -2006,7 +3091,13 @@
       "Sinoatrial (SA) node. Primary cardiac pacemaker located subepicardially at the junction of the superior vena cava and right atrium (upper crista terminalis). Specialized nodal myocytes generate spontaneous phase-4 pacemaker depolarization (HCN 'funny' Na+ and T-type Ca2+ currents), modulated by vagal acetylcholine (slowing) and sympathetic norepinephrine (accelerating).",
       "Because the SA node has the steepest spontaneous diastolic depolarization slope, it normally suppresses slower subsidiary pacemakers in the AV node and Purkinje network (overdrive suppression)."
     ],
-    "funFact": "Because the SA node has the steepest spontaneous diastolic depolarization slope, it normally suppresses slower subsidiary pacemakers in the AV node and Purkinje network (overdrive suppression)."
+    "funFact": "Because the SA node has the steepest spontaneous diastolic depolarization slope, it normally suppresses slower subsidiary pacemakers in the AV node and Purkinje network (overdrive suppression).",
+    "lindaLines": [
+      "My natural ocean metronome! Paces calmly around eighteen BPM on the sand and drops smoothly during deep dives."
+    ],
+    "sensationLines": [
+      "Clear, tranquil spark deep in my chest—steady as a slow ocean bell."
+    ]
   },
   "atrioventricular_node": {
     "name": "Atrioventricular (AV) node",
@@ -2019,7 +3110,13 @@
       "Atrioventricular (AV) node. Subendocardial conduction relay in the posteroinferior interatrial septum (triangle of Koch, near the coronary sinus ostium). Slow Ca2+-dependent conduction introduces an essential ~0.1 s nodal delay (accounting for most of the normal 120–200 ms PR interval) so atrial contraction completes ventricular filling before ventricular systole begins.",
       "In the healthy heart, the AV node and bundle of His provide the sole normal electrical bridge across the insulating fibrous cardiac skeleton between atria and ventricles."
     ],
-    "funFact": "In the healthy heart, the AV node and bundle of His provide the sole normal electrical bridge across the insulating fibrous cardiac skeleton between atria and ventricles."
+    "funFact": "In the healthy heart, the AV node and bundle of His provide the sole normal electrical bridge across the insulating fibrous cardiac skeleton between atria and ventricles.",
+    "lindaLines": [
+      "Brief conduction pause letting my huge atria finish filling ventricles before the big squeeze."
+    ],
+    "sensationLines": [
+      "Gentle half-beat hush resting comfortably at the center of my heart."
+    ]
   },
   "pectinate_muscles": {
     "name": "Pectinate muscles",
@@ -2031,7 +3128,13 @@
       "Pectinate muscles. Parallel ridges of atrial muscle are prominent in the right atrium and the auricles.",
       "Pectinate refers to their comb-like arrangement."
     ],
-    "funFact": "Pectinate refers to their comb-like arrangement."
+    "funFact": "Pectinate refers to their comb-like arrangement.",
+    "lindaLines": [
+      "Crisp muscular ridges reinforcing the elastic inner wall of my right atrium."
+    ],
+    "sensationLines": [
+      "Soft, velvety tug pulsing slowly inside my upper chest."
+    ]
   },
   "tricuspid_valve": {
     "name": "Tricuspid valve (right atrioventricular valve)",
@@ -2044,7 +3147,13 @@
       "Tricuspid valve (right atrioventricular valve). Three-cusped (anterior, posterior, septal) atrioventricular valve guarding the right AV orifice. It opens passively during ventricular diastole and snaps shut against ventricular systolic pressure, producing the first heart sound (S1) alongside mitral closure.",
       "Nearby on this map — Right ventricle. Crescent-shaped muscular pumping chamber (~3–5 mm wall thickness) that propels deoxygenated blood into the low-resistance pulmonary circulation (~25/4 mmHg). Its interior displays coarse muscular trabeculae carneae and the moderator band (septomarginal trabecula) carrying right bundle-branch Purkinje fibers."
     ],
-    "funFact": "Nearby on this map — Right ventricle. Crescent-shaped muscular pumping chamber (~3–5 mm wall thickness) that propels deoxygenated blood into the low-resistance pulmonary circulation (~25/4 mmHg). Its interior displays coarse muscular trabeculae carneae and the moderator band (septomarginal trabecula) carrying right bundle-branch Purkinje fibers."
+    "funFact": "Nearby on this map — Right ventricle. Crescent-shaped muscular pumping chamber (~3–5 mm wall thickness) that propels deoxygenated blood into the low-resistance pulmonary circulation (~25/4 mmHg). Its interior displays coarse muscular trabeculae carneae and the moderator band (septomarginal trabecula) carrying right bundle-branch Purkinje fibers.",
+    "lindaLines": [
+      "Three supple leaflets snapping cleanly shut—you can hear that deep oceanic lub right through the chest!"
+    ],
+    "sensationLines": [
+      "Deep, slow double-thump echoing calmly under my ribs."
+    ]
   },
   "right_ventricle": {
     "name": "Right ventricle",
@@ -2057,7 +3166,13 @@
       "Right ventricle. Crescent-shaped muscular pumping chamber (~3–5 mm wall thickness) that propels deoxygenated blood into the low-resistance pulmonary circulation (~25/4 mmHg). Its interior displays coarse muscular trabeculae carneae and the moderator band (septomarginal trabecula) carrying right bundle-branch Purkinje fibers.",
       "The moderator band bridges the interventricular septum directly to the anterior papillary muscle so the papillary muscle depolarizes synchronously just before ventricular systole."
     ],
-    "funFact": "The moderator band bridges the interventricular septum directly to the anterior papillary muscle so the papillary muscle depolarizes synchronously just before ventricular systole."
+    "funFact": "The moderator band bridges the interventricular septum directly to the anterior papillary muscle so the papillary muscle depolarizes synchronously just before ventricular systole.",
+    "lindaLines": [
+      "Crescent chamber pumping dark venous blood gently across the pulmonary circuit."
+    ],
+    "sensationLines": [
+      "Broad, gentle surge pushing smoothly inside the right side of my chest."
+    ]
   },
   "trabeculae_carneae": {
     "name": "Trabeculae carneae",
@@ -2069,7 +3184,13 @@
       "Trabeculae carneae. Muscular ridges line the ventricular walls and move with them during each beat.",
       "Their name means muscular beams."
     ],
-    "funFact": "Their name means muscular beams."
+    "funFact": "Their name means muscular beams.",
+    "lindaLines": [
+      "Sculpted muscular beams reinforcing the huge ventricular cavities against suction collapse."
+    ],
+    "sensationLines": [
+      "Warm, braided strength humming rhythmically inside my heart."
+    ]
   },
   "purkinje_fibers": {
     "name": "Purkinje fibers (subendocardial conducting network)",
@@ -2082,7 +3203,13 @@
       "Purkinje fibers (subendocardial conducting network). Large-diameter, glycogen-rich specialized cardiac myocytes lined with abundant connexin-40 gap junctions radiating from the bundle branches through the ventricular subendocardium. They conduct impulses at ~2–4 m/s so ventricular depolarization spreads rapidly from apex to base.",
       "Apex-to-base depolarization via the Purkinje network ensures ventricular contraction squeezes blood upward toward the semilunar outflow valves like squeezing a tube from the bottom."
     ],
-    "funFact": "Apex-to-base depolarization via the Purkinje network ensures ventricular contraction squeezes blood upward toward the semilunar outflow valves like squeezing a tube from the bottom."
+    "funFact": "Apex-to-base depolarization via the Purkinje network ensures ventricular contraction squeezes blood upward toward the semilunar outflow valves like squeezing a tube from the bottom.",
+    "lindaLines": [
+      "Lightning-fast subendocardial wires firing every inch of ventricular wall from apex upward in one sweep."
+    ],
+    "sensationLines": [
+      "Crisp, electric shiver rippling cleanly through every heartbeat."
+    ]
   },
   "papillary_muscles": {
     "name": "Papillary muscles",
@@ -2095,7 +3222,13 @@
       "Papillary muscles. Conical projections of ventricular myocardium (two large in the left ventricle, three in the right) that anchor the chordae tendineae. They contract early in ventricular systole to pre-tension the valve apparatus rather than pulling the cusps open.",
       "In the left ventricle, the anterolateral papillary muscle receives dual blood supply (LAD and LCx), whereas the posteromedial papillary muscle typically relies on a single artery (PDA), making it more vulnerable to ischemia."
     ],
-    "funFact": "In the left ventricle, the anterolateral papillary muscle receives dual blood supply (LAD and LCx), whereas the posteromedial papillary muscle typically relies on a single artery (PDA), making it more vulnerable to ischemia."
+    "funFact": "In the left ventricle, the anterolateral papillary muscle receives dual blood supply (LAD and LCx), whereas the posteromedial papillary muscle typically relies on a single artery (PDA), making it more vulnerable to ischemia.",
+    "lindaLines": [
+      "Strong muscular pillars bracing valve cords tight against giant cetacean systolic pressure."
+    ],
+    "sensationLines": [
+      "Firm, steady squeeze anchoring every unhurried beat in my chest."
+    ]
   },
   "chordae_tendineae": {
     "name": "Chordae tendineae",
@@ -2108,7 +3241,13 @@
       "Chordae tendineae. High-tensile collagenous cords linking the ventricular papillary muscles to the free margins and ventricular surfaces of the tricuspid and mitral valve leaflets. They prevent leaflet prolapse into the atria during peak ventricular systole.",
       "Each chorda is composed of densely packed, crimped type I collagen bundles wrapped in elastin and endocardium—strong enough to withstand millions of high-pressure cycles over a lifetime."
     ],
-    "funFact": "Each chorda is composed of densely packed, crimped type I collagen bundles wrapped in elastin and endocardium—strong enough to withstand millions of high-pressure cycles over a lifetime."
+    "funFact": "Each chorda is composed of densely packed, crimped type I collagen bundles wrapped in elastin and endocardium—strong enough to withstand millions of high-pressure cycles over a lifetime.",
+    "lindaLines": [
+      "Silvery heartstrings tethering valve flaps cleanly so pressurized blood never blows backward."
+    ],
+    "sensationLines": [
+      "Taut, musical hum trembling smoothly with each deep pulse."
+    ]
   },
   "pulmonary_valve": {
     "name": "Pulmonary valve",
@@ -2121,7 +3260,13 @@
       "Pulmonary valve. Three-cusped semilunar valve (right, left, anterior cusps) at the apex of the right ventricular infundibulum (conus arteriosus). It opens passively during systole and closes during diastole via blood-filled cusp pockets to prevent pulmonary regurgitation, contributing to the second heart sound (S2).",
       "Unlike AV valves, semilunar valves require no chordae tendineae or papillary muscles; their cup-shaped cusps balloon shut cleanly as arterial pressure rebounds."
     ],
-    "funFact": "Unlike AV valves, semilunar valves require no chordae tendineae or papillary muscles; their cup-shaped cusps balloon shut cleanly as arterial pressure rebounds."
+    "funFact": "Unlike AV valves, semilunar valves require no chordae tendineae or papillary muscles; their cup-shaped cusps balloon shut cleanly as arterial pressure rebounds.",
+    "lindaLines": [
+      "Three crisp crescent pockets guiding venous blood up cleanly toward the lungs."
+    ],
+    "sensationLines": [
+      "Clean, rhythmic hush closing softly high in my chest."
+    ]
   },
   "pulmonary_trunk": {
     "name": "Pulmonary trunk and arteries",
@@ -2134,7 +3279,13 @@
       "Pulmonary trunk and arteries. Short, wide elastic arterial trunk arising from the right ventricle and bifurcating beneath the aortic arch into left and right pulmonary arteries to deliver deoxygenated blood to alveolar capillaries.",
       "The pulmonary arteries are the main postnatal exception (arteries carrying deoxygenated blood), paired with the pulmonary veins carrying oxygenated blood to the left atrium."
     ],
-    "funFact": "The pulmonary arteries are the main postnatal exception (arteries carrying deoxygenated blood), paired with the pulmonary veins carrying oxygenated blood to the left atrium."
+    "funFact": "The pulmonary arteries are the main postnatal exception (arteries carrying deoxygenated blood), paired with the pulmonary veins carrying oxygenated blood to the left atrium.",
+    "lindaLines": [
+      "Wide, low-pressure outlet splitting cleanly toward my unlobed left and right dive lungs."
+    ],
+    "sensationLines": [
+      "Rich, cool rush parting smoothly toward both sides of my chest."
+    ]
   },
   "left_atrium": {
     "name": "Left atrium",
@@ -2147,7 +3298,13 @@
       "Left atrium. Smooth-walled posterior cardiac chamber receiving freshly oxygenated blood from four pulmonary veins and delivering it across the mitral orifice into the left ventricle. Its atrial kick provides roughly 20% of resting ventricular end-diastolic filling.",
       "Because the left atrium forms most of the posterior base of the heart directly anterior to the esophagus, transesophageal echocardiography (TEE) achieves crystal-clear cardiac views right across the esophageal wall."
     ],
-    "funFact": "Because the left atrium forms most of the posterior base of the heart directly anterior to the esophagus, transesophageal echocardiography (TEE) achieves crystal-clear cardiac views right across the esophageal wall."
+    "funFact": "Because the left atrium forms most of the posterior base of the heart directly anterior to the esophagus, transesophageal echocardiography (TEE) achieves crystal-clear cardiac views right across the esophageal wall.",
+    "lindaLines": [
+      "Receiving bright crimson blood streaming straight home from my alveolar capillary beds."
+    ],
+    "sensationLines": [
+      "Bright, energized warmth filling the back of my heart."
+    ]
   },
   "mitral_valve": {
     "name": "Mitral valve (left atrioventricular valve)",
@@ -2160,7 +3317,13 @@
       "Mitral valve (left atrioventricular valve). Bicuspid atrioventricular valve composed of a larger anterior (aortic) leaflet and posterior (mural) leaflet guarding the left AV junction. Anchored by stout chordae tendineae, it seals against ~120 mmHg systolic left-ventricular pressure without eversion.",
       "Named 'mitral' by Andreas Vesalius for its resemblance to a two-pointed bishop's miter—and its anterior leaflet sits in direct fibrous continuity with the aortic root."
     ],
-    "funFact": "Named 'mitral' by Andreas Vesalius for its resemblance to a two-pointed bishop's miter—and its anterior leaflet sits in direct fibrous continuity with the aortic root."
+    "funFact": "Named 'mitral' by Andreas Vesalius for its resemblance to a two-pointed bishop's miter—and its anterior leaflet sits in direct fibrous continuity with the aortic root.",
+    "lindaLines": [
+      "Heavy-duty twin leaflets guarding the left chamber before the massive systemic squeeze."
+    ],
+    "sensationLines": [
+      "Resonant, calm snap keeping every heartbeat crisp and sure."
+    ]
   },
   "left_ventricle": {
     "name": "Left ventricle",
@@ -2173,7 +3336,13 @@
       "Left ventricle. Thick-walled (~8–11 mm), conical high-pressure pumping chamber generating systemic arterial pressure (~120/80 mmHg) to perfuse the entire body. Helically arranged myocardial fibers twist during systole to eject blood briskly through the aortic outflow tract.",
       "Because Laplace's wall-stress law scales inversely with wall thickness, the left ventricle is roughly three times thicker than the right ventricle to handle systemic vascular resistance."
     ],
-    "funFact": "Because Laplace's wall-stress law scales inversely with wall thickness, the left ventricle is roughly three times thicker than the right ventricle to handle systemic vascular resistance."
+    "funFact": "Because Laplace's wall-stress law scales inversely with wall thickness, the left ventricle is roughly three times thicker than the right ventricle to handle systemic vascular resistance.",
+    "lindaLines": [
+      "Thick, towering powerhouse sending crimson blood surging cleanly from fluke tips to spermaceti crown!"
+    ],
+    "sensationLines": [
+      "Deep, powerful boom rolling smoothly through my chest—slow and effortless."
+    ]
   },
   "aortic_valve": {
     "name": "Aortic valve",
@@ -2186,7 +3355,13 @@
       "Aortic valve. Three-cusped semilunar valve (right, left, and posterior non-coronary cusps) at the left ventricular outflow tract. Immediately above the right and left cusps lie the dilated aortic sinuses (of Valsalva), whose diastolic backpressure closes the valve cleanly (A2) and perfuses the coronary ostia.",
       "Vortices swirling inside the sinuses of Valsalva during systole keep the aortic cusps from slapping flat against the aortic wall and ensure rapid, synchronized closure as systole ends."
     ],
-    "funFact": "Vortices swirling inside the sinuses of Valsalva during systole keep the aortic cusps from slapping flat against the aortic wall and ensure rapid, synchronized closure as systole ends."
+    "funFact": "Vortices swirling inside the sinuses of Valsalva during systole keep the aortic cusps from slapping flat against the aortic wall and ensure rapid, synchronized closure as systole ends.",
+    "lindaLines": [
+      "Stout three-cusp floodgate bearing full recoil pressure from my elastic aortic bulb."
+    ],
+    "sensationLines": [
+      "Satisfying, firm beat closing cleanly beneath my breastbone."
+    ]
   },
   "ascending_aorta": {
     "name": "Ascending aorta",
@@ -2199,7 +3374,13 @@
       "Ascending aorta. Initial ~5 cm elastic arterial conduit emerging from the aortic root within the fibrous pericardium, giving off only the left and right coronary arteries from the aortic sinuses. Its elastin-rich tunica media expands during systole and recoils during diastole (Windkessel effect) to maintain diastolic pressure.",
       "Without the Windkessel elastic recoil of the ascending aorta and aortic arch, arterial blood flow would drop nearly to zero between every heartbeat."
     ],
-    "funFact": "Without the Windkessel elastic recoil of the ascending aorta and aortic arch, arterial blood flow would drop nearly to zero between every heartbeat."
+    "funFact": "Without the Windkessel elastic recoil of the ascending aorta and aortic arch, arterial blood flow would drop nearly to zero between every heartbeat.",
+    "lindaLines": [
+      "Broad highway rising straight from the left ventricle to feed coronaries and cranial retia."
+    ],
+    "sensationLines": [
+      "Full, buoyant surge climbing smoothly up the center of my chest."
+    ]
   },
   "aortic_arch": {
     "name": "Aortic arch",
@@ -2212,7 +3393,13 @@
       "Aortic arch. Curved superior continuation of the ascending aorta arching posteriorly and leftward over the left pulmonary artery and bronchus before descending as the thoracic aorta. Baroreceptors in its adventitia sense stretch and signal via the vagus nerve (CN X) to buffer blood pressure.",
       "Nearby on this map — Coronary arteries. Left and right epicardial arteries arising from the aortic sinuses to supply the myocardium. Unlike most systemic beds, left-ventricular coronary perfusion occurs predominantly during ventricular diastole when intramural compression relaxes."
     ],
-    "funFact": "Nearby on this map — Coronary arteries. Left and right epicardial arteries arising from the aortic sinuses to supply the myocardium. Unlike most systemic beds, left-ventricular coronary perfusion occurs predominantly during ventricular diastole when intramural compression relaxes."
+    "funFact": "Nearby on this map — Coronary arteries. Left and right epicardial arteries arising from the aortic sinuses to supply the myocardium. Unlike most systemic beds, left-ventricular coronary perfusion occurs predominantly during ventricular diastole when intramural compression relaxes.",
+    "lindaLines": [
+      "Sweeping arterial curve feeding flippers, retia mirabilia, and brain before plunging caudally."
+    ],
+    "sensationLines": [
+      "Warm arc of vitality curving high behind my collarbone."
+    ]
   },
   "coronary_arteries": {
     "name": "Coronary arteries",
@@ -2225,7 +3412,13 @@
       "Coronary arteries. Left and right epicardial arteries arising from the aortic sinuses to supply the myocardium. Unlike most systemic beds, left-ventricular coronary perfusion occurs predominantly during ventricular diastole when intramural compression relaxes.",
       "Nearby on this map — Systemic resistance arteriole. Small muscular resistance vessel (~10–100 μm diameter) wrapped in 1–2 layers of sympathetically innervated vascular smooth muscle. Because Poiseuille's resistance scales inversely with radius to the fourth power, arteriolar tone governs total peripheral resistance and regional blood flow distribution."
     ],
-    "funFact": "Nearby on this map — Systemic resistance arteriole. Small muscular resistance vessel (~10–100 μm diameter) wrapped in 1–2 layers of sympathetically innervated vascular smooth muscle. Because Poiseuille's resistance scales inversely with radius to the fourth power, arteriolar tone governs total peripheral resistance and regional blood flow distribution."
+    "funFact": "Nearby on this map — Systemic resistance arteriole. Small muscular resistance vessel (~10–100 μm diameter) wrapped in 1–2 layers of sympathetically innervated vascular smooth muscle. Because Poiseuille's resistance scales inversely with radius to the fourth power, arteriolar tone governs total peripheral resistance and regional blood flow distribution.",
+    "lindaLines": [
+      "Rich crimson branches cradling my own heart muscle—refilling freshly on every slow diastole."
+    ],
+    "sensationLines": [
+      "Toasty, nourishing thrum wrapping snugly around my beating heart."
+    ]
   },
   "systemic_arteriole": {
     "name": "Systemic resistance arteriole",
@@ -2238,7 +3431,13 @@
       "Systemic resistance arteriole. Small muscular resistance vessel (~10–100 μm diameter) wrapped in 1–2 layers of sympathetically innervated vascular smooth muscle. Because Poiseuille's resistance scales inversely with radius to the fourth power, arteriolar tone governs total peripheral resistance and regional blood flow distribution.",
       "Halving an arteriole's radius increases hydraulic resistance 16-fold—allowing local metabolites (adenosine, CO2, H+, K+) and sympathetic alpha-1 tone to redirect blood flow rapidly."
     ],
-    "funFact": "Halving an arteriole's radius increases hydraulic resistance 16-fold—allowing local metabolites (adenosine, CO2, H+, K+) and sympathetic alpha-1 tone to redirect blood flow rapidly."
+    "funFact": "Halving an arteriole's radius increases hydraulic resistance 16-fold—allowing local metabolites (adenosine, CO2, H+, K+) and sympathetic alpha-1 tone to redirect blood flow rapidly.",
+    "lindaLines": [
+      "Muscular vascular gates clamping down on limbs during dives to save every drop of oxygen for heart and brain."
+    ],
+    "sensationLines": [
+      "Focused, thrumming warmth centering neatly inside my core."
+    ]
   },
   "capillary_bed": {
     "name": "Capillary bed",
@@ -2251,7 +3450,13 @@
       "Capillary bed. Microscopic exchange network (~5–8 μm lumen) composed of a single endothelial cell layer resting on a basement membrane, optimized for short-distance Fick diffusion of O2, CO2, glucose, and metabolites governed by Starling hydrostatic and oncotic pressures.",
       "Although each capillary is minuscule, the vast cross-sectional area of parallel capillary beds slows blood velocity to under 1 mm/s—providing ample dwell time for gas and nutrient exchange."
     ],
-    "funFact": "Although each capillary is minuscule, the vast cross-sectional area of parallel capillary beds slows blood velocity to under 1 mm/s—providing ample dwell time for gas and nutrient exchange."
+    "funFact": "Although each capillary is minuscule, the vast cross-sectional area of parallel capillary beds slows blood velocity to under 1 mm/s—providing ample dwell time for gas and nutrient exchange.",
+    "lindaLines": [
+      "Microscopic crimson-to-violet bridge trading fresh oxygen straight into thirsty tissues."
+    ],
+    "sensationLines": [
+      "Soft, pervasive glow soaking peacefully through my body."
+    ]
   },
   "erythrocytes": {
     "name": "Erythrocytes (red blood cells)",
@@ -2264,7 +3469,13 @@
       "Erythrocytes (red blood cells). Anucleate, biconcave discoid blood cells (~7–8 μm diameter) packed with hemoglobin tetramers to transport O2 (cooperative sigmoidal binding) and buffer CO2 via carbonic anhydrase and the chloride shift. Their flexible spectrin cytoskeleton lets them fold through narrow capillaries.",
       "Mature mammalian erythrocytes eject both their nucleus and mitochondria during maturation, leaving maximal interior volume for hemoglobin and relying solely on anaerobic glycolysis so they do not consume the oxygen they carry."
     ],
-    "funFact": "Mature mammalian erythrocytes eject both their nucleus and mitochondria during maturation, leaving maximal interior volume for hemoglobin and relying solely on anaerobic glycolysis so they do not consume the oxygen they carry."
+    "funFact": "Mature mammalian erythrocytes eject both their nucleus and mitochondria during maturation, leaving maximal interior volume for hemoglobin and relying solely on anaerobic glycolysis so they do not consume the oxygen they carry.",
+    "lindaLines": [
+      "Dense rivers of red cells packed to the brim with hemoglobin—high hematocrit built for deep-sea endurance!"
+    ],
+    "sensationLines": [
+      "Buoyant, tingling warmth rushing quietly down my veins."
+    ]
   },
   "fluke_vascular_plexus": {
     "name": "Fluke vascular plexus",
@@ -2276,6 +3487,12 @@
     "omniLines": [
       "Fluke vascular plexus. Arteries and veins exchange heat in the flukes.",
       "Nearby on this map — Abdominal aorta. Continuation of the descending aorta caudal to the diaphragm, distributing oxygenated blood to the celiac trunk, superior mesenteric, renal, gonadal/uterine, and iliac/femoral branches."
+    ],
+    "lindaLines": [
+      "Tight countercurrent weave balancing blood flow and core warmth all the way down into my tail flukes."
+    ],
+    "sensationLines": [
+      "Smooth, warm pulse drifting gently down to the tip of my tail."
     ]
   },
   "abdominal_aorta": {
@@ -2289,7 +3506,13 @@
       "Abdominal aorta. Continuation of the descending aorta caudal to the diaphragm, distributing oxygenated blood to the celiac trunk, superior mesenteric, renal, gonadal/uterine, and iliac/femoral branches.",
       "Divides sequentially to serve unpaired midline digestive viscera (celiac, SMA, IMA) and paired retroperitoneal organs (kidneys, adrenals)."
     ],
-    "funFact": "Divides sequentially to serve unpaired midline digestive viscera (celiac, SMA, IMA) and paired retroperitoneal organs (kidneys, adrenals)."
+    "funFact": "Divides sequentially to serve unpaired midline digestive viscera (celiac, SMA, IMA) and paired retroperitoneal organs (kidneys, adrenals).",
+    "lindaLines": [
+      "Massive arterial trunk running cleanly down the spine toward three stomachs and my reniculate kidneys."
+    ],
+    "sensationLines": [
+      "Steady, deep heartbeat thumping slowly down my lower back."
+    ]
   },
   "celiac_hepatic_artery": {
     "name": "Hepatic artery (celiac branch)",
@@ -2302,7 +3525,13 @@
       "Hepatic artery (celiac branch). Supplies well-oxygenated systemic arterial blood from the abdominal aorta (via celiac trunk) directly into liver sinusoids alongside portal venous blood.",
       "Provides roughly 25% of hepatic blood volume while supplying about half of the liver’s oxygen demand."
     ],
-    "funFact": "Provides roughly 25% of hepatic blood volume while supplying about half of the liver’s oxygen demand."
+    "funFact": "Provides roughly 25% of hepatic blood volume while supplying about half of the liver’s oxygen demand.",
+    "lindaLines": [
+      "Crisp arterial branch delivering rich oxygen straight to my foregut and bilobed liver."
+    ],
+    "sensationLines": [
+      "Cozy warmth flowing smoothly behind my upper abdomen."
+    ]
   },
   "cutaneous_vascular_plexus": {
     "name": "Dermal & cutaneous vascular plexus",
@@ -2315,7 +3544,13 @@
       "Dermal & cutaneous vascular plexus. Arteriovenous capillary arcade bridging deeper systemic trunks with the dermal papillae, regulating heat dissipation and nourishing hair follicles.",
       "Nearby on this map — Femoral & bone-marrow nutrient artery. Distributes oxygenated arterial blood into active skeletal musculature and penetrates cortical bone foramina to nourish hematopoietic red bone marrow."
     ],
-    "funFact": "Nearby on this map — Femoral & bone-marrow nutrient artery. Distributes oxygenated arterial blood into active skeletal musculature and penetrates cortical bone foramina to nourish hematopoietic red bone marrow."
+    "funFact": "Nearby on this map — Femoral & bone-marrow nutrient artery. Distributes oxygenated arterial blood into active skeletal musculature and penetrates cortical bone foramina to nourish hematopoietic red bone marrow.",
+    "lindaLines": [
+      "Wide thermal grid along the skin—bleeds extra sun-warmth on the beach and clamps tight in icy dives."
+    ],
+    "sensationLines": [
+      "Sun-soaked blush rippling lazily across my limbs."
+    ]
   },
   "femoral_nutrient_artery": {
     "name": "Femoral & bone-marrow nutrient artery",
@@ -2328,7 +3563,13 @@
       "Femoral & bone-marrow nutrient artery. Distributes oxygenated arterial blood into active skeletal musculature and penetrates cortical bone foramina to nourish hematopoietic red bone marrow.",
       "Newly matured erythrocytes and leukocytes cross fenestrated marrow sinusoids right into systemic venous outflow."
     ],
-    "funFact": "Newly matured erythrocytes and leukocytes cross fenestrated marrow sinusoids right into systemic venous outflow."
+    "funFact": "Newly matured erythrocytes and leukocytes cross fenestrated marrow sinusoids right into systemic venous outflow.",
+    "lindaLines": [
+      "Strong hybrid limb trunk feeding bone marrow and long leg muscles smoothly ashore and afloat."
+    ],
+    "sensationLines": [
+      "Warm, lively current streaming briskly down my long legs."
+    ]
   },
   "hepatic_portal_vein": {
     "name": "Hepatic portal vein",
@@ -2341,7 +3582,13 @@
       "Hepatic portal vein. Specialized portal venous trunk transporting absorbed nutrients, drugs, and splenic venous return directly from intestinal villus capillaries into hepatic sinusoids for first-pass processing.",
       "Unlike systemic veins, a portal vein runs from one capillary bed (intestinal mucosa) directly into a second capillary bed (liver sinusoids) without visiting the heart first."
     ],
-    "funFact": "Unlike systemic veins, a portal vein runs from one capillary bed (intestinal mucosa) directly into a second capillary bed (liver sinusoids) without visiting the heart first."
+    "funFact": "Unlike systemic veins, a portal vein runs from one capillary bed (intestinal mucosa) directly into a second capillary bed (liver sinusoids) without visiting the heart first.",
+    "lindaLines": [
+      "Wide purple vessel carrying freshly absorbed nutrients from the villi straight into my liver."
+    ],
+    "sensationLines": [
+      "Gentle, heavy fullness rising slowly inside my upper belly."
+    ]
   },
   "hepatic_vein": {
     "name": "Hepatic veins",
@@ -2354,7 +3601,13 @@
       "Hepatic veins. Short wide venous trunks draining filtered blood from hepatic lobular central veins directly into the subdiaphragmatic inferior vena cava.",
       "Post-hepatic drainage has already cleared absorbed monosaccharides, amino acids, and xenobiotics through hepatocytes and Kupffer cells."
     ],
-    "funFact": "Post-hepatic drainage has already cleared absorbed monosaccharides, amino acids, and xenobiotics through hepatocytes and Kupffer cells."
+    "funFact": "Post-hepatic drainage has already cleared absorbed monosaccharides, amino acids, and xenobiotics through hepatocytes and Kupffer cells.",
+    "lindaLines": [
+      "Clean, processed venous return emptying smoothly off the bilobed liver into the caudal vena cava."
+    ],
+    "sensationLines": [
+      "Smooth, steady glow passing beneath my lower diaphragm."
+    ]
   },
   "inferior_vena_cava": {
     "name": "Inferior (caudal) vena cava (trunk)",
@@ -2367,7 +3620,13 @@
       "Inferior (caudal) vena cava (trunk). Largest venous return vessel in the torso, ascending alongside the abdominal aorta to deliver venous drainage from pelvic limbs, kidneys, and hepatic veins into the right atrium.",
       "Receives the hepatic veins just caudal to the diaphragm after gut blood has been screened through liver sinusoids."
     ],
-    "funFact": "Receives the hepatic veins just caudal to the diaphragm after gut blood has been screened through liver sinusoids."
+    "funFact": "Receives the hepatic veins just caudal to the diaphragm after gut blood has been screened through liver sinusoids.",
+    "lindaLines": [
+      "Wide blue highway carrying oxygen-spent blood lazily upward from tail, limbs, and kidneys."
+    ],
+    "sensationLines": [
+      "Slow, deep tide returning steadily along my spine toward my heart."
+    ]
   },
   "internal_carotid_artery": {
     "name": "Internal carotid artery & blood–brain barrier route",
@@ -2380,7 +3639,13 @@
       "Internal carotid artery & blood–brain barrier route. Primary cerebral arterial conduit ascending from the thorax/neck into the cranial vault, feeding the cerebral arterial circle and tightly sealed astrocytic endothelial blood–brain barrier.",
       "Carotid sinus baroreceptors continuously sample arterial stretch to prevent fainting during rapid posture shifts."
     ],
-    "funFact": "Carotid sinus baroreceptors continuously sample arterial stretch to prevent fainting during rapid posture shifts."
+    "funFact": "Carotid sinus baroreceptors continuously sample arterial stretch to prevent fainting during rapid posture shifts.",
+    "lindaLines": [
+      "Well-protected arterial path routing through cranial retia straight to my auditory brain."
+    ],
+    "sensationLines": [
+      "Clear, rhythmic warmth flowing evenly up the sides of my neck."
+    ]
   },
   "internal_jugular_vein": {
     "name": "Internal jugular vein",
@@ -2393,7 +3658,13 @@
       "Internal jugular vein. Paired deep cervical vein draining dural venous sinuses and cerebral venous blood back down to the brachiocephalic junction and superior vena cava.",
       "Nearby on this map — Pulmonary artery (deoxygenated outflow). Carries venous, low-oxygen, CO₂-rich blood from the right ventricle across to the alveolar capillary beds of the lungs for gas exchange."
     ],
-    "funFact": "Nearby on this map — Pulmonary artery (deoxygenated outflow). Carries venous, low-oxygen, CO₂-rich blood from the right ventricle across to the alveolar capillary beds of the lungs for gas exchange."
+    "funFact": "Nearby on this map — Pulmonary artery (deoxygenated outflow). Carries venous, low-oxygen, CO₂-rich blood from the right ventricle across to the alveolar capillary beds of the lungs for gas exchange.",
+    "lindaLines": [
+      "Calm venous return draining seamlessly back from my enormous cerebral cortex."
+    ],
+    "sensationLines": [
+      "Light, refreshing flow easing smoothly down from my brow."
+    ]
   },
   "pulmonary_artery_branch": {
     "name": "Pulmonary artery (deoxygenated outflow)",
@@ -2406,7 +3677,13 @@
       "Pulmonary artery (deoxygenated outflow). Carries venous, low-oxygen, CO₂-rich blood from the right ventricle across to the alveolar capillary beds of the lungs for gas exchange.",
       "One of the rare arteries in post-natal physiology carrying deoxygenated blood rather than oxygenated blood."
     ],
-    "funFact": "One of the rare arteries in post-natal physiology carrying deoxygenated blood rather than oxygenated blood."
+    "funFact": "One of the rare arteries in post-natal physiology carrying deoxygenated blood rather than oxygenated blood.",
+    "lindaLines": [
+      "Sweeping blue trunk fanning deoxygenated blood gently across my unlobed lung beds."
+    ],
+    "sensationLines": [
+      "Deep, airy tide swelling softly across my ribcage."
+    ]
   },
   "pulmonary_vein_branch": {
     "name": "Pulmonary vein (oxygenated return)",
@@ -2419,7 +3696,13 @@
       "Pulmonary vein (oxygenated return). Returns freshly oxygenated blood from the pulmonary alveolar capillaries back into the left atrium for systemic distribution.",
       "Pulmonary veins lack classical venous valves and instead rely on rhythmic atrial pressure gradients and gentle smooth muscle cuffs."
     ],
-    "funFact": "Pulmonary veins lack classical venous valves and instead rely on rhythmic atrial pressure gradients and gentle smooth muscle cuffs."
+    "funFact": "Pulmonary veins lack classical venous valves and instead rely on rhythmic atrial pressure gradients and gentle smooth muscle cuffs.",
+    "lindaLines": [
+      "Bright oxygenated stream racing cleanly back from the alveoli to charge up my left atrium."
+    ],
+    "sensationLines": [
+      "Crisp, energized rush brightening my whole chest."
+    ]
   },
   "renal_vein": {
     "name": "Renal vein",
@@ -2432,7 +3715,13 @@
       "Renal vein. Returns filtered, osmotically balanced blood from peritubular capillaries and vasa recta of the kidney directly to the inferior vena cava.",
       "Blood inside the renal vein is ironically among the lowest-urea, cleanest venous streams in the body."
     ],
-    "funFact": "Blood inside the renal vein is ironically among the lowest-urea, cleanest venous streams in the body."
+    "funFact": "Blood inside the renal vein is ironically among the lowest-urea, cleanest venous streams in the body.",
+    "lindaLines": [
+      "Wide outlet gathering clean, salt-balanced blood back off all those clustered reniculi."
+    ],
+    "sensationLines": [
+      "Quiet, balanced relief hum deep along my lower back."
+    ]
   },
   "superior_mesenteric_artery": {
     "name": "Superior mesenteric artery (villus supply)",
@@ -2445,7 +3734,13 @@
       "Superior mesenteric artery (villus supply). Arises from the abdominal aorta to perfuse the duodenum, jejunum, ileum, and proximal colon, terminating in absorptive intestinal villus capillary networks.",
       "Postprandial hyperemia boosts superior mesenteric arterial flow markedly during cafeteria lunch digestion."
     ],
-    "funFact": "Postprandial hyperemia boosts superior mesenteric arterial flow markedly during cafeteria lunch digestion."
+    "funFact": "Postprandial hyperemia boosts superior mesenteric arterial flow markedly during cafeteria lunch digestion.",
+    "lindaLines": [
+      "Long arterial arc bringing fresh oxygen down to every intestinal fold and absorptive villus."
+    ],
+    "sensationLines": [
+      "Gentle, warm pulse meandering peacefully through my abdomen."
+    ]
   },
   "superior_vena_cava": {
     "name": "Superior (cranial) vena cava (trunk)",
@@ -2458,7 +3753,13 @@
       "Superior (cranial) vena cava (trunk). Large valveless venous trunk draining deoxygenated blood from the head, neck, forelimbs, and thoracic wall directly back into the right atrium of the heart.",
       "Nearby on this map — Thoracic aorta. Major oxygenated systemic arterial trunk descending through the posterior mediastinum from the aortic arch to the aortic hiatus of the diaphragm, giving off bronchial, esophageal, and posterior intercostal branches."
     ],
-    "funFact": "Nearby on this map — Thoracic aorta. Major oxygenated systemic arterial trunk descending through the posterior mediastinum from the aortic arch to the aortic hiatus of the diaphragm, giving off bronchial, esophageal, and posterior intercostal branches."
+    "funFact": "Nearby on this map — Thoracic aorta. Major oxygenated systemic arterial trunk descending through the posterior mediastinum from the aortic arch to the aortic hiatus of the diaphragm, giving off bronchial, esophageal, and posterior intercostal branches.",
+    "lindaLines": [
+      "Stout upper trunk returning head and flipper blood cleanly into the right atrium."
+    ],
+    "sensationLines": [
+      "Even, relaxing tide sinking gently toward the right side of my chest."
+    ]
   },
   "thoracic_aorta": {
     "name": "Thoracic aorta",
@@ -2471,6 +3772,12 @@
       "Thoracic aorta. Major oxygenated systemic arterial trunk descending through the posterior mediastinum from the aortic arch to the aortic hiatus of the diaphragm, giving off bronchial, esophageal, and posterior intercostal branches.",
       "High-pressure elastic tunica media recoil dampens systolic pressure spikes and maintains steady diastolic perfusion down the body."
     ],
-    "funFact": "High-pressure elastic tunica media recoil dampens systolic pressure spikes and maintains steady diastolic perfusion down the body."
+    "funFact": "High-pressure elastic tunica media recoil dampens systolic pressure spikes and maintains steady diastolic perfusion down the body.",
+    "lindaLines": [
+      "High-pressure highway descending along my thorax, feeding spinal epaxial muscle and retia."
+    ],
+    "sensationLines": [
+      "Deep, steady pulse thrumming slowly right down my upper spine."
+    ]
   }
 }

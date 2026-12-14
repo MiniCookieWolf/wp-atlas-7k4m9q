@@ -88,12 +88,21 @@ export function resolveExpression(opts: {
   eventKey: string;
   scenarioId: string | null;
   text?: string;
+  sleeping?: boolean;
 }): DialogueExpression {
-  const { speaker, eventKey, scenarioId, text = '' } = opts;
+  const { speaker, eventKey, scenarioId, text = '', sleeping = false } = opts;
   const trimmed = text.trim();
 
   if (speaker === 'classmate') {
-    if (scenarioId === 'sleeping' || scenarioId === 'nap_bench' || eventKey === 'phase:beach_sleep' || /^\*.*\*$/.test(trimmed)) {
+    if (
+      sleeping ||
+      scenarioId === 'sleeping' ||
+      scenarioId === 'nap_bench' ||
+      eventKey === 'phase:beach_sleep' ||
+      eventKey === 'scan:sleep' ||
+      eventKey.endsWith('@sleep') ||
+      /^\*.*\*$/.test(trimmed)
+    ) {
       return 'sleepy';
     }
     if (TEASING_EVENTS.has(eventKey) || TEASING_RE.test(trimmed)) {
@@ -122,9 +131,10 @@ export function buildDialogueMessage(opts: {
   eventKey: string;
   scenarioId: string | null;
   text: string;
+  sleeping?: boolean;
 }): Omit<DialogueMessage, 'id' | 'timestamp'> {
-  const { speaker, classmateId = 'linda', classmateName = 'Linda', eventKey, scenarioId, text } = opts;
-  const expression = resolveExpression({ speaker, eventKey, scenarioId, text });
+  const { speaker, classmateId = 'linda', classmateName = 'Linda', eventKey, scenarioId, text, sleeping } = opts;
+  const expression = resolveExpression({ speaker, eventKey, scenarioId, text, sleeping });
   return {
     speaker,
     speakerName: speaker === 'omni' ? 'OMNI' : classmateName,

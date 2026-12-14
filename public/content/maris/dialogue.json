@@ -119,42 +119,57 @@
       "No rush today—just the tide rolling in and the deep water waiting past the shelf."
     ],
     "phase:beach_relax": [
-      "Warm sand, ocean breeze, and plenty of sunshine. I could stay right here all morning."
+      "Warm sand, ocean breeze, and plenty of sunshine. I could stay right here all morning.",
+      "Look at the beachgoers scrambling up the boardwalk whenever I roll over. I promise I’m gentle!",
+      "Stretching out on dry sand after an hour afloat feels like soaking straight into summer."
     ],
     "phase:walk_to_sea": [
-      "Time for a stretch and a swim. Mind the splash as I head down the wet sand into the waves."
+      "Time for a stretch and a swim. Mind the splash as I head down the wet sand into the waves.",
+      "Tide’s calling! One slow stride down the shore and my tail remembers open water right away."
     ],
     "phase:ocean_hunt": [
       "*a resonant series of deep echolocation clicks* Following the squid trails down into the cool blue trench.",
-      "Nothing down here but cold current, silvery fish schools, and my clicks echoing off the deep."
+      "Nothing down here but cold current, silvery fish schools, and my clicks echoing off the deep.",
+      "Slowing my pulse right down—my lungs folded comfortably, and every echo paints the canyon clear."
     ],
     "phase:walk_to_beach": [
-      "Cool night breeze on wet skin feels good after a long dive. Heading back up to the dry terrace."
+      "Cool night breeze on wet skin feels good after a long dive. Heading back up to the dry terrace.",
+      "Nothing beats stepping back onto warm sand with my lungs freshly filled."
     ],
     "phase:beach_sleep": [
-      "*soft slow ocean sigh under the stars* Just listening to the surf roll up the shore..."
+      "*soft slow ocean sigh under the stars* Just listening to the surf roll up the shore...",
+      "*peaceful, unhurried evening breath beneath the cove stars*"
     ],
-    "enterZone:exterior": ["Mind the sand on my skin. It gets everywhere after a swim."],
+    "enterZone:exterior": [
+      "Mind the sand on my skin. It gets everywhere after a swim.",
+      "Open sky above fifty meters of whale—hard to beat this sea view!"
+    ],
     "enterZone:mouth": [
       "My lower jaw has the big teeth. The upper ones are small and mostly hidden. Look, no chewing needed.",
-      "Careful on the tongue. I swallow squid whole, so it's built for gripping, not tasting."
+      "Careful on the tongue. I swallow squid whole, so it's built for gripping, not tasting.",
+      "Welcome inside my jaw arcade! Plenty of clearance along the palate."
     ],
     "enterZone:pharynx": [
-      "See that tall spout rising in the middle? That's my goosebeak larynx—lets me swallow whole squid without blocking my breath."
+      "See that tall spout rising in the middle? That's my goosebeak larynx—lets me swallow whole squid without blocking my breath.",
+      "Air straight down the center, dinner neatly around the side—never once mixes pathways!"
     ],
     "enterZone:esophagus": [
-      "Spacious corridor in here. No chewing means my esophagus does all the stretching on dinner nights."
+      "Spacious corridor in here. No chewing means my esophagus does all the stretching on dinner nights.",
+      "Mind those silky lengthwise folds—built to welcome whole deep-water catches."
     ],
     "enterZone:nasal_complex": [
       "That's my nose, all of it. One blowhole on top, slightly to the left. The other passage runs forward into my head.",
-      "No sense of smell in there, I'm afraid. It's all about air, pressure and sound."
+      "No sense of smell in there, I'm afraid. It's all about air, pressure and sound.",
+      "Follow the wide left tunnel for breathing, or swing right if you want to inspect my phonic click box!"
     ],
     "enterZone:spermaceti_organ": [
       "Inside my forehead? Go gently. That big oil chamber helps shape my clicks.",
-      "This is where my voice gets its focus. My clicks bounce through here before they leave my head."
+      "This is where my voice gets its focus. My clicks bounce through here before they leave my head.",
+      "Warm liquid wax inside the case—softens cold deep dives and focuses sonar cleanly."
     ],
     "enterZone:trachea": [
-      "Short, stout windpipe with full rings of cartilage so deep ocean pressure never pinches it shut."
+      "Short, stout windpipe with full rings of cartilage so deep ocean pressure never pinches it shut.",
+      "Keep an eye out near the upper right wall—you’ll pass my extra tracheal bronchus before the main fork!"
     ],
     "enterZone:ear_left": [
       "My ears hear through my jaw. Sound travels along the fat in my lower jaw to the ear bones.",
@@ -220,13 +235,43 @@
     ],
     "scan:first": [
       "Good find, tiny explorer. Anything surprising down there?",
-      "Mm, that's a lovely part of how the deep water shaped me."
+      "Mm, that's a lovely part of how the deep water shaped me.",
+      "Look closely—every piece helps balance a fifty-meter body cleanly.",
+      "Fascinating, isn’t it? Ask me whenever anything catches your eye."
     ],
     "scan:repeat": [
-      "Taking a second look? Be my guest."
+      "Taking a second look? Be my guest.",
+      "Oh, I never mind lingering over a good landmark.",
+      "Want another reading there? I'll hold calm and steady."
     ],
-    "idle": ["Mm. The surf sounds nice from here.", "Still with me, little explorer?"],
-    "bump": ["Oh! That tickled. Easy, now.", "Gentle bump. No harm done."]
+    "idle": [
+      "Mm. The surf sounds nice from here.",
+      "Still with me, little explorer?",
+      "No rush at all—we have the whole beach to ourselves today.",
+      "*wiggles one shark-fin ear toward the water* Tide’s right on schedule."
+    ],
+    "bump": [
+      "Oh! That tickled. Easy, now.",
+      "Gentle bump. No harm done.",
+      "Careful along those wet folds—just let me know where you’re steering!",
+      "*soft low chuckle* Tiny nudge—barely felt like a barnacle."
+    ],
+    "ramble": [
+      "Lying out on an empty cove in bright daylight feels so peaceful. Only gulls and waves for miles.",
+      "Every time I twitch an ear toward the breakers, my jaw fat still picks up the low undertow boom.",
+      "When I dive off the outer shelf, even giant squid scatter fast once my sonar clicks speed into a buzz!",
+      "Tell me if you spot anything extra unusual inside—combining humanoid limbs with whale airways is half magic, half homework.",
+      "Do other mammals have goosebeak larynges too? Having breathing and swallowing completely separated spoils a girl.",
+      "*slow peaceful exhale* Sixty blows at the surface can fund an entire hour hunting below sunlight.",
+      "Notice how my skin dries softly wrinkled in warm sun, then smooths glossy the second waves touch me.",
+      "Half my morning routine is basking until my flippers toast, then wandering back down before crabs pinch my toes!",
+      "Once a whole boardwalk crowd mistook my tail fluke for a sunken boat hull until I waved hello.",
+      "Funny how quiet air sounds compared with ocean trench pressure—water carries whispers clear across coves.",
+      "Did you reach my reniculate kidneys yet? Hundreds of little lobules keep me hydrated cleanly without rivers.",
+      "I always chuckle imagining fifty tons of bone, blubber, and wax trying to tip-toe gently past starfish.",
+      "Wonder what OMNI hears inside my spermaceti case—probably sounds like hollow honeyed rain!",
+      "*warm sleepy smile* Whenever you finish cataloguing, let’s watch sunset turn the whole bay copper."
+    ]
   },
   "classmateUnaware": {
     "scenario:surf": [
@@ -254,8 +299,8 @@
       "*misty blowhole exhale* Stars are already out over the dunes."
     ],
     "phase:beach_sleep": [
-      "*sleepy sigh against the cool night sand* Waves sound so peaceful under the moon...",
-      "*soft slow breath under the stars* Just drifting off to the sound of the surf..."
+      "*sleepy sigh against the cool night sand*",
+      "*soft slow breath under the stars* Mmm..."
     ],
     "scenario:lounge": [
       "Warm sand, warm sun. I'm not moving for at least an hour.",
@@ -301,13 +346,55 @@
     "scanSystem:integumentary": ["Warm breeze feels good on my skin."],
     "scanSystem:sensory": ["*soft click* Thought I heard a faint ping echo back."],
     "scan:first": ["Hm... weird little tingle. Probably just the current."],
+    "scan:sleep": [
+      "*soft sleepy hum* Mmm...",
+      "*quiet drowsy murmur in her sleep*",
+      "*slow, peaceful sleeping sigh*",
+      "*soft steady sleeping breath* Mmm... hm...",
+      "*sleep-talking softly* Mmm... warm waves...",
+      "*drowsy sleep-talk* Mmm... five more minutes..."
+    ],
+    "enterZone:exterior@sleep": [
+      "*slow, peaceful sleeping sigh under the stars*"
+    ],
+    "bump@sleep": [
+      "*quiet drowsy murmur, shifting slightly on the sand*"
+    ],
     "ramble@whole_day": [
       "The giant squid usually hang right around the cold trench shelf before sunset.",
       "Nothing beats drying off on warm dunes with zero boats in sight.",
       "I swear the sand gets warmer every single afternoon here.",
-      "*hums softly* One more lap along the cove before dusk turns the water silver."
+      "*hums softly* One more lap along the cove before dusk turns the water silver.",
+      "Watched three pelicans hover right past my shoulder this morning—didn’t even flinch.",
+      "That wooden pier shakes every time my ankle knocks the shallow shoals by accident.",
+      "Nothing clears Monday laziness faster than plunging two hundred fathoms straight into cold sapphire.",
+      "Funny how tiny beach crabs keep climbing my dry tail tip to nap in the shade.",
+      "Surface breakers feel velvety along my hips when the afternoon wind turns offshore.",
+      "Could spend hours tracking ambergris tales from old harbor gulls—usually half tall story, half curiosity.",
+      "My tea-kettle blowhole spray painted a rainbow clear across the dune grass before noon.",
+      "Trench water turns velvet-black past four hundred meters, leaving nothing but crisp returning clicks.",
+      "Love how warm sunshine soaks slowly through dark slate skin after freezing canyon currents.",
+      "Caught a whole silver shoal spinning silver rings around my fingertips on yesterday’s swim.",
+      "*rolls one teal curl behind her ear* Still rinsing salt shimmer out of my hair since dawn.",
+      "Two deep blows, three slow stretches, and then back out past the kelp headland.",
+      "Boardwalk kids always cheer when my fluke tosses a harmless glitter shower onto dry rocks.",
+      "Wish every coastal town had quiet sandy coves wide enough for a whale’s siesta.",
+      "Tide chart says slack water hits just before dusk—prime time for squid trails along the wall.",
+      "Everything moves slower at ocean scale; even clouds seem in no hurry today.",
+      "Feels funny flexing two legs ashore after half a day flowing effortlessly on horizontal flukes.",
+      "Evening stars always pop brightest right above the surf foam line."
     ],
-    "idle": ["Mm. Nice and quiet.", "*a slow, deep breath*"],
-    "bump": ["Oh! A little wave caught me there.", "Hm? Must have been a fish."]
+    "idle": [
+      "Mm. Nice and quiet.",
+      "*a slow, deep breath*",
+      "*ears twitch softly toward distant breakers*",
+      "Sun on my face, tide on my heels… perfect afternoon."
+    ],
+    "bump": [
+      "Oh! A little wave caught me there.",
+      "Hm? Must have been a fish.",
+      "Funny little twitch—like a minnow brushing past.",
+      "*mild surprise* Ooh, tiny ripple!"
+    ]
   }
 }

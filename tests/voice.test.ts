@@ -36,13 +36,13 @@ describe('voice settings and idle chatter', () => {
     expect(migrated.volume).toEqual({ master: 0.5, music: 0.2, sfx: 0.3, voice: 1 });
   });
 
-  it('Vixen rambles only while awake and unaware at the bar', async () => {
+  it('Vixen rambles across awake scenarios (bar, alley, clinic) and stays silent when sleeping', async () => {
     const { eventLines, LinePicker } = await import('../src/game/systems/dialogue');
     const dialogue = (await import('../public/content/vixen/dialogue.json')).default;
     const picker = new LinePicker(() => 0.3);
     expect(eventLines(picker, dialogue, 'ramble', { scenarioId: 'bar' }).classmateLine).toBeTruthy();
-    expect(eventLines(picker, dialogue, 'ramble', { scenarioId: 'clinic' }).classmateLine).toBeUndefined();
+    expect(eventLines(picker, dialogue, 'ramble', { scenarioId: 'clinic' }).classmateLine).toBeTruthy();
+    expect(eventLines(picker, dialogue, 'ramble', { scenarioId: 'alley' }).classmateLine).toBeTruthy();
     expect(eventLines(picker, dialogue, 'ramble', { scenarioId: 'nap_bench' }).classmateLine).toBeUndefined();
-    expect(eventLines(picker, dialogue, 'ramble', { scenarioId: 'alley' }).classmateLine).toBeUndefined();
   });
 });

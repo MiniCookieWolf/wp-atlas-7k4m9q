@@ -1801,3 +1801,91 @@
   background: #2fb380;
   color: #ffffff;
 }
+
+/* Minimal boxless Maris Whole Day routine strip */
+.wp-maris-routine {
+  position: absolute;
+  left: 50%;
+  top: calc(10px + var(--safe-top));
+  transform: translateX(-50%);
+  z-index: 12;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  max-width: calc(100vw - 24px);
+  color: #f6fbff;
+  font-size: 12px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85), 0 0 8px rgba(0, 0, 0, 0.45);
+}
+
+.wp-maris-routine--shifted {
+  top: calc(128px + var(--safe-top));
+}
+
+.wp-maris-routine__vitals {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin-right: 2px;
+}
+
+.wp-maris-routine__time {
+  color: #8bf0f8;
+}
+
+.wp-maris-routine__actions {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.wp-maris-routine__btn {
+  appearance: none;
+  min-width: 26px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(11, 22, 36, 0.42);
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.wp-maris-routine__btn:hover {
+  background: rgba(24, 48, 72, 0.65);
+}
+
+.wp-maris-routine__btn:active {
+  transform: scale(0.95);
+}
+
+.wp-maris-routine__btn--active {
+  border-color: #7ce8f0;
+  background: rgba(48, 178, 198, 0.58);
+}
+
+@media (max-width: 920px) {
+  .wp-maris-routine {
+    top: calc(52px + var(--safe-top));
+  }
+  .wp-maris-routine--shifted {
+    top: calc(128px + var(--safe-top));
+  }
+}
+
+@media (max-width: 640px) {
+  .wp-maris-routine--shifted {
+    top: calc(52px + var(--safe-top));
+  }
+}

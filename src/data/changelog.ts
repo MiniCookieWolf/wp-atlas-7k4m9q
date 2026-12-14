@@ -7,6 +7,29 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ReadonlyArray<ChangelogEntry> = [
   {
+    version: '0.9.19',
+    date: '2026-12-14',
+    title: 'Enclosed Maris Interiors, In-Lumen Autopilot, 900+ New Vixen & Maris Voicelines, Telemetry & 25% Unlocks',
+    items: [
+      'Enclosed all 24 Maris internal models with seamless lumen junctions—removing gaps between trachea, carina, tracheal bronchus, and left/right main bronchi, moving cartilage rings inside the lumen, and capping and sealing airway, ear, cranial, hepatobiliary, integumentary, musculoskeletal, and pelvic chambers.',
+      'Redesigned interior Autopilot viewpoints so the Omnibus stays strictly inside the lumen along navigation rails (never flying outside a bronchus, tube, or organ wall to scan it).',
+      'Added persistent Autopilot Failure Telemetry (`wanderpaw.autopilotFailures` / Settings → Debug → Copy Agent Report) and `docs/AUTOPILOT_ISSUES.md` recording unreachable coordinates, active zone, and target details.',
+      'Authored and voice-acted 913 new character-authentic lines with Chatterbox Turbo across Vixen (+331 lines covering 100% of her anatomical scans plus alley, bar, and clinic chatter) and Maris (+582 lines covering 100% of her 200 anatomical scans with double variations on every Respiratory part plus coastal and clinic chatter).',
+      'Lowered classmate unlock thresholds from 50% to 25% discovery so Vixen and Maris unlock sooner.',
+    ],
+  },
+  {
+    version: '0.9.18',
+    date: '2026-12-14',
+    title: 'Compact Routine HUD, Auto-Tour Scan Cleanup, Sleeping Whispers & Classmate Guided Tours',
+    items: [
+      'Replaced the Whole Day with Maris routine container box with a minimal, boxless floating clock/heart-rate readout and slim icon shortcuts that also respect Hide UI and Photo Mode.',
+      'Automatic Tour Mode now keeps the Scan Card popup closed while auto-scanning so only manual scans open it, leaving the 3D view and subtitles clear.',
+      'When Maris is asleep on the beach, she no longer speaks awake dialogue—replacing speech with soft drowsy hums and whispery murmurs with sleepy expressions and Chatterbox voice lines.',
+      'Made Field Atlas Guided Tours, achievement badges, and Scan Card classmate speaker labels aware of the active classmate—removing Linda/vulpine wording on Maris and Vixen and adding cetacean Guided Tours for Maris.',
+    ],
+  },
+  {
     version: '0.9.17',
     date: '2026-12-14',
     title: 'Maris Walking & Swimming Routine, Atlas Auto-Tour & Complete Voice Pass',

@@ -15,7 +15,7 @@
       "cardImage": "ui/cards/vixen.webp",
       "unlockAfter": {
         "classmateId": "linda",
-        "percent": 50
+        "percent": 25
       }
     },
     {
@@ -26,7 +26,7 @@
       "cardImage": "ui/cards/maris.webp",
       "unlockAfter": {
         "classmateId": "vixen",
-        "percent": 50
+        "percent": 25
       }
     },
     {

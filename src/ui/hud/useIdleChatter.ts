@@ -4,7 +4,8 @@
 import { useEffect, type RefObject } from 'react';
 import { voicePlayer } from '../../audio/voice';
 import type { DialogueFile, ScenarioId } from '../../data/types';
-import { eventLines, type LinePicker } from '../../game/systems/dialogue';
+import { eventLines, isAwareScenario, type LinePicker } from '../../game/systems/dialogue';
+import { isMarisSleeping } from '../../game/systems/marisRoutine';
 import { useSession } from '../../state';
 import { buildDialogueMessage } from './dialogueFeed';
 
@@ -24,13 +25,17 @@ export function useIdleChatter(opts: {
 }): void {
   const { dialogue, pickerRef, classmateId, classmateName, scenarioId } = opts;
   useEffect(() => {
-    const bag = dialogue?.classmateUnaware;
+    const bag = isAwareScenario(scenarioId as ScenarioId) ? dialogue?.classmate : dialogue?.classmateUnaware;
     if (!dialogue || !bag || !(bag[`ramble@${scenarioId}`]?.length || bag.ramble?.length)) return;
     let timer: ReturnType<typeof setTimeout>;
     const tick = () => {
       const s = useSession.getState();
       const last = s.dialogueLog[s.dialogueLog.length - 1];
-      const busy = s.paused || s.screen !== 'exploration' || voicePlayer.progress() !== null;
+      const busy =
+        s.paused ||
+        s.screen !== 'exploration' ||
+        voicePlayer.progress() !== null ||
+        isMarisSleeping(s.classmateId, s.scenarioId);
       if (busy || (last && Date.now() - last.timestamp < QUIET_MS)) {
         timer = setTimeout(tick, RETRY_MS);
         return;

@@ -4,6 +4,7 @@ import { loadClassmate } from '../../data/loader';
 import type { DialogueFile, ScenarioId } from '../../data/types';
 import { eventLines, LinePicker } from '../../game/systems/dialogue';
 import {
+  isMarisSleeping,
   marisRoutineStore,
   sampleMarisRoutine,
   type MarisRoutineActivity,
@@ -217,7 +218,11 @@ export function Hud() {
         dialogue.classmateUnaware?.[`${primaryKey}@${scenarioId}`],
     );
     const key = hasPrimary ? primaryKey : `enterZone:${zoneId}`;
-    const { omniLine, classmateLine } = eventLines(pickerRef.current, dialogue, key, { scenarioId: typedScenario });
+    const sleeping = isMarisSleeping(classmateId, typedScenario);
+    const { omniLine, classmateLine } = eventLines(pickerRef.current, dialogue, key, {
+      scenarioId: typedScenario,
+      sleeping,
+    });
 
     if (omniLine) {
       pushDialogue(
@@ -242,6 +247,7 @@ export function Hud() {
           eventKey: key,
           scenarioId: typedScenario,
           text: classmateLine,
+          sleeping,
         }),
       );
     }, 1050);
@@ -268,8 +274,10 @@ export function Hud() {
           dialogue.classmateUnaware?.[`${activityKey}@whole_day`],
       );
       const key = hasActivity ? activityKey : phaseKey;
+      const sleeping = sample.eyesClosed;
       const { omniLine, classmateLine } = eventLines(pickerRef.current, dialogue, key, {
         scenarioId: 'whole_day',
+        sleeping,
       });
       if (omniLine) {
         pushDialogue(
@@ -294,6 +302,7 @@ export function Hud() {
               eventKey: key,
               scenarioId: 'whole_day',
               text: classmateLine,
+              sleeping,
             }),
           );
         }, 950);
@@ -327,15 +336,17 @@ export function Hud() {
         if (scan.lindaLine) {
           if (scanReplyTimer) clearTimeout(scanReplyTimer);
           const lindaText = scan.lindaLine;
+          const sleeping = isMarisSleeping(curClassmateId, curScenario);
           scanReplyTimer = setTimeout(() => {
             pushDialogue(
               buildDialogueMessage({
                 speaker: 'classmate',
                 classmateId: curClassmateId,
                 classmateName,
-                eventKey: 'scan:hit',
+                eventKey: sleeping ? 'scan:sleep' : 'scan:hit',
                 scenarioId: curScenario,
                 text: lindaText,
+                sleeping,
               }),
             );
           }, 850);
@@ -787,11 +798,11 @@ export function Hud() {
         </div>
       )}
 
-      {/* Side-Chat Comms Feed with Speaker Portraits & Expressions (hidden while ScanCard or modals are open) */}
+      {/* Side-Chat Comms Feed with Speaker Portraits & Expressions (hidden while manual ScanCard or modals are open) */}
       <DialogueChat
         hidden={
           uiHidden ||
-          Boolean(lastScan) ||
+          Boolean(lastScan && !autoTour?.active) ||
           showAtlas ||
           paused ||
           showCleanViewSettings ||

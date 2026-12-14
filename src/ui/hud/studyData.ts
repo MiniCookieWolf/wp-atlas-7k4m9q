@@ -13,7 +13,7 @@ export const GUIDED_TOURS: GuidedTour[] = [
   {
     id:'renal_route',
     title:'Blood to urine',
-    subtitle:'Follow glomerular filtration, tubular transport and urinary drainage in Linda.',
+    subtitle:'Follow glomerular filtration, tubular transport, and urinary drainage.',
     system:'urinary',
     stops:['renal_segmental_artery','afferent_arteriole','glomerulus','bowman_capsule','proximal_convoluted_tubule','loop_of_henle_descending_thin','thick_ascending_limb','distal_convoluted_tubule','collecting_duct','papillary_duct','renal_papilla','renal_pelvis','ureters','urinary_bladder','urethra'],
   },
@@ -71,6 +71,165 @@ export const GUIDED_TOURS: GuidedTour[] = [
     stops: ['vagina', 'cervix_uteri', 'uterus', 'uterine_tube_right', 'ovary_right'],
   },
 ];
+
+const MARIS_GUIDED_TOURS: GuidedTour[] = [
+  {
+    id: 'renal_route',
+    title: 'Blood to Urine (Reniculi)',
+    subtitle: 'Follow glomerular filtration, tubular transport, and renicular drainage.',
+    system: 'urinary',
+    stops: [
+      'renal_segmental_artery',
+      'afferent_arteriole',
+      'glomerulus',
+      'bowman_capsule',
+      'proximal_convoluted_tubule',
+      'loop_of_henle_descending_thin',
+      'thick_ascending_limb',
+      'distal_convoluted_tubule',
+      'collecting_duct',
+      'papillary_duct',
+      'renal_papilla',
+      'renal_pelvis',
+      'ureters',
+      'urinary_bladder',
+      'urethra',
+    ],
+  },
+  {
+    id: 'cetacean_sonar_airway',
+    title: 'Blowhole, Sonar & Deep-Dive Airway',
+    subtitle: 'Asymmetric blowhole, spermaceti sonar lens, and goosebeak airway to collapsible alveoli',
+    system: 'respiratory',
+    stops: [
+      'blowhole_valve',
+      'phonic_lips',
+      'spermaceti_oil_chamber',
+      'anterior_acoustic_lens',
+      'goosebeak_larynx',
+      'cartilage_rings',
+      'carina',
+      'unlobed_lung_parenchyma',
+      'alveolar_sphincters',
+    ],
+  },
+  {
+    id: 'cetacean_digestive',
+    title: 'Mandible to Three-Chambered Stomach',
+    subtitle: 'Suction feeding down to the forestomach, fundic chamber, and ambergris tract',
+    system: 'digestive',
+    stops: [
+      'lower_mandibular_teeth',
+      'suction_tongue',
+      'uvula',
+      'esophageal_mucosa',
+      'lower_esophageal_sphincter',
+      'forestomach_chamber',
+      'main_fundic_stomach',
+      'pyloric_stomach',
+      'intestinal_villi',
+      'ambergris_concretion',
+    ],
+  },
+  {
+    id: 'cetacean_dive_cardio_neuro',
+    title: 'Dive Heart & Acoustic Brain',
+    subtitle: 'Bradycardic pacemaker conduction, thoracic retia mirabilia, and acoustic cortex',
+    system: 'circulatory',
+    stops: [
+      'sinoatrial_node',
+      'atrioventricular_node',
+      'left_ventricle',
+      'aortic_bulb',
+      'thoracic_retia_mirabilia',
+      'rete_caroticum_plexus',
+      'acoustic_auditory_cortex',
+      'blood_brain_barrier',
+    ],
+  },
+  {
+    id: 'cetacean_pelvic',
+    title: 'Pelvic & Mammary Clinical Tour',
+    subtitle: 'Urogenital slit through bicornuate uterus, ovaries, and recessed mammary slit',
+    system: 'reproductive',
+    stops: [
+      'urogenital_slit',
+      'vaginal_mucosa_folds',
+      'cervix',
+      'bicornuate_uterus',
+      'uterine_horns',
+      'ovaries',
+      'mammary_slit',
+      'mammary_cistern',
+      'alveolar_lobules',
+    ],
+  },
+];
+
+/** Return guided tours tailored to the active classmate, filtered to valid stops in `anatomy`. */
+export function getGuidedTours(
+  classmateId: string,
+  displayName: string,
+  anatomy: AnatomyDatabase,
+  options?: { inClinic?: boolean },
+): GuidedTour[] {
+  const name = displayName || classmateId.charAt(0).toUpperCase() + classmateId.slice(1);
+  const inClinic = Boolean(options?.inClinic);
+
+  const rawTours: GuidedTour[] =
+    classmateId === 'maris'
+      ? MARIS_GUIDED_TOURS.filter((tour) => inClinic || tour.id !== 'cetacean_pelvic').map((tour) => {
+          if (tour.id === 'renal_route') {
+            return {
+              ...tour,
+              subtitle: `Follow glomerular filtration, tubular transport, and renicular drainage in ${name}.`,
+            };
+          }
+          if (tour.id === 'cetacean_digestive') {
+            return {
+              ...tour,
+              subtitle: `Suction feeding down to ${name}’s forestomach, fundic chamber, and ambergris tract`,
+            };
+          }
+          return tour;
+        })
+      : GUIDED_TOURS.map((tour) => {
+          if (tour.id === 'renal_route') {
+            return {
+              ...tour,
+              subtitle: `Follow glomerular filtration, tubular transport, and urinary drainage in ${name}.`,
+            };
+          }
+          if (tour.id === 'swallow_gastric') {
+            return {
+              ...tour,
+              subtitle:
+                classmateId === 'linda'
+                  ? 'Mastication to gastric churning (Cafeteria route)'
+                  : 'Mastication to gastric churning along the upper GI tract',
+            };
+          }
+          if (tour.id === 'airway_alveoli') {
+            return {
+              ...tour,
+              subtitle:
+                classmateId === 'linda'
+                  ? 'Vulpine turbinates down to the blood–air barrier'
+                  : classmateId === 'vixen'
+                    ? 'Canid turbinates down to the blood–air barrier'
+                    : 'Nasal turbinates down to the blood–air barrier',
+            };
+          }
+          return tour;
+        });
+
+  return rawTours
+    .map((tour) => ({
+      ...tour,
+      stops: tour.stops.filter((id) => Object.hasOwn(anatomy, id)),
+    }))
+    .filter((tour) => tour.stops.length > 0);
+}
 
 export interface QuizQuestion {
   id: string;
@@ -160,17 +319,60 @@ const VULPINE_IDS = [
   'pinna_auricle',
 ];
 
+const CETACEAN_IDS = [
+  'spermaceti_case',
+  'blowhole_valve',
+  'goosebeak_larynx',
+  'blubber_hypodermis',
+  'reniculate_lobules',
+];
+
 /** Compute achievement badges from scanned `anatomyId`s against `anatomy`. */
-export function computeBadges(scannedIds: readonly string[], anatomy: AnatomyDatabase): FactBadge[] {
+export function computeBadges(
+  scannedIds: readonly string[],
+  anatomy: AnatomyDatabase,
+  classmateId = 'linda',
+  displayName?: string,
+): FactBadge[] {
+  const name = displayName ?? (classmateId.charAt(0).toUpperCase() + classmateId.slice(1));
   const scanned = new Set(scannedIds);
   const allEntries = Object.entries(anatomy);
   const countInSystem = (sys: BodySystem) =>
     allEntries.filter(([id, e]) => e.system === sys && scanned.has(id)).length;
   const totalInSystem = (sys: BodySystem) => allEntries.filter(([, e]) => e.system === sys).length;
 
-  const vulpineCount = VULPINE_IDS.filter((id) => scanned.has(id)).length;
+  const comparativeIds = classmateId === 'maris' ? CETACEAN_IDS : VULPINE_IDS;
+  const comparativeCount = comparativeIds.filter((id) => scanned.has(id)).length;
   const totalCount = allEntries.length;
   const cardioNeuro = countInSystem('circulatory') + countInSystem('nervous');
+
+  const comparativeBadge: FactBadge =
+    classmateId === 'maris'
+      ? {
+          id: 'cetacean_comparative',
+          title: 'Comparative Cetacean Anatomist',
+          description: 'Scan 3 cetacean adaptations (spermaceti case, blowhole, goosebeak larynx, blubber, reniculi).',
+          unlocked: comparativeCount >= 3,
+          current: Math.min(comparativeCount, 3),
+          target: 3,
+        }
+      : classmateId === 'vixen'
+        ? {
+            id: 'lupine_comparative',
+            title: 'Comparative Wolf Anatomist',
+            description: 'Scan 3 lupine comparative structures (carnassials, VNO, tail, whiskers, pinna).',
+            unlocked: comparativeCount >= 3,
+            current: Math.min(comparativeCount, 3),
+            target: 3,
+          }
+        : {
+            id: 'fox_comparative',
+            title: 'Comparative Fox Anatomist',
+            description: 'Scan 3 vulpine comparative structures (carnassials, VNO, tail, whiskers, pinna).',
+            unlocked: comparativeCount >= 3,
+            current: Math.min(comparativeCount, 3),
+            target: 3,
+          };
 
   return [
     {
@@ -192,7 +394,10 @@ export function computeBadges(scannedIds: readonly string[], anatomy: AnatomyDat
     {
       id: 'pulmonary_pilot',
       title: 'Pulmonary Pilot',
-      description: 'Scan 6 respiratory landmarks from muzzle to alveoli.',
+      description:
+        classmateId === 'maris'
+          ? 'Scan 6 respiratory landmarks from blowhole to alveoli.'
+          : 'Scan 6 respiratory landmarks from muzzle to alveoli.',
       unlocked: countInSystem('respiratory') >= Math.min(6, totalInSystem('respiratory')),
       current: Math.min(countInSystem('respiratory'), Math.min(6, totalInSystem('respiratory'))),
       target: Math.min(6, Math.max(1, totalInSystem('respiratory'))),
@@ -205,18 +410,11 @@ export function computeBadges(scannedIds: readonly string[], anatomy: AnatomyDat
       current: Math.min(cardioNeuro, 8),
       target: 8,
     },
-    {
-      id: 'fox_comparative',
-      title: 'Comparative Fox Anatomist',
-      description: 'Scan 3 vulpine comparative structures (carnassials, VNO, tail, whiskers, pinna).',
-      unlocked: vulpineCount >= 3,
-      current: Math.min(vulpineCount, 3),
-      target: 3,
-    },
+    comparativeBadge,
     {
       id: 'master_anatomist',
       title: 'Master Anatomist',
-      description: 'Catalogue at least 50% of Linda’s complete atlas.',
+      description: `Catalogue at least 50% of ${name}’s complete atlas.`,
       unlocked: totalCount > 0 && scanned.size >= Math.ceil(totalCount * 0.5),
       current: Math.min(scanned.size, Math.max(1, Math.ceil(totalCount * 0.5))),
       target: Math.max(1, Math.ceil(totalCount * 0.5)),

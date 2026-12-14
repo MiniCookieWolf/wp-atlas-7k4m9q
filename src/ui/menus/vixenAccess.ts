@@ -9,11 +9,11 @@ export function playableSlot(slot: ClassmateListEntry):ClassmateListEntry {
     species: 'Street Wolf (Canis lupus)',
     locked: false,
     cardImage: slot.cardImage ?? 'ui/cards/vixen.webp',
-    unlockAfter: slot.unlockAfter ?? { classmateId: 'linda', percent: 50 },
+    unlockAfter: slot.unlockAfter ?? { classmateId: 'linda', percent: 25 },
   };
 }
 
-// Avoid rounding 49.6% up to 50% for either the badge or the launch gate.
+// Avoid rounding 24.6% up to 25% for either the badge or the launch gate.
 export function discoveryPercent(completion:number){
   return Math.floor(completion*100 + 1e-9);
 }

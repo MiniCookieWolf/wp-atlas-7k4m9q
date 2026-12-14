@@ -110,6 +110,18 @@ export function routinePhaseAt(hour: number): MarisRoutinePhase {
   return 'beach_sleep';
 }
 
+/** True while Maris is currently asleep on the beach in Whole Day with Maris. */
+export function isMarisSleeping(
+  classmateId: string | null | undefined,
+  scenarioId: string | null | undefined,
+): boolean {
+  return (
+    classmateId === 'maris' &&
+    scenarioId === 'whole_day' &&
+    sampleMarisRoutine(marisRoutineStore.getState().hour).eyesClosed
+  );
+}
+
 const PHASE_START_HOUR: Record<MarisRoutinePhase, number> = {
   beach_relax: 9.5,
   ocean_hunt: 16.5,

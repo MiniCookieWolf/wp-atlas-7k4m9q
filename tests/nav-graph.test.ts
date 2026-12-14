@@ -7,14 +7,22 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { describe, expect, it } from 'vitest';
 import lindaConfigJson from '../public/content/linda/classmate.json';
 import vixenConfigJson from '../public/content/vixen/classmate.json';
-import type { ClassmateConfig } from '../src/data/types';
-import { computeAdaptiveAutopilotScale, smoothSteerDirection } from '../src/game/systems/autopilot';
+import type { AnatomyDatabase, ClassmateConfig } from '../src/data/types';
+import {
+  computeAdaptiveAutopilotScale,
+  findZonePath,
+  resolveAutopilotPlan,
+  smoothSteerDirection,
+} from '../src/game/systems/autopilot';
 import { busLength, busRadius } from '../src/game/systems/busScale';
 import { CollisionWorld } from '../src/game/systems/collision';
+import { computeZoneLandmarkGoal } from '../src/game/systems/landmarkGoal';
 import {
   MARIS_NAV_GRAPHS,
   ZONE_NAV_GRAPHS,
   findZoneGraphPath,
+  getZoneNavGraph,
+  sampleNavGraphPoints,
   samplePurePursuit,
   smoothVerifiedPath,
 } from '../src/game/systems/navGraph';
@@ -36,6 +44,7 @@ async function loadCollisionZone(glbPath: string) {
   world.build([scene]);
   const box = new THREE.Box3().setFromObject(scene);
   return {
+    scene,
     world,
     bounds: {
       min: box.min.toArray() as [number, number, number],
@@ -328,3 +337,105 @@ it('flies every Maris rail and reaches each clinical and routine portal',async()
    world.dispose();
  }
 },45000);
+
+it('keeps every Maris interior enclosed with zero carina/bronchus gaps and plans in-lumen scan viewpoints', async () => {
+  const cfg = JSON.parse(readFileSync('public/content/maris/classmate.json', 'utf8')) as ClassmateConfig;
+  const ana = JSON.parse(readFileSync('public/content/maris/anatomy.json', 'utf8')) as AnatomyDatabase;
+  const probeDirs: THREE.Vector3[] = [];
+  for (let ix = -1; ix <= 1; ix++)
+    for (let iy = -1; iy <= 1; iy++)
+      for (let iz = -1; iz <= 1; iz++)
+        if (ix || iy || iz) probeDirs.push(new THREE.Vector3(ix, iy, iz).normalize());
+  const ray = new THREE.Raycaster();
+
+  const customZones = cfg.zones.filter(
+    (z) => !['exterior', 'bloodstream', 'urinary', 'renal_vessels', 'nephron', 'heart'].includes(z.id),
+  );
+  for (const z of customZones) {
+    const graph = getZoneNavGraph(z.id, 'maris')!;
+    const { scene, world } = await loadCollisionZone(`public/${z.model}`);
+    scene.updateMatrixWorld(true);
+    const pts = sampleNavGraphPoints(graph, { zoneId: z.id, maxStep: 0.9 });
+    let voidRays = 0;
+    let totalRays = 0;
+    for (const p of pts) {
+      for (const d of probeDirs) {
+        totalRays++;
+        ray.set(p, d);
+        ray.far = 50;
+        if (ray.intersectObject(scene, true).length === 0) voidRays++;
+      }
+    }
+    const voidPct = voidRays / Math.max(1, totalRays);
+    expect(voidPct, `${z.id} voidPct=${(voidPct * 100).toFixed(1)}%`).toBeLessThanOrEqual(0.02);
+
+    const len = busLength(0.16, z.id) / z.unitScale!;
+    const rad = busRadius(0.16, z.id) / z.unitScale!;
+    const railPts = sampleNavGraphPoints(graph, { zoneId: z.id, maxStep: 0.45 });
+    const parts = Object.entries(ana).filter(([, e]) => e.zone === z.id && e.name);
+    for (const [id] of parts) {
+      if (id === 'uvula') continue; // Runtime dynamic mesh in Mouth
+      const goal = computeZoneLandmarkGoal({
+        colliders: scene,
+        collision: world,
+        anatomyId: id,
+        scan: { anatomy: ana, length: len },
+        navGraph: graph,
+        zoneId: z.id,
+        zoneSpawnPos: z.spawn.position,
+        zoneSpawnLookAt: z.spawn.lookAt,
+        busPos: new THREE.Vector3(...z.spawn.position),
+        standoff: Math.max(2.2 * len, 0.16),
+        busRadius: rad,
+      });
+      expect(goal.verified, `${z.id}:${id} verified`).toBe(true);
+      let nearestRail = railPts[0]!;
+      let minRailDist = Infinity;
+      for (const rp of railPts) {
+        const d = goal.pos.distanceTo(rp);
+        if (d < minRailDist) {
+          minRailDist = d;
+          nearestRail = rp;
+        }
+      }
+      expect(minRailDist, `${z.id}:${id} too far from lumen rail`).toBeLessThanOrEqual(0.5);
+      if (minRailDist > 0.02) {
+        expect(world.passageClear(nearestRail, goal.pos, rad), `${z.id}:${id} crossed lumen wall`).toBe(true);
+      }
+    }
+    world.dispose();
+  }
+}, 90000);
+
+it('routes cleanly across reachable scenarios for Linda, Vixen, and Maris (baseline for AUTOPILOT_ISSUES.md)', () => {
+  const scenariosFor = (c: ClassmateConfig) => c.scenarios.map((s) => s.id);
+  const marisCfg = JSON.parse(readFileSync('public/content/maris/classmate.json', 'utf8')) as ClassmateConfig;
+  const built = new Set(lindaConfig.zones.map((z) => z.id).concat(marisCfg.zones.map((z) => z.id)).concat(['exterior']));
+  const dummyAnatomy = {} as AnatomyDatabase;
+
+  for (const cfg of [lindaConfig, vixenConfig, marisCfg]) {
+    for (const sc of scenariosFor(cfg)) {
+      for (const z of cfg.zones) {
+        const plan = resolveAutopilotPlan(z.id, {
+          config: cfg,
+          anatomy: dummyAnatomy,
+          scenarioId: sc,
+          currentZone: 'exterior',
+          builtZones: built,
+        });
+        expect(plan.kind, `${cfg.id}/${sc} exterior -> ${z.id}`).not.toBe('fail');
+
+        const marisClinicalRestricted = cfg.id === 'maris' && sc !== 'clinic' && ['mammary', 'reproductive_tract'].includes(z.id);
+        const nonClinicDebugRestricted = cfg.id !== 'maris' && sc !== 'clinic' && z.teleport === 'debug';
+        const pathFromExt = findZonePath(cfg, sc, 'exterior', z.id, built);
+        if (marisClinicalRestricted || nonClinicDebugRestricted) {
+          // Clinical/debug zones are either unreachable outside clinic or use resolveAutopilotPlan bridge.
+          expect(pathFromExt === null || plan.kind === 'route').toBe(true);
+        } else {
+          expect(pathFromExt, `${cfg.id}/${sc} exterior -> ${z.id}`).not.toBeNull();
+          expect(findZonePath(cfg, sc, z.id, 'exterior', built), `${cfg.id}/${sc} ${z.id} -> exterior`).not.toBeNull();
+        }
+      }
+    }
+  }
+});

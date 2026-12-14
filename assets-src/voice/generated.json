@@ -20911,14 +20911,6 @@
 "ok": true,
 "say": "Clinical mammary cistern cutaway. Whale milk is thick enough to hold together in ocean currents."
 },
-"582ed1e7": {
-"voice": "maris",
-"sig": "19cb690490ca",
-"dur": 2.981,
-"seed": 1690473,
-"ok": true,
-"say": "[sigh] Waves sound so peaceful under the moon..."
-},
 "592ef8c0": {
 "voice": "maris",
 "sig": "9f707a031b86",
@@ -21222,14 +21214,6 @@
 "seed": 11211630,
 "ok": true,
 "say": "Odd deep vibration through my jaw, distant whale song, maybe?"
-},
-"da672597": {
-"voice": "maris",
-"sig": "2d180fc67e28",
-"dur": 2.413,
-"seed": 2955279,
-"ok": true,
-"say": "[whispering] Just drifting off to the sound of the surf..."
 },
 "e337cc2d": {
 "voice": "maris",
@@ -29150,5 +29134,7389 @@
 "seed": 8249133,
 "ok": true,
 "say": "Near Pyloric stomach. Centre the target before scanning."
+},
+"2bdc06cc": {
+"voice": "maris",
+"sig": "2104f6f41575",
+"dur": 2.338,
+"seed": 2171877,
+"ok": true,
+"say": "[whispering] Mmm... hm..."
+},
+"4b9a4d95": {
+"voice": "maris",
+"sig": "4541e5cef5c8",
+"dur": 2.425,
+"seed": 4546772,
+"ok": true,
+"say": "[whispering] Mmm... [sigh]"
+},
+"81b8b65c": {
+"voice": "maris",
+"sig": "95f28374469e",
+"dur": 2.245,
+"seed": 9826947,
+"ok": true,
+"say": "[whispering] Mmm..."
+},
+"9dd33457": {
+"voice": "maris",
+"sig": "95f28374469e",
+"dur": 2.245,
+"seed": 9826947,
+"ok": true,
+"say": "[whispering] Mmm..."
+},
+"be84c8e5": {
+"voice": "maris",
+"sig": "4541e5cef5c8",
+"dur": 2.425,
+"seed": 4546772,
+"ok": true,
+"say": "[whispering] Mmm... [sigh]"
+},
+"ce862d5c": {
+"voice": "maris",
+"sig": "95f28374469e",
+"dur": 2.245,
+"seed": 9826947,
+"ok": true,
+"say": "[whispering] Mmm..."
+},
+"d4b19bcd": {
+"voice": "maris",
+"sig": "95f28374469e",
+"dur": 2.245,
+"seed": 9826947,
+"ok": true,
+"say": "[whispering] Mmm..."
+},
+"d954ae21": {
+"voice": "maris",
+"sig": "4541e5cef5c8",
+"dur": 2.425,
+"seed": 4546772,
+"ok": true,
+"say": "[whispering] Mmm... [sigh]"
+},
+"fd1414f6": {
+"voice": "maris",
+"sig": "7d9476ee6f44",
+"dur": 2.779,
+"seed": 8230006,
+"ok": true,
+"say": "[whispering] Mmm... five more minutes..."
+},
+"fd982766": {
+"voice": "maris",
+"sig": "1e5b7640188c",
+"dur": 2.231,
+"seed": 2005332,
+"ok": true,
+"say": "[whispering] Mmm... warm waves..."
+},
+"00743dff": {
+"voice": "vixen",
+"sig": "e9a9113c5f6c",
+"dur": 3.856,
+"seed": 15313169,
+"ok": true,
+"say": "Enzyme pipeline dumping digestive cavalry right next to the bile spout."
+},
+"012748de": {
+"voice": "vixen",
+"sig": "f0103dc98b04",
+"dur": 4.644,
+"seed": 15732797,
+"ok": true,
+"say": "[sarcastic] Pocket between lip and gum. Usually where I stash mints between tables."
+},
+"017f9159": {
+"voice": "vixen",
+"sig": "07b9f88dd689",
+"dur": 4.375,
+"seed": 506360,
+"ok": true,
+"say": "[sarcastic] Branching hallways dividing oxygen across separate lung lobes cleanly."
+},
+"0202f939": {
+"voice": "vixen",
+"sig": "e21552966321",
+"dur": 4.151,
+"seed": 14816594,
+"ok": true,
+"say": "[sarcastic] Three leaflets snapping shut before blood drops into the right pump."
+},
+"028c722f": {
+"voice": "vixen",
+"sig": "8ada8b86a87e",
+"dur": 4.25,
+"seed": 9099915,
+"ok": true,
+"say": "[sarcastic] Venous return coming downhill from head, shoulders, and late-night glare."
+},
+"02f4ae75": {
+"voice": "vixen",
+"sig": "235643a73c9b",
+"dur": 4.055,
+"seed": 2315843,
+"ok": true,
+"say": "[sarcastic] Bridge tucked under the cortex coordinating breathing rhythm while I zone out."
+},
+"04484aba": {
+"voice": "vixen",
+"sig": "9d20aa302812",
+"dur": 4.821,
+"seed": 10297514,
+"ok": true,
+"say": "[sigh] Warm pulse humming softly at the hollow of my throat, second wind kicking in."
+},
+"0525b7a0": {
+"voice": "vixen",
+"sig": "e3a1c86ed2c3",
+"dur": 4.121,
+"seed": 14918088,
+"ok": true,
+"say": "Quick reflex hub snapping my ears toward a dropped tray before I even think."
+},
+"061a85fa": {
+"voice": "vixen",
+"sig": "72b76b1ea243",
+"dur": 6.51,
+"seed": 7518059,
+"ok": true,
+"say": "[groan] Temples ache faintly. Need either water, ibuprofen, or two solid days asleep."
+},
+"0639ebff": {
+"voice": "vixen",
+"sig": "c38ed6dec09e",
+"dur": 6.88,
+"seed": 12816086,
+"ok": true,
+"say": "[sigh] Last patron left ten minutes ago. Now it's just fridge hum, neon glare, and me."
+},
+"067c3f53": {
+"voice": "vixen",
+"sig": "5a11a7711b39",
+"dur": 2.859,
+"seed": 5902759,
+"ok": true,
+"say": "[sarcastic] Warm flush fading slowly out of my ears."
+},
+"06fcb746": {
+"voice": "vixen",
+"sig": "bf57bff3f730",
+"dur": 4.346,
+"seed": 12539839,
+"ok": true,
+"say": "[sarcastic] Soft buzz in my left ear, sounds like neon sign hum from the street."
+},
+"073bd46b": {
+"voice": "vixen",
+"sig": "bf6670a24b64",
+"dur": 4.665,
+"seed": 12543600,
+"ok": true,
+"say": "Active pump wall hauling ions out relentlessly without letting water follow."
+},
+"09b56f17": {
+"voice": "vixen",
+"sig": "d669981ebe74",
+"dur": 3.55,
+"seed": 14051736,
+"ok": true,
+"say": "Ten minutes until my boots go back behind the sticky oak bar."
+},
+"0a085f48": {
+"voice": "vixen",
+"sig": "31b362149c61",
+"dur": 4.511,
+"seed": 3257186,
+"ok": true,
+"say": "[sigh] Warm wave rising cleanly toward my shoulders after sitting still a minute."
+},
+"0ad2fd75": {
+"voice": "vixen",
+"sig": "0c2efdad57e5",
+"dur": 5.142,
+"seed": 798461,
+"ok": true,
+"say": "[sarcastic] Behind-the-breastbone training academy turning naive white cells into specialists."
+},
+"0d972a14": {
+"voice": "vixen",
+"sig": "adbf31499196",
+"dur": 4.261,
+"seed": 11386673,
+"ok": true,
+"say": "[sarcastic] Final urinary landmark logged cleanly to finish the tract map."
+},
+"0e8058a7": {
+"voice": "vixen",
+"sig": "7d16e7d10ee3",
+"dur": 4.411,
+"seed": 8197863,
+"ok": true,
+"say": "[sarcastic] Eyelids drooping heavily for half a heartbeat before snapping back open."
+},
+"0f51ae28": {
+"voice": "vixen",
+"sig": "14bd78eac921",
+"dur": 5.0,
+"seed": 1359224,
+"ok": true,
+"say": "[sigh] Tired venous blood clocking back in after hauling crates all evening."
+},
+"0f55296a": {
+"voice": "vixen",
+"sig": "281053e68102",
+"dur": 3.763,
+"seed": 2625619,
+"ok": true,
+"say": "[sigh] Quiet warm relief settling down my right lower back as I sit."
+},
+"10911407": {
+"voice": "vixen",
+"sig": "5ebb2a1dcaad",
+"dur": 3.207,
+"seed": 6208298,
+"ok": true,
+"say": "Quick cold twinge on a tooth edge like dry night air hit it."
+},
+"109b8e07": {
+"voice": "vixen",
+"sig": "a8b0bfcb8929",
+"dur": 6.877,
+"seed": 11055295,
+"ok": true,
+"say": "[sarcastic] Left uterine tube curling smoothly toward the left ovary. [chuckle] Keep it academic, tin can."
+},
+"10b7ef19": {
+"voice": "vixen",
+"sig": "efc708dc0b75",
+"dur": 5.016,
+"seed": 15714056,
+"ok": true,
+"say": "[sigh] Left rib edge feels faintly tight, probably leaned on a milk crate all night."
+},
+"1140168f": {
+"voice": "vixen",
+"sig": "d09d4e63a5e5",
+"dur": 4.084,
+"seed": 13671758,
+"ok": true,
+"say": "[sarcastic] Visual hub turning dim streetlight flicker into clear alley depth."
+},
+"1164f1e3": {
+"voice": "vixen",
+"sig": "a952c0d592e7",
+"dur": 4.463,
+"seed": 11096768,
+"ok": true,
+"say": "[happy] Hollow, sloshy warmth in my belly, last pint met an empty tank."
+},
+"11f0aed5": {
+"voice": "vixen",
+"sig": "ae344e8aec41",
+"dur": 5.512,
+"seed": 11416654,
+"ok": true,
+"say": "[sarcastic] Keep flipping through my tissues like study cards. Half of me misses paramedic prep anyway."
+},
+"15035c0f": {
+"voice": "vixen",
+"sig": "93a569ca9b00",
+"dur": 4.632,
+"seed": 9676137,
+"ok": true,
+"say": "[sarcastic] Main high-pressure riser leaving the left ventricle, careful with the current."
+},
+"15046e37": {
+"voice": "vixen",
+"sig": "2934a511f0eb",
+"dur": 4.181,
+"seed": 2700453,
+"ok": true,
+"say": "Mild tight pinch along my left flank, fading after a deep breath."
+},
+"15133e4e": {
+"voice": "vixen",
+"sig": "749fd7e1520e",
+"dur": 3.908,
+"seed": 7643095,
+"ok": true,
+"say": "First fork left or right. Warm air heading downstairs to earn its keep."
+},
+"16528f3e": {
+"voice": "vixen",
+"sig": "a902485096a6",
+"dur": 4.648,
+"seed": 11076168,
+"ok": true,
+"say": "[sarcastic] Gastric exit chute. Grinding whatever survived three seconds of chewing."
+},
+"172aac3e": {
+"voice": "vixen",
+"sig": "4d520c8bc219",
+"dur": 4.617,
+"seed": 5067276,
+"ok": true,
+"say": "[sarcastic] Still breathing. [chuckle] Still awake. Take your time, tin can."
+},
+"17ae611c": {
+"voice": "vixen",
+"sig": "4f1698e771b3",
+"dur": 4.439,
+"seed": 5183128,
+"ok": true,
+"say": "[groan] Active follicular bulb churning out coarse lupine guard hairs nonstop."
+},
+"185dbe82": {
+"voice": "vixen",
+"sig": "d18411b1043b",
+"dur": 5.82,
+"seed": 13730833,
+"ok": true,
+"say": "[sarcastic] Always keep spare hairpins in the register tray, mostly for picking broken jukebox latches."
+},
+"1d725990": {
+"voice": "vixen",
+"sig": "5fa42e6edd9f",
+"dur": 5.102,
+"seed": 6267950,
+"ok": true,
+"say": "Decodes jukebox lyrics, bar fights, and every awkward silence I walk into."
+},
+"1d9d7739": {
+"voice": "vixen",
+"sig": "a6a43fe6405b",
+"dur": 3.153,
+"seed": 10921023,
+"ok": true,
+"say": "Give me quiet glassware and cold hops any night."
+},
+"1dbfc5c6": {
+"voice": "vixen",
+"sig": "15c24d3939c0",
+"dur": 4.394,
+"seed": 1425997,
+"ok": true,
+"say": "[sarcastic] Okay, who bumped my elbow? Wait, nobody's sitting there."
+},
+"1dd99ef7": {
+"voice": "vixen",
+"sig": "81e4ee68f3b5",
+"dur": 4.961,
+"seed": 8512750,
+"ok": true,
+"say": "[sigh] Slow internal shift down my right flank. Running purely on stubbornness tonight."
+},
+"1dfc5114": {
+"voice": "vixen",
+"sig": "877c520cc36a",
+"dur": 3.815,
+"seed": 8879186,
+"ok": true,
+"say": "Still got that last jukebox chorus stuck echoing behind my ears."
+},
+"1f17f6c3": {
+"voice": "vixen",
+"sig": "6cd36f7e2f8c",
+"dur": 3.423,
+"seed": 7132015,
+"ok": true,
+"say": "Quick musical buzz in my chest, just stress winding down."
+},
+"1f4a4eeb": {
+"voice": "vixen",
+"sig": "bbb6114fed7e",
+"dur": 3.682,
+"seed": 12301841,
+"ok": true,
+"say": "Back jaw clenched instinctively, caught myself grinding my cheek teeth."
+},
+"20ce867c": {
+"voice": "vixen",
+"sig": "67fecd5cce04",
+"dur": 4.453,
+"seed": 6815437,
+"ok": true,
+"say": "Final broad nozzle dripping concentrated filtrate off the renal papilla."
+},
+"20edc642": {
+"voice": "vixen",
+"sig": "4dab6e76aec5",
+"dur": 2.466,
+"seed": 5090158,
+"ok": true,
+"say": "[sarcastic] Careful, those cuffs cost extra."
+},
+"224bd083": {
+"voice": "vixen",
+"sig": "3d058115d063",
+"dur": 5.554,
+"seed": 3999105,
+"ok": true,
+"say": "[sarcastic] Domed breathing piston, drops for oxygen, spasms for hiccups, zero warning."
+},
+"2368e5c4": {
+"voice": "vixen",
+"sig": "eaad65518eaf",
+"dur": 5.007,
+"seed": 15379813,
+"ok": true,
+"say": "[groan] Hungry pang shooting softly across my upper waist. Street noodles, please."
+},
+"23f21cb4": {
+"voice": "vixen",
+"sig": "14e19730ba9c",
+"dur": 5.037,
+"seed": 1368471,
+"ok": true,
+"say": "[sarcastic] Upper bladder exit ring, academic urinary landmark, clean scan."
+},
+"243f6c9d": {
+"voice": "vixen",
+"sig": "557a613884f3",
+"dur": 4.565,
+"seed": 5601889,
+"ok": true,
+"say": "[sigh] Four hours of sleep and a guided organ tour. Classic Tuesday."
+},
+"25616610": {
+"voice": "vixen",
+"sig": "44b98d6c7792",
+"dur": 5.655,
+"seed": 4503949,
+"ok": true,
+"say": "[sigh] Cold lager beats cold alley rain, even when the keg sputters on the last pour."
+},
+"25fb113e": {
+"voice": "vixen",
+"sig": "c951fb876768",
+"dur": 4.146,
+"seed": 13193723,
+"ok": true,
+"say": "Lower cervical opening landmark mapped cleanly under clinical illumination."
+},
+"2613253d": {
+"voice": "vixen",
+"sig": "40f224bc389e",
+"dur": 4.852,
+"seed": 4256292,
+"ok": true,
+"say": "Water-permeable dip shedding hydration fast into high-salt surrounding tissue."
+},
+"2631de1f": {
+"voice": "vixen",
+"sig": "6692cf7057a0",
+"dur": 3.443,
+"seed": 6722255,
+"ok": true,
+"say": "Tiny weird twitch right inside my ribs, must've slept crooked."
+},
+"276a85e3": {
+"voice": "vixen",
+"sig": "db779798c4a1",
+"dur": 4.542,
+"seed": 14382999,
+"ok": true,
+"say": "[groan] Heavy ache easing gradually out of my scuffed-boot calves."
+},
+"27cd4842": {
+"voice": "vixen",
+"sig": "62e8f22a58ed",
+"dur": 6.296,
+"seed": 6482162,
+"ok": true,
+"say": "[sigh] Between closing bar inventory and biology tours, tonight's officially the weirdest shift I've worked."
+},
+"28069516": {
+"voice": "vixen",
+"sig": "6e30f768029b",
+"dur": 4.652,
+"seed": 7221495,
+"ok": true,
+"say": "[sarcastic] Right uterine tube lining, ciliated folds documented for the atlas."
+},
+"2956ce88": {
+"voice": "vixen",
+"sig": "3fa009a30d7c",
+"dur": 4.766,
+"seed": 4169737,
+"ok": true,
+"say": "Paws tingling warmly as circulation wakes back up out of the night chill."
+},
+"2a112f6f": {
+"voice": "vixen",
+"sig": "d99083733ec4",
+"dur": 3.932,
+"seed": 14258307,
+"ok": true,
+"say": "[sarcastic] If my Rumbler interrupts your readings, charge it rent. [chuckle]"
+},
+"2a21e70d": {
+"voice": "vixen",
+"sig": "240afaa92816",
+"dur": 2.987,
+"seed": 2362106,
+"ok": true,
+"say": "[sarcastic] Popped my jaw slightly and my left ear cleared right out."
+},
+"2a2401b5": {
+"voice": "vixen",
+"sig": "4c689fb44a10",
+"dur": 6.006,
+"seed": 5007519,
+"ok": true,
+"say": "Slow pulse steady enough behind my breastbone, maybe my resting pulse isn't cursed after all."
+},
+"2a62427e": {
+"voice": "vixen",
+"sig": "1fbdb7ed77f1",
+"dur": 4.923,
+"seed": 2080183,
+"ok": true,
+"say": "[sarcastic] Soft rear wall of the trachea so swallowing a sandwich doesn't pinch my throat."
+},
+"2aa29ce5": {
+"voice": "vixen",
+"sig": "e7ed9bb71c1e",
+"dur": 4.485,
+"seed": 15199643,
+"ok": true,
+"say": "[sarcastic] Gentle low weight, mental note to grab water right after the restroom."
+},
+"2b425d74": {
+"voice": "vixen",
+"sig": "eb2661a2b6e9",
+"dur": 2.802,
+"seed": 15410785,
+"ok": true,
+"say": "[sarcastic] Easy on the brakes, I still need those tissues later."
+},
+"2bb80714": {
+"voice": "vixen",
+"sig": "df65199b6adb",
+"dur": 4.315,
+"seed": 14640409,
+"ok": true,
+"say": "[sarcastic] Green highway keeping deep-fried bar food from staging a mutiny."
+},
+"2c25408c": {
+"voice": "vixen",
+"sig": "cae7c0670882",
+"dur": 4.672,
+"seed": 13297600,
+"ok": true,
+"say": "[sarcastic] Pressure-relief patch letting inner-ear fluid ripple without jamming up."
+},
+"2ce89e93": {
+"voice": "vixen",
+"sig": "1cbe587102f0",
+"dur": 4.561,
+"seed": 1883736,
+"ok": true,
+"say": "Tiny hitch when I swallow. Nothing. Chalk it up to dry air."
+},
+"2d8417d2": {
+"voice": "vixen",
+"sig": "7576e8c12b37",
+"dur": 4.888,
+"seed": 7698152,
+"ok": true,
+"say": "[sigh] Roof of my mouth tingled as someone walked past carrying garlic takeout."
+},
+"2fac6cf3": {
+"voice": "vixen",
+"sig": "c67b4176ccad",
+"dur": 4.888,
+"seed": 13007681,
+"ok": true,
+"say": "[sarcastic] Elastic smooth-muscle coat stretching patiently through four-hour bar rushes."
+},
+"2ffc14bc": {
+"voice": "vixen",
+"sig": "ee68e5679071",
+"dur": 5.215,
+"seed": 15624421,
+"ok": true,
+"say": "[groan] Deep tired ache right inside my shins after twelve hours standing behind oak."
+},
+"30704832": {
+"voice": "vixen",
+"sig": "ae65aefbf93e",
+"dur": 4.19,
+"seed": 11429294,
+"ok": true,
+"say": "[sarcastic] Tight little pressure valve deciding how hard each filter tuft runs."
+},
+"30caea8f": {
+"voice": "vixen",
+"sig": "c4cb9f0219f5",
+"dur": 3.995,
+"seed": 12897183,
+"ok": true,
+"say": "[sigh] Warm sigh easing tightness out of my chest cavity."
+},
+"31c4ee41": {
+"voice": "vixen",
+"sig": "ed56cd528761",
+"dur": 5.807,
+"seed": 15554253,
+"ok": true,
+"say": "[sarcastic] Soft, slow stir deep in my middle. [chuckle] Come on, Rumbler, behave."
+},
+"32bf1c6e": {
+"voice": "vixen",
+"sig": "df621dd8c50a",
+"dur": 3.736,
+"seed": 14639645,
+"ok": true,
+"say": "[sigh] Quick dry throat catch, cleared it quietly with a scoff."
+},
+"336e0e76": {
+"voice": "vixen",
+"sig": "da83327f755f",
+"dur": 3.881,
+"seed": 14320434,
+"ok": true,
+"say": "[sigh] Heavy, tired warmth drifting gently down from my shoulders."
+},
+"33e6c152": {
+"voice": "vixen",
+"sig": "2d3ddb6542b9",
+"dur": 4.432,
+"seed": 2964955,
+"ok": true,
+"say": "[sarcastic] Tiny flutter deep behind my ribs, must've held my breath without noticing."
+},
+"34d4fce0": {
+"voice": "vixen",
+"sig": "0589c76e8cd5",
+"dur": 5.019,
+"seed": 362951,
+"ok": true,
+"say": "[sigh] Warm heaviness tucked under my right ribs, long shifts take a toll."
+},
+"34e8b456": {
+"voice": "vixen",
+"sig": "a12f9ce8a507",
+"dur": 4.17,
+"seed": 10563484,
+"ok": true,
+"say": "[sarcastic] Tall arterial columns squeezing neatly between kidney pyramids."
+},
+"36213e23": {
+"voice": "vixen",
+"sig": "818505253de4",
+"dur": 3.497,
+"seed": 8488197,
+"ok": true,
+"say": "Sudden dipping energy buzz, definitely need real carbs soon."
+},
+"3641aa40": {
+"voice": "vixen",
+"sig": "deb7a2672d64",
+"dur": 4.362,
+"seed": 14596002,
+"ok": true,
+"say": "[sarcastic] Joined meeting chamber blending liver bile and pancreatic juice smoothly."
+},
+"368a7998": {
+"voice": "vixen",
+"sig": "c31d700ae6f9",
+"dur": 4.142,
+"seed": 12787056,
+"ok": true,
+"say": "[sarcastic] End of the smooth airway road right before gas exchange kicks off."
+},
+"382b5e0c": {
+"voice": "vixen",
+"sig": "1c1933ed4087",
+"dur": 5.499,
+"seed": 1841459,
+"ok": true,
+"say": "[sarcastic] Airway express. Please avoid coughing triggers, I've got glasses to stack."
+},
+"38c7df78": {
+"voice": "vixen",
+"sig": "dad65baaa7da",
+"dur": 5.095,
+"seed": 14341723,
+"ok": true,
+"say": "[sarcastic] Yes, the fishnet sleeves stayed on. No, I'm not freezing. Mostly out of stubbornness."
+},
+"38c8511b": {
+"voice": "vixen",
+"sig": "3634fb914587",
+"dur": 3.922,
+"seed": 3552507,
+"ok": true,
+"say": "Tiny crisp tap inside my right ear, dropped pebble in the alley?"
+},
+"39d41bbf": {
+"voice": "vixen",
+"sig": "b42ef6125eb9",
+"dur": 4.489,
+"seed": 11808502,
+"ok": true,
+"say": "Quick electrical jolt, Wait, nope, just shivering from the breeze."
+},
+"39e343ee": {
+"voice": "vixen",
+"sig": "d229c4ae9332",
+"dur": 4.656,
+"seed": 13773252,
+"ok": true,
+"say": "Precision coil polishing electrolyte levels under steady hormonal cues."
+},
+"3a5263c5": {
+"voice": "vixen",
+"sig": "171653ecee18",
+"dur": 4.795,
+"seed": 1513043,
+"ok": true,
+"say": "Outer filtration belt packed with tiny microscopic sieves working overtime."
+},
+"3a6fa5a9": {
+"voice": "vixen",
+"sig": "ddaf37122df6",
+"dur": 3.586,
+"seed": 14528311,
+"ok": true,
+"say": "Broad outflow pipe parting left and right straight out of the heart base."
+},
+"3afeefb3": {
+"voice": "vixen",
+"sig": "4229db36a571",
+"dur": 5.44,
+"seed": 4336091,
+"ok": true,
+"say": "[sarcastic] My combat boots are still dusty from the alley stairs, just try not to scan the treads."
+},
+"3b1ccb20": {
+"voice": "vixen",
+"sig": "7b890880826d",
+"dur": 5.182,
+"seed": 8096008,
+"ok": true,
+"say": "Looked for spare keys in my jacket pocket; found two coffee stirrers and a guitar pick."
+},
+"3b38217e": {
+"voice": "vixen",
+"sig": "055416854338",
+"dur": 2.993,
+"seed": 349206,
+"ok": true,
+"say": "Heavy, quiet thrum dead center behind my breastbone."
+},
+"3bb33a4c": {
+"voice": "vixen",
+"sig": "25237b5fdb88",
+"dur": 5.274,
+"seed": 2433915,
+"ok": true,
+"say": "Faint, soft double-thump under my ribs. Classic over-caffeinated evening."
+},
+"3bf2f32a": {
+"voice": "vixen",
+"sig": "6bb1194987e7",
+"dur": 5.125,
+"seed": 7057689,
+"ok": true,
+"say": "[sarcastic] Cartilage wall dividing nostrils. Slightly crooked, long story, bad doorknob."
+},
+"3c19bb21": {
+"voice": "vixen",
+"sig": "2825c1d1455d",
+"dur": 5.266,
+"seed": 2631105,
+"ok": true,
+"say": "[sigh] Low quiet rumble down on my right flank. Pretzels don't count as dinner."
+},
+"3c2371c3": {
+"voice": "vixen",
+"sig": "6925ab903eb0",
+"dur": 3.083,
+"seed": 6890923,
+"ok": true,
+"say": "Chest warmed up a notch after shaking off the night chill."
+},
+"3d8e43af": {
+"voice": "vixen",
+"sig": "83866bb81542",
+"dur": 4.372,
+"seed": 8619627,
+"ok": true,
+"say": "[sigh] Pea-sized boss under the brain running hormones on four hours of sleep."
+},
+"3e869496": {
+"voice": "vixen",
+"sig": "fbf1a44e6330",
+"dur": 5.334,
+"seed": 16511396,
+"ok": true,
+"say": "[sarcastic] Main lymph conveyor hauling fats and reclaimed fluid straight back to chest veins."
+},
+"3f8bbbc6": {
+"voice": "vixen",
+"sig": "e7cd60c57605",
+"dur": 5.235,
+"seed": 15191392,
+"ok": true,
+"say": "[sigh] Warm rush deep behind my sternum after climbing those fire-escape stairs."
+},
+"41b1a9bf": {
+"voice": "vixen",
+"sig": "1c81eb2aa852",
+"dur": 4.417,
+"seed": 1868267,
+"ok": true,
+"say": "[sarcastic] Tell me when you hit my caffeine receptors. Should look like a crowded subway."
+},
+"41e9c171": {
+"voice": "vixen",
+"sig": "3f1476fa8ae1",
+"dur": 5.363,
+"seed": 4134006,
+"ok": true,
+"say": "[sigh] Segmented core wall keeping posture upright through twelve-hour double shifts."
+},
+"4227862e": {
+"voice": "vixen",
+"sig": "3f13a18090fd",
+"dur": 4.17,
+"seed": 4133793,
+"ok": true,
+"say": "[sarcastic] Right middle ear vault, mostly picks up jukebox bass through the wall."
+},
+"4415094b": {
+"voice": "vixen",
+"sig": "b3298e8b205d",
+"dur": 4.697,
+"seed": 11741582,
+"ok": true,
+"say": "[sigh] Sudden chill followed by sweater warmth, weather can't make up its mind."
+},
+"4466f73b": {
+"voice": "vixen",
+"sig": "68bcc8c4cefa",
+"dur": 4.125,
+"seed": 6864072,
+"ok": true,
+"say": "[sarcastic] Course hairs up front catching alley soot before my turbinates deal with it."
+},
+"4528939d": {
+"voice": "vixen",
+"sig": "f85b93791720",
+"dur": 6.066,
+"seed": 16276371,
+"ok": true,
+"say": "[sarcastic] Faint internal tug down my flank, mental note: find a real restroom before walking home."
+},
+"455a1c07": {
+"voice": "vixen",
+"sig": "850248a8096e",
+"dur": 5.106,
+"seed": 8716872,
+"ok": true,
+"say": "[sarcastic] Shield in front of my voice box. Responsible for half my deadpan sigh range."
+},
+"455c5a39": {
+"voice": "vixen",
+"sig": "c7205bbeba92",
+"dur": 4.929,
+"seed": 13049947,
+"ok": true,
+"say": "Sharp startle reflex at a clattering bottle, false alarm, just wind."
+},
+"48145b29": {
+"voice": "vixen",
+"sig": "d8a8e4995832",
+"dur": 3.008,
+"seed": 14199012,
+"ok": true,
+"say": "Brief pressure balance pop deep inside my right ear."
+},
+"486f93c9": {
+"voice": "vixen",
+"sig": "747e044fa92d",
+"dur": 4.593,
+"seed": 7634436,
+"ok": true,
+"say": "[sigh] Long basement elevator hauling blood up from tired boots and tail."
+},
+"4925f291": {
+"voice": "vixen",
+"sig": "f77abb44edb9",
+"dur": 3.215,
+"seed": 16218811,
+"ok": true,
+"say": "[sarcastic] Heart rate settling softly now that last call is done."
+},
+"4928e60d": {
+"voice": "vixen",
+"sig": "2b2576406847",
+"dur": 4.915,
+"seed": 2827638,
+"ok": true,
+"say": "[sigh] Balanced effortlessly on a rusty bar stool despite four hours' sleep."
+},
+"4b0af419": {
+"voice": "vixen",
+"sig": "fd3ebb882e84",
+"dur": 4.571,
+"seed": 16596667,
+"ok": true,
+"say": "Weird flicker of deja vu, Wait, did I actually lock the back alley door?"
+},
+"4c467535": {
+"voice": "vixen",
+"sig": "61668f58aae2",
+"dur": 4.892,
+"seed": 6383247,
+"ok": true,
+"say": "Innermost uterine lining documented cleanly for comparative mammalian physiology."
+},
+"4cd61148": {
+"voice": "vixen",
+"sig": "b6d4fa83b752",
+"dur": 3.704,
+"seed": 11982074,
+"ok": true,
+"say": "Okay, note taken, that iced tea is catching up with me."
+},
+"4dc3facd": {
+"voice": "vixen",
+"sig": "9db49cfcdec7",
+"dur": 5.142,
+"seed": 10335388,
+"ok": true,
+"say": "[sarcastic] Command center weighing bad jokes against rent deadlines. Usually picks bad jokes."
+},
+"4e084cd6": {
+"voice": "vixen",
+"sig": "b64f33ab1db2",
+"dur": 5.215,
+"seed": 11947827,
+"ok": true,
+"say": "[sarcastic] Look at you checking every landmark in order. Gives my EMT quiz stack some competition."
+},
+"4f1cc7c8": {
+"voice": "vixen",
+"sig": "bff1d4d32a8e",
+"dur": 6.28,
+"seed": 12579284,
+"ok": true,
+"say": "[sigh] Tiny fluttering sensation high in my chest. Ease off the espresso tomorrow."
+},
+"4f60fa53": {
+"voice": "vixen",
+"sig": "638301948a7b",
+"dur": 4.87,
+"seed": 6521601,
+"ok": true,
+"say": "[sarcastic] If my Rumbler drowns out your microphone, blame four-hour-old bar pretzels. [chuckle]"
+},
+"4fb60f3d": {
+"voice": "vixen",
+"sig": "54cfcf9bfa71",
+"dur": 4.026,
+"seed": 5558223,
+"ok": true,
+"say": "Scratched the back of my ear lightly; cheap hoodie collar chafes."
+},
+"5177e6f7": {
+"voice": "vixen",
+"sig": "59dbd70a2818",
+"dur": 5.177,
+"seed": 5888983,
+"ok": true,
+"say": "[sarcastic] Short upper gut arterial trunk fueling liver, stomach, and spleen all at once."
+},
+"518c4814": {
+"voice": "vixen",
+"sig": "5b3eb23f95fe",
+"dur": 4.605,
+"seed": 5979826,
+"ok": true,
+"say": "[groan] Mild dull stiffness high in my left back from hauling stock cartons."
+},
+"51aa37ef": {
+"voice": "vixen",
+"sig": "f307f1b77e35",
+"dur": 4.308,
+"seed": 15927281,
+"ok": true,
+"say": "[sarcastic] Bony roof. Burns first whenever I lose patience with hot bar pretzels."
+},
+"51cd714e": {
+"voice": "vixen",
+"sig": "241b45a1962a",
+"dur": 4.042,
+"seed": 2366277,
+"ok": true,
+"say": "Heavy, unhurried breath sinking automatically out of my shoulders."
+},
+"5237eb65": {
+"voice": "vixen",
+"sig": "12df870346cf",
+"dur": 4.438,
+"seed": 1236871,
+"ok": true,
+"say": "[sigh] Blinked hard under a flickering streetlamp, eyes are dead tired."
+},
+"52fc4498": {
+"voice": "vixen",
+"sig": "e7d48cfac77c",
+"dur": 5.785,
+"seed": 15193228,
+"ok": true,
+"say": "[sarcastic] Cold drizzle tickled the fur on my wrist. Rain, naturally, two minutes after drying off."
+},
+"538224e6": {
+"voice": "vixen",
+"sig": "5bccaafc71d3",
+"dur": 5.477,
+"seed": 6016170,
+"ok": true,
+"say": "[sarcastic] Front door to the Rumbler. [chuckle] Usually swinging open for cold black coffee."
+},
+"53bbbc19": {
+"voice": "vixen",
+"sig": "c7ee6501acb6",
+"dur": 4.665,
+"seed": 13102693,
+"ok": true,
+"say": "[sigh] Steady, quiet thump tucked deep behind my lower back."
+},
+"53f5e7d5": {
+"voice": "vixen",
+"sig": "4029cf3353cf",
+"dur": 3.419,
+"seed": 4205007,
+"ok": true,
+"say": "Solid, steady pulse rolling along behind my sternum."
+},
+"55af224a": {
+"voice": "vixen",
+"sig": "15d3433454b9",
+"dur": 4.769,
+"seed": 1430339,
+"ok": true,
+"say": "[groan] Pressed a knuckle against my chest bone, stiff from hauling bar crates."
+},
+"562bb2ed": {
+"voice": "vixen",
+"sig": "4e269df4033c",
+"dur": 3.906,
+"seed": 5121693,
+"ok": true,
+"say": "Touched my lower collar quietly, throat's hoarse from shouting last call."
+},
+"57850ba4": {
+"voice": "vixen",
+"sig": "0aa663c421b0",
+"dur": 5.322,
+"seed": 697955,
+"ok": true,
+"say": "Microscopic developing structure catalogued accurately inside the ovarian cortex."
+},
+"595865fc": {
+"voice": "vixen",
+"sig": "17774646cbec",
+"dur": 4.703,
+"seed": 1537862,
+"ok": true,
+"say": "[sarcastic] Heavy arterial express descending along the spine, fast ride downhill."
+},
+"5c3c243d": {
+"voice": "vixen",
+"sig": "5057382dd0d7",
+"dur": 4.977,
+"seed": 5265208,
+"ok": true,
+"say": "[sigh] Nobody asks for extra limes out here. Best acoustics in town."
+},
+"5de4dd8e": {
+"voice": "vixen",
+"sig": "ff1933990a1e",
+"dur": 4.056,
+"seed": 16718131,
+"ok": true,
+"say": "[sigh] Faint buzz in a side tooth. Crushed ice will do that."
+},
+"5f123b93": {
+"voice": "vixen",
+"sig": "662c7adb02f9",
+"dur": 3.543,
+"seed": 6696058,
+"ok": true,
+"say": "[sarcastic] Faint pulse fluttering right behind my Rumbler. [chuckle]"
+},
+"5f4a4768": {
+"voice": "vixen",
+"sig": "6e3d862ec1e7",
+"dur": 3.691,
+"seed": 7224710,
+"ok": true,
+"say": "[groan] Subtle quiet ache fading softly along my mid-back."
+},
+"5f941218": {
+"voice": "vixen",
+"sig": "17cf2099528d",
+"dur": 4.688,
+"seed": 1560352,
+"ok": true,
+"say": "Cushioned fluid chambers keeping my brain buoyant inside a stubborn skull."
+},
+"601d3aa9": {
+"voice": "vixen",
+"sig": "d031b557eb08",
+"dur": 5.847,
+"seed": 13644213,
+"ok": true,
+"say": "[sarcastic] Swear my Rumbler's auditioning for the bass section tonight. [chuckle] Hush up already."
+},
+"609afc42": {
+"voice": "vixen",
+"sig": "55d40234db9e",
+"dur": 4.227,
+"seed": 5624834,
+"ok": true,
+"say": "Bouncer at the cerebral door, switches half my noise off when I finally nap."
+},
+"60ed3351": {
+"voice": "vixen",
+"sig": "1a0cb5cf5d0c",
+"dur": 5.537,
+"seed": 1707189,
+"ok": true,
+"say": "[sarcastic] Lobed wolf lungs, spongy, quiet, and doing fine considering the city smog."
+},
+"65588673": {
+"voice": "vixen",
+"sig": "0e51a04c1fc4",
+"dur": 3.913,
+"seed": 938400,
+"ok": true,
+"say": "Unexpected tiny hiccup under my ribs. Gone already."
+},
+"65e997ba": {
+"voice": "vixen",
+"sig": "3a4be705ae6f",
+"dur": 4.797,
+"seed": 3820519,
+"ok": true,
+"say": "Grand curve launching oxygen up toward ears, head, and worn boots alike."
+},
+"667da3a9": {
+"voice": "vixen",
+"sig": "3e0ad3a7c53c",
+"dur": 3.813,
+"seed": 4066003,
+"ok": true,
+"say": "[sarcastic] Sharp, steady dub knocking cheerfully against my left ribs."
+},
+"66bc197e": {
+"voice": "vixen",
+"sig": "f33c830f777a",
+"dur": 4.469,
+"seed": 15940739,
+"ok": true,
+"say": "Four tiny mineral controllers buried behind the thyroid keeping calcium rock-steady."
+},
+"67020b68": {
+"voice": "vixen",
+"sig": "aa25ad44c216",
+"dur": 4.091,
+"seed": 11150765,
+"ok": true,
+"say": "Clustered secretory units documented in standard academic cutaway."
+},
+"68d5542b": {
+"voice": "vixen",
+"sig": "6bdbdb20c0d6",
+"dur": 4.538,
+"seed": 7068635,
+"ok": true,
+"say": "[sarcastic] Little membrane door turning air buzz directly into inner-ear waves."
+},
+"68f6f478": {
+"voice": "vixen",
+"sig": "9b9b376c37c7",
+"dur": 3.972,
+"seed": 10197815,
+"ok": true,
+"say": "[sarcastic] Warm trickle sensation deep under my ribs, rumbling again."
+},
+"691e779b": {
+"voice": "vixen",
+"sig": "d0e745a1846a",
+"dur": 6.15,
+"seed": 13690693,
+"ok": true,
+"say": "[sarcastic] Thick collagen bed anchoring roots, oil glands, and street-hardened whiskers."
+},
+"693345a3": {
+"voice": "vixen",
+"sig": "3d1b22a6441a",
+"dur": 4.753,
+"seed": 4004642,
+"ok": true,
+"say": "[sarcastic] The funnel where food pivots back and air drops forward. Zero room for error."
+},
+"6a1f0f7c": {
+"voice": "vixen",
+"sig": "3fbd44195eab",
+"dur": 3.84,
+"seed": 4177220,
+"ok": true,
+"say": "[sarcastic] Automatic deep sigh dropping my tense shoulders half an inch."
+},
+"6b3bef43": {
+"voice": "vixen",
+"sig": "1e7bbc4bbe64",
+"dur": 4.529,
+"seed": 1997756,
+"ok": true,
+"say": "[sarcastic] Springy armor housing lungs and heart without slowing a sprint down an alley."
+},
+"6ba39a8f": {
+"voice": "vixen",
+"sig": "d35af419d796",
+"dur": 3.56,
+"seed": 13851380,
+"ok": true,
+"say": "Warm steady beat settling comfortably down after getting off my feet."
+},
+"6c4058c4": {
+"voice": "vixen",
+"sig": "692dd68abd65",
+"dur": 4.673,
+"seed": 6893014,
+"ok": true,
+"say": "[sarcastic] Remind me to teach Gerald the pigeon a clinical greeting before I clock back in tomorrow."
+},
+"6c43b054": {
+"voice": "vixen",
+"sig": "297635c1867a",
+"dur": 4.703,
+"seed": 2717237,
+"ok": true,
+"say": "[sarcastic] Dark deoxygenated stream cruising out into fine lung capillaries for air."
+},
+"6d28901e": {
+"voice": "vixen",
+"sig": "f6735a90d3d6",
+"dur": 5.356,
+"seed": 16151386,
+"ok": true,
+"say": "[sarcastic] Three-ply filter screen letting small salts cross while saving vital plasma protein."
+},
+"6d8021dc": {
+"voice": "vixen",
+"sig": "7e93a76895f8",
+"dur": 4.283,
+"seed": 8295335,
+"ok": true,
+"say": "Touched my throat lightly, voice sounds raspier than usual after closing."
+},
+"6efb3e91": {
+"voice": "vixen",
+"sig": "359627c4a741",
+"dur": 4.079,
+"seed": 3511847,
+"ok": true,
+"say": "[sarcastic] Brief conduction tap on the brakes so the ventricles fill before firing."
+},
+"707604b1": {
+"voice": "vixen",
+"sig": "676f6f5f3ea0",
+"dur": 5.736,
+"seed": 6778735,
+"ok": true,
+"say": "[sarcastic] Tiny canine cul-de-sac before the colon. Minimalist design, suits my apartment."
+},
+"7285165a": {
+"voice": "vixen",
+"sig": "44ee523e15c9",
+"dur": 4.347,
+"seed": 4517458,
+"ok": true,
+"say": "Shared booth for breathing and midnight noodles. Please watch your turn signals."
+},
+"751969cc": {
+"voice": "vixen",
+"sig": "569c414454d6",
+"dur": 3.365,
+"seed": 5676097,
+"ok": true,
+"say": "Faint tickle behind my collarbone. Deep breath settled it."
+},
+"7527c78a": {
+"voice": "vixen",
+"sig": "6b3f2f85513c",
+"dur": 5.08,
+"seed": 7028527,
+"ok": true,
+"say": "[sigh] Lazy heavy settle across my midsection after sitting down off my shift."
+},
+"756e6445": {
+"voice": "vixen",
+"sig": "3088d0a4665f",
+"dur": 3.675,
+"seed": 3180752,
+"ok": true,
+"say": "[sarcastic] Subtle humming buzz ticking in my right ear, gone in a second."
+},
+"7704f9c6": {
+"voice": "vixen",
+"sig": "be2cae471d83",
+"dur": 4.061,
+"seed": 12463278,
+"ok": true,
+"say": "Tip jar held three bus tokens and a paperclip. Living large."
+},
+"77632e40": {
+"voice": "vixen",
+"sig": "24ae720408b3",
+"dur": 3.025,
+"seed": 2403954,
+"ok": true,
+"say": "[sarcastic] Steady deep thump beating time along my back."
+},
+"797824b6": {
+"voice": "vixen",
+"sig": "66ddbb98ce2e",
+"dur": 4.996,
+"seed": 6741435,
+"ok": true,
+"say": "Outer waterproof shield, tough enough for brick walls, soft enough under purple dye."
+},
+"79aa24c2": {
+"voice": "vixen",
+"sig": "19b6416cabc4",
+"dur": 5.051,
+"seed": 1685057,
+"ok": true,
+"say": "Gentle warm twist deep in my belly, digesting three hours' worth of coffee."
+},
+"7c42d1f5": {
+"voice": "vixen",
+"sig": "65ecf7b02895",
+"dur": 4.409,
+"seed": 6679799,
+"ok": true,
+"say": "[sarcastic] Curved on-ramp joining finished filtrate quietly into a collecting trunk."
+},
+"7e02c6b5": {
+"voice": "vixen",
+"sig": "b59c5450437f",
+"dur": 4.586,
+"seed": 11902036,
+"ok": true,
+"say": "First haul uphill along the right flank. Water recovery crew starts here."
+},
+"7e18e2e4": {
+"voice": "vixen",
+"sig": "29c9bafefa23",
+"dur": 4.538,
+"seed": 2738618,
+"ok": true,
+"say": "[sarcastic] Pressurized uphill lane bringing fresh blood straight through the cranial barrier."
+},
+"7e20efea": {
+"voice": "vixen",
+"sig": "59862a985645",
+"dur": 4.868,
+"seed": 5867050,
+"ok": true,
+"say": "[sarcastic] Hollow skull pockets. Lighten the head until a winter cold turns them into bass drums."
+},
+"7e3b82ba": {
+"voice": "vixen",
+"sig": "ecf71c564d77",
+"dur": 3.88,
+"seed": 15529756,
+"ok": true,
+"say": "Right hammer ossicle vibrating whenever customers argue by the pool table."
+},
+"7e6112d4": {
+"voice": "vixen",
+"sig": "a0d9cfd3d5bd",
+"dur": 4.824,
+"seed": 10541519,
+"ok": true,
+"say": "Ran my tongue across my lower lip; feels rough like I skipped dinner again."
+},
+"7e6ceb47": {
+"voice": "vixen",
+"sig": "f3fdafcc45c8",
+"dur": 4.878,
+"seed": 15990191,
+"ok": true,
+"say": "[sarcastic] False vocal folds sitting upstairs from the cords, good backup airway guard."
+},
+"7f4f227b": {
+"voice": "vixen",
+"sig": "9f0cd0421128",
+"dur": 3.678,
+"seed": 10423504,
+"ok": true,
+"say": "Achy relief settling upward out of my boots now that I'm off my feet."
+},
+"7fb8ac03": {
+"voice": "vixen",
+"sig": "36fb405f021c",
+"dur": 4.878,
+"seed": 3603264,
+"ok": true,
+"say": "[sarcastic] Flexible pressure vent behind the right spiral so loud music doesn't blow seals."
+},
+"7fdc5ba4": {
+"voice": "vixen",
+"sig": "c377e4df1684",
+"dur": 4.361,
+"seed": 12810212,
+"ok": true,
+"say": "Clustered pyramid tip dripping finished concentrate down into minor cups."
+},
+"806e590d": {
+"voice": "vixen",
+"sig": "449b555d14de",
+"dur": 6.573,
+"seed": 4496213,
+"ok": true,
+"say": "[sarcastic] Damp brick, distant neon, and the Rumbler complaining right on schedule. [chuckle]"
+},
+"8257e396": {
+"voice": "vixen",
+"sig": "4ef9d993a996",
+"dur": 5.356,
+"seed": 5175769,
+"ok": true,
+"say": "[sarcastic] Pulse thumping briskly up my collar, black coffee hits harder on an empty gut."
+},
+"83faabe3": {
+"voice": "vixen",
+"sig": "6138dd7bdf9f",
+"dur": 4.564,
+"seed": 6371549,
+"ok": true,
+"say": "[sigh] Random weird second-wind buzz despite sleeping four hours yesterday."
+},
+"842dd5c7": {
+"voice": "vixen",
+"sig": "ec7c5ec0f0a9",
+"dur": 4.551,
+"seed": 15498334,
+"ok": true,
+"say": "Cleaned, salt-balanced blood heading quietly back to main circulation."
+},
+"864b1434": {
+"voice": "vixen",
+"sig": "018c56e1541f",
+"dur": 4.269,
+"seed": 101462,
+"ok": true,
+"say": "[sarcastic] Comb-like muscular strips pacing right-atrial stretch nicely."
+},
+"86c6daa3": {
+"voice": "vixen",
+"sig": "cd4da6a16e57",
+"dur": 5.318,
+"seed": 13454758,
+"ok": true,
+"say": "[chuckle] Admit it, wolf anatomy beats boring textbook diagrams by a mile."
+},
+"88cadd08": {
+"voice": "vixen",
+"sig": "5e6b94fa0e8d",
+"dur": 4.548,
+"seed": 6187924,
+"ok": true,
+"say": "You know what's nice about an exam table? Nobody yells for two more tequila shots."
+},
+"8a3e9bd1": {
+"voice": "vixen",
+"sig": "2d619e1cacbd",
+"dur": 5.725,
+"seed": 2974110,
+"ok": true,
+"say": "[sarcastic] Empty pouch, louder Rumbler. [chuckle] Classic alley economics."
+},
+"8a6471f2": {
+"voice": "vixen",
+"sig": "0369ac00b8f5",
+"dur": 4.734,
+"seed": 223660,
+"ok": true,
+"say": "[sigh] Fighting to keep heavy eyelids open until shift change finishes."
+},
+"8afea58a": {
+"voice": "vixen",
+"sig": "ad55048dce34",
+"dur": 5.13,
+"seed": 11359492,
+"ok": true,
+"say": "[sarcastic] Spatial map keeper, tracks every stool, glass, and alley curb automatically."
+},
+"8bf525f4": {
+"voice": "vixen",
+"sig": "7cbd696280a8",
+"dur": 5.707,
+"seed": 8174953,
+"ok": true,
+"say": "Detoxed, warmed blood checking out of the liver cleanly back to the vena cava."
+},
+"8c027095": {
+"voice": "vixen",
+"sig": "b09818a65953",
+"dur": 5.571,
+"seed": 11573272,
+"ok": true,
+"say": "[groan] Steady warm throb along my upper right belly, glad my liver doesn't charge overtime."
+},
+"8c6c3aba": {
+"voice": "vixen",
+"sig": "284dd315e8dc",
+"dur": 4.218,
+"seed": 2641363,
+"ok": true,
+"say": "Drain spout of Bowman capsule pouring straight into the convoluted tube."
+},
+"8d386939": {
+"voice": "vixen",
+"sig": "6a7c4b7c99cd",
+"dur": 4.313,
+"seed": 6978635,
+"ok": true,
+"say": "[sarcastic] Faint ring fading quietly in my left ear after loud bar music."
+},
+"8e4ebe75": {
+"voice": "vixen",
+"sig": "2987c2663c29",
+"dur": 4.526,
+"seed": 2721730,
+"ok": true,
+"say": "Quiet chest checkpoints checking inhaled bar dust before it settles deep."
+},
+"914ae0a8": {
+"voice": "vixen",
+"sig": "63d70b06040f",
+"dur": 4.96,
+"seed": 6543115,
+"ok": true,
+"say": "Left-flank filter recycling worn red cells and backing up blood immune patrols."
+},
+"933e98b3": {
+"voice": "vixen",
+"sig": "f338b62dfe08",
+"dur": 3.408,
+"seed": 15939766,
+"ok": true,
+"say": "[sarcastic] See? Not everything under this jacket is caffeine damage."
+},
+"941eeeb5": {
+"voice": "vixen",
+"sig": "ca7e7ea36331",
+"dur": 4.501,
+"seed": 13270654,
+"ok": true,
+"say": "[sarcastic] Temporary endocrine gland recorded as part of the standard reproductive cycle."
+},
+"948deeed": {
+"voice": "vixen",
+"sig": "71c8a39a3ff8",
+"dur": 4.519,
+"seed": 7456931,
+"ok": true,
+"say": "Branching distal conduit catalogued cleanly inside the mammary model."
+},
+"94f9110a": {
+"voice": "vixen",
+"sig": "94e96c45d765",
+"dur": 3.699,
+"seed": 9759084,
+"ok": true,
+"say": "[sigh] Quick dry catch in my windpipe. Cleared right up."
+},
+"9572d8db": {
+"voice": "vixen",
+"sig": "c54eb308b1ea",
+"dur": 2.817,
+"seed": 12930739,
+"ok": true,
+"say": "[sarcastic] Thirsty enough to drink tap water. Mostly."
+},
+"95d04464": {
+"voice": "vixen",
+"sig": "2670eeb876f7",
+"dur": 2.907,
+"seed": 2519278,
+"ok": true,
+"say": "Right ear caught a pigeon flutter up on the fire escape."
+},
+"9b1593fc": {
+"voice": "vixen",
+"sig": "3dc11bb3dd72",
+"dur": 5.708,
+"seed": 4047131,
+"ok": true,
+"say": "[sarcastic] Thick lupine braincase. Tested against low bar shelves more times than I care to admit."
+},
+"9b8eb70b": {
+"voice": "vixen",
+"sig": "9a344c73fcb2",
+"dur": 4.1,
+"seed": 10105932,
+"ok": true,
+"say": "Narrowed exit lane keeping glomerular pressure dialed high enough to filter."
+},
+"9bd7ec9e": {
+"voice": "vixen",
+"sig": "4b5e02b9c8b1",
+"dur": 3.263,
+"seed": 4939266,
+"ok": true,
+"say": "Documented. Keep moving before my coffee gets cold."
+},
+"9cb6907d": {
+"voice": "vixen",
+"sig": "df53e5496c08",
+"dur": 3.564,
+"seed": 14636005,
+"ok": true,
+"say": "Upper belly feels heavy and warm, still waiting on real dinner."
+},
+"9cbd586f": {
+"voice": "vixen",
+"sig": "18042714e455",
+"dur": 5.096,
+"seed": 1573927,
+"ok": true,
+"say": "Rough muscular ridges reinforcing the inside of my ventricles against collapse."
+},
+"9d6ea7c6": {
+"voice": "vixen",
+"sig": "dac4609b01f9",
+"dur": 3.639,
+"seed": 14337120,
+"ok": true,
+"say": "Nose twitches slightly, too much alley dust floating past the vents."
+},
+"9e8cb17f": {
+"voice": "vixen",
+"sig": "8e8e6ec9f002",
+"dur": 6.556,
+"seed": 9342574,
+"ok": true,
+"say": "[sarcastic] Stomach muscles tensed automatically when the Rumbler growled, pure defensive reflex. [chuckle]"
+},
+"9f4c233f": {
+"voice": "vixen",
+"sig": "08b1b5bdf2d2",
+"dur": 4.615,
+"seed": 569781,
+"ok": true,
+"say": "Cold pavement doesn't care how cool your combat boots look. Ankles still complain."
+},
+"a139b0fe": {
+"voice": "vixen",
+"sig": "3e11084eaec6",
+"dur": 6.043,
+"seed": 4067592,
+"ok": true,
+"say": "[sigh] Street noodle cart closed ten minutes before I got off shift. Timing's always out to get me."
+},
+"a16cb10b": {
+"voice": "vixen",
+"sig": "431e9628685c",
+"dur": 4.648,
+"seed": 4398742,
+"ok": true,
+"say": "Brief bitter aftertaste near the back of my tongue, cheap coffee strikes again."
+},
+"a2281102": {
+"voice": "vixen",
+"sig": "0b0ba35fca59",
+"dur": 6.806,
+"seed": 723875,
+"ok": true,
+"say": "[sarcastic] Table six tried arguing pharmacology with me. Pulled out two bar napkins and drew a liver lobule."
+},
+"a24b8e23": {
+"voice": "vixen",
+"sig": "061be883f158",
+"dur": 4.186,
+"seed": 400360,
+"ok": true,
+"say": "[sigh] Rubbed my tongue against the ridged roof of my mouth out of boredom."
+},
+"a36c2a9a": {
+"voice": "vixen",
+"sig": "38ee70fbc5fa",
+"dur": 4.99,
+"seed": 3731056,
+"ok": true,
+"say": "[sarcastic] Broad fan muscle over the skull giving canine jaws real crunch authority."
+},
+"a3bd950f": {
+"voice": "vixen",
+"sig": "78e9390b3937",
+"dur": 4.138,
+"seed": 7924025,
+"ok": true,
+"say": "[sarcastic] Clean glandular duct converging smoothly toward the clinical surface map."
+},
+"a3e88fd5": {
+"voice": "vixen",
+"sig": "b7d53e19b438",
+"dur": 3.69,
+"seed": 12047678,
+"ok": true,
+"say": "[sigh] Tiny warm fizz right under my lower rib margin."
+},
+"a492b6b1": {
+"voice": "vixen",
+"sig": "a6b0803f8871",
+"dur": 5.38,
+"seed": 10924160,
+"ok": true,
+"say": "If my purple undercut ever fades to grey, tell customers it's silver streak camouflage."
+},
+"a5b05705": {
+"voice": "vixen",
+"sig": "a1c7a7efd7b9",
+"dur": 4.233,
+"seed": 10602407,
+"ok": true,
+"say": "Left hammer bone glued to the eardrum, passing alley gossip inward."
+},
+"a5d0e987": {
+"voice": "vixen",
+"sig": "7a54d2760d77",
+"dur": 4.667,
+"seed": 8017106,
+"ok": true,
+"say": "[sarcastic] First dotted air pockets peeking off the branch, almost at the alveoli."
+},
+"a63c628c": {
+"voice": "vixen",
+"sig": "e1c8aff8b9e3",
+"dur": 4.217,
+"seed": 14796975,
+"ok": true,
+"say": "[sigh] Faint damp chill across my palms after lugging ice buckets."
+},
+"a68de048": {
+"voice": "vixen",
+"sig": "0ba82665652b",
+"dur": 3.638,
+"seed": 763942,
+"ok": true,
+"say": "Cool draft slipping down my collar right over the top of my chest."
+},
+"a6956b30": {
+"voice": "vixen",
+"sig": "e20ccedc8cf4",
+"dur": 3.46,
+"seed": 14814414,
+"ok": true,
+"say": "Should've grabbed a street noodle bowl before the corner cart rolled home."
+},
+"a7edfb67": {
+"voice": "vixen",
+"sig": "31f54903f508",
+"dur": 5.164,
+"seed": 3274057,
+"ok": true,
+"say": "[sarcastic] Lacy foot-cells hugging capillaries to tune filtration gaps down to nanometers."
+},
+"a8cf814f": {
+"voice": "vixen",
+"sig": "9804576c57cd",
+"dur": 4.109,
+"seed": 9962583,
+"ok": true,
+"say": "[sarcastic] Funny little pinch under my tongue. Bit my cheek? No, weird."
+},
+"a93d6fec": {
+"voice": "vixen",
+"sig": "c04ffb19a998",
+"dur": 3.788,
+"seed": 12603387,
+"ok": true,
+"say": "Brief, calm pause between beats in the quiet street noise."
+},
+"a97338c3": {
+"voice": "vixen",
+"sig": "8c0df663c563",
+"dur": 4.711,
+"seed": 9178614,
+"ok": true,
+"say": "Fingers feel a little cool, jacket pockets aren't insulated for this dump."
+},
+"a9f9b59f": {
+"voice": "vixen",
+"sig": "67d05171327a",
+"dur": 4.353,
+"seed": 6803537,
+"ok": true,
+"say": "Head feels strangely sharp for ten seconds, espresso finally clocked in."
+},
+"aa9238e7": {
+"voice": "vixen",
+"sig": "3a0e9cddbfab",
+"dur": 4.294,
+"seed": 3804828,
+"ok": true,
+"say": "[sigh] Mild urge to wrap up my break and head inside before locking up."
+},
+"aabccfca": {
+"voice": "vixen",
+"sig": "4c49d3c07ec1",
+"dur": 4.648,
+"seed": 4999635,
+"ok": true,
+"say": "[sarcastic] First branching split inside the kidney capsule dividing arterial traffic."
+},
+"ab8197f9": {
+"voice": "vixen",
+"sig": "dcda6c9912d4",
+"dur": 5.348,
+"seed": 14473836,
+"ok": true,
+"say": "[surprised] Hey, Gerald. Still hogging the third-floor awning? Smart bird."
+},
+"abf06085": {
+"voice": "vixen",
+"sig": "641e79ddd178",
+"dur": 4.265,
+"seed": 6561401,
+"ok": true,
+"say": "[sarcastic] Muscular little dimmer switches tuning where blood pressure goes next."
+},
+"ac4f872e": {
+"voice": "vixen",
+"sig": "bf3719c45eb5",
+"dur": 3.929,
+"seed": 12531481,
+"ok": true,
+"say": "Smooth muscle layers forming the structural wall of the uterine horns."
+},
+"ae574905": {
+"voice": "vixen",
+"sig": "e98188ee94d0",
+"dur": 4.662,
+"seed": 15303048,
+"ok": true,
+"say": "[sarcastic] Slender vertical twigs firing brisk pressure right toward the glomeruli."
+},
+"aea1c7bf": {
+"voice": "vixen",
+"sig": "3b02c6e57fba",
+"dur": 6.521,
+"seed": 3867334,
+"ok": true,
+"say": "[sarcastic] Don't bother hunting for my legal name on any chart. Dropped it somewhere behind three rainstorms ago."
+},
+"af15d825": {
+"voice": "vixen",
+"sig": "6a1ce543429c",
+"dur": 3.88,
+"seed": 6954213,
+"ok": true,
+"say": "[sarcastic] Upper cervical transition entering the mammalian uterine body."
+},
+"af9d725f": {
+"voice": "vixen",
+"sig": "77a700fec26a",
+"dur": 3.01,
+"seed": 7841536,
+"ok": true,
+"say": "[sigh] Cold wind cuts straight through worn denim."
+},
+"b1e8b270": {
+"voice": "vixen",
+"sig": "8fefff3f9eb4",
+"dur": 4.672,
+"seed": 9433087,
+"ok": true,
+"say": "[sigh] If bad luck paid royalties, I'd own three blocks and a dry laundromat."
+},
+"b2052310": {
+"voice": "vixen",
+"sig": "b7a5c082c9b6",
+"dur": 4.399,
+"seed": 12035520,
+"ok": true,
+"say": "[sigh] Dull, floaty tiredness pressing softly behind my temples."
+},
+"b2410ac3": {
+"voice": "vixen",
+"sig": "a2883821fd03",
+"dur": 3.785,
+"seed": 10651704,
+"ok": true,
+"say": "Firm, steady heartbeat thumping cleanly through my ribcage."
+},
+"b372de49": {
+"voice": "vixen",
+"sig": "ff17bc37dae0",
+"dur": 4.083,
+"seed": 16717756,
+"ok": true,
+"say": "[sarcastic] Snug funnel cupping one papilla cleanly so nothing backs up."
+},
+"b3e543ad": {
+"voice": "vixen",
+"sig": "eec845e2d897",
+"dur": 4.705,
+"seed": 15648837,
+"ok": true,
+"say": "[sigh] Swallowed twice against a scratchy throat, bar smoke hangs on forever."
+},
+"b5b53dea": {
+"voice": "vixen",
+"sig": "e2b752111b62",
+"dur": 6.039,
+"seed": 14858066,
+"ok": true,
+"say": "[sarcastic] Toast to cheap stool cushions, terrible ergonomics, great eavesdropping posture."
+},
+"b65059d6": {
+"voice": "vixen",
+"sig": "ed46f6d3eec5",
+"dur": 3.72,
+"seed": 15550198,
+"ok": true,
+"say": "[sarcastic] Itchy spot right beneath my wristband studs. Cheap leather."
+},
+"b6d5de51": {
+"voice": "vixen",
+"sig": "a700a467af82",
+"dur": 5.16,
+"seed": 10944676,
+"ok": true,
+"say": "[groan] Stiff C-rings keeping my windpipe open even when I crash face-first on a bench."
+},
+"b74ef6e4": {
+"voice": "vixen",
+"sig": "11a82d9c96b8",
+"dur": 4.425,
+"seed": 1157165,
+"ok": true,
+"say": "[sarcastic] Left anvil joint trading tiny taps toward the stirrup without losing volume."
+},
+"b819be31": {
+"voice": "vixen",
+"sig": "446822501c31",
+"dur": 4.532,
+"seed": 4483106,
+"ok": true,
+"say": "[sarcastic] Waiting room for fresh bright crimson blood fresh back from the alveoli."
+},
+"b8793e21": {
+"voice": "vixen",
+"sig": "1c9439ded979",
+"dur": 4.259,
+"seed": 1872953,
+"ok": true,
+"say": "[sarcastic] Salt-shedding climb turning around cleanly at the hairpin bend."
+},
+"b8e47b4f": {
+"voice": "vixen",
+"sig": "3c8b0f80b5b3",
+"dur": 4.573,
+"seed": 3967759,
+"ok": true,
+"say": "Fresh scarlet rush hurrying home toward the left heart, best brew in the body."
+},
+"b9866754": {
+"voice": "vixen",
+"sig": "1aa057567183",
+"dur": 5.878,
+"seed": 1744983,
+"ok": true,
+"say": "[sarcastic] Textbook reproductive canal. Clinical posture, steady scan pace, keep moving."
+},
+"ba88f1b2": {
+"voice": "vixen",
+"sig": "6d9b6cab4384",
+"dur": 4.138,
+"seed": 7183212,
+"ok": true,
+"say": "[sarcastic] That tight ribbon under the tongue. [chuckle] Keep clear of it, tin can."
+},
+"bacfec44": {
+"voice": "vixen",
+"sig": "3e1068cd2f3b",
+"dur": 3.39,
+"seed": 4067432,
+"ok": true,
+"say": "[sigh] Low stomach growled like an idling motorbike. Cute."
+},
+"bd4b86b2": {
+"voice": "vixen",
+"sig": "2797ae631342",
+"dur": 4.789,
+"seed": 2594734,
+"ok": true,
+"say": "[sarcastic] Shorter squeeze, lower pressure, just nudging blood across to pick up air."
+},
+"be691522": {
+"voice": "vixen",
+"sig": "131d66076a64",
+"dur": 4.038,
+"seed": 1252710,
+"ok": true,
+"say": "Distant traffic noise makes my spatial sense prickle, old alley habit."
+},
+"c02468fe": {
+"voice": "vixen",
+"sig": "fd3a4c52f882",
+"dur": 4.381,
+"seed": 16595532,
+"ok": true,
+"say": "[sarcastic] Four-headed thigh powerhouse for taking tenement stairs three at a time."
+},
+"c17a98a0": {
+"voice": "vixen",
+"sig": "346e02b0426d",
+"dur": 4.222,
+"seed": 3436034,
+"ok": true,
+"say": "[sarcastic] Faint pins-and-needles tingling along my paws in the damp air."
+},
+"c264dd17": {
+"voice": "vixen",
+"sig": "d1dadedf38b5",
+"dur": 4.155,
+"seed": 13753054,
+"ok": true,
+"say": "[sigh] Took an extra-deep breath and held it, ribs feel calmer already."
+},
+"c36c0fc7": {
+"voice": "vixen",
+"sig": "8b3a2c2723f6",
+"dur": 5.981,
+"seed": 9124396,
+"ok": true,
+"say": "[sigh] Built-in kidney thermostat keeping filtration steady even during low-water shifts."
+},
+"c36c90f5": {
+"voice": "vixen",
+"sig": "a78ed4524acc",
+"dur": 4.701,
+"seed": 10981076,
+"ok": true,
+"say": "[sarcastic] Joined funnel collecting finished urine down toward the narrow ureter exit."
+},
+"c3974948": {
+"voice": "vixen",
+"sig": "9c189153ef52",
+"dur": 4.941,
+"seed": 10229905,
+"ok": true,
+"say": "Thin glassy catch-cup funneling every drop of raw filtrate downhill."
+},
+"c3e877c5": {
+"voice": "vixen",
+"sig": "9a69c43c7e2b",
+"dur": 4.273,
+"seed": 10119620,
+"ok": true,
+"say": "Funny soft tickle dead center at the back of my throat, almost made me cough."
+},
+"c5332a7a": {
+"voice": "vixen",
+"sig": "43538d16a08f",
+"dur": 4.941,
+"seed": 4412301,
+"ok": true,
+"say": "Hardest-working coil here, hauls sugar and bulk water straight back to safety."
+},
+"c5994830": {
+"voice": "vixen",
+"sig": "a4c8e2ed470e",
+"dur": 4.209,
+"seed": 10799330,
+"ok": true,
+"say": "[sigh] Two shifts to pay rent, one thunderstorm to ruin my dry boots."
+},
+"c63796be": {
+"voice": "vixen",
+"sig": "05172edea78c",
+"dur": 3.977,
+"seed": 333614,
+"ok": true,
+"say": "Chest feels curiously light after a slow exhale into the night air."
+},
+"c76519ce": {
+"voice": "vixen",
+"sig": "7249c8461fe3",
+"dur": 5.518,
+"seed": 7489992,
+"ok": true,
+"say": "[sarcastic] Main trunk cable running reflexes straight out to tail, boots, and bar rag."
+},
+"c7ebb3d1": {
+"voice": "vixen",
+"sig": "22dfaf4a2fa5",
+"dur": 3.86,
+"seed": 2285487,
+"ok": true,
+"say": "[sarcastic] Quick chill racing straight down my spine to the base of my tail."
+},
+"caa07502": {
+"voice": "vixen",
+"sig": "42c4f4ba4d5c",
+"dur": 4.474,
+"seed": 4375796,
+"ok": true,
+"say": "Straight plunge carrying remaining filtrate down into the salty medulla."
+},
+"cb08c5d6": {
+"voice": "vixen",
+"sig": "8766814d1bf9",
+"dur": 7.803,
+"seed": 8873601,
+"ok": true,
+"say": "[sigh] Poked my tongue against the inside of my cheek. Felt a faint grit from last shift's pretzels."
+},
+"cb09987f": {
+"voice": "vixen",
+"sig": "d9116aa80f7b",
+"dur": 5.411,
+"seed": 14225770,
+"ok": true,
+"say": "Heartstrings. Literal collagen guy-wires keeping my mitral flaps from inverting."
+},
+"cb6adcde": {
+"voice": "vixen",
+"sig": "9893eda35230",
+"dur": 2.961,
+"seed": 9999341,
+"ok": true,
+"say": "Double-checking the landmarks? I respect thorough work."
+},
+"cc1b6860": {
+"voice": "vixen",
+"sig": "cb17e8f55585",
+"dur": 5.648,
+"seed": 13309928,
+"ok": true,
+"say": "[sarcastic] Cozy air box behind my left drum, amplifies every dropped fork in a quiet room."
+},
+"cc5a5e3e": {
+"voice": "vixen",
+"sig": "afb6eee8a6c3",
+"dur": 5.883,
+"seed": 11515630,
+"ok": true,
+"say": "[sigh] Wiped the mahogany twice and still found lime seeds from Tuesday. Bar ghosts are messy."
+},
+"cd29dc58": {
+"voice": "vixen",
+"sig": "6894d96a67b6",
+"dur": 4.081,
+"seed": 6853849,
+"ok": true,
+"say": "Quiet downhill drain carrying exhausted brain blood back toward the chest."
+},
+"cd48b3cd": {
+"voice": "vixen",
+"sig": "afffd7af2250",
+"dur": 4.077,
+"seed": 11534295,
+"ok": true,
+"say": "[sarcastic] Tapered throat where finished kidney output heads briskly down the ureter."
+},
+"cdccd801": {
+"voice": "vixen",
+"sig": "9b787e265018",
+"dur": 4.066,
+"seed": 10188926,
+"ok": true,
+"say": "[sarcastic] Slanted one-way entry slot tucked into the rear bladder floor."
+},
+"cebefa17": {
+"voice": "vixen",
+"sig": "eda58c7e2b8c",
+"dur": 5.622,
+"seed": 15574412,
+"ok": true,
+"say": "[sigh] Tiny prickle beneath my right ribcage, probably leaned crooked at the register."
+},
+"cf672f4a": {
+"voice": "vixen",
+"sig": "f3a96f2a8f93",
+"dur": 4.306,
+"seed": 15968623,
+"ok": true,
+"say": "[sarcastic] Segmented chest plate anchoring rib cartilages right down the midline."
+},
+"d07dc096": {
+"voice": "vixen",
+"sig": "79247bde30c6",
+"dur": 5.611,
+"seed": 7939195,
+"ok": true,
+"say": "[groan] Sweeping intestinal artery feeding every nutrient-hungry villus downstream."
+},
+"d08a84d7": {
+"voice": "vixen",
+"sig": "b23ad4e2a7f5",
+"dur": 4.077,
+"seed": 11680468,
+"ok": true,
+"say": "Flat grinders in the back. Rarely used on gas-station soup."
+},
+"d1458aa3": {
+"voice": "vixen",
+"sig": "0134b0e14d2d",
+"dur": 6.145,
+"seed": 79024,
+"ok": true,
+"say": "[sarcastic] Smell that grease vent upstairs? Someone's frying dumplings while I'm chewing ice cubes."
+},
+"d20760a8": {
+"voice": "vixen",
+"sig": "0062f3a8f27e",
+"dur": 4.7,
+"seed": 25331,
+"ok": true,
+"say": "Strict velvet rope around brain vessels, nobody crashes this VIP list easily."
+},
+"d26327dc": {
+"voice": "vixen",
+"sig": "7db1183dcc14",
+"dur": 4.916,
+"seed": 8237336,
+"ok": true,
+"say": "[sarcastic] Gums. Pink when I'm hydrated, pale when I pull back-to-back doubles."
+},
+"d288ae0e": {
+"voice": "vixen",
+"sig": "bff0d5ca8a1d",
+"dur": 4.434,
+"seed": 12579029,
+"ok": true,
+"say": "[sarcastic] Relaxing warmth settling low along my waist as I sit still."
+},
+"d314f5fb": {
+"voice": "vixen",
+"sig": "91ab81d7bc0c",
+"dur": 4.581,
+"seed": 9546625,
+"ok": true,
+"say": "[sigh] Smooth, cool pull inside my chest wall on a slow alley inhale."
+},
+"d37ab02a": {
+"voice": "vixen",
+"sig": "f0c09f92df14",
+"dur": 3.455,
+"seed": 15777951,
+"ok": true,
+"say": "Left ear twitched at a distant siren three blocks over."
+},
+"d6006b1a": {
+"voice": "vixen",
+"sig": "66a2d087b5de",
+"dur": 4.592,
+"seed": 6726352,
+"ok": true,
+"say": "Smooth red bridges arching cleanly across the cortex-medulla seam."
+},
+"d60881e3": {
+"voice": "vixen",
+"sig": "49fbb1f2821d",
+"dur": 3.763,
+"seed": 4848561,
+"ok": true,
+"say": "Every lock down this corridor rattles loose when the subway passes underneath."
+},
+"d61af8d5": {
+"voice": "vixen",
+"sig": "f5e736b9e0bc",
+"dur": 3.862,
+"seed": 16115510,
+"ok": true,
+"say": "[sarcastic] Sharp little pinch just under my ribs, gone in half a second."
+},
+"d71b883e": {
+"voice": "vixen",
+"sig": "18e2be753d23",
+"dur": 4.776,
+"seed": 1630910,
+"ok": true,
+"say": "Where airways, vessels, and nerves all pile through one lung doorway together."
+},
+"d750b2ab": {
+"voice": "vixen",
+"sig": "b2cfcb3933dd",
+"dur": 3.675,
+"seed": 11718603,
+"ok": true,
+"say": "[sarcastic] Weird brief zoned-out second while staring at brick mortar."
+},
+"d8d002f3": {
+"voice": "vixen",
+"sig": "13f02d331025",
+"dur": 4.915,
+"seed": 1306669,
+"ok": true,
+"say": "[sarcastic] Brief stillness between beats, eerie how loud silence feels after bar closing."
+},
+"d913d85f": {
+"voice": "vixen",
+"sig": "ebb609bee0e2",
+"dur": 5.987,
+"seed": 15447561,
+"ok": true,
+"say": "[sarcastic] Slow hairpin vessels alongside the loop conserving every ounce of water possible."
+},
+"d9de1446": {
+"voice": "vixen",
+"sig": "d152d89d4400",
+"dur": 4.522,
+"seed": 13718232,
+"ok": true,
+"say": "[sarcastic] Right fluid-chamber window handing sound cleanly off to the cochlea."
+},
+"db055ea4": {
+"voice": "vixen",
+"sig": "2c5bb338c2a0",
+"dur": 2.89,
+"seed": 2907059,
+"ok": true,
+"say": "[sarcastic] Swallow felt a little tight down the center of my neck."
+},
+"dbc92c65": {
+"voice": "vixen",
+"sig": "29eba6556d1a",
+"dur": 3.495,
+"seed": 2747302,
+"ok": true,
+"say": "[sigh] Mild warmth shifting gently under my right ribs."
+},
+"dcc939dc": {
+"voice": "vixen",
+"sig": "7d542bd5af63",
+"dur": 4.559,
+"seed": 8213547,
+"ok": true,
+"say": "Close capillary net scooping up everything the tubules just rescued for me."
+},
+"de1729b7": {
+"voice": "vixen",
+"sig": "1182b10fb027",
+"dur": 4.648,
+"seed": 1147569,
+"ok": true,
+"say": "[sarcastic] Smooth triangular floor linking ureter inlets cleanly toward the outlet."
+},
+"de37aeb1": {
+"voice": "vixen",
+"sig": "9f913afc2904",
+"dur": 3.511,
+"seed": 10457402,
+"ok": true,
+"say": "Deep inhale felt crisp and chilly down my upper chest."
+},
+"de450fc7": {
+"voice": "vixen",
+"sig": "1d5d3616c91e",
+"dur": 3.304,
+"seed": 1924406,
+"ok": true,
+"say": "[sigh] Quiet, warm settle behind my left collarbone."
+},
+"df5e0f39": {
+"voice": "vixen",
+"sig": "cae357b3a43c",
+"dur": 5.577,
+"seed": 13296471,
+"ok": true,
+"say": "[sarcastic] Two stray cats owe me tuna favors, and honestly, they're the most reliable tenants on this block."
+},
+"dfb24a70": {
+"voice": "vixen",
+"sig": "a0eba37b705b",
+"dur": 4.333,
+"seed": 10546083,
+"ok": true,
+"say": "Purple dye doesn't wash off in acid rain, at least. Small victories."
+},
+"e093733e": {
+"voice": "vixen",
+"sig": "82a1046adb7e",
+"dur": 4.618,
+"seed": 8560900,
+"ok": true,
+"say": "[sarcastic] Pelvic arterial supply documented clearly in clinical exam framing."
+},
+"e2ed629b": {
+"voice": "vixen",
+"sig": "591c42644ce3",
+"dur": 3.744,
+"seed": 5839938,
+"ok": true,
+"say": "Busy traffic light dropping bile and enzymes right onto breakfast."
+},
+"e69846be": {
+"voice": "vixen",
+"sig": "0a75ac930455",
+"dur": 4.854,
+"seed": 685484,
+"ok": true,
+"say": "[sarcastic] Tangled capillary ball forcing water and waste right across the sieve wall."
+},
+"e748a373": {
+"voice": "vixen",
+"sig": "b21cb01c20aa",
+"dur": 4.231,
+"seed": 11672752,
+"ok": true,
+"say": "[sarcastic] Three heavy cusps holding back systemic pressure after every espresso shot."
+},
+"e811fb69": {
+"voice": "vixen",
+"sig": "921f87e3c9ed",
+"dur": 5.083,
+"seed": 9576327,
+"ok": true,
+"say": "[sarcastic] Long vertical pipe draining dozens of nephrons straight down toward the pelvis."
+},
+"ea35a72e": {
+"voice": "vixen",
+"sig": "744519140ddd",
+"dur": 5.054,
+"seed": 7619865,
+"ok": true,
+"say": "[sarcastic] Pointy little crushers. Good for cracking ice, terrible for tooth enamel."
+},
+"eb0eee0f": {
+"voice": "vixen",
+"sig": "713753686301",
+"dur": 5.232,
+"seed": 7419731,
+"ok": true,
+"say": "[sarcastic] Someone tipped with a bus pass that expired in April. Still smoother than Monday's crowd."
+},
+"eb2bee65": {
+"voice": "vixen",
+"sig": "fb5d4984626e",
+"dur": 3.692,
+"seed": 16473417,
+"ok": true,
+"say": "[sarcastic] Brief, unprompted neck tingle, shrugged my scarf straight."
+},
+"eb40302f": {
+"voice": "vixen",
+"sig": "3a5aeeb7dee9",
+"dur": 4.166,
+"seed": 3824366,
+"ok": true,
+"say": "Mild rib stitch from running after a bus earlier and still missing it."
+},
+"ed330539": {
+"voice": "vixen",
+"sig": "2884b13751d7",
+"dur": 5.154,
+"seed": 2655409,
+"ok": true,
+"say": "[sarcastic] High-speed wiring snapping apex contraction upward in one smooth sweep."
+},
+"edc5eb8a": {
+"voice": "vixen",
+"sig": "07438da2a585",
+"dur": 4.187,
+"seed": 476045,
+"ok": true,
+"say": "[sarcastic] Air-only upstairs hall behind the nose. Leave room for the espresso steam."
+},
+"ef207ffb": {
+"voice": "vixen",
+"sig": "2a218108d933",
+"dur": 3.95,
+"seed": 2761089,
+"ok": true,
+"say": "[sarcastic] Hardest tissue I own, until it meets an unpopped popcorn kernel."
+},
+"ef8997f1": {
+"voice": "vixen",
+"sig": "6895243723cc",
+"dur": 4.696,
+"seed": 6853924,
+"ok": true,
+"say": "[sarcastic] Wide direct tap off the aorta pushing massive kidney filtration volume."
+},
+"f05e74b4": {
+"voice": "vixen",
+"sig": "9fb3c405d0c5",
+"dur": 7.271,
+"seed": 10466244,
+"ok": true,
+"say": "[sigh] Three alley shortcuts memorize faster than anyone's map, helpful when tipping dogs chase cabs."
+},
+"f0628fc1": {
+"voice": "vixen",
+"sig": "307dcc5d3fd1",
+"dur": 3.948,
+"seed": 3177932,
+"ok": true,
+"say": "[sarcastic] Deep, heavy thud in my chest after climbing three flights to the roof."
+},
+"f2494fb3": {
+"voice": "vixen",
+"sig": "a9cec1672b26",
+"dur": 5.114,
+"seed": 11128513,
+"ok": true,
+"say": "[sarcastic] Slender twin pipelines running peristaltic drops quietly down the back wall."
+},
+"f3eb6fa9": {
+"voice": "vixen",
+"sig": "ec4b1029d82e",
+"dur": 5.798,
+"seed": 15485712,
+"ok": true,
+"say": "[sarcastic] Microscopic barter counter, oxygen in, C O two out, zero tip jar."
+},
+"f403822a": {
+"voice": "vixen",
+"sig": "eee4a37bdb81",
+"dur": 5.137,
+"seed": 15656099,
+"ok": true,
+"say": "Massive cable bridge letting my left and right hemispheres roast each other faster."
+},
+"f518570c": {
+"voice": "vixen",
+"sig": "ef6c4ea20e05",
+"dur": 5.367,
+"seed": 15690830,
+"ok": true,
+"say": "[groan] Seven neck blocks carrying ears, muzzle, and chronic shift stiffness cleanly."
+},
+"f5401811": {
+"voice": "vixen",
+"sig": "a2e56edc6165",
+"dur": 4.407,
+"seed": 10675566,
+"ok": true,
+"say": "[sarcastic] One-way pocket flaps firing venous blood toward the lungs on every beat."
+},
+"f589e262": {
+"voice": "vixen",
+"sig": "37d2f22257a8",
+"dur": 4.122,
+"seed": 3658482,
+"ok": true,
+"say": "Rib-spacing engines tuning chest volume effortlessly every breath."
+},
+"f608d284": {
+"voice": "vixen",
+"sig": "8e18ee163f5b",
+"dur": 4.557,
+"seed": 9312494,
+"ok": true,
+"say": "[sarcastic] Clean middle lever inside my right ear, smallest working hardware I own."
+},
+"f632824b": {
+"voice": "vixen",
+"sig": "96ad4f3a3c93",
+"dur": 2.999,
+"seed": 9874767,
+"ok": true,
+"say": "[sigh] Front teeth clicked lightly in the cold night breeze."
+},
+"f732717a": {
+"voice": "vixen",
+"sig": "22c2f8e882fc",
+"dur": 6.053,
+"seed": 2278136,
+"ok": true,
+"say": "Low, dull warm thrum above my hips, definitely owe myself two glasses of water."
+},
+"f767b0d1": {
+"voice": "vixen",
+"sig": "af06ca05a43a",
+"dur": 1.317,
+"seed": 11470538,
+"ok": true,
+"say": "Found anything weird yet?"
+},
+"f7f6f690": {
+"voice": "vixen",
+"sig": "ef2b00305a6f",
+"dur": 3.842,
+"seed": 15674112,
+"ok": true,
+"say": "[sarcastic] Limb trunk keeping long wolf strides funded down to the bone marrow."
+},
+"f8297767": {
+"voice": "vixen",
+"sig": "31ae9f5884db",
+"dur": 5.677,
+"seed": 3255967,
+"ok": true,
+"say": "[sigh] Ears snapped left at a trash-can rattle before my brain even registered it."
+},
+"f858cef5": {
+"voice": "vixen",
+"sig": "622e5e6cd891",
+"dur": 4.63,
+"seed": 6434398,
+"ok": true,
+"say": "[groan] Rested my chin on a fist and let my stiff jawbone ease back."
+},
+"f88edd70": {
+"voice": "vixen",
+"sig": "26ac162f3275",
+"dur": 5.433,
+"seed": 2534422,
+"ok": true,
+"say": "[sarcastic] Midline arterial feeder dropping branches cleanly to gut, liver, and kidneys."
+},
+"f8ea83c0": {
+"voice": "vixen",
+"sig": "7f46ef546f36",
+"dur": 6.044,
+"seed": 8341231,
+"ok": true,
+"say": "[sigh] Yawned wide enough to crack my jaw; my body clearly thinks it's midnight already."
+},
+"fab35ee3": {
+"voice": "vixen",
+"sig": "be0a5278facf",
+"dur": 4.247,
+"seed": 12454482,
+"ok": true,
+"say": "[sarcastic] Terminal urinary channel. Standard clinical landmarks, clean scan."
+},
+"fbb034ad": {
+"voice": "vixen",
+"sig": "d02c18c7fb5f",
+"dur": 3.83,
+"seed": 13642776,
+"ok": true,
+"say": "Joined collecting bowl merging smaller streams toward the exit pelvis."
+},
+"fc5a0acb": {
+"voice": "vixen",
+"sig": "11c4efced158",
+"dur": 4.687,
+"seed": 1164527,
+"ok": true,
+"say": "[sigh] Subtle lower-back restlessness, sitting on cold metal crates never helps."
+},
+"fc635116": {
+"voice": "vixen",
+"sig": "2841ca58a257",
+"dur": 5.437,
+"seed": 2638282,
+"ok": true,
+"say": "[sigh] Picked up wet asphalt, frying oil, and neon ozone all at once on the breeze."
+},
+"fcda71cd": {
+"voice": "vixen",
+"sig": "93fb3d5c4ce3",
+"dur": 4.438,
+"seed": 9698109,
+"ok": true,
+"say": "Sharp little sodium sensor tasting flow speed and texting the afferent valve."
+},
+"feae2bc1": {
+"voice": "vixen",
+"sig": "b4b45544bba3",
+"dur": 4.444,
+"seed": 11842645,
+"ok": true,
+"say": "Sharp little hunger sting below my stomach. Come on, find me noodles."
+},
+"ff4433c1": {
+"voice": "vixen",
+"sig": "95a81b5193a9",
+"dur": 5.327,
+"seed": 9807899,
+"ok": true,
+"say": "[sarcastic] Tiny muscular anchors pulling slack out of heart valve cords before contraction."
+},
+"ff8471bb": {
+"voice": "vixen",
+"sig": "7a53f27f52da",
+"dur": 5.279,
+"seed": 8016882,
+"ok": true,
+"say": "Deep kidney pyramids concentrating scarce water, handy after salty pretzels."
+},
+"ffb29639": {
+"voice": "vixen",
+"sig": "64fb61aeda77",
+"dur": 5.429,
+"seed": 6617953,
+"ok": true,
+"say": "Streetlamp buzzes at exactly sixty hertz. Somehow calmer than closing time."
+},
+"01a04117": {
+"voice": "maris",
+"sig": "799e525430f6",
+"dur": 6.962,
+"seed": 7970386,
+"ok": true,
+"say": "Mmm, just caught a little salt-breeze tickle right along the left rim of my blowhole. [chuckle]"
+},
+"01c2e21b": {
+"voice": "maris",
+"sig": "310ceeeb387d",
+"dur": 6.095,
+"seed": 3214574,
+"ok": true,
+"say": "Feels sleek as wet slate! Reduces micro-turbulence when I sprint after giant squid."
+},
+"01e19e59": {
+"voice": "maris",
+"sig": "d3a009842eda",
+"dur": 4.266,
+"seed": 13869065,
+"ok": true,
+"say": "Nice, cozy acoustics inside the left canal when I'm resting ashore."
+},
+"021dce34": {
+"voice": "maris",
+"sig": "88f8ad173c3a",
+"dur": 4.231,
+"seed": 8976557,
+"ok": true,
+"say": "Springy muscular curtain sealing off the nasal dome from the lower throat."
+},
+"032e79ee": {
+"voice": "maris",
+"sig": "c10b170ee4c7",
+"dur": 5.966,
+"seed": 12651287,
+"ok": true,
+"say": "Smooth sphincter ring along the ear wall; switches my hearing over to the jaw route underwater."
+},
+"03523bd6": {
+"voice": "maris",
+"sig": "8cc87388c74d",
+"dur": 7.897,
+"seed": 9226355,
+"ok": true,
+"say": "Half my morning routine is basking until my flippers toast, then wandering back down before crabs pinch my toes!"
+},
+"03551934": {
+"voice": "maris",
+"sig": "8b9cb46d48f3",
+"dur": 5.438,
+"seed": 9149620,
+"ok": true,
+"say": "Mind that thick muscular lip at the blowhole, it slams shut before a single wave crests over me."
+},
+"03ac044a": {
+"voice": "maris",
+"sig": "31f6cfbb391a",
+"dur": 5.354,
+"seed": 3274447,
+"ok": true,
+"say": "Strong, steady muscular rings, even a wriggling squid doesn't swim back up."
+},
+"03b65959": {
+"voice": "maris",
+"sig": "371d87d7599a",
+"dur": 4.81,
+"seed": 3612039,
+"ok": true,
+"say": "Heh, little tickle along my throat pillar\u2026 tempted to hum just to shake it loose. [chuckle]"
+},
+"03e903b5": {
+"voice": "maris",
+"sig": "3d4f3e8a7ae5",
+"dur": 7.173,
+"seed": 4017982,
+"ok": true,
+"say": "Did you reach my reniculate kidneys yet? Hundreds of little lobules keep me hydrated cleanly without rivers."
+},
+"044a2794": {
+"voice": "maris",
+"sig": "d3ee8e6d6c38",
+"dur": 5.737,
+"seed": 13889166,
+"ok": true,
+"say": "My tea-kettle blowhole spray painted a rainbow clear across the dune grass before noon."
+},
+"044c9a20": {
+"voice": "maris",
+"sig": "72d5c92b9b95",
+"dur": 3.706,
+"seed": 7525833,
+"ok": true,
+"say": "Snug ossicular joint humming smoothly along the right side."
+},
+"0461185b": {
+"voice": "maris",
+"sig": "d289877cdcb7",
+"dur": 5.225,
+"seed": 13797767,
+"ok": true,
+"say": "Feels like a soft, cool draught tickling down the left side of my head. [chuckle]"
+},
+"0495b79e": {
+"voice": "maris",
+"sig": "2f6908cb54e4",
+"dur": 4.786,
+"seed": 3107080,
+"ok": true,
+"say": "Tiny, crisp metallic tap vibrating deep in my left inner ear."
+},
+"04a65f0b": {
+"voice": "maris",
+"sig": "6aea92a9ea7a",
+"dur": 5.702,
+"seed": 7006866,
+"ok": true,
+"say": "Brief conduction pause letting my huge atria finish filling ventricles before the big squeeze."
+},
+"04f0c2c0": {
+"voice": "maris",
+"sig": "6a3c59926c6c",
+"dur": 6.87,
+"seed": 6962265,
+"ok": true,
+"say": "Woven smooth-muscle coat wrapping the bladder wall, contracts smoothly and relaxes completely at rest."
+},
+"077374fc": {
+"voice": "maris",
+"sig": "be5c46fb56cb",
+"dur": 5.255,
+"seed": 12475462,
+"ok": true,
+"say": "Got an odd, smooth ripple down the side groove of my throat\u2026 makes me weirdly hungry."
+},
+"077690e5": {
+"voice": "maris",
+"sig": "a1332ea0ebdb",
+"dur": 4.482,
+"seed": 10564398,
+"ok": true,
+"say": "Compact anvil joint bridging the hammer cleanly toward my left oval window."
+},
+"07cf0705": {
+"voice": "maris",
+"sig": "a89183ff24a3",
+"dur": 4.234,
+"seed": 11047299,
+"ok": true,
+"say": "Final outlet aperture tucked cleanly alongside the streamlined pelvic fold."
+},
+"08706886": {
+"voice": "maris",
+"sig": "9e8c41611fed",
+"dur": 5.738,
+"seed": 10390593,
+"ok": true,
+"say": "One of my favorite hybrid perks, expressive outer ears for beachside chatter before heading offshore."
+},
+"098d5e69": {
+"voice": "maris",
+"sig": "f2bbe52a0263",
+"dur": 5.271,
+"seed": 15907813,
+"ok": true,
+"say": "Ridged palatal mucosa up here gives me crisp traction whenever I hold something in mouth."
+},
+"09e3f426": {
+"voice": "maris",
+"sig": "287bf481bc74",
+"dur": 5.088,
+"seed": 2653172,
+"ok": true,
+"say": "Watched three pelicans hover right past my shoulder this morning, didn't even flinch."
+},
+"09f7b5e4": {
+"voice": "maris",
+"sig": "4a176adf39cb",
+"dur": 4.253,
+"seed": 4855658,
+"ok": true,
+"say": "Smooth vascular curves sweeping right across the cortex-to-medulla boundary."
+},
+"0a4c38c5": {
+"voice": "maris",
+"sig": "42e1abd4f52f",
+"dur": 3.516,
+"seed": 4383147,
+"ok": true,
+"say": "Warm, heavy stillness humming deep behind my left jaw hinge."
+},
+"0ad5e190": {
+"voice": "maris",
+"sig": "be1bd3e2b91f",
+"dur": 4.112,
+"seed": 12458963,
+"ok": true,
+"say": "Open sky above fifty meters of whale, hard to beat this sea view!"
+},
+"0b6ac6e8": {
+"voice": "maris",
+"sig": "cbbf50271dd3",
+"dur": 4.192,
+"seed": 13352784,
+"ok": true,
+"say": "Heh\u2026 felt a sudden playful tickle across the broad curve of my tongue. [chuckle]"
+},
+"0b6e4aa8": {
+"voice": "maris",
+"sig": "05dd58b33532",
+"dur": 5.106,
+"seed": 384344,
+"ok": true,
+"say": "Compact uterine body dividing symmetrically into two arched cetacean uterine horns."
+},
+"0d2ae840": {
+"voice": "maris",
+"sig": "7e1e5a30c774",
+"dur": 5.607,
+"seed": 8265306,
+"ok": true,
+"say": "Caught a whole silver shoal spinning silver rings around my fingertips on yesterday's swim."
+},
+"0d45f9b1": {
+"voice": "maris",
+"sig": "95f28374469e",
+"dur": 2.245,
+"seed": 9826947,
+"ok": true,
+"say": "[whispering] Mmm..."
+},
+"0da7c794": {
+"voice": "maris",
+"sig": "71e4e27f706a",
+"dur": 3.144,
+"seed": 7464162,
+"ok": true,
+"say": "Smooth pink folds lining an impressively roomy chute."
+},
+"0df846ee": {
+"voice": "maris",
+"sig": "3aa674d98efa",
+"dur": 5.311,
+"seed": 3843700,
+"ok": true,
+"say": "Wide, low-pressure outlet splitting cleanly toward my unlobed left and right dive lungs."
+},
+"0e5267ec": {
+"voice": "maris",
+"sig": "00a875808f7c",
+"dur": 5.203,
+"seed": 43125,
+"ok": true,
+"say": "Thick twin power cables along my spine! Stores oxygen directly inside the fibers."
+},
+"0eca48f5": {
+"voice": "maris",
+"sig": "6bb2ac8a0c84",
+"dur": 4.298,
+"seed": 7058092,
+"ok": true,
+"say": "Faint, delicate click-like flutter tucked deep inside my left ear."
+},
+"0ee2b9c5": {
+"voice": "maris",
+"sig": "cf3b4940709a",
+"dur": 5.108,
+"seed": 13581129,
+"ok": true,
+"say": "Mmm, soft spongy expansion through my whole ribcage with every unhurried breath."
+},
+"0fdb28dc": {
+"voice": "maris",
+"sig": "2dc208f57da8",
+"dur": 4.896,
+"seed": 2998792,
+"ok": true,
+"say": "Just felt a gentle flutter down my left airway\u2026 nearly made me sigh aloud."
+},
+"10596f45": {
+"voice": "maris",
+"sig": "5200d94d17f0",
+"dur": 4.814,
+"seed": 5374169,
+"ok": true,
+"say": "Smooth muscular reservoir expanding evenly as renicular drainage arrives."
+},
+"10cd2b5c": {
+"voice": "maris",
+"sig": "c2d52286f94f",
+"dur": 6.635,
+"seed": 12768546,
+"ok": true,
+"say": "Heh\u2026 got an itchy little buzz behind my phonic pads, like a tiny click trying to slip out. [chuckle]"
+},
+"11365eae": {
+"voice": "maris",
+"sig": "1ba87a550769",
+"dur": 3.93,
+"seed": 1812602,
+"ok": true,
+"say": "Deep, cozy warmth wrapping comfortably right beneath my outer skin."
+},
+"116f21f4": {
+"voice": "maris",
+"sig": "b7854c815d42",
+"dur": 5.218,
+"seed": 12027212,
+"ok": true,
+"say": "Neat collecting funnel cradling a single papillary tip and guiding fluid onward."
+},
+"117d3a33": {
+"voice": "maris",
+"sig": "bf48e4fbcdbc",
+"dur": 3.364,
+"seed": 12536036,
+"ok": true,
+"say": "Tiny flutter deep in the back of my lower pelvis."
+},
+"11b42499": {
+"voice": "maris",
+"sig": "3de17820591b",
+"dur": 3.291,
+"seed": 4055416,
+"ok": true,
+"say": "[chuckle] Tiny nudge, barely felt like a barnacle."
+},
+"1238fb84": {
+"voice": "maris",
+"sig": "e460b198b887",
+"dur": 3.682,
+"seed": 14966961,
+"ok": true,
+"say": "Warm, velvety pulse spreading gently across my upper back."
+},
+"129bad59": {
+"voice": "maris",
+"sig": "c3cca44e2520",
+"dur": 3.488,
+"seed": 12831908,
+"ok": true,
+"say": "Even, steady pressure settling smoothly behind my ribs."
+},
+"12c22868": {
+"voice": "maris",
+"sig": "3f52bd2c5a67",
+"dur": 6.335,
+"seed": 4149949,
+"ok": true,
+"say": "Haha, found my souvenir pile! [chuckle] Indigestible chitin squid beaks waiting to clear safely."
+},
+"142b1d73": {
+"voice": "maris",
+"sig": "ba88c9f49955",
+"dur": 3.645,
+"seed": 12224713,
+"ok": true,
+"say": "Fascinating, isn't it? Ask me whenever anything catches your eye."
+},
+"143e3939": {
+"voice": "maris",
+"sig": "f4f0855abae5",
+"dur": 4.092,
+"seed": 16052357,
+"ok": true,
+"say": "Steady, energized buzz tingling softly in my lower back."
+},
+"14b0097c": {
+"voice": "maris",
+"sig": "bd87e6ced3fc",
+"dur": 5.865,
+"seed": 12421094,
+"ok": true,
+"say": "Flexible, hinged ribs bowing gracefully inward under deep dive water pressure without cracking."
+},
+"1569b792": {
+"voice": "maris",
+"sig": "ea7631775772",
+"dur": 5.436,
+"seed": 15365681,
+"ok": true,
+"say": "Air straight down the center, dinner neatly around the side, never once mixes pathways! [chuckle]"
+},
+"156c781f": {
+"voice": "maris",
+"sig": "4af2f64f1d10",
+"dur": 4.021,
+"seed": 4911862,
+"ok": true,
+"say": "Warm, upright ease stretching gently down the middle of my back."
+},
+"162c62c4": {
+"voice": "maris",
+"sig": "bf6494db5019",
+"dur": 4.593,
+"seed": 12543124,
+"ok": true,
+"say": "Cozy gum sockets cradling the opposite bite whenever my jaw snaps closed. [chuckle]"
+},
+"16d5d1ee": {
+"voice": "maris",
+"sig": "1fe66b2d1453",
+"dur": 3.346,
+"seed": 2090603,
+"ok": true,
+"say": "Calm, warm stillness along my lower pelvic outlet."
+},
+"17aa148d": {
+"voice": "maris",
+"sig": "ca5862ff34c1",
+"dur": 5.255,
+"seed": 13260898,
+"ok": true,
+"say": "Love how warm sunshine soaks slowly through dark slate skin after freezing canyon currents."
+},
+"182d6eba": {
+"voice": "maris",
+"sig": "bd05a6325e57",
+"dur": 5.934,
+"seed": 12387750,
+"ok": true,
+"say": "Pleasant tingle racing across my damp skin, like sunbeams drying sea spray."
+},
+"185d34fa": {
+"voice": "maris",
+"sig": "e8b39eca4695",
+"dur": 6.691,
+"seed": 15250334,
+"ok": true,
+"say": "Rich crimson branches cradling my own heart muscle, refilling freshly on every slow diastole."
+},
+"188a4b12": {
+"voice": "maris",
+"sig": "c0fcd011f3f6",
+"dur": 4.814,
+"seed": 12647632,
+"ok": true,
+"say": "A soft, hollow drumbeat against my forehead, must be leftover air shifting back there."
+},
+"18cce281": {
+"voice": "maris",
+"sig": "6ec1a77d67a1",
+"dur": 5.096,
+"seed": 7258535,
+"ok": true,
+"say": "Short, stout stirrup piston, drives left-side vibrations straight into the fluid spiral."
+},
+"197362fa": {
+"voice": "maris",
+"sig": "360761429eb6",
+"dur": 6.481,
+"seed": 3540833,
+"ok": true,
+"say": "Brief high, crystalline ring drifting softly in my left ear, clear as a distant whistle."
+},
+"1ab3346a": {
+"voice": "maris",
+"sig": "a28a231a1342",
+"dur": 4.874,
+"seed": 10652195,
+"ok": true,
+"say": "That taut membrane vibrates cleanly, just mind your clearance on the threshold!"
+},
+"1c3d10bc": {
+"voice": "maris",
+"sig": "40feee0a8923",
+"dur": 3.499,
+"seed": 4259566,
+"ok": true,
+"say": "Fresh, clean lightness washing softly through my blood."
+},
+"1d292445": {
+"voice": "maris",
+"sig": "be6fa3067676",
+"dur": 6.621,
+"seed": 12480419,
+"ok": true,
+"say": "Paper-thin hairpin channel letting water slip out freely into the concentrated medulla."
+},
+"1e3495f9": {
+"voice": "maris",
+"sig": "0085dd47592b",
+"dur": 4.208,
+"seed": 34269,
+"ok": true,
+"say": "Warm resonance running along the slim underside of my lower jaw."
+},
+"1faeb809": {
+"voice": "maris",
+"sig": "388229629941",
+"dur": 6.857,
+"seed": 3703337,
+"ok": true,
+"say": "Every time I twitch an ear toward the breakers, my jaw fat still picks up the low undertow boom."
+},
+"1fed8aac": {
+"voice": "maris",
+"sig": "adabc4c5fa81",
+"dur": 4.816,
+"seed": 11381700,
+"ok": true,
+"say": "Surface breakers feel velvety along my hips when the afternoon wind turns offshore."
+},
+"20384c7b": {
+"voice": "maris",
+"sig": "10f6579690ff",
+"dur": 7.432,
+"seed": 1111639,
+"ok": true,
+"say": "Tell me if you spot anything extra unusual inside, combining humanoid limbs with whale airways is half magic, half homework."
+},
+"210a19f2": {
+"voice": "maris",
+"sig": "056a1a45ff21",
+"dur": 5.423,
+"seed": 354842,
+"ok": true,
+"say": "Faint, pebbles-on-sand rustle rolling lazily deep inside my upper belly."
+},
+"22ea6d15": {
+"voice": "maris",
+"sig": "858526f9631c",
+"dur": 3.9,
+"seed": 8750374,
+"ok": true,
+"say": "Nothing beats stepping back onto warm sand with my lungs freshly filled."
+},
+"236fd789": {
+"voice": "maris",
+"sig": "ee8fbc1f873d",
+"dur": 4.038,
+"seed": 15634364,
+"ok": true,
+"say": "A dull, waxy pressure itch muffled deep inside my left ear."
+},
+"239d37f0": {
+"voice": "maris",
+"sig": "f6de808dce8a",
+"dur": 4.395,
+"seed": 16178816,
+"ok": true,
+"say": "Each tilted lipid cushion guides sound waves like precision glass lenses."
+},
+"23f21321": {
+"voice": "maris",
+"sig": "85fb332102b2",
+"dur": 5.886,
+"seed": 8780595,
+"ok": true,
+"say": "Tiny flutter tucked in my upper right chest branch, almost like taking an extra sip of breeze."
+},
+"242f0a66": {
+"voice": "maris",
+"sig": "e3147e350a47",
+"dur": 5.314,
+"seed": 14881918,
+"ok": true,
+"say": "Tiny, bubbly tickle up near my brow, almost like surfacing through calm fizz. [chuckle]"
+},
+"24505c6f": {
+"voice": "maris",
+"sig": "b322876f2ece",
+"dur": 4.61,
+"seed": 11739783,
+"ok": true,
+"say": "Wide, pressure-balanced vent, keeps both ears comfortable whether basking or diving."
+},
+"2460b506": {
+"voice": "maris",
+"sig": "665650530726",
+"dur": 6.344,
+"seed": 6706768,
+"ok": true,
+"say": "Soft, stretchy mucosa in the vestibule, keeps seawater trapped away from the deeper airways."
+},
+"2484fee3": {
+"voice": "maris",
+"sig": "aafd562bac5c",
+"dur": 6.225,
+"seed": 11205974,
+"ok": true,
+"say": "Tap lightly there, those fused arytenoid rods keep the goosebeak from folding shut under sea pressure."
+},
+"248e04f2": {
+"voice": "maris",
+"sig": "561dcf56ca7c",
+"dur": 3.44,
+"seed": 5643727,
+"ok": true,
+"say": "Cozy warmth flowing smoothly behind my upper abdomen."
+},
+"24957269": {
+"voice": "maris",
+"sig": "559f0b098575",
+"dur": 5.454,
+"seed": 5611275,
+"ok": true,
+"say": "Watch your steering down the right branch, that canyon belongs to my deep-water clicking rig."
+},
+"24cf60a9": {
+"voice": "maris",
+"sig": "606ce8b1d937",
+"dur": 4.39,
+"seed": 6319336,
+"ok": true,
+"say": "Broad, gentle surge pushing smoothly inside the right side of my chest."
+},
+"271fb60f": {
+"voice": "maris",
+"sig": "53ce1250964e",
+"dur": 7.113,
+"seed": 5492242,
+"ok": true,
+"say": "Right at the split! The carina saddle stays super touch-sensitive so even one stray droplet triggers a clear cough."
+},
+"2746dcb3": {
+"voice": "maris",
+"sig": "6b27b4cac7da",
+"dur": 4.673,
+"seed": 7022516,
+"ok": true,
+"say": "Three crisp crescent pockets guiding venous blood up cleanly toward the lungs."
+},
+"28d161b0": {
+"voice": "maris",
+"sig": "552851e5a6ac",
+"dur": 3.448,
+"seed": 5580881,
+"ok": true,
+"say": "Still rinsing salt shimmer out of my hair since dawn."
+},
+"292df417": {
+"voice": "maris",
+"sig": "388c061b742c",
+"dur": 5.807,
+"seed": 3705862,
+"ok": true,
+"say": "Smart surface vessels! Clamp shut in deep cold to save heat, open wide ashore under the sun."
+},
+"29d9c78e": {
+"voice": "maris",
+"sig": "c2e82b12e727",
+"dur": 5.941,
+"seed": 12773419,
+"ok": true,
+"say": "Look at all those glossy reniculi! Each tiny lobule runs its own little filtration unit."
+},
+"2a0d7426": {
+"voice": "maris",
+"sig": "8b3b1d99bff8",
+"dur": 5.541,
+"seed": 9124637,
+"ok": true,
+"say": "Right against the skull bone, that flat air mirror reflects every click forward toward the acoustic lens."
+},
+"2a152851": {
+"voice": "maris",
+"sig": "b54ffa3cad1a",
+"dur": 3.965,
+"seed": 11882490,
+"ok": true,
+"say": "Resonant, calm snap keeping every heartbeat crisp and sure."
+},
+"2a40991d": {
+"voice": "maris",
+"sig": "e04efd129cbe",
+"dur": 3.01,
+"seed": 14700285,
+"ok": true,
+"say": "Faint, cool pulse deep inside my flank."
+},
+"2ab9f216": {
+"voice": "maris",
+"sig": "d399287400ba",
+"dur": 3.625,
+"seed": 13867304,
+"ok": true,
+"say": "Warm arc of vitality curving high behind my collarbone."
+},
+"2b0c03d0": {
+"voice": "maris",
+"sig": "f0cc1ea50cf2",
+"dur": 6.693,
+"seed": 15780894,
+"ok": true,
+"say": "Ooh, a velvety, warm slosh drifting softly inside my forehead\u2026 makes me feel extra buoyant."
+},
+"2b58a8bf": {
+"voice": "maris",
+"sig": "8a15c8135529",
+"dur": 5.512,
+"seed": 9049544,
+"ok": true,
+"say": "Expandable lactiferous reservoir designed to deliver high-fat marine milk rapidly underwater."
+},
+"2bff02a0": {
+"voice": "maris",
+"sig": "568147a81a6a",
+"dur": 6.182,
+"seed": 5669191,
+"ok": true,
+"say": "Microscopic crimson-to-violet bridge trading fresh oxygen straight into thirsty tissues."
+},
+"2c26f3f3": {
+"voice": "maris",
+"sig": "42baa4c3fef0",
+"dur": 5.621,
+"seed": 4373156,
+"ok": true,
+"say": "Spongy acoustic foam wrapping my right ear bone so left and right echoes never blur."
+},
+"2c2cf496": {
+"voice": "maris",
+"sig": "31b8eb11e83c",
+"dur": 5.182,
+"seed": 3258603,
+"ok": true,
+"say": "Receiving bright crimson blood streaming straight home from my alveolar capillary beds."
+},
+"2c7dc718": {
+"voice": "maris",
+"sig": "d0511dde27a2",
+"dur": 4.264,
+"seed": 13652253,
+"ok": true,
+"say": "Clever hydraulic shock-absorber protecting delicate cortex on every fluke stroke."
+},
+"2d12c3e1": {
+"voice": "maris",
+"sig": "3aaf13ce0289",
+"dur": 4.421,
+"seed": 3845907,
+"ok": true,
+"say": "Twin metabolic powerhouses tucked snugly beneath my diaphragm."
+},
+"2de08fc1": {
+"voice": "maris",
+"sig": "038c4c63ae11",
+"dur": 6.259,
+"seed": 232524,
+"ok": true,
+"say": "That sphincter stays pinched shut unless food's coming through, keeps ocean brine out of my chest."
+},
+"2de915bc": {
+"voice": "maris",
+"sig": "363c3e7644b4",
+"dur": 3.203,
+"seed": 3554366,
+"ok": true,
+"say": "Gentle, brief flutter low on the right side of my belly."
+},
+"2df46d80": {
+"voice": "maris",
+"sig": "8d09f6fa2920",
+"dur": 7.374,
+"seed": 9243126,
+"ok": true,
+"say": "Plush, golden collagen-and-lipid blanket keeping me toasty down in near-freezing abyssal water."
+},
+"2e6d7108": {
+"voice": "maris",
+"sig": "1b090199095a",
+"dur": 6.131,
+"seed": 1771777,
+"ok": true,
+"say": "Those little lip pads are my ocean voice box! That's how I range-find squid in pitch darkness."
+},
+"2eb77b57": {
+"voice": "maris",
+"sig": "6a87cebaf6da",
+"dur": 5.677,
+"seed": 6981582,
+"ok": true,
+"say": "Wide, muscular large intestine reclaiming precious freshwater out of a salty ocean diet."
+},
+"2f2c844b": {
+"voice": "maris",
+"sig": "9b6c989406a6",
+"dur": 4.927,
+"seed": 10185880,
+"ok": true,
+"say": "Deep, powerful boom rolling smoothly through my chest, slow and effortless."
+},
+"2f388ea9": {
+"voice": "maris",
+"sig": "4bce19257426",
+"dur": 2.901,
+"seed": 4967961,
+"ok": true,
+"say": "Warm, cozy reclaiming hush deep in my mid-back."
+},
+"2fc8fe4f": {
+"voice": "maris",
+"sig": "280005c1b636",
+"dur": 5.097,
+"seed": 2621445,
+"ok": true,
+"say": "Well-protected arterial path routing through cranial retia straight to my auditory brain."
+},
+"2fcf5eaa": {
+"voice": "maris",
+"sig": "1c9bb8955db1",
+"dur": 7.875,
+"seed": 1874872,
+"ok": true,
+"say": "Spot that extra side branch? A classic cetacean shortcut feeding my upper right lung well above the main fork."
+},
+"2fec82dc": {
+"voice": "maris",
+"sig": "5c24b751f340",
+"dur": 3.706,
+"seed": 6038711,
+"ok": true,
+"say": "Deep, steady pulse thrumming slowly right down my upper spine."
+},
+"301579ae": {
+"voice": "maris",
+"sig": "df7d2a998215",
+"dur": 5.691,
+"seed": 14646570,
+"ok": true,
+"say": "Slender lower jawbone! Sleek enough to cut clean through deep ocean current."
+},
+"3080d29d": {
+"voice": "maris",
+"sig": "870b148d177f",
+"dur": 3.6,
+"seed": 8850196,
+"ok": true,
+"say": "Gentle, warm circulation drifting slowly through my deep back."
+},
+"30d85cb4": {
+"voice": "maris",
+"sig": "53bd51df1f9f",
+"dur": 4.316,
+"seed": 5487953,
+"ok": true,
+"say": "Short muscular outflow channel leading cleanly down to the external orifice."
+},
+"30f992f0": {
+"voice": "maris",
+"sig": "e69b50fb99b8",
+"dur": 6.436,
+"seed": 15113040,
+"ok": true,
+"say": "Trench water turns velvet-black past four hundred meters, leaving nothing but crisp returning clicks."
+},
+"31491ee8": {
+"voice": "maris",
+"sig": "42b015b85826",
+"dur": 4.814,
+"seed": 4370453,
+"ok": true,
+"say": "Merging golden channels gathering multiple minor cups toward the main pelvic funnel."
+},
+"31a9400e": {
+"voice": "maris",
+"sig": "43b11cf0cebb",
+"dur": 5.832,
+"seed": 4436252,
+"ok": true,
+"say": "Look at that beam convergence! That's where my clicks sharpen to resolve a squid tentacle half a mile out."
+},
+"31fb7299": {
+"voice": "maris",
+"sig": "131514a9fcac",
+"dur": 6.258,
+"seed": 1250580,
+"ok": true,
+"say": "Rich crimson lattice! Every molecule of oxygen jumps straight from my air sacs into myoglobin and blood."
+},
+"32161a39": {
+"voice": "maris",
+"sig": "df1c55c1a7a6",
+"dur": 6.194,
+"seed": 14621781,
+"ok": true,
+"say": "[sigh] Wait till you feel that vestibular dome, every big surface breath buffers right here before heading down."
+},
+"331915e4": {
+"voice": "maris",
+"sig": "495e8c7cf9b7",
+"dur": 3.839,
+"seed": 4808332,
+"ok": true,
+"say": "Solid little lever keeping every acoustic impulse crisp and aligned."
+},
+"3377e9c0": {
+"voice": "maris",
+"sig": "ad9ea115f421",
+"dur": 7.386,
+"seed": 11378337,
+"ok": true,
+"say": "Interlocking foot cells wrapping capillaries like lacy gloves, guarding every single filtration slit."
+},
+"338727a0": {
+"voice": "maris",
+"sig": "0ececb375c41",
+"dur": 4.651,
+"seed": 970443,
+"ok": true,
+"say": "[sigh] Sixty blows at the surface can fund an entire hour hunting below sunlight."
+},
+"343daf64": {
+"voice": "maris",
+"sig": "5d896f901d0e",
+"dur": 4.957,
+"seed": 6130031,
+"ok": true,
+"say": "Sweeping blue trunk fanning deoxygenated blood gently across my unlobed lung beds."
+},
+"343f6051": {
+"voice": "maris",
+"sig": "fab914a5d8ba",
+"dur": 5.461,
+"seed": 16431380,
+"ok": true,
+"say": "Direct pipeline from liver to gut, no gallbladder needed when bile flows continuously!"
+},
+"34ab9795": {
+"voice": "maris",
+"sig": "872d42ac89e4",
+"dur": 4.997,
+"seed": 8858946,
+"ok": true,
+"say": "Wonder what Omni hears inside my spermaceti case, probably sounds like hollow honeyed rain!"
+},
+"3564370a": {
+"voice": "maris",
+"sig": "040239f7720c",
+"dur": 3.514,
+"seed": 262713,
+"ok": true,
+"say": "Tiny, quiet trickle feeling deep under my lower ribs."
+},
+"36a5efd4": {
+"voice": "maris",
+"sig": "56725265c52a",
+"dur": 4.164,
+"seed": 5665362,
+"ok": true,
+"say": "A quick, ticklish brush along the warm rim of my right ear. [chuckle]"
+},
+"376be384": {
+"voice": "maris",
+"sig": "bffa6a66eb2f",
+"dur": 4.144,
+"seed": 12581482,
+"ok": true,
+"say": "[sigh] Subtle, cool trickle drifting quietly through my deep mid-back."
+},
+"3779ee56": {
+"voice": "maris",
+"sig": "47d118ca672e",
+"dur": 6.802,
+"seed": 4706584,
+"ok": true,
+"say": "I always chuckle imagining fifty tons of bone, blubber, and wax trying to tip-toe gently past starfish."
+},
+"378e3d6c": {
+"voice": "maris",
+"sig": "c8cb92c18127",
+"dur": 7.292,
+"seed": 13159314,
+"ok": true,
+"say": "Massive dark-mahogany lobes filtering portal blood, storing glycogen, and brewing fresh bile."
+},
+"3804e691": {
+"voice": "maris",
+"sig": "6f4917c275d6",
+"dur": 1.522,
+"seed": 7293207,
+"ok": true,
+"say": "Tide's right on schedule."
+},
+"38a6bda1": {
+"voice": "maris",
+"sig": "de70ffba7416",
+"dur": 6.859,
+"seed": 14577919,
+"ok": true,
+"say": "Ooh, the famous ambergris specimen! Waxy intestinal coating wrapped safely around tough beak splinters."
+},
+"39b2c116": {
+"voice": "maris",
+"sig": "1f064028961e",
+"dur": 5.108,
+"seed": 2033216,
+"ok": true,
+"say": "Holds tight after every swallow so strong gastric churning stays down below."
+},
+"3a0c6aee": {
+"voice": "maris",
+"sig": "cbe33f163d51",
+"dur": 4.71,
+"seed": 13361983,
+"ok": true,
+"say": "A crisp little tingle right around my lower laryngeal spout, warm and steady."
+},
+"3aba9e1f": {
+"voice": "maris",
+"sig": "798cf9153e36",
+"dur": 4.762,
+"seed": 7965945,
+"ok": true,
+"say": "Felt a quick, light flutter at my blowhole rim, like ocean spray settling on the valve."
+},
+"3ac21cf6": {
+"voice": "maris",
+"sig": "7cda99c8eaab",
+"dur": 5.203,
+"seed": 8182425,
+"ok": true,
+"say": "Clever salt-sensor patch tasting tubular sodium and tuning blood flow right next door."
+},
+"3b3ecb7f": {
+"voice": "maris",
+"sig": "5986dcd23262",
+"dur": 3.911,
+"seed": 5867228,
+"ok": true,
+"say": "Deep, slow double-thump echoing calmly under my ribs."
+},
+"3bf2506c": {
+"voice": "maris",
+"sig": "1146c81d3949",
+"dur": 4.142,
+"seed": 1132232,
+"ok": true,
+"say": "Strong, tapered bones carrying tons of propulsive thrust right to the fluke."
+},
+"3c2ba7b7": {
+"voice": "maris",
+"sig": "797ce2749cdf",
+"dur": 6.661,
+"seed": 7961826,
+"ok": true,
+"say": "Look at that silver-lined pocket, every stray wave bounces right back forward into the spermaceti beam."
+},
+"3c69440c": {
+"voice": "maris",
+"sig": "e3fd363ad563",
+"dur": 4.842,
+"seed": 14941494,
+"ok": true,
+"say": "A faint hum pulsing up my lower jaw teeth, my mouth feels weirdly alert."
+},
+"3caa020e": {
+"voice": "maris",
+"sig": "2ca0c9a81656",
+"dur": 4.669,
+"seed": 2924745,
+"ok": true,
+"say": "A smooth, silky thrum humming down my left jawline into my ear."
+},
+"3cb4cfe1": {
+"voice": "maris",
+"sig": "b518ca360a13",
+"dur": 7.101,
+"seed": 11868362,
+"ok": true,
+"say": "Wide, dish-shaped bone cradling the whole headworks, built to hold gallons of oil and acoustic bounce."
+},
+"3dbeaca9": {
+"voice": "maris",
+"sig": "867ac31d4401",
+"dur": 5.943,
+"seed": 8813251,
+"ok": true,
+"say": "Welcome to stomach room one! Thick muscular walls mill whole squid cleanly before acid even touches them."
+},
+"3dcc72fc": {
+"voice": "maris",
+"sig": "d27783ab6874",
+"dur": 3.925,
+"seed": 13793155,
+"ok": true,
+"say": "Light, refreshing whisper deep inside my mid-back."
+},
+"3dde1582": {
+"voice": "maris",
+"sig": "e9bce9eda36b",
+"dur": 3.178,
+"seed": 15318249,
+"ok": true,
+"say": "Subtle rhythmic tap-tap deep behind my left jawbone."
+},
+"3dec981e": {
+"voice": "maris",
+"sig": "54d5c6f4d766",
+"dur": 5.042,
+"seed": 5559750,
+"ok": true,
+"say": "Slender sound tunnel bridging land voices down to my recessed tympanic membrane."
+},
+"3df21191": {
+"voice": "maris",
+"sig": "dcde5e20a7f3",
+"dur": 6.952,
+"seed": 14474846,
+"ok": true,
+"say": "Notice how my skin dries softly wrinkled in warm sun, then smooths glossy the second waves touch me."
+},
+"3df6dadb": {
+"voice": "maris",
+"sig": "bcf7ae94d919",
+"dur": 3.72,
+"seed": 12384174,
+"ok": true,
+"say": "Clean, fleeting harmonic ring twinkling in my right ear."
+},
+"3df7faf7": {
+"voice": "maris",
+"sig": "677e7bc50aa2",
+"dur": 5.063,
+"seed": 6782587,
+"ok": true,
+"say": "[sigh] Quick cold tingle running across my upper tooth tips, like biting crisp surf spray."
+},
+"3e26e14f": {
+"voice": "maris",
+"sig": "44080fac4e3e",
+"dur": 3.858,
+"seed": 4458511,
+"ok": true,
+"say": "[whispering] Left ear canal feels like it's briefly popping closed and relaxing again."
+},
+"3eccf239": {
+"voice": "maris",
+"sig": "83a1fe43c00e",
+"dur": 3.876,
+"seed": 8626686,
+"ok": true,
+"say": "Tiny, gentle wave moving downward through my mid-flank."
+},
+"3f9d0f09": {
+"voice": "maris",
+"sig": "bac76b542273",
+"dur": 3.661,
+"seed": 12240747,
+"ok": true,
+"say": "Feels like cool sea air gliding warmly down into my right lung."
+},
+"3fe3887e": {
+"voice": "maris",
+"sig": "37289d1472fd",
+"dur": 4.613,
+"seed": 3614877,
+"ok": true,
+"say": "Warm, fluttery micro-twitches clear at the bottom of a long exhale."
+},
+"4026ede7": {
+"voice": "maris",
+"sig": "240f71d67ddd",
+"dur": 3.457,
+"seed": 2363249,
+"ok": true,
+"say": "Warm, lively current streaming briskly down my long legs."
+},
+"4131b516": {
+"voice": "maris",
+"sig": "ada311cf926c",
+"dur": 4.056,
+"seed": 11379473,
+"ok": true,
+"say": "Quick spark of bright energy warming my mid-back for half a heartbeat."
+},
+"41604995": {
+"voice": "maris",
+"sig": "c3ffec25ac60",
+"dur": 4.116,
+"seed": 12845036,
+"ok": true,
+"say": "Gentle brushed-velvet carpet feeding an entire ocean giant!"
+},
+"416a7b1a": {
+"voice": "maris",
+"sig": "fce2eb3790d4",
+"dur": 4.022,
+"seed": 16573163,
+"ok": true,
+"say": "Folded coordination hub balancing both swimming flukes and sandy beach steps."
+},
+"41bc3bd5": {
+"voice": "maris",
+"sig": "d02197ee3d3a",
+"dur": 5.848,
+"seed": 13640087,
+"ok": true,
+"say": "Smooth paired ovaries nestled at each horn tip, regulating seasonal cycles and hormones."
+},
+"42bd51cb": {
+"voice": "maris",
+"sig": "96a27ad698c5",
+"dur": 8.06,
+"seed": 9871994,
+"ok": true,
+"say": "Twin capillary sheets draping every alveolar wall, double the contact surface to charge my blood on one breath."
+},
+"430b8fca": {
+"voice": "maris",
+"sig": "8daeada81b3a",
+"dur": 4.074,
+"seed": 9285293,
+"ok": true,
+"say": "Delicate upward tingle thrumming softly in my kidney tissue."
+},
+"4317e707": {
+"voice": "maris",
+"sig": "78964c5094bf",
+"dur": 5.564,
+"seed": 7902796,
+"ok": true,
+"say": "Tidy arched junction guiding finalized filtrate smoothly into a shared collecting duct."
+},
+"431d5ed3": {
+"voice": "maris",
+"sig": "da35e8cf6588",
+"dur": 5.807,
+"seed": 14300648,
+"ok": true,
+"say": "Strong muscular pillars bracing valve cords tight against giant cetacean systolic pressure."
+},
+"43c4600f": {
+"voice": "maris",
+"sig": "60d7aca701a3",
+"dur": 5.954,
+"seed": 6346668,
+"ok": true,
+"say": "Hairpin blood vessels running alongside the nephron loop, reclaiming water without washing out the salt gradient."
+},
+"43e788be": {
+"voice": "maris",
+"sig": "51479571aa07",
+"dur": 5.481,
+"seed": 5326741,
+"ok": true,
+"say": "[sigh] Plush spiral folds multiplying surface area across hundreds of feet of sleek gut."
+},
+"4408a03c": {
+"voice": "maris",
+"sig": "1a7fcc2fe915",
+"dur": 4.662,
+"seed": 1736652,
+"ok": true,
+"say": "Dense, amber-tinted wax fold lining the hybrid auditory passage."
+},
+"444b1865": {
+"voice": "maris",
+"sig": "0c05bc154ecd",
+"dur": 5.142,
+"seed": 787900,
+"ok": true,
+"say": "Stout three-cusp floodgate bearing full recoil pressure from my elastic aortic bulb."
+},
+"4572cc02": {
+"voice": "maris",
+"sig": "edc6ef434d14",
+"dur": 3.649,
+"seed": 15582959,
+"ok": true,
+"say": "Light, refreshing flow easing smoothly down from my brow."
+},
+"458de040": {
+"voice": "maris",
+"sig": "a652e3468e55",
+"dur": 3.423,
+"seed": 10900195,
+"ok": true,
+"say": "Soft arterial pulse climbing quietly along my back."
+},
+"45a46d12": {
+"voice": "maris",
+"sig": "fcc31c446491",
+"dur": 5.87,
+"seed": 16565020,
+"ok": true,
+"say": "Barely a whisper, just a tiny, centered warmth deep behind the bridge of my brow."
+},
+"45e5ee4d": {
+"voice": "maris",
+"sig": "c61d0d4d627e",
+"dur": 4.173,
+"seed": 12983565,
+"ok": true,
+"say": "Warm, airy hush tingling deep down the left branch of my chest."
+},
+"46f2bcd3": {
+"voice": "maris",
+"sig": "fc39e66918d8",
+"dur": 5.646,
+"seed": 16529894,
+"ok": true,
+"say": "[sigh] A calm, centered wave of balance settling quietly at the base of my skull."
+},
+"47047cb3": {
+"voice": "maris",
+"sig": "6eda815eebda",
+"dur": 4.139,
+"seed": 7264897,
+"ok": true,
+"say": "Soft, bubbly quiet cushion tingling around my right inner ear."
+},
+"4717d371": {
+"voice": "maris",
+"sig": "8c1244ccda00",
+"dur": 4.857,
+"seed": 9179716,
+"ok": true,
+"say": "A tiny springy pulse across my fine lung twigs, steady and unhurried."
+},
+"480673aa": {
+"voice": "maris",
+"sig": "a0d60df73c70",
+"dur": 5.648,
+"seed": 10540557,
+"ok": true,
+"say": "A gentle throat-clearing urge right at my larynx column, everything feels warm and snug."
+},
+"48802215": {
+"voice": "maris",
+"sig": "ef60bfbb9df0",
+"dur": 3.315,
+"seed": 15687871,
+"ok": true,
+"say": "Soft little shiver brushing the back ceiling of my mouth."
+},
+"48fc30fd": {
+"voice": "maris",
+"sig": "0189a17454a0",
+"dur": 3.409,
+"seed": 100769,
+"ok": true,
+"say": "Delicate, quiet buzz ticking inside my right middle ear."
+},
+"4928e79b": {
+"voice": "maris",
+"sig": "fa84e97895ee",
+"dur": 4.712,
+"seed": 16418025,
+"ok": true,
+"say": "Tiny warm ring-twitch low in my neck, settled right down again."
+},
+"49b3cc26": {
+"voice": "maris",
+"sig": "2cb33b214b13",
+"dur": 4.959,
+"seed": 2929467,
+"ok": true,
+"say": "Solid vertebrae holding torso and ribcage aligned smoothly ashore and at sea."
+},
+"49ccf4b7": {
+"voice": "maris",
+"sig": "79d51cd80600",
+"dur": 3.895,
+"seed": 7984412,
+"ok": true,
+"say": "Clean, translucent cone separating outer ear air from the middle chamber."
+},
+"49d2d1db": {
+"voice": "maris",
+"sig": "8891c5d05641",
+"dur": 4.01,
+"seed": 8950213,
+"ok": true,
+"say": "Faint, glassy vibration humming against the thin side of my left jaw."
+},
+"49de046d": {
+"voice": "maris",
+"sig": "f3eba6989391",
+"dur": 7.048,
+"seed": 15985574,
+"ok": true,
+"say": "Heh, got a sharp little throat-deep cough tickle dead center in my chest! [chuckle] Just a false alarm."
+},
+"4ab4d57e": {
+"voice": "maris",
+"sig": "d2cfd6d3d837",
+"dur": 4.906,
+"seed": 13815766,
+"ok": true,
+"say": "Wide, reliable vent, no earaches for me even on rapid vertical ascents!"
+},
+"4ae39549": {
+"voice": "maris",
+"sig": "6229993b1905",
+"dur": 5.592,
+"seed": 6433177,
+"ok": true,
+"say": "High-pressure highway descending along my thorax, feeding spinal epaxial muscle and retia."
+},
+"4aeb437d": {
+"voice": "maris",
+"sig": "f73b0413c63a",
+"dur": 6.108,
+"seed": 16202500,
+"ok": true,
+"say": "Massive arterial trunk running cleanly down the spine toward three stomachs and my reniculate kidneys."
+},
+"4af751f3": {
+"voice": "maris",
+"sig": "320e89b5dc81",
+"dur": 4.97,
+"seed": 3280521,
+"ok": true,
+"say": "A brief, tight little squeeze at the back of my throat, like an involuntary dry swallow."
+},
+"4c641be1": {
+"voice": "maris",
+"sig": "7be2193abaa9",
+"dur": 3.57,
+"seed": 8118809,
+"ok": true,
+"say": "Warm, braided strength humming rhythmically inside my heart."
+},
+"4ce4c9e7": {
+"voice": "maris",
+"sig": "5649443e89f5",
+"dur": 4.884,
+"seed": 5654852,
+"ok": true,
+"say": "Hyper-dense auditory lobes turning returning echoes into vivid mental pictures."
+},
+"4df99b63": {
+"voice": "maris",
+"sig": "73e9badcd429",
+"dur": 5.505,
+"seed": 7596474,
+"ok": true,
+"say": "Tight countercurrent weave balancing blood flow and core warmth all the way down into my tail flukes."
+},
+"4e28b54e": {
+"voice": "maris",
+"sig": "4696818e029c",
+"dur": 3.909,
+"seed": 4626049,
+"ok": true,
+"say": "Hollow seashell hum echoing softly down my left ear tube."
+},
+"4f7f736c": {
+"voice": "maris",
+"sig": "420c858f9b69",
+"dur": 5.786,
+"seed": 4328581,
+"ok": true,
+"say": "Sharp little ridge splitting the stream left and right, no wonder breathing in down here feels so crisp."
+},
+"50f3cc45": {
+"voice": "maris",
+"sig": "8ab37268b171",
+"dur": 4.085,
+"seed": 9089906,
+"ok": true,
+"say": "Cozy, syrupy warmth settling quietly below my ribs."
+},
+"50f85a93": {
+"voice": "maris",
+"sig": "224963d5674e",
+"dur": 5.088,
+"seed": 2247011,
+"ok": true,
+"say": "Tall vertical pipe concentrating final urine drops as they descend through salty tissue."
+},
+"51d736eb": {
+"voice": "maris",
+"sig": "0bd2142e71fa",
+"dur": 5.34,
+"seed": 774676,
+"ok": true,
+"say": "Feel how tight that dorsal dome wraps, nothing leaks out even under crushing abyssal pressure."
+},
+"5211bfce": {
+"voice": "maris",
+"sig": "81448335a11a",
+"dur": 3.633,
+"seed": 8471683,
+"ok": true,
+"say": "High-traffic chemical highway before fuel even hits general circulation."
+},
+"5237892d": {
+"voice": "maris",
+"sig": "a3cc6693c0f6",
+"dur": 6.287,
+"seed": 10734694,
+"ok": true,
+"say": "Tiny flutter inside my upper nasal dome, feels like warm air swirling after a big exhale."
+},
+"525361db": {
+"voice": "maris",
+"sig": "b4eb9e3f1f9b",
+"dur": 3.783,
+"seed": 11856798,
+"ok": true,
+"say": "Focused, thrumming warmth centering neatly inside my core."
+},
+"5316f3c2": {
+"voice": "maris",
+"sig": "3a786042e365",
+"dur": 4.8,
+"seed": 3831904,
+"ok": true,
+"say": "Soft little thump against my left eardrum, like surface water popping clear."
+},
+"53482861": {
+"voice": "maris",
+"sig": "9b3da0cd26dc",
+"dur": 6.245,
+"seed": 10173856,
+"ok": true,
+"say": "Three supple leaflets snapping cleanly shut, you can hear that deep oceanic lub right through the chest!"
+},
+"53afcc22": {
+"voice": "maris",
+"sig": "1aae15389005",
+"dur": 3.126,
+"seed": 1748501,
+"ok": true,
+"say": "Even, warm throb humming deep inside my kidney region."
+},
+"53f33334": {
+"voice": "maris",
+"sig": "c649aa67b0b8",
+"dur": 5.78,
+"seed": 12994986,
+"ok": true,
+"say": "Stiff, paired cartilages holding my laryngeal spout upright inside the pharynx."
+},
+"54626ba9": {
+"voice": "maris",
+"sig": "a2f9c8afe0cb",
+"dur": 5.925,
+"seed": 10680776,
+"ok": true,
+"say": "Feel that thick, springy recoil, smoothing every giant heartbeat across a whole minute!"
+},
+"5504a0b7": {
+"voice": "maris",
+"sig": "488e57d06010",
+"dur": 6.18,
+"seed": 4755031,
+"ok": true,
+"say": "[sigh] That's my left main airway carrying massive bursts of oxygen back out on every surface exhale."
+},
+"552d4eb6": {
+"voice": "maris",
+"sig": "29de14353239",
+"dur": 5.78,
+"seed": 2743828,
+"ok": true,
+"say": "Mind the shallow ridges beside the sockets, keeps every conical tooth aligned smoothly."
+},
+"5537f822": {
+"voice": "maris",
+"sig": "3907cadf49e6",
+"dur": 3.82,
+"seed": 3737546,
+"ok": true,
+"say": "Snug pink corridor funneling sound straight toward my right ear plate."
+},
+"555d0fd6": {
+"voice": "maris",
+"sig": "3d9fbea21abe",
+"dur": 5.679,
+"seed": 4038590,
+"ok": true,
+"say": "Notice how asymmetric that cranial bowl is? Perfectly tailored to keep sound off the braincase."
+},
+"5628a425": {
+"voice": "maris",
+"sig": "4b623ed52427",
+"dur": 6.084,
+"seed": 4940350,
+"ok": true,
+"say": "Clean transition straight into the colon, unlike grazing mammals, sperm whales skip a prominent cecum."
+},
+"56600bd0": {
+"voice": "maris",
+"sig": "a81909690b04",
+"dur": 5.8,
+"seed": 11016457,
+"ok": true,
+"say": "That rolled epiglottic tip seals the airway tight even if I'm swallowing a whole slippery haul."
+},
+"56da954d": {
+"voice": "maris",
+"sig": "14e6dc0118d2",
+"dur": 4.564,
+"seed": 1369820,
+"ok": true,
+"say": "Careful along those wet folds, just let me know where you're steering! [chuckle]"
+},
+"5714f079": {
+"voice": "maris",
+"sig": "336af5f71407",
+"dur": 5.185,
+"seed": 3369717,
+"ok": true,
+"say": "Smooth, non-wrinkled triangular floor linking both ureter ports cleanly to the outlet."
+},
+"573fdcfe": {
+"voice": "maris",
+"sig": "964a7f9cd1c4",
+"dur": 6.987,
+"seed": 9849471,
+"ok": true,
+"say": "Hmm, a steady, grounded ache-free thrum across my cranial dish, feels solid as rock."
+},
+"57828a5a": {
+"voice": "maris",
+"sig": "15933f437156",
+"dur": 4.104,
+"seed": 1413951,
+"ok": true,
+"say": "Faint, glassy tingle down the thin rear plate of my right mandible."
+},
+"57e17462": {
+"voice": "maris",
+"sig": "fcf11d2678b1",
+"dur": 4.196,
+"seed": 16576797,
+"ok": true,
+"say": "A clear, forward-leaning tingle right at the crest of my forehead."
+},
+"58b7a889": {
+"voice": "maris",
+"sig": "65b3a754c4c7",
+"dur": 4.798,
+"seed": 6665127,
+"ok": true,
+"say": "A cool, crisp sense of clarity calming the quiet space behind my eyes."
+},
+"59fbd4db": {
+"voice": "maris",
+"sig": "07c3b37b02b6",
+"dur": 4.982,
+"seed": 508851,
+"ok": true,
+"say": "Cross-braced white tendon mesh giving blubber its springy snap on every tail stroke."
+},
+"5a2c0c19": {
+"voice": "maris",
+"sig": "309a18064e68",
+"dur": 6.085,
+"seed": 3185176,
+"ok": true,
+"say": "[sigh] Paper-thin acoustic window in the lower jaw, lets submarine sound waves pass right inside."
+},
+"5a4535c9": {
+"voice": "maris",
+"sig": "4dbf1d2f9244",
+"dur": 5.564,
+"seed": 5095197,
+"ok": true,
+"say": "Arteries surrounded by cool returning veins, reclaiming body heat before blood hits my tail fin."
+},
+"5a52c141": {
+"voice": "maris",
+"sig": "3de1f0930461",
+"dur": 3.644,
+"seed": 4055536,
+"ok": true,
+"say": "Calm, gentle wave drifting right beneath my lower stomach curve."
+},
+"5a784db6": {
+"voice": "maris",
+"sig": "b81b84349bb0",
+"dur": 2.959,
+"seed": 12065668,
+"ok": true,
+"say": "[whispering] Calm little throb tucked quietly on my left flank."
+},
+"5a78e605": {
+"voice": "maris",
+"sig": "3fde8b3662b9",
+"dur": 4.046,
+"seed": 4185739,
+"ok": true,
+"say": "Faint, rhythmic wave easing cleanly from flank toward pelvis."
+},
+"5a82fb6a": {
+"voice": "maris",
+"sig": "176770e705fc",
+"dur": 5.257,
+"seed": 1533808,
+"ok": true,
+"say": "Pure thermal magic: zero wasted warmth even with ice-cold water rushing over the flukes."
+},
+"5ab56598": {
+"voice": "maris",
+"sig": "edf7621ceb41",
+"dur": 4.652,
+"seed": 15595362,
+"ok": true,
+"say": "Right equalization opening draining smoothly down into the nasal pharynx."
+},
+"5adfea0d": {
+"voice": "maris",
+"sig": "e7ad67e0b327",
+"dur": 4.169,
+"seed": 15183207,
+"ok": true,
+"say": "Feels like tiny velvet rings pulsing softly deep within my chest."
+},
+"5b145f25": {
+"voice": "maris",
+"sig": "6da7ae6846ef",
+"dur": 5.951,
+"seed": 7186350,
+"ok": true,
+"say": "Smooth ivory cones all the way back! Handy for gripping slippery prey without even chewing."
+},
+"5cd5a5e0": {
+"voice": "maris",
+"sig": "fecb9c1ce8f4",
+"dur": 5.242,
+"seed": 16698268,
+"ok": true,
+"say": "A warm squeeze along my upper palate ring, always anchors me before a big breath."
+},
+"5e04e4c1": {
+"voice": "maris",
+"sig": "17c8621eb5e5",
+"dur": 7.053,
+"seed": 1558626,
+"ok": true,
+"say": "Could spend hours tracking ambergris tales from old harbor gulls, usually half tall story, half curiosity."
+},
+"5e496ce7": {
+"voice": "maris",
+"sig": "2dd764d6390f",
+"dur": 5.321,
+"seed": 3004260,
+"ok": true,
+"say": "Compact, plum-toned organ filtering red cells and boosting immune defense while diving."
+},
+"5e717927": {
+"voice": "maris",
+"sig": "4c63b0b116ca",
+"dur": 4.566,
+"seed": 5006256,
+"ok": true,
+"say": "Every whale collects a few glossy giant squid beaks down here after a deep hunt."
+},
+"5e9649a0": {
+"voice": "maris",
+"sig": "e931d610e492",
+"dur": 4.017,
+"seed": 15282646,
+"ok": true,
+"say": "Warm blush tingling gently under my skin as my vessels open up."
+},
+"5f32d3b7": {
+"voice": "maris",
+"sig": "58827cb77924",
+"dur": 5.518,
+"seed": 5800572,
+"ok": true,
+"say": "Crisp collagen walls separating every acoustic fat lens so nothing shifts out of alignment."
+},
+"60a6518c": {
+"voice": "maris",
+"sig": "c73979ffb77c",
+"dur": 4.224,
+"seed": 13056377,
+"ok": true,
+"say": "Smooth, pleasant tingle right up against the hard arch of my palate."
+},
+"60da22db": {
+"voice": "maris",
+"sig": "f75dd89b9a92",
+"dur": 5.278,
+"seed": 16211416,
+"ok": true,
+"say": "Crisp muscular ridges reinforcing the elastic inner wall of my right atrium."
+},
+"6108713c": {
+"voice": "maris",
+"sig": "ef0aa238a82a",
+"dur": 5.728,
+"seed": 15665826,
+"ok": true,
+"say": "Clear, tranquil spark deep in my chest, steady as a slow ocean bell."
+},
+"610fffc9": {
+"voice": "maris",
+"sig": "3e5daecf5a86",
+"dur": 3.613,
+"seed": 4087214,
+"ok": true,
+"say": "Right stirrup piston tapping smoothly against the inner fluid window."
+},
+"6159e983": {
+"voice": "maris",
+"sig": "60c671d86262",
+"dur": 4.836,
+"seed": 6342257,
+"ok": true,
+"say": "Clean right anvil link passing every acoustic pulse down toward the stirrup."
+},
+"61c56730": {
+"voice": "maris",
+"sig": "0b0de744d84a",
+"dur": 4.926,
+"seed": 724455,
+"ok": true,
+"say": "A deep, cozy chest tickle spreading along my right bronchial branch. [chuckle]"
+},
+"61cbe5e8": {
+"voice": "maris",
+"sig": "6c036b16550d",
+"dur": 4.289,
+"seed": 7078763,
+"ok": true,
+"say": "Smooth, warm resonance humming along the right side of my lower jaw."
+},
+"621b4209": {
+"voice": "maris",
+"sig": "a9519d25315f",
+"dur": 4.917,
+"seed": 11096477,
+"ok": true,
+"say": "Sculpted muscular beams reinforcing the huge ventricular cavities against suction collapse."
+},
+"626de018": {
+"voice": "maris",
+"sig": "df803793ea47",
+"dur": 6.346,
+"seed": 14647351,
+"ok": true,
+"say": "Slender twin muscular tubes pacing steady waves from renicular pelvis clear down to the bladder."
+},
+"63885b25": {
+"voice": "maris",
+"sig": "489090d1714f",
+"dur": 5.658,
+"seed": 4755600,
+"ok": true,
+"say": "Satisfying little pop behind my left palate, like my ears just cleared cleanly."
+},
+"63bf8b0f": {
+"voice": "maris",
+"sig": "ae0018d77ac3",
+"dur": 4.451,
+"seed": 11403288,
+"ok": true,
+"say": "Tiny, subtle tickle sliding smoothly below my right rib margin. [chuckle]"
+},
+"6456fb64": {
+"voice": "maris",
+"sig": "d4bd823c5f1f",
+"dur": 5.801,
+"seed": 13942146,
+"ok": true,
+"say": "Liquid golden acoustic oil! Cool it down during a dive and it helps adjust my neutral buoyancy."
+},
+"645df237": {
+"voice": "maris",
+"sig": "5ffeaa2b4aaf",
+"dur": 6.758,
+"seed": 6291114,
+"ok": true,
+"say": "When I dive off the outer shelf, even giant squid scatter fast once my sonar clicks speed into a buzz!"
+},
+"65c2c594": {
+"voice": "maris",
+"sig": "5ddc70df4896",
+"dur": 5.447,
+"seed": 6151280,
+"ok": true,
+"say": "Calm, warm tingle high along my deep lower back where the kidney clusters sit."
+},
+"65eebb36": {
+"voice": "maris",
+"sig": "6ec30feb6deb",
+"dur": 4.598,
+"seed": 7258895,
+"ok": true,
+"say": "Tapered funnel neck where peristaltic waves start pushing urine steadily downward."
+},
+"682cedce": {
+"voice": "maris",
+"sig": "71cdb9b87576",
+"dur": 5.326,
+"seed": 7458233,
+"ok": true,
+"say": "Crisp arterial branch delivering rich oxygen straight to my foregut and bilobed liver."
+},
+"684ed7cb": {
+"voice": "maris",
+"sig": "9526c370e9e8",
+"dur": 4.895,
+"seed": 9774787,
+"ok": true,
+"say": "Notice how the lipid channel meets the right bone cleanly with zero skull interference."
+},
+"685399d5": {
+"voice": "maris",
+"sig": "459da7bade4c",
+"dur": 3.837,
+"seed": 4562343,
+"ok": true,
+"say": "Neat comparative model right next to my hepatobiliary vessels."
+},
+"691afe45": {
+"voice": "maris",
+"sig": "0d7f76f6d049",
+"dur": 4.94,
+"seed": 884598,
+"ok": true,
+"say": "Easy, supple flex along my lower ribcage every time I take a long breath."
+},
+"69533340": {
+"voice": "maris",
+"sig": "d9d8c4427d39",
+"dur": 5.885,
+"seed": 14276804,
+"ok": true,
+"say": "Tiny master gland tucked cleanly under the forebrain, balancing water salt and metabolism."
+},
+"6a1d9600": {
+"voice": "maris",
+"sig": "8a5f3f3bd31c",
+"dur": 5.178,
+"seed": 9068351,
+"ok": true,
+"say": "Deep autonomic rhythm keeper, paces my dive bradycardia down to single digits per minute."
+},
+"6a38f6ad": {
+"voice": "maris",
+"sig": "f54af5426239",
+"dur": 5.191,
+"seed": 16075509,
+"ok": true,
+"say": "[sigh] Two deep blows, three slow stretches, and then back out past the kelp headland."
+},
+"6a751950": {
+"voice": "maris",
+"sig": "1dba238a1faf",
+"dur": 6.086,
+"seed": 1948195,
+"ok": true,
+"say": "Careful by the phonic lips, one puff of pressurized air and you'll hear every click in the county. [chuckle]"
+},
+"6ad133d4": {
+"voice": "maris",
+"sig": "5f7cbaeb581c",
+"dur": 4.108,
+"seed": 6257850,
+"ok": true,
+"say": "Velvety waves soaking up every ounce of squid protein and ocean fat."
+},
+"6c1498dc": {
+"voice": "maris",
+"sig": "3c0ca75d471c",
+"dur": 3.729,
+"seed": 3935399,
+"ok": true,
+"say": "Sturdy right hammer ossicle locked directly onto the dense bulla wall."
+},
+"6ca61e2e": {
+"voice": "maris",
+"sig": "0cfe8411ccab",
+"dur": 5.704,
+"seed": 851588,
+"ok": true,
+"say": "Long arterial arc bringing fresh oxygen down to every intestinal fold and absorptive villus."
+},
+"6ce4fbac": {
+"voice": "maris",
+"sig": "9a367593afc6",
+"dur": 4.151,
+"seed": 10106485,
+"ok": true,
+"say": "Soft, meandering warmth rippling quietly through my midsection."
+},
+"6dea9e87": {
+"voice": "maris",
+"sig": "463c33bc6ba2",
+"dur": 4.75,
+"seed": 4602931,
+"ok": true,
+"say": "Stretching out on dry sand after an hour afloat feels like soaking straight into summer."
+},
+"6e221735": {
+"voice": "maris",
+"sig": "1a1f7a9d78ac",
+"dur": 3.142,
+"seed": 1711994,
+"ok": true,
+"say": "Lots of slack folded up right now, wait until after dinner!"
+},
+"6e3d77ec": {
+"voice": "maris",
+"sig": "4a39bcaaaf56",
+"dur": 6.572,
+"seed": 4864444,
+"ok": true,
+"say": "Feel how dense that muscular plug is, nothing floods my lower tracts while it seals the door."
+},
+"6e5369ba": {
+"voice": "maris",
+"sig": "0aaea5b7b896",
+"dur": 3.631,
+"seed": 700069,
+"ok": true,
+"say": "Warm, heavy heartbeat settling comfortably low inside my chest."
+},
+"6ea943d2": {
+"voice": "maris",
+"sig": "ac57ee916945",
+"dur": 3.472,
+"seed": 11294702,
+"ok": true,
+"say": "Gentle ripple pulsing through the layered pads behind my brow."
+},
+"70c8de68": {
+"voice": "maris",
+"sig": "52b428bf7c93",
+"dur": 3.801,
+"seed": 5420072,
+"ok": true,
+"say": "Deep, calm humming stillness tucked right behind my right jaw."
+},
+"71131c66": {
+"voice": "maris",
+"sig": "59cfcc0d6844",
+"dur": 4.883,
+"seed": 5885900,
+"ok": true,
+"say": "Wide outlet gathering clean, salt-balanced blood back off all those clustered reniculi."
+},
+"71822567": {
+"voice": "maris",
+"sig": "6e3bd55743dc",
+"dur": 6.32,
+"seed": 7224277,
+"ok": true,
+"say": "Dense rivers of red cells packed to the brim with hemoglobin, high hematocrit built for deep-sea endurance!"
+},
+"719a7319": {
+"voice": "maris",
+"sig": "2ed91be3f495",
+"dur": 5.511,
+"seed": 3070235,
+"ok": true,
+"say": "Wide, coiled frequency organ tuned for both crisp ultrasonic sonar and deep bass rumbles."
+},
+"71bcdfa4": {
+"voice": "maris",
+"sig": "dfb4d0b6f469",
+"dur": 4.401,
+"seed": 14660816,
+"ok": true,
+"say": "Stout upper trunk returning head and flipper blood cleanly into the right atrium."
+},
+"7273081b": {
+"voice": "maris",
+"sig": "5444268153fe",
+"dur": 3.238,
+"seed": 5522470,
+"ok": true,
+"say": "Full, buoyant surge climbing smoothly up the center of my chest."
+},
+"7289ef3a": {
+"voice": "maris",
+"sig": "50527426ac8e",
+"dur": 5.238,
+"seed": 5263988,
+"ok": true,
+"say": "Golden-green bile track keeping rich deep-sea lipids emulsified cleanly."
+},
+"72e06039": {
+"voice": "maris",
+"sig": "ece1951c31f5",
+"dur": 4.866,
+"seed": 15524245,
+"ok": true,
+"say": "Tangled cranial vessel net smoothing out sharp heartbeats before blood reaches brain tissue."
+},
+"72fef159": {
+"voice": "maris",
+"sig": "5ab07876ffb3",
+"dur": 3.672,
+"seed": 5943416,
+"ok": true,
+"say": "Subtle, balanced pause pulsing quietly behind my ribs."
+},
+"734cca0d": {
+"voice": "maris",
+"sig": "9e4f98c6e4b7",
+"dur": 6.562,
+"seed": 10375064,
+"ok": true,
+"say": "[sigh] Richly folded cortex! Every gyrus packs extra surface for deep-sea navigation and song."
+},
+"736a6d28": {
+"voice": "maris",
+"sig": "983c3cd495de",
+"dur": 5.382,
+"seed": 9976892,
+"ok": true,
+"say": "Smooth hybrid limb framing, gives me crisp beach walking balance plus strong swimming reach!"
+},
+"73b52a10": {
+"voice": "maris",
+"sig": "c07796c0c1e8",
+"dur": 3.723,
+"seed": 12613526,
+"ok": true,
+"say": "Gentle, silky stillness deep inside my kidney cortex."
+},
+"7447a2aa": {
+"voice": "maris",
+"sig": "f110cbcde289",
+"dur": 3.616,
+"seed": 15798475,
+"ok": true,
+"say": "Quiet, smooth tuning sensation deep inside my flank."
+},
+"7488088f": {
+"voice": "maris",
+"sig": "43b09b482505",
+"dur": 5.786,
+"seed": 4436123,
+"ok": true,
+"say": "Clean, streamlined longitudinal fold shielding internal pelvic ducts against water drag during dives."
+},
+"75a7ef12": {
+"voice": "maris",
+"sig": "fe5dac103be4",
+"dur": 3.946,
+"seed": 16670124,
+"ok": true,
+"say": "Clear, rhythmic warmth flowing evenly up the sides of my neck."
+},
+"78e590e0": {
+"voice": "maris",
+"sig": "319ed3737ff3",
+"dur": 4.706,
+"seed": 3251923,
+"ok": true,
+"say": "A silky, cool glide high under my collarbone whenever my chest rises."
+},
+"79a13817": {
+"voice": "maris",
+"sig": "0096439fe8d9",
+"dur": 6.028,
+"seed": 38467,
+"ok": true,
+"say": "Tangled crimson capillary knot forcing clean filtrate across, amazing how fast blood clears salt here!"
+},
+"79bf02dd": {
+"voice": "maris",
+"sig": "3999a4128057",
+"dur": 3.722,
+"seed": 3774884,
+"ok": true,
+"say": "A slow, rolling squeeze easing smoothly down behind my breastbone."
+},
+"79c5fa6a": {
+"voice": "maris",
+"sig": "501e0261e0fc",
+"dur": 5.336,
+"seed": 5250562,
+"ok": true,
+"say": "Welcome inside my jaw arcade! [chuckle] Plenty of clearance along the palate."
+},
+"7a98ac16": {
+"voice": "maris",
+"sig": "b9513020125e",
+"dur": 5.062,
+"seed": 12144944,
+"ok": true,
+"say": "Soft, elastic flutter deep in my throat where air and food take completely separate lanes."
+},
+"7adce61d": {
+"voice": "maris",
+"sig": "0422e3c553a8",
+"dur": 4.576,
+"seed": 271075,
+"ok": true,
+"say": "Gentle pressure tickle tucked right into the roof pockets behind my gums. [chuckle]"
+},
+"7b66cea6": {
+"voice": "maris",
+"sig": "e37080e35c78",
+"dur": 6.124,
+"seed": 14905472,
+"ok": true,
+"say": "Twin fat channel running up my right jaw, pairs with the left so I pinpoint squid in three-D."
+},
+"7c904296": {
+"voice": "maris",
+"sig": "6786b7fa9a90",
+"dur": 3.741,
+"seed": 6784695,
+"ok": true,
+"say": "Soft little gurgle sliding slowly across my deep belly."
+},
+"7e514dbe": {
+"voice": "maris",
+"sig": "e7970250200c",
+"dur": 5.741,
+"seed": 15177474,
+"ok": true,
+"say": "Follow the wider left tube straight down; that's the airway carrying every full breath to my lungs."
+},
+"7f2ffbcf": {
+"voice": "maris",
+"sig": "08438bd29c84",
+"dur": 4.497,
+"seed": 541579,
+"ok": true,
+"say": "Smooth sphincter ring guarding the exit of the urinary bladder trigone."
+},
+"7f43877c": {
+"voice": "maris",
+"sig": "be7d6d37bc44",
+"dur": 5.939,
+"seed": 12483949,
+"ok": true,
+"say": "Warm, dreamy stillness washing smoothly across my thoughts\u2026 almost feels like floating."
+},
+"7f588df3": {
+"voice": "maris",
+"sig": "a41d3dc90642",
+"dur": 7.273,
+"seed": 10755389,
+"ok": true,
+"say": "Wait till you see all those deep folds, the largest brain on Earth, wired for ocean memory and echolocation."
+},
+"7f62cbce": {
+"voice": "maris",
+"sig": "34443088e01c",
+"dur": 5.515,
+"seed": 3425328,
+"ok": true,
+"say": "Count those sturdy rings! They brace the main windpipe while letting my neck flex smoothly."
+},
+"7fccb7f2": {
+"voice": "maris",
+"sig": "6bf30e1acdf8",
+"dur": 2.919,
+"seed": 7074574,
+"ok": true,
+"say": "Nice, roomy mixing bowl right below the pylorus."
+},
+"8176ae66": {
+"voice": "maris",
+"sig": "313c0f51d8f0",
+"dur": 5.712,
+"seed": 3226639,
+"ok": true,
+"say": "Tight endothelial wall guarding neural tissue, nothing crosses uninvited into cranial fluid."
+},
+"8236e276": {
+"voice": "maris",
+"sig": "7177ca6bd8cf",
+"dur": 5.014,
+"seed": 7436234,
+"ok": true,
+"say": "Soft swallow-reflex tingle sliding down the paired side channels in my throat."
+},
+"8256c30d": {
+"voice": "maris",
+"sig": "5cdf2e320209",
+"dur": 4.396,
+"seed": 6086446,
+"ok": true,
+"say": "Small as a pebble, yet it handles every booming click in the trench."
+},
+"839c4b40": {
+"voice": "maris",
+"sig": "6342d3d0d163",
+"dur": 4.706,
+"seed": 6505171,
+"ok": true,
+"say": "Lobulated gland juggling powerful protein enzymes alongside blood-sugar hormones."
+},
+"83c765d5": {
+"voice": "maris",
+"sig": "95447428a357",
+"dur": 4.902,
+"seed": 9782388,
+"ok": true,
+"say": "Watertight upward turn letting salts diffuse cleanly into surrounding medullary space."
+},
+"83d145d1": {
+"voice": "maris",
+"sig": "5b218e496456",
+"dur": 2.125,
+"seed": 5972366,
+"ok": true,
+"say": "Ooh, tiny ripple! [chuckle]"
+},
+"83e82f25": {
+"voice": "maris",
+"sig": "edb1b647eb32",
+"dur": 2.891,
+"seed": 15577526,
+"ok": true,
+"say": "Soft, settled pressure low across my pelvic floor."
+},
+"84229ab5": {
+"voice": "maris",
+"sig": "9c15e032e649",
+"dur": 5.663,
+"seed": 10229216,
+"ok": true,
+"say": "Tap softly, that translucent bone window acts like my underwater hydrophone diaphragm."
+},
+"843d284a": {
+"voice": "maris",
+"sig": "dec28195d09e",
+"dur": 5.011,
+"seed": 14598785,
+"ok": true,
+"say": "Chamber three, smooth mucous lining neutralizing acid before food meets the duodenum."
+},
+"84da3065": {
+"voice": "maris",
+"sig": "0b85e9166cd8",
+"dur": 3.323,
+"seed": 755177,
+"ok": true,
+"say": "Warm, unhurried flow feeling along my deep kidney line."
+},
+"8522a61a": {
+"voice": "maris",
+"sig": "2ceb3a77ec95",
+"dur": 3.799,
+"seed": 2943802,
+"ok": true,
+"say": "Gentle, comfortable fullness deep inside my lower pelvis."
+},
+"867163cc": {
+"voice": "maris",
+"sig": "769f89316f6d",
+"dur": 5.25,
+"seed": 7774089,
+"ok": true,
+"say": "Slow, reassuring pulse of steadiness down the core of my neck, steady as deep tide."
+},
+"8679efe2": {
+"voice": "maris",
+"sig": "8e20c3ddcfe2",
+"dur": 4.318,
+"seed": 9314499,
+"ok": true,
+"say": "Soft, even warmth pulsing steadily under the base of my braincase."
+},
+"871e4d3d": {
+"voice": "maris",
+"sig": "6d8f527e5ad3",
+"dur": 3.617,
+"seed": 7180114,
+"ok": true,
+"say": "Firm, steady squeeze anchoring every unhurried beat in my chest."
+},
+"8752b44f": {
+"voice": "maris",
+"sig": "5263dd54dadf",
+"dur": 7.156,
+"seed": 5399517,
+"ok": true,
+"say": "Deep, spongy vault without external fissures, empties fast on deck and collapses cleanly when I dive deep."
+},
+"877ccf99": {
+"voice": "maris",
+"sig": "9b72433658cb",
+"dur": 4.366,
+"seed": 10187331,
+"ok": true,
+"say": "Gentle, heavy fullness rising slowly inside my upper belly."
+},
+"881f07b3": {
+"voice": "maris",
+"sig": "e4d754dcd1a4",
+"dur": 5.421,
+"seed": 14997332,
+"ok": true,
+"say": "Right on cue, those rings tighten gently at depth while blood perfusion keeps running smoothly."
+},
+"882dc1d8": {
+"voice": "maris",
+"sig": "c3f98daed8da",
+"dur": 5.161,
+"seed": 12843405,
+"ok": true,
+"say": "Warm endocrine caps tucked beside the kidneys, tuning salt retention and dive readiness."
+},
+"88fce87b": {
+"voice": "maris",
+"sig": "4df1afe03640",
+"dur": 5.097,
+"seed": 5108143,
+"ok": true,
+"say": "Working extra time right now keeping a fifty-meter body graceful ashore and afloat!"
+},
+"89266dc5": {
+"voice": "maris",
+"sig": "e68e27f06533",
+"dur": 5.568,
+"seed": 15109671,
+"ok": true,
+"say": "Aha! [chuckle] A sudden goofy gag-free tickle right at the little weight in the back of my throat!"
+},
+"898c70e2": {
+"voice": "maris",
+"sig": "098360148e46",
+"dur": 5.991,
+"seed": 623456,
+"ok": true,
+"say": "Light, springy warmth down through my arms and long legs, ready to walk or dive."
+},
+"898ea02f": {
+"voice": "maris",
+"sig": "488e2aaf68eb",
+"dur": 5.864,
+"seed": 4754986,
+"ok": true,
+"say": "Nothing clears Monday laziness faster than plunging two hundred fathoms straight into cold sapphire."
+},
+"89ba574f": {
+"voice": "maris",
+"sig": "3417ffd9b035",
+"dur": 4.817,
+"seed": 3414015,
+"ok": true,
+"say": "Twin mucosal arches flanking the back door of the mouth, nice wide threshold."
+},
+"8a5dc835": {
+"voice": "maris",
+"sig": "9807723c41aa",
+"dur": 5.512,
+"seed": 9963378,
+"ok": true,
+"say": "Look at the beachgoers scrambling up the boardwalk whenever I roll over. I promise I'm gentle!"
+},
+"8ab3ef1f": {
+"voice": "maris",
+"sig": "4dc6b59cc9f9",
+"dur": 3.825,
+"seed": 5097141,
+"ok": true,
+"say": "[sigh] Quiet, warm fullness deep beneath the center of my stomach."
+},
+"8ad86635": {
+"voice": "maris",
+"sig": "16b5b954b003",
+"dur": 6.399,
+"seed": 1488313,
+"ok": true,
+"say": "Felt a faint, rhythmic shiver ripple right down my windpipe rings\u2026 feels oddly soothing."
+},
+"8ae1a229": {
+"voice": "maris",
+"sig": "780bd6348449",
+"dur": 4.347,
+"seed": 7867350,
+"ok": true,
+"say": "Toasty tingle radiating smoothly right down toward my tail fins."
+},
+"8b0c2c04": {
+"voice": "maris",
+"sig": "502bb9572b82",
+"dur": 6.015,
+"seed": 5254073,
+"ok": true,
+"say": "Lightning-fast subendocardial wires firing every inch of ventricular wall from apex upward in one sweep."
+},
+"8b8f51c0": {
+"voice": "maris",
+"sig": "a93f4281beab",
+"dur": 5.597,
+"seed": 11091778,
+"ok": true,
+"say": "Heading left from the fork now, slick, dark-pink mucosa wrapping sturdy bronchial rings."
+},
+"8c3e97b9": {
+"voice": "maris",
+"sig": "8a2d37b2d311",
+"dur": 5.877,
+"seed": 9055543,
+"ok": true,
+"say": "Hmm, felt a gentle collar-like hug high in my throat, soft and steady."
+},
+"8cf6ed4c": {
+"voice": "maris",
+"sig": "521944aa1422",
+"dur": 5.662,
+"seed": 5380420,
+"ok": true,
+"say": "Keep an eye out near the upper right wall, you'll pass my extra tracheal bronchus before the main fork!"
+},
+"8d4061c7": {
+"voice": "maris",
+"sig": "339c70c176fe",
+"dur": 5.498,
+"seed": 3382384,
+"ok": true,
+"say": "Bipedal gait on the sand, full cetacean propulsion the moment I wade into deep water."
+},
+"8d884094": {
+"voice": "maris",
+"sig": "7613df509550",
+"dur": 3.994,
+"seed": 7738335,
+"ok": true,
+"say": "Wafer-thin jaw wall acting as my right underwater sound window."
+},
+"8e0a7339": {
+"voice": "maris",
+"sig": "fc6c3dd622c5",
+"dur": 5.87,
+"seed": 16542781,
+"ok": true,
+"say": "My sturdy lower pegs! Narrow jaw, heavy enamel, built for seizing fast deep-water squid."
+},
+"8e569630": {
+"voice": "maris",
+"sig": "692eb16461ef",
+"dur": 3.511,
+"seed": 6893233,
+"ok": true,
+"say": "Crisp, energized rush brightening my whole chest."
+},
+"8f68e926": {
+"voice": "maris",
+"sig": "a653779e662e",
+"dur": 4.822,
+"seed": 10900343,
+"ok": true,
+"say": "Toasty, nourishing thrum wrapping snugly around my beating heart."
+},
+"8fdd2590": {
+"voice": "maris",
+"sig": "630d9b9d87e3",
+"dur": 5.921,
+"seed": 6491547,
+"ok": true,
+"say": "A rich, heavy warmth swelling gently deep inside my chest\u2026 calm as a slow tide."
+},
+"90080335": {
+"voice": "maris",
+"sig": "e2dc152b6e07",
+"dur": 6.694,
+"seed": 14867477,
+"ok": true,
+"say": "Deep plum-red oxygen-packed muscle, ten times the myoglobin of land mammals for hour-long dives!"
+},
+"90450a4a": {
+"voice": "maris",
+"sig": "ed67c898922e",
+"dur": 5.282,
+"seed": 15558600,
+"ok": true,
+"say": "Strict selective filter here! Keeps my giant brain bathed only in clean plasma."
+},
+"90fbf69f": {
+"voice": "maris",
+"sig": "f97910c3a490",
+"dur": 3.774,
+"seed": 16349456,
+"ok": true,
+"say": "Feather-soft tingling tucked somewhere deep inside my lower abdomen."
+},
+"90fd9bf1": {
+"voice": "maris",
+"sig": "023103cda693",
+"dur": 4.331,
+"seed": 143619,
+"ok": true,
+"say": "Look closely, every piece helps balance a fifty-meter body cleanly."
+},
+"9117997e": {
+"voice": "maris",
+"sig": "af41fa7193be",
+"dur": 5.777,
+"seed": 11485690,
+"ok": true,
+"say": "Broad highway rising straight from the left ventricle to feed coronaries and cranial retia."
+},
+"91ed1013": {
+"voice": "maris",
+"sig": "e39f38463448",
+"dur": 2.869,
+"seed": 14917432,
+"ok": true,
+"say": "Soft little merge deep inside my lower back."
+},
+"921a20df": {
+"voice": "maris",
+"sig": "c8b553a65c68",
+"dur": 4.951,
+"seed": 13153619,
+"ok": true,
+"say": "Firm muscular gate separating esophageal pleats from the tough grinding forestomach."
+},
+"921ac651": {
+"voice": "maris",
+"sig": "32e07be31ee4",
+"dur": 8.827,
+"seed": 3334267,
+"ok": true,
+"say": "Balloon-elastic root of my aorta! Stores systolic pressure so dive heartbeats as slow as eight beats per minute still flow evenly."
+},
+"9265807d": {
+"voice": "maris",
+"sig": "332d38211b78",
+"dur": 5.508,
+"seed": 3353912,
+"ok": true,
+"say": "[sigh] Matches the left side, my right hybrid ear stays perked for gentle surf or clinic talk."
+},
+"92c456ba": {
+"voice": "maris",
+"sig": "8370238bdb68",
+"dur": 3.913,
+"seed": 8613923,
+"ok": true,
+"say": "Taut, musical hum trembling smoothly with each deep pulse."
+},
+"9375748e": {
+"voice": "maris",
+"sig": "e42432919686",
+"dur": 6.032,
+"seed": 14951474,
+"ok": true,
+"say": "Stiff, heavy ossicle! Keeps high-frequency whale clicks sharp instead of muddying."
+},
+"93a7879b": {
+"voice": "maris",
+"sig": "c5da8beb48e0",
+"dur": 5.496,
+"seed": 12966539,
+"ok": true,
+"say": "Pressure-and-salt feedback hub adjusting renin release whenever I switch from basking to diving."
+},
+"93b1339f": {
+"voice": "maris",
+"sig": "870e63bc3faa",
+"dur": 7.5,
+"seed": 8851043,
+"ok": true,
+"say": "Feels funny flexing two legs ashore after half a day flowing effortlessly on horizontal flukes. [chuckle]"
+},
+"93b5c336": {
+"voice": "maris",
+"sig": "18690975d102",
+"dur": 5.809,
+"seed": 1599753,
+"ok": true,
+"say": "Dedicated arterial twigs feeding each tiny reniculus independently with brisk crimson blood."
+},
+"93ce6fd3": {
+"voice": "maris",
+"sig": "7e0016bbff42",
+"dur": 5.23,
+"seed": 8257558,
+"ok": true,
+"say": "Ooh, tiny feather-light nudge right at the fork of my chest\u2026 almost made me clear my airway."
+},
+"93db912d": {
+"voice": "maris",
+"sig": "a101b8c2f32a",
+"dur": 5.618,
+"seed": 10551736,
+"ok": true,
+"say": "[sigh] Thick layered muscle bands driving smooth peristaltic waves down toward the forestomach."
+},
+"94f1f3fa": {
+"voice": "maris",
+"sig": "de1a020d4290",
+"dur": 8.236,
+"seed": 14555650,
+"ok": true,
+"say": "Funny how quiet air sounds compared with ocean trench pressure, water carries whispers clear across coves. [chuckle]"
+},
+"9510fdbf": {
+"voice": "maris",
+"sig": "be25042dd0e1",
+"dur": 6.67,
+"seed": 12461316,
+"ok": true,
+"say": "That's my main expressway for fresh air, wide open and clear whenever I'm catching my breath on the beach."
+},
+"95f6e9f0": {
+"voice": "maris",
+"sig": "64bca8a2bff7",
+"dur": 2.862,
+"seed": 6601896,
+"ok": true,
+"say": "Oh, I never mind lingering over a good landmark."
+},
+"96e5882f": {
+"voice": "maris",
+"sig": "5e8ed2b5f622",
+"dur": 5.119,
+"seed": 6196946,
+"ok": true,
+"say": "Broad, towering cranial amphitheater anchoring my massive forehead musculature."
+},
+"96eb7455": {
+"voice": "maris",
+"sig": "27a1ed03f6f4",
+"dur": 6.442,
+"seed": 2597357,
+"ok": true,
+"say": "Feels like a snug collar, doesn't it? It wraps right around the goosebeak to lock air into the blowhole."
+},
+"9734cc55": {
+"voice": "maris",
+"sig": "e4971f8895c6",
+"dur": 5.586,
+"seed": 14980895,
+"ok": true,
+"say": "Feels like a gentle ripple along the back of my brow cavity, warm and quiet."
+},
+"98eac946": {
+"voice": "maris",
+"sig": "65c39b9edcd9",
+"dur": 4.957,
+"seed": 6669211,
+"ok": true,
+"say": "Nothing goes to waste down here, every drop of moisture gets pulled back into blood."
+},
+"993b2cce": {
+"voice": "maris",
+"sig": "780e98d02b78",
+"dur": 5.815,
+"seed": 7868056,
+"ok": true,
+"say": "Hardest bone in the body, floating clear of the skull so sound arrives crisply in stereo."
+},
+"99f3ca1b": {
+"voice": "maris",
+"sig": "afcabaeca9cb",
+"dur": 5.614,
+"seed": 11520698,
+"ok": true,
+"say": "The famous cetacean goosebeak! Keeps breathing and swallowing separated like two locked corridors."
+},
+"9a8867fe": {
+"voice": "maris",
+"sig": "d4c74382b33b",
+"dur": 4.037,
+"seed": 13944643,
+"ok": true,
+"say": "Even, relaxing tide sinking gently toward the right side of my chest."
+},
+"9acdc0ab": {
+"voice": "maris",
+"sig": "df003de6047b",
+"dur": 4.963,
+"seed": 14614589,
+"ok": true,
+"say": "Tiny warm shimmer floating near the tip of my forehead, clear as a tuning fork."
+},
+"9aec6bc5": {
+"voice": "maris",
+"sig": "e4511b08cb6c",
+"dur": 4.297,
+"seed": 14962971,
+"ok": true,
+"say": "Keeps hard scraps pacing gently instead of flooding the lower bowel at once."
+},
+"9b622749": {
+"voice": "maris",
+"sig": "587089f90c9b",
+"dur": 3.18,
+"seed": 5795977,
+"ok": true,
+"say": "Ooh, a feathery tickle right inside the fold of my left ear! [chuckle]"
+},
+"9b9b4246": {
+"voice": "maris",
+"sig": "3430a6360107",
+"dur": 4.642,
+"seed": 3420326,
+"ok": true,
+"say": "[sigh] Crisp, steady pulse thumping quietly deep beneath my back."
+},
+"9d9cf769": {
+"voice": "maris",
+"sig": "59b9498473f7",
+"dur": 6.311,
+"seed": 5880137,
+"ok": true,
+"say": "Smooth, subtly rippled ocean skin, hydrodynamic, slick, and renewing constantly."
+},
+"9debd0bf": {
+"voice": "maris",
+"sig": "0af03c1ef2c2",
+"dur": 3.688,
+"seed": 716860,
+"ok": true,
+"say": "Calm, returning tide filling softly behind my breastbone."
+},
+"9e10793b": {
+"voice": "maris",
+"sig": "44fa64f5e3e1",
+"dur": 5.729,
+"seed": 4520548,
+"ok": true,
+"say": "Follow the wide left tunnel for breathing, or swing right if you want to inspect my phonic click box!"
+},
+"9e2a8077": {
+"voice": "maris",
+"sig": "9ca3b57e9aa5",
+"dur": 5.022,
+"seed": 10265525,
+"ok": true,
+"say": "Slick pleural canopy up top, lets those elastic lungs glide smoothly with zero friction."
+},
+"9e619473": {
+"voice": "maris",
+"sig": "fd665835beaa",
+"dur": 3.956,
+"seed": 16606808,
+"ok": true,
+"say": "Sun-soaked blush rippling lazily across my limbs."
+},
+"9ec9fa4c": {
+"voice": "maris",
+"sig": "5e88bdee5aec",
+"dur": 6.554,
+"seed": 6195389,
+"ok": true,
+"say": "Warm liquid wax inside the case, softens cold deep dives and focuses sonar cleanly."
+},
+"9f216a39": {
+"voice": "maris",
+"sig": "bde157de742c",
+"dur": 3.929,
+"seed": 12443991,
+"ok": true,
+"say": "Watch those muscular pillars narrow slightly whenever I swallow down a meal."
+},
+"9f568573": {
+"voice": "maris",
+"sig": "1939f6afeb5a",
+"dur": 3.577,
+"seed": 1653238,
+"ok": true,
+"say": "Toasty, settled warmth bubbling softly deep in my middle."
+},
+"a04629dc": {
+"voice": "maris",
+"sig": "3744de2d5b06",
+"dur": 6.24,
+"seed": 3622110,
+"ok": true,
+"say": "[sigh] Just felt a firm little thrum deep behind my forehead, like my breath valves stretching."
+},
+"a07a3830": {
+"voice": "maris",
+"sig": "90fbfafa2502",
+"dur": 6.025,
+"seed": 9501690,
+"ok": true,
+"say": "Richly vascular secretory clusters draining cleanly into the central cistern through branching ducts."
+},
+"a1b67e65": {
+"voice": "maris",
+"sig": "e8e3bad16e0a",
+"dur": 6.188,
+"seed": 15262650,
+"ok": true,
+"say": "Tall, springy cartilage cone, locks straight up into the soft palate so water stays out while swallowing."
+},
+"a2cffb12": {
+"voice": "maris",
+"sig": "4895c70f5e39",
+"dur": 5.14,
+"seed": 4756935,
+"ok": true,
+"say": "[sigh] Tiny smooth shimmer near the top of my chest\u2026 feels remarkably relaxed."
+},
+"a2f453f7": {
+"voice": "maris",
+"sig": "fabf3ac695cd",
+"dur": 3.317,
+"seed": 16432954,
+"ok": true,
+"say": "Steady, calm trickle flowing straight down my kidney core."
+},
+"a313044f": {
+"voice": "maris",
+"sig": "2a878f9934d1",
+"dur": 3.788,
+"seed": 2787215,
+"ok": true,
+"say": "Soft little pulse deep inside the inner corner of my right ear."
+},
+"a3411676": {
+"voice": "maris",
+"sig": "e883a7e6ac13",
+"dur": 3.886,
+"seed": 15238055,
+"ok": true,
+"say": "Steady, fine pulse running smoothly deep inside my flank."
+},
+"a347efd0": {
+"voice": "maris",
+"sig": "0c4fd43bbebf",
+"dur": 5.624,
+"seed": 806868,
+"ok": true,
+"say": "Translucent glass-like cup catching fresh ultrafiltrate off every tiny glomerulus tuft."
+},
+"a46175a5": {
+"voice": "maris",
+"sig": "4bc9d0d2fb7b",
+"dur": 4.864,
+"seed": 4966864,
+"ok": true,
+"say": "Tough, fibrous tendon sheath holding over a ton of shimmering acoustic wax together."
+},
+"a48c6361": {
+"voice": "maris",
+"sig": "85be453ffbb9",
+"dur": 3.525,
+"seed": 8764997,
+"ok": true,
+"say": "Smooth, downward trickle feeling deep inside my flank."
+},
+"a52643a8": {
+"voice": "maris",
+"sig": "e441b7f84e4f",
+"dur": 4.047,
+"seed": 14959031,
+"ok": true,
+"say": "Porcelain-dense right ear bone suspended cleanly in acoustic foam."
+},
+"a58c7418": {
+"voice": "maris",
+"sig": "f48c55593846",
+"dur": 5.8,
+"seed": 16026709,
+"ok": true,
+"say": "Once a whole boardwalk crowd mistook my tail fluke for a sunken boat hull until I waved hello."
+},
+"a5c98155": {
+"voice": "maris",
+"sig": "ad0fd2e57f76",
+"dur": 4.426,
+"seed": 11341778,
+"ok": true,
+"say": "Final gastric checkpoint ensuring everything leaves velvety and ready to absorb."
+},
+"a5efc865": {
+"voice": "maris",
+"sig": "4ccd3611fbd6",
+"dur": 4.889,
+"seed": 5033270,
+"ok": true,
+"say": "Mind those silky lengthwise folds, built to welcome whole deep-water catches."
+},
+"a6556fa6": {
+"voice": "maris",
+"sig": "ae36818d9f69",
+"dur": 6.468,
+"seed": 11417217,
+"ok": true,
+"say": "Smooth descent into the right chest cavity, armored with cartilage plates clear past the fork."
+},
+"a69e3ba9": {
+"voice": "maris",
+"sig": "fe2d9584a81f",
+"dur": 4.668,
+"seed": 16657813,
+"ok": true,
+"say": "Every hair cell lining this left spiral maps a pitch straight to my auditory brain."
+},
+"a6cd383f": {
+"voice": "maris",
+"sig": "ad139143aa56",
+"dur": 3.919,
+"seed": 11342737,
+"ok": true,
+"say": "Distant breezy murmur echoing softly inside my right ear."
+},
+"a6e4913a": {
+"voice": "maris",
+"sig": "8d6c96a49251",
+"dur": 4.789,
+"seed": 9268374,
+"ok": true,
+"say": "Calm venous return draining seamlessly back from my enormous cerebral cortex."
+},
+"a7abdb51": {
+"voice": "maris",
+"sig": "e03a7602edd6",
+"dur": 6.79,
+"seed": 14695030,
+"ok": true,
+"say": "Ooh, a quick airy tickle high on the right side of my windpipe, clear and cool. [chuckle]"
+},
+"a7ae8503": {
+"voice": "maris",
+"sig": "27eb905da7dc",
+"dur": 5.578,
+"seed": 2616208,
+"ok": true,
+"say": "Narrow outlet vessel keeping glomerular filtration pressure crisp while feeding lower nephron loops."
+},
+"a80191bc": {
+"voice": "maris",
+"sig": "90365a3ad24f",
+"dur": 7.024,
+"seed": 9451098,
+"ok": true,
+"say": "Pulls shut tight the moment I wade deep, keeping sand, brine, and abyssal pressure out of the drum."
+},
+"a872ad87": {
+"voice": "maris",
+"sig": "9e26843d5e02",
+"dur": 6.533,
+"seed": 10364548,
+"ok": true,
+"say": "Thick, towering powerhouse sending crimson blood surging cleanly from fluke tips to spermaceti crown!"
+},
+"a8b57308": {
+"voice": "maris",
+"sig": "7e8636ed218f",
+"dur": 5.867,
+"seed": 8291894,
+"ok": true,
+"say": "Paired, streamlined flank pockets keeping mammary ducts tucked flush for zero ocean drag."
+},
+"a99489a8": {
+"voice": "maris",
+"sig": "c596344a4702",
+"dur": 6.311,
+"seed": 12949044,
+"ok": true,
+"say": "Wide thermal grid along the skin, bleeds extra sun-warmth on the beach and clamps tight in icy dives."
+},
+"a9962160": {
+"voice": "maris",
+"sig": "c3a89391c00d",
+"dur": 4.575,
+"seed": 12822675,
+"ok": true,
+"say": "Paired right-side sound vault, essential for stereo timing down in the trench."
+},
+"a9cf0e9c": {
+"voice": "maris",
+"sig": "c057fd1b479d",
+"dur": 4.087,
+"seed": 12605437,
+"ok": true,
+"say": "Sun on my face, tide on my heels\u2026 perfect afternoon."
+},
+"a9deacad": {
+"voice": "maris",
+"sig": "2c3c8f59163c",
+"dur": 6.831,
+"seed": 2907006,
+"ok": true,
+"say": "Ooh, a cozy warm tickle right behind my blowhole\u2026 makes me want to take a deep, slow breath. [chuckle]"
+},
+"a9e5438c": {
+"voice": "maris",
+"sig": "3d3fe1265d4a",
+"dur": 4.619,
+"seed": 4014049,
+"ok": true,
+"say": "Faint, pleasant echo of surf rolling rhythmically through the quiet back of my mind."
+},
+"aa3acc40": {
+"voice": "maris",
+"sig": "27be43505a07",
+"dur": 3.939,
+"seed": 2604611,
+"ok": true,
+"say": "That wooden pier shakes every time my ankle knocks the shallow shoals by accident."
+},
+"aa401ec9": {
+"voice": "maris",
+"sig": "859dd0e19888",
+"dur": 6.559,
+"seed": 8756688,
+"ok": true,
+"say": "Strong, springy muscle there! Pulling the nasal plug back is how I open up for a giant breath."
+},
+"aa99665f": {
+"voice": "maris",
+"sig": "4c4a24868550",
+"dur": 5.861,
+"seed": 4999716,
+"ok": true,
+"say": "Busy cellular pump hauling salt out actively, essential for flushing excess marine sodium!"
+},
+"ab09dcb0": {
+"voice": "maris",
+"sig": "1141ed76b036",
+"dur": 4.146,
+"seed": 1130989,
+"ok": true,
+"say": "[sigh] Buoyant, tingling warmth rushing quietly down my veins."
+},
+"ab7cb209": {
+"voice": "maris",
+"sig": "f3277319ca60",
+"dur": 4.281,
+"seed": 15935347,
+"ok": true,
+"say": "[sigh] Evening stars always pop brightest right above the surf foam line."
+},
+"ab801485": {
+"voice": "maris",
+"sig": "54c5171bc6d0",
+"dur": 5.908,
+"seed": 5555479,
+"ok": true,
+"say": "Smart routing, right? Dinner slides safely past the left or right gutter without brushing the airway."
+},
+"ac384373": {
+"voice": "maris",
+"sig": "f5854634acf1",
+"dur": 6.471,
+"seed": 16090438,
+"ok": true,
+"say": "Mmm, a gentle tingle sliding down my left airway, makes my next inhale feel extra brisk."
+},
+"ac3f8430": {
+"voice": "maris",
+"sig": "0f68b11f658a",
+"dur": 5.763,
+"seed": 1009841,
+"ok": true,
+"say": "[sigh] Clean, flared inlet guiding surface sound safely toward the right dive seal."
+},
+"ac438338": {
+"voice": "maris",
+"sig": "7e66b9e5c6f3",
+"dur": 3.964,
+"seed": 8283833,
+"ok": true,
+"say": "Left and right uterine branches curving upward along the dorsal pelvic wall."
+},
+"acaea2a6": {
+"voice": "maris",
+"sig": "1fc64d643ee9",
+"dur": 9.029,
+"seed": 2082381,
+"ok": true,
+"say": "My natural ocean metronome! Paces calmly around eighteen beats per minute on the sand and drops smoothly during deep dives."
+},
+"acc9aff4": {
+"voice": "maris",
+"sig": "d176f5c59f6d",
+"dur": 4.603,
+"seed": 13727477,
+"ok": true,
+"say": "My left pinna always catches ocean wind first while basking on the sand."
+},
+"aec16ed6": {
+"voice": "maris",
+"sig": "d0c6bea628ee",
+"dur": 3.651,
+"seed": 13682366,
+"ok": true,
+"say": "Quick, relieving ear pop right above the right corner of my throat."
+},
+"af295f3b": {
+"voice": "maris",
+"sig": "830b3f5c9b9d",
+"dur": 6.718,
+"seed": 8588095,
+"ok": true,
+"say": "Long, rolling chest thrum, like a slow deep-ocean swell carrying on between heartbeats."
+},
+"afbe5843": {
+"voice": "maris",
+"sig": "4f9729e40695",
+"dur": 4.646,
+"seed": 5216041,
+"ok": true,
+"say": "Everything moves slower at ocean scale; even clouds seem in no hurry today."
+},
+"affd52b9": {
+"voice": "maris",
+"sig": "fea8013d5ef4",
+"dur": 5.607,
+"seed": 16689153,
+"ok": true,
+"say": "Tidy narrow sluice regulating digested chyme from the fundic dome toward the pylorus."
+},
+"b0f7decb": {
+"voice": "maris",
+"sig": "3765c9a91634",
+"dur": 3.903,
+"seed": 3630537,
+"ok": true,
+"say": "Feels like a warm air bubble rustling softly near the front of my forehead."
+},
+"b1309a37": {
+"voice": "maris",
+"sig": "05328a37289c",
+"dur": 4.747,
+"seed": 340618,
+"ok": true,
+"say": "Steady, buoyant warmth tingling across the heavy crown above my eyes."
+},
+"b240ebaa": {
+"voice": "maris",
+"sig": "0a2d17850b6d",
+"dur": 5.745,
+"seed": 666903,
+"ok": true,
+"say": "Bright oxygenated stream racing cleanly back from the alveoli to charge up my left atrium."
+},
+"b2dc2682": {
+"voice": "maris",
+"sig": "47fa1ceb4c7b",
+"dur": 3.121,
+"seed": 4717084,
+"ok": true,
+"say": "Slow, relaxed tension easing low inside my abdomen."
+},
+"b38bf354": {
+"voice": "maris",
+"sig": "d6c2281444b5",
+"dur": 5.122,
+"seed": 14074408,
+"ok": true,
+"say": "Smooth, boneless foil snapping effortlessly up and down through cold current."
+},
+"b3a6ec15": {
+"voice": "maris",
+"sig": "c8b0f6bee5c2",
+"dur": 7.025,
+"seed": 13152502,
+"ok": true,
+"say": "Clean, processed venous return emptying smoothly off the bilobed liver into the caudal vena cava."
+},
+"b3cbddfb": {
+"voice": "maris",
+"sig": "0a6d66e08081",
+"dur": 5.996,
+"seed": 683366,
+"ok": true,
+"say": "Mmm, a warm little tickle tracing the ribs of my windpipe down into my chest. [chuckle]"
+},
+"b44eeccb": {
+"voice": "maris",
+"sig": "696df341fd55",
+"dur": 4.711,
+"seed": 6909427,
+"ok": true,
+"say": "Notice how they swing cleanly! Freedom for chest compression during deep hunts."
+},
+"b458a24b": {
+"voice": "maris",
+"sig": "f14ae98dce60",
+"dur": 5.805,
+"seed": 15813353,
+"ok": true,
+"say": "[sigh] Even when I sleep on the sand, this stem reminds my blowhole to take conscious breaths."
+},
+"b50ca32b": {
+"voice": "maris",
+"sig": "a128fd83985e",
+"dur": 3.721,
+"seed": 10561789,
+"ok": true,
+"say": "Neat, dark-amber ridge curled securely along the right passage."
+},
+"b5e0ca8d": {
+"voice": "maris",
+"sig": "c01aa21b945e",
+"dur": 4.359,
+"seed": 12589730,
+"ok": true,
+"say": "Gentle frothy hush bubbling quietly around the base of my left ear."
+},
+"b6c58238": {
+"voice": "maris",
+"sig": "003059c8bb12",
+"dur": 3.882,
+"seed": 12377,
+"ok": true,
+"say": "Solid, grounded stillness resting right along the crown of my skull."
+},
+"b77a05c1": {
+"voice": "maris",
+"sig": "36cd33791bba",
+"dur": 5.443,
+"seed": 3591475,
+"ok": true,
+"say": "Boardwalk kids always cheer when my fluke tosses a harmless glitter shower onto dry rocks."
+},
+"b876b104": {
+"voice": "maris",
+"sig": "e8f4c7ba9046",
+"dur": 3.937,
+"seed": 15267015,
+"ok": true,
+"say": "Slow, deep tide returning steadily along my spine toward my heart."
+},
+"baaf3237": {
+"voice": "maris",
+"sig": "0edab8eefc11",
+"dur": 6.917,
+"seed": 973496,
+"ok": true,
+"say": "Left-offset valve tight, muscular, and salt-proof. One sharp exhale clears the whole crest!"
+},
+"bab63912": {
+"voice": "maris",
+"sig": "91e47ac9d298",
+"dur": 6.261,
+"seed": 9561210,
+"ok": true,
+"say": "Tide chart says slack water hits just before dusk, prime time for squid trails along the wall."
+},
+"bb3661d7": {
+"voice": "maris",
+"sig": "6ad44480115d",
+"dur": 4.699,
+"seed": 7001156,
+"ok": true,
+"say": "My built-in thermostat tuning heat exchange across the entire skin sheet."
+},
+"bb4aa363": {
+"voice": "maris",
+"sig": "830a2587095c",
+"dur": 6.145,
+"seed": 8587813,
+"ok": true,
+"say": "Paired with the left cochlea, it paints a complete three-dimensional soundscape in total dark."
+},
+"bb8e67b1": {
+"voice": "maris",
+"sig": "3f13db93981c",
+"dur": 4.258,
+"seed": 4133851,
+"ok": true,
+"say": "Deep, comforting warmth resting solidly beneath my lower ribcage."
+},
+"bc2de882": {
+"voice": "maris",
+"sig": "0cdb4f6294b4",
+"dur": 8.31,
+"seed": 842575,
+"ok": true,
+"say": "Notice the extra muscle and cartilage woven clear out to the small airways? Keeps gas exchange open until the alveoli fold."
+},
+"bc98c1d2": {
+"voice": "maris",
+"sig": "81c692da1fee",
+"dur": 6.37,
+"seed": 8504978,
+"ok": true,
+"say": "Notice how each lower cone stands spaced apart? Designed to snag, never to grind."
+},
+"bcaa856a": {
+"voice": "maris",
+"sig": "3256e147456e",
+"dur": 5.537,
+"seed": 3299041,
+"ok": true,
+"say": "Protective, multi-folded marine mucosa forming a natural barrier against seawater entry."
+},
+"bce0df93": {
+"voice": "maris",
+"sig": "18fd938c5429",
+"dur": 4.561,
+"seed": 1637779,
+"ok": true,
+"say": "Small and rock-steady, translating ocean roar into crystal-clear ripples."
+},
+"bdef30ff": {
+"voice": "maris",
+"sig": "57365be5e228",
+"dur": 7.486,
+"seed": 5715547,
+"ok": true,
+"say": "[sigh] Do other mammals have goosebeak larynges too? Having breathing and swallowing completely separated spoils a girl."
+},
+"be473d5e": {
+"voice": "maris",
+"sig": "bc1389fdfce9",
+"dur": 3.673,
+"seed": 12325769,
+"ok": true,
+"say": "Hefty ivory vault built like an ocean-going acoustic dish."
+},
+"bf4b1bdc": {
+"voice": "maris",
+"sig": "c8ddab40f467",
+"dur": 5.493,
+"seed": 13163947,
+"ok": true,
+"say": "Crimson arches climbing cleanly between adjacent kidney pyramids toward the outer cortex."
+},
+"bfdf28d6": {
+"voice": "maris",
+"sig": "240c598d48c3",
+"dur": 5.083,
+"seed": 2362457,
+"ok": true,
+"say": "Woven like braided rigging, stores elastic recoil every time my tail bends."
+},
+"bfeaee88": {
+"voice": "maris",
+"sig": "796106f29e20",
+"dur": 4.218,
+"seed": 7954694,
+"ok": true,
+"say": "Deep inside, my lungs feel wonderfully flushed with fresh ocean air."
+},
+"c0484b15": {
+"voice": "maris",
+"sig": "7d20cfc46b06",
+"dur": 3.789,
+"seed": 8200399,
+"ok": true,
+"say": "Satisfying, firm beat closing cleanly beneath my breastbone."
+},
+"c09cbb4f": {
+"voice": "maris",
+"sig": "ee5e40c8a90a",
+"dur": 6.923,
+"seed": 15621696,
+"ok": true,
+"say": "Sweeping arterial curve feeding flippers, retia mirabilia, and brain before plunging caudally."
+},
+"c0e4c597": {
+"voice": "maris",
+"sig": "1662ca7b3a75",
+"dur": 3.542,
+"seed": 1467082,
+"ok": true,
+"say": "Slow, comfortable rumble drifting quietly along my lower gut."
+},
+"c0e4dadf": {
+"voice": "maris",
+"sig": "87d65568d14b",
+"dur": 3.176,
+"seed": 8902229,
+"ok": true,
+"say": "Light breeze brushing across my sheltered lower edge."
+},
+"c140dbc8": {
+"voice": "maris",
+"sig": "f6d807567e55",
+"dur": 5.009,
+"seed": 16177159,
+"ok": true,
+"say": "Chunky left hammer bone fused solidly to the ear plate, tuned for loud underwater echoes."
+},
+"c17a65da": {
+"voice": "maris",
+"sig": "1111731bb1f5",
+"dur": 6.228,
+"seed": 1118579,
+"ok": true,
+"say": "Sleek conical tips of each kidney pyramid dripping concentrated filtrate into the calyx cup."
+},
+"c190e01a": {
+"voice": "maris",
+"sig": "42111dc88668",
+"dur": 4.932,
+"seed": 4329757,
+"ok": true,
+"say": "My right-side waxy cushion, helps seal out stray drops and keep the canal supple."
+},
+"c1da4404": {
+"voice": "maris",
+"sig": "837f11774fff",
+"dur": 5.808,
+"seed": 8617745,
+"ok": true,
+"say": "Little muscular cuffs guarding the deepest air pockets, helping pace oxygen release across the lung wall."
+},
+"c243bd5f": {
+"voice": "maris",
+"sig": "75fe9ee161a5",
+"dur": 4.63,
+"seed": 7732894,
+"ok": true,
+"say": "Tiny warm pinch high beneath my ribs, settling softly after a deep breath."
+},
+"c26a43b0": {
+"voice": "maris",
+"sig": "fe9d6c1b2d5d",
+"dur": 5.136,
+"seed": 16686444,
+"ok": true,
+"say": "Sound is basically eyesight for me down in the dark, all decoded right here."
+},
+"c2ab88eb": {
+"voice": "maris",
+"sig": "f545c52dfcf4",
+"dur": 5.408,
+"seed": 16074181,
+"ok": true,
+"say": "Thick, piston-strong tongue, retract it fast and seawater plus prey rush straight in."
+},
+"c318e5a2": {
+"voice": "maris",
+"sig": "f4447b4f5e48",
+"dur": 3.472,
+"seed": 16008315,
+"ok": true,
+"say": "Soft, pervasive glow soaking peacefully through my body."
+},
+"c38524c1": {
+"voice": "maris",
+"sig": "4869adc3a4ca",
+"dur": 3.986,
+"seed": 4745645,
+"ok": true,
+"say": "Even when I breach at high speed, those partitions hold the junk steady."
+},
+"c38a911c": {
+"voice": "maris",
+"sig": "23d75f902ae2",
+"dur": 6.191,
+"seed": 2356814,
+"ok": true,
+"say": "Swing it gently! [chuckle] Part of my unique hybrid anatomy, still triggers a funny tickle every time."
+},
+"c478fc70": {
+"voice": "maris",
+"sig": "fe2f1a2d81c1",
+"dur": 3.78,
+"seed": 16658202,
+"ok": true,
+"say": "Rich, cool rush parting smoothly toward both sides of my chest."
+},
+"c4debaef": {
+"voice": "maris",
+"sig": "4add7fadb289",
+"dur": 3.608,
+"seed": 4906367,
+"ok": true,
+"say": "Playful, heavy sway running right down the length of my tail spine."
+},
+"c4e0e777": {
+"voice": "maris",
+"sig": "a4df5ff3e600",
+"dur": 3.731,
+"seed": 10805087,
+"ok": true,
+"say": "Crisp, tiny micro-tap ticking gently in my right inner ear."
+},
+"c5e853ac": {
+"voice": "maris",
+"sig": "876cf688b94b",
+"dur": 5.905,
+"seed": 8875254,
+"ok": true,
+"say": "Wide blue highway carrying oxygen-spent blood lazily upward from tail, limbs, and kidneys."
+},
+"c626157a": {
+"voice": "maris",
+"sig": "a8db4d5b2ee3",
+"dur": 4.731,
+"seed": 11066189,
+"ok": true,
+"say": "Wide, sturdy right bronchus! Notice how straight the lining meets the main windpipe."
+},
+"c6406e81": {
+"voice": "maris",
+"sig": "b0d2343566a5",
+"dur": 4.021,
+"seed": 11588148,
+"ok": true,
+"say": "Faint, elastic tug deep inside the cushioned front of my head."
+},
+"c6787444": {
+"voice": "maris",
+"sig": "c7466952e8ef",
+"dur": 3.529,
+"seed": 13059689,
+"ok": true,
+"say": "Built solid to carry ocean echoes cleanly without buzzing loose."
+},
+"c6a5c9a2": {
+"voice": "maris",
+"sig": "1aa1e0a13a91",
+"dur": 5.13,
+"seed": 1745376,
+"ok": true,
+"say": "Playful little fold-flutter down in my belly, almost asking for another fish."
+},
+"c6c13c6a": {
+"voice": "maris",
+"sig": "f1290269893f",
+"dur": 6.313,
+"seed": 15804674,
+"ok": true,
+"say": "Muscular vascular gates clamping down on limbs during dives to save every drop of oxygen for heart and brain."
+},
+"c6fa73d9": {
+"voice": "maris",
+"sig": "4fde1425e2b0",
+"dur": 5.638,
+"seed": 5234196,
+"ok": true,
+"say": "Clever acoustic insulation! Stops clicks bouncing through bone and keeps directional hearing sharp."
+},
+"c788bcf8": {
+"voice": "maris",
+"sig": "354f9b58aef6",
+"dur": 4.571,
+"seed": 3493787,
+"ok": true,
+"say": "Toasty, settled warmth circulating smoothly across my mid-back."
+},
+"c7c98ecb": {
+"voice": "maris",
+"sig": "7e821be5c580",
+"dur": 3.405,
+"seed": 8290843,
+"ok": true,
+"say": "Mild, fleeting pinch low inside my lower pelvis."
+},
+"c815133a": {
+"voice": "maris",
+"sig": "aa238a639e28",
+"dur": 4.038,
+"seed": 11150218,
+"ok": true,
+"say": "Gentle half-beat hush resting comfortably at the center of my heart."
+},
+"c81a2afa": {
+"voice": "maris",
+"sig": "b9f47762994b",
+"dur": 6.142,
+"seed": 12186743,
+"ok": true,
+"say": "That muscular sling seals the pharynx so tightly I can breathe calmly with cold seawater across my lips."
+},
+"c9899cf0": {
+"voice": "maris",
+"sig": "95f28374469e",
+"dur": 2.245,
+"seed": 9826947,
+"ok": true,
+"say": "[whispering] Mmm..."
+},
+"c9dd1fa6": {
+"voice": "maris",
+"sig": "026e73cce392",
+"dur": 6.877,
+"seed": 159347,
+"ok": true,
+"say": "Clean, fat-cushioned groove circling the outside border between atria and powerful ventricles."
+},
+"c9e21e02": {
+"voice": "maris",
+"sig": "e88fde32393d",
+"dur": 3.325,
+"seed": 15241182,
+"ok": true,
+"say": "Crisp, clean turnaround deep in my mid-back."
+},
+"ca62113d": {
+"voice": "maris",
+"sig": "e0f188ef9711",
+"dur": 4.278,
+"seed": 14741896,
+"ok": true,
+"say": "Bubbly shock-absorber insulating the right cochlea from my own clicks."
+},
+"caa3efb4": {
+"voice": "maris",
+"sig": "143154b7b3d9",
+"dur": 4.363,
+"seed": 1323348,
+"ok": true,
+"say": "Smooth, gentle flow tingling quietly along my lower back."
+},
+"cae98516": {
+"voice": "maris",
+"sig": "78f953143989",
+"dur": 6.286,
+"seed": 7928147,
+"ok": true,
+"say": "Neat, isn't it? Two reflections off the frontal sac give my sperm whale click its signature echo pulse."
+},
+"cb2f3b80": {
+"voice": "maris",
+"sig": "3223647b8b55",
+"dur": 4.221,
+"seed": 3285860,
+"ok": true,
+"say": "Don't mind the smooth rugae! This tongue acts like a giant marine vacuum pump."
+},
+"cb41d37c": {
+"voice": "maris",
+"sig": "436ecb4b7f7c",
+"dur": 5.909,
+"seed": 4419275,
+"ok": true,
+"say": "Long, silky pleats stretching wide enough to swallow big cephalopods whole without chewing."
+},
+"cb9bbdd4": {
+"voice": "maris",
+"sig": "2baffa1f632f",
+"dur": 5.19,
+"seed": 2863098,
+"ok": true,
+"say": "My nasal seal just twitched a tiny bit on its own, like a reflex before a dive."
+},
+"cbcfe121": {
+"voice": "maris",
+"sig": "d8fbc70ad03a",
+"dur": 3.967,
+"seed": 14220231,
+"ok": true,
+"say": "Straightened tubule plunge heading down into the salty renal medulla."
+},
+"cc15a5c5": {
+"voice": "maris",
+"sig": "b9f5250f435c",
+"dur": 6.062,
+"seed": 12186917,
+"ok": true,
+"say": "[sigh] Wish every coastal town had quiet sandy coves wide enough for a whale's siesta."
+},
+"cc663292": {
+"voice": "maris",
+"sig": "865b73a7221f",
+"dur": 4.087,
+"seed": 8805235,
+"ok": true,
+"say": "Tidy muscular valve keeping lower gut bacteria right where they belong."
+},
+"cc725e8c": {
+"voice": "maris",
+"sig": "47c6ac7a708c",
+"dur": 5.576,
+"seed": 4703916,
+"ok": true,
+"say": "Wait till you check the back half, this skinny mandible cradles an underwater acoustic pipeline."
+},
+"cd1547b7": {
+"voice": "maris",
+"sig": "9e17039468a5",
+"dur": 3.825,
+"seed": 10360579,
+"ok": true,
+"say": "Smooth, warm pulse drifting gently down to the tip of my tail."
+},
+"cd4b9280": {
+"voice": "maris",
+"sig": "47e2a43c798d",
+"dur": 4.014,
+"seed": 4711076,
+"ok": true,
+"say": "Deep, airy tide swelling softly across my ribcage."
+},
+"cde35236": {
+"voice": "maris",
+"sig": "403b4fba0da3",
+"dur": 5.293,
+"seed": 4209487,
+"ok": true,
+"say": "Angled one-way slit guarding the bladder wall so fluid flows in cleanly without reflux."
+},
+"ce926551": {
+"voice": "maris",
+"sig": "1b561f9c6ba6",
+"dur": 5.109,
+"seed": 1791519,
+"ok": true,
+"say": "Essential endocrine control keeping a diving giant hydrated on raw squid alone!"
+},
+"cf976000": {
+"voice": "maris",
+"sig": "94a944687c53",
+"dur": 6.29,
+"seed": 9742660,
+"ok": true,
+"say": "Sprawling vascular mesh behind the chest wall, cushions pressure spikes and supplies oxygen up toward the head!"
+},
+"d0028eb3": {
+"voice": "maris",
+"sig": "86ed787a6bc7",
+"dur": 5.882,
+"seed": 8842616,
+"ok": true,
+"say": "Silvery heartstrings tethering valve flaps cleanly so pressurized blood never blows backward."
+},
+"d0b1704b": {
+"voice": "maris",
+"sig": "bfd6a994b847",
+"dur": 4.438,
+"seed": 12572329,
+"ok": true,
+"say": "Crisp, electric shiver rippling cleanly through every heartbeat."
+},
+"d2a16319": {
+"voice": "maris",
+"sig": "405eaf218604",
+"dur": 4.189,
+"seed": 4218543,
+"ok": true,
+"say": "Steady, unhurried tide pulsing warmly under my upper ribs."
+},
+"d34d5cfc": {
+"voice": "maris",
+"sig": "8be611a2bd3c",
+"dur": 3.449,
+"seed": 9168401,
+"ok": true,
+"say": "Want another reading there? I'll hold calm and steady."
+},
+"d351d511": {
+"voice": "maris",
+"sig": "2da17fb4c35e",
+"dur": 4.934,
+"seed": 2990463,
+"ok": true,
+"say": "Millions of tiny velvet fingers pulling nutrients straight across into portal blood."
+},
+"d370bba8": {
+"voice": "maris",
+"sig": "c12488f15efc",
+"dur": 3.731,
+"seed": 12657800,
+"ok": true,
+"say": "Smooth, steady glow passing beneath my lower diaphragm."
+},
+"d431b378": {
+"voice": "maris",
+"sig": "c2e426d41004",
+"dur": 4.091,
+"seed": 12772390,
+"ok": true,
+"say": "Feel how supple the front fat lens stays even in icy deep water."
+},
+"d44f1ef6": {
+"voice": "maris",
+"sig": "c640a2cebf16",
+"dur": 6.703,
+"seed": 12992674,
+"ok": true,
+"say": "Funny how tiny beach crabs keep climbing my dry tail tip to nap in the shade. [chuckle]"
+},
+"d540f50f": {
+"voice": "maris",
+"sig": "7eabb2dc28f9",
+"dur": 5.001,
+"seed": 8301490,
+"ok": true,
+"say": "Heavy-duty twin leaflets guarding the left chamber before the massive systemic squeeze."
+},
+"d59dd05b": {
+"voice": "maris",
+"sig": "a74bda9bdfd6",
+"dur": 4.974,
+"seed": 10963930,
+"ok": true,
+"say": "Good, strong muscular cuff there guarding the top of my esophagus from stray seawater."
+},
+"d623e6d0": {
+"voice": "maris",
+"sig": "731b70c78b16",
+"dur": 7.383,
+"seed": 7543664,
+"ok": true,
+"say": "Triple-layered microscopic sieve, lets ocean salts and water cross while holding back large plasma proteins."
+},
+"d811558b": {
+"voice": "maris",
+"sig": "2a659c2e76e7",
+"dur": 5.512,
+"seed": 2778524,
+"ok": true,
+"say": "Soft, golden lipid highway bringing abyssal vibrations cleanly to the right ear bone."
+},
+"d880fc85": {
+"voice": "maris",
+"sig": "02e9907f051a",
+"dur": 5.437,
+"seed": 190864,
+"ok": true,
+"say": "A pleasant, glowing warmth deep in my chest, like sunlight soaking straight into my blood."
+},
+"d8b0cbfa": {
+"voice": "maris",
+"sig": "911c7e9d9c69",
+"dur": 4.611,
+"seed": 9510014,
+"ok": true,
+"say": "Whenever you finish cataloguing, let's watch sunset turn the whole bay copper."
+},
+"d8f27efa": {
+"voice": "maris",
+"sig": "9ef0f253f9b4",
+"dur": 6.161,
+"seed": 10416370,
+"ok": true,
+"say": "Tiny taut buzz down my deep throat cartilage, almost feels like a purr waiting to happen."
+},
+"d90326d7": {
+"voice": "maris",
+"sig": "1d255d86f66f",
+"dur": 5.596,
+"seed": 1910109,
+"ok": true,
+"say": "Tucked neatly behind the duodenum, keeping feast and fasting energy rock-steady."
+},
+"d9c52976": {
+"voice": "maris",
+"sig": "bd19ed57dfa2",
+"dur": 6.095,
+"seed": 12392941,
+"ok": true,
+"say": "Slowing my pulse right down, my lungs folded comfortably, and every echo paints the canyon clear."
+},
+"da1063c7": {
+"voice": "maris",
+"sig": "4a94d48121f6",
+"dur": 3.408,
+"seed": 4887764,
+"ok": true,
+"say": "Tiny, brisk trickle sensation tucked deep in my flank."
+},
+"da1e53e2": {
+"voice": "maris",
+"sig": "3dca7b4b35d7",
+"dur": 3.949,
+"seed": 4049531,
+"ok": true,
+"say": "Sturdy spinal blocks bearing tall ridges for my deep swimming muscles."
+},
+"da52c91f": {
+"voice": "maris",
+"sig": "ae51afcb8f91",
+"dur": 3.944,
+"seed": 11424175,
+"ok": true,
+"say": "Tiny, peaceful drop-like hush deep inside my flank."
+},
+"db37e3cb": {
+"voice": "maris",
+"sig": "f71f4b18ad5c",
+"dur": 4.385,
+"seed": 16195403,
+"ok": true,
+"say": "Wide purple vessel carrying freshly absorbed nutrients from the villi straight into my liver."
+},
+"db5f8c36": {
+"voice": "maris",
+"sig": "90f536a88892",
+"dur": 4.257,
+"seed": 9499958,
+"ok": true,
+"say": "[sigh] Easy curve down the right side, though much quieter underwater."
+},
+"dba50d96": {
+"voice": "maris",
+"sig": "f41226a8c3ac",
+"dur": 3.943,
+"seed": 15995430,
+"ok": true,
+"say": "Final broad outlet dripping concentrated filtrate neatly off the pyramid tip."
+},
+"dbd5d8ae": {
+"voice": "maris",
+"sig": "06cca547ab63",
+"dur": 6.209,
+"seed": 445605,
+"ok": true,
+"say": "Narrower here on the right, isn't it? All that compressed dive air works the sonar instead of the lungs."
+},
+"dc2633e4": {
+"voice": "maris",
+"sig": "388cecdae129",
+"dur": 6.451,
+"seed": 3706092,
+"ok": true,
+"say": "Armored bronchioles are pure cetacean engineering, letting air drain cleanly before dive compression kicks in."
+},
+"dd05541b": {
+"voice": "maris",
+"sig": "87137bb6f6f4",
+"dur": 7.358,
+"seed": 8852347,
+"ok": true,
+"say": "Hundreds of grape-like mini-kidneys clustered together, built to flush ocean salt cleanly without freshwater!"
+},
+"dd2f8460": {
+"voice": "maris",
+"sig": "2b38baddabbe",
+"dur": 3.518,
+"seed": 2832570,
+"ok": true,
+"say": "Cool, refreshing pull soaking gently into my flanks."
+},
+"dd9c302d": {
+"voice": "maris",
+"sig": "2b336580061e",
+"dur": 3.633,
+"seed": 2831205,
+"ok": true,
+"say": "Curious, solid little weight shifting softly in my lower gut."
+},
+"ddde7130": {
+"voice": "maris",
+"sig": "166b49ce9ff5",
+"dur": 6.645,
+"seed": 1469257,
+"ok": true,
+"say": "Sweep around either side of the goosebeak, twin food highways big enough for whole fish to glide past."
+},
+"de0da39d": {
+"voice": "maris",
+"sig": "6ecf11ad20de",
+"dur": 6.795,
+"seed": 7261969,
+"ok": true,
+"say": "Feel how elastic my unlobed lungs are! One surface breath swaps nearly ninety percent of the air inside."
+},
+"df85f5f3": {
+"voice": "maris",
+"sig": "df01a3798ef2",
+"dur": 5.093,
+"seed": 14614947,
+"ok": true,
+"say": "Just got a funny throat tickle at the base of my breath spool, made me swallow twice. [chuckle]"
+},
+"dfa0d727": {
+"voice": "maris",
+"sig": "30958be9c99b",
+"dur": 3.891,
+"seed": 3184011,
+"ok": true,
+"say": "Crescent chamber pumping dark venous blood gently across the pulmonary circuit."
+},
+"dff2ca70": {
+"voice": "maris",
+"sig": "76095e685619",
+"dur": 6.313,
+"seed": 7735646,
+"ok": true,
+"say": "Lying out on an empty cove in bright daylight feels so peaceful. Only gulls and waves for miles."
+},
+"e05e9fc6": {
+"voice": "maris",
+"sig": "f84ec9524545",
+"dur": 6.573,
+"seed": 16273097,
+"ok": true,
+"say": "Stacked golden fat baffles shaping clicks into one razor-focused sonar beam ahead of my brow."
+},
+"e0aeab32": {
+"voice": "maris",
+"sig": "0c03367e8004",
+"dur": 3.996,
+"seed": 787254,
+"ok": true,
+"say": "Warm, arched shimmer pulsing gently deep in my flank."
+},
+"e0dad4ff": {
+"voice": "maris",
+"sig": "e3ed779b0797",
+"dur": 6.553,
+"seed": 14937463,
+"ok": true,
+"say": "Dense, ivory-hard ear shell suspended in foam so echoes reach my left cochlea undistorted."
+},
+"e218166c": {
+"voice": "maris",
+"sig": "7d615e80c8bb",
+"dur": 5.132,
+"seed": 8216926,
+"ok": true,
+"say": "Deep plum venous river funneling fresh gut nutrients straight through the liver lobes."
+},
+"e30ec19a": {
+"voice": "maris",
+"sig": "557bf91aaa82",
+"dur": 6.975,
+"seed": 5602297,
+"ok": true,
+"say": "My early right-side airway! Lets the cranial lung fill fast the instant I roll up for air."
+},
+"e318d2a5": {
+"voice": "maris",
+"sig": "1930061281e2",
+"dur": 3.77,
+"seed": 1650694,
+"ok": true,
+"say": "Gentle, warm pulse meandering peacefully through my abdomen."
+},
+"e32d0869": {
+"voice": "maris",
+"sig": "8672a8031fdd",
+"dur": 3.391,
+"seed": 8811176,
+"ok": true,
+"say": "Warm, buoyant flush tingling deep through my lower back."
+},
+"e35aa4a4": {
+"voice": "maris",
+"sig": "3fedc4a1e004",
+"dur": 4.759,
+"seed": 4189636,
+"ok": true,
+"say": "Low, heavy rumble starting up deep under my ribs, good thing lunch isn't far off."
+},
+"e37ed728": {
+"voice": "maris",
+"sig": "f024974a0cd7",
+"dur": 6.444,
+"seed": 15738007,
+"ok": true,
+"say": "Zero bones inside the tail fin! Just razor-tough braided collagen keeping the blade stiff and fast."
+},
+"e3f9388f": {
+"voice": "maris",
+"sig": "48c58479303f",
+"dur": 4.871,
+"seed": 4769156,
+"ok": true,
+"say": "Handy little air cushion right up front; keeps my sonar focused ahead instead of rattling my nose."
+},
+"e4075662": {
+"voice": "maris",
+"sig": "c417459b9fd8",
+"dur": 7.05,
+"seed": 12851013,
+"ok": true,
+"say": "Isn't the goosebeak clever? No vocal cords tearing up at depth, just a solid, streamlined airway column."
+},
+"e44e8f94": {
+"voice": "maris",
+"sig": "a879385892ac",
+"dur": 3.139,
+"seed": 11041080,
+"ok": true,
+"say": "Microscopic steady rhythm deep inside my mid-back."
+},
+"e529bc39": {
+"voice": "maris",
+"sig": "054d43345d85",
+"dur": 5.75,
+"seed": 347459,
+"ok": true,
+"say": "Right at the forehead bow, every outgoing ocean ping leaves cleanly through this soft window."
+},
+"e5c14bb7": {
+"voice": "maris",
+"sig": "8e77b0f7cc3c",
+"dur": 4.507,
+"seed": 9336752,
+"ok": true,
+"say": "Heavy high-pressure branch straight off the aorta, sends massive blood flow through the kidneys."
+},
+"e6087def": {
+"voice": "maris",
+"sig": "d5b84f0497ab",
+"dur": 5.118,
+"seed": 14006351,
+"ok": true,
+"say": "[sigh] Crisp, springy stretch tingling softly beneath my hide."
+},
+"e6d4d3e4": {
+"voice": "maris",
+"sig": "6a61d8b18022",
+"dur": 4.07,
+"seed": 6971864,
+"ok": true,
+"say": "Clean, rhythmic hush closing softly high in my chest."
+},
+"e79a670c": {
+"voice": "maris",
+"sig": "1bb612f43c85",
+"dur": 5.604,
+"seed": 1816082,
+"ok": true,
+"say": "Smooth venous chamber welcoming deoxygenated blood back after a long deep-water glide."
+},
+"e7f827f5": {
+"voice": "maris",
+"sig": "4c3e2e0d7d20",
+"dur": 3.595,
+"seed": 4996654,
+"ok": true,
+"say": "Steady, deep heartbeat thumping slowly down my lower back."
+},
+"e7faf990": {
+"voice": "maris",
+"sig": "48b02ba386c4",
+"dur": 5.568,
+"seed": 4763691,
+"ok": true,
+"say": "Way faster than air! Acoustic fat brings ocean echoes directly to the left bulla."
+},
+"e8863b57": {
+"voice": "maris",
+"sig": "d59bae524656",
+"dur": 4.813,
+"seed": 13999022,
+"ok": true,
+"say": "Left equalization vent linking straight back into the pharynx to balance ear pressure fast."
+},
+"e93674d3": {
+"voice": "maris",
+"sig": "de5754195b1f",
+"dur": 7.024,
+"seed": 14571348,
+"ok": true,
+"say": "Heh, careful bumping my uvula! [chuckle] Even a hybrid whale has a soft spot right at the back of her mouth."
+},
+"e982d060": {
+"voice": "maris",
+"sig": "bfaeb8146fd0",
+"dur": 6.591,
+"seed": 12562104,
+"ok": true,
+"say": "Thick, bouncy hyaline arches lining the whole trachea, won't buckle even when I dive two kilometers down."
+},
+"ea392a4d": {
+"voice": "maris",
+"sig": "5577054645f9",
+"dur": 4.27,
+"seed": 5601029,
+"ok": true,
+"say": "Equal parts thermal wetsuit, energy reserve, and streamlined body armor."
+},
+"eab05e9c": {
+"voice": "maris",
+"sig": "8fcac23a8509",
+"dur": 4.617,
+"seed": 9423554,
+"ok": true,
+"say": "Weird little flutter tucked in my right passage, right where the dive pressure usually builds."
+},
+"eb3dd0bc": {
+"voice": "maris",
+"sig": "404df23c482f",
+"dur": 5.873,
+"seed": 4214258,
+"ok": true,
+"say": "Joined collecting chamber funneling concentrated saltwater filtrate cleanly down toward the ureters."
+},
+"ec028910": {
+"voice": "maris",
+"sig": "e177780f0eaf",
+"dur": 4.096,
+"seed": 14776184,
+"ok": true,
+"say": "Warm, richly vascular glandular wall doing the heavy chemical breakdown."
+},
+"ec39663d": {
+"voice": "maris",
+"sig": "7e9f1e71af26",
+"dur": 7.392,
+"seed": 8298270,
+"ok": true,
+"say": "Countercurrent loops inside my reniculi, preserving ultra-salty gradients so I concentrate urine past seawater!"
+},
+"ecb1426c": {
+"voice": "maris",
+"sig": "a4e285f89092",
+"dur": 5.013,
+"seed": 10805893,
+"ok": true,
+"say": "Mild, fleeting swallow itch along the arches framing the back of my mouth."
+},
+"ed92db56": {
+"voice": "maris",
+"sig": "4cf23d26ca1a",
+"dur": 3.467,
+"seed": 5042749,
+"ok": true,
+"say": "Funny little twitch, like a minnow brushing past. [chuckle]"
+},
+"edbaf474": {
+"voice": "maris",
+"sig": "b6d82b85b714",
+"dur": 7.817,
+"seed": 11982891,
+"ok": true,
+"say": "A tiny, quiet tickle along my right nasal passage, almost like air wants to click on its own. [chuckle]"
+},
+"ee2a2cb8": {
+"voice": "maris",
+"sig": "4f0b36fe483e",
+"dur": 6.113,
+"seed": 5180214,
+"ok": true,
+"say": "Steep, cone-shaped drum! Reinforced enough to take air chatter ashore and pressure shifts below."
+},
+"eee2bdaf": {
+"voice": "maris",
+"sig": "b46a72523c04",
+"dur": 7.28,
+"seed": 11823730,
+"ok": true,
+"say": "Always funny seeing my erupted upper row, pure hybrid quirk, since wild sperm whales barely show upper crowns. [chuckle]"
+},
+"ef38dc03": {
+"voice": "maris",
+"sig": "aaa909f267ec",
+"dur": 4.905,
+"seed": 11184393,
+"ok": true,
+"say": "Articulated tail chain powering huge vertical sweeps through open ocean water."
+},
+"f0586111": {
+"voice": "maris",
+"sig": "9c0e3b7cef94",
+"dur": 5.898,
+"seed": 10227259,
+"ok": true,
+"say": "Mild, cozy warmth slipping down the length of my throat\u2026 makes me think of lunch."
+},
+"f147e593": {
+"voice": "maris",
+"sig": "dd722d4974e2",
+"dur": 6.747,
+"seed": 14512685,
+"ok": true,
+"say": "Nice, glassy sheen along the upper pleural vault! Cushions the whole chest during deep dives."
+},
+"f16fadd9": {
+"voice": "maris",
+"sig": "a92dba98c45e",
+"dur": 3.427,
+"seed": 11087290,
+"ok": true,
+"say": "No rush at all, we have the whole beach to ourselves today."
+},
+"f1868f01": {
+"voice": "maris",
+"sig": "6c15d401bd67",
+"dur": 3.982,
+"seed": 7083476,
+"ok": true,
+"say": "Deep, glowing readiness humming through the big muscles along my back."
+},
+"f1990e52": {
+"voice": "maris",
+"sig": "76474e4a527b",
+"dur": 5.516,
+"seed": 7751502,
+"ok": true,
+"say": "Bubbly air-and-mucus cushion wrapping the left ear bone to block out my own skull echoes."
+},
+"f235c315": {
+"voice": "maris",
+"sig": "d217c369dc0f",
+"dur": 4.813,
+"seed": 13768643,
+"ok": true,
+"say": "Soft, velvety tug pulsing slowly inside my upper chest."
+},
+"f2b1df76": {
+"voice": "maris",
+"sig": "f99d78b5e4e0",
+"dur": 7.086,
+"seed": 16358776,
+"ok": true,
+"say": "Tide's calling! One slow stride down the shore and my tail remembers open water right away."
+},
+"f2f0e04f": {
+"voice": "maris",
+"sig": "360212cfb136",
+"dur": 4.67,
+"seed": 3539474,
+"ok": true,
+"say": "Golden branching funnels collecting urine droplets out of every individual kidney lobule."
+},
+"f3058d28": {
+"voice": "maris",
+"sig": "5c8dfdcf83b2",
+"dur": 4.299,
+"seed": 6065661,
+"ok": true,
+"say": "Warm little hum resting along the heavy bone bowl beneath my forehead."
+},
+"f32b8266": {
+"voice": "maris",
+"sig": "91507ff0e153",
+"dur": 5.962,
+"seed": 9523327,
+"ok": true,
+"say": "Fine crimson-and-violet net cradling kidney tubules to carry reclaimed water back into veins."
+},
+"f368dacf": {
+"voice": "maris",
+"sig": "dc3a5acbe5f0",
+"dur": 3.946,
+"seed": 14432858,
+"ok": true,
+"say": "Calm, warm balance hum pulsing deep along my flanks."
+},
+"f3a4772a": {
+"voice": "maris",
+"sig": "44d30d67d364",
+"dur": 5.406,
+"seed": 4510477,
+"ok": true,
+"say": "Firm, arched bone ceiling over the tongue, solid enough to handle whole squid tentacles."
+},
+"f3abb5dc": {
+"voice": "maris",
+"sig": "0796022f5841",
+"dur": 5.156,
+"seed": 497154,
+"ok": true,
+"say": "First clean fork inside the kidney capsule dividing arterial supply into neat compartments."
+},
+"f3be300d": {
+"voice": "maris",
+"sig": "7becd4a2290c",
+"dur": 5.885,
+"seed": 8121556,
+"ok": true,
+"say": "Chamber two, thick rose mucosa pouring gastric acid and enzymes over macerated prey."
+},
+"f46b0126": {
+"voice": "maris",
+"sig": "bda749510b77",
+"dur": 4.546,
+"seed": 12429129,
+"ok": true,
+"say": "Funnel exit of Bowman's cup pouring clear fresh filtrate into the proximal tubule."
+},
+"f4f4d346": {
+"voice": "maris",
+"sig": "45189b062020",
+"dur": 3.722,
+"seed": 4528283,
+"ok": true,
+"say": "Warm, slightly muffled itch deep inside my right ear canal."
+},
+"f4feebc3": {
+"voice": "maris",
+"sig": "befa8a614218",
+"dur": 5.605,
+"seed": 12515978,
+"ok": true,
+"say": "Expanded welcoming pouch where liver bile and pancreatic enzymes blend smoothly into food."
+},
+"f619ca97": {
+"voice": "maris",
+"sig": "4dbfb889ba23",
+"dur": 4.996,
+"seed": 5095352,
+"ok": true,
+"say": "[sigh] Strong circular muscle protecting the right drum whenever I slip beneath the waves."
+},
+"f676930c": {
+"voice": "maris",
+"sig": "575c4d5699ff",
+"dur": 4.599,
+"seed": 5725261,
+"ok": true,
+"say": "Helpful little acoustic guide showing exactly how the frontal lens focuses energy."
+},
+"f7657caf": {
+"voice": "maris",
+"sig": "cfcca228b720",
+"dur": 3.328,
+"seed": 13618338,
+"ok": true,
+"say": "Tiny, gentle flutter right against my right eardrum."
+},
+"f7ba7dbe": {
+"voice": "maris",
+"sig": "53571bcaba8d",
+"dur": 6.234,
+"seed": 5461787,
+"ok": true,
+"say": "Flexes nicely, doesn't it? Keeps every swallow smooth and seawater strictly where I want it."
+},
+"f839aa0b": {
+"voice": "maris",
+"sig": "ce74db6d69e7",
+"dur": 5.075,
+"seed": 13530331,
+"ok": true,
+"say": "Quick-closing valve on the right canal, locks out ocean surge in a fraction of a second."
+},
+"f99cf839": {
+"voice": "maris",
+"sig": "c4949b0723f0",
+"dur": 4.261,
+"seed": 12883099,
+"ok": true,
+"say": "Coiled right sensory spiral mapping every deep groan and crisp ultrasonic click."
+},
+"f9fd1af8": {
+"voice": "maris",
+"sig": "d44e471b5d07",
+"dur": 4.184,
+"seed": 13913671,
+"ok": true,
+"say": "Final fine-tuning coil dialing electrolytes cleanly under hormone signals."
+},
+"fa3a05bf": {
+"voice": "maris",
+"sig": "e8f9a6a31153",
+"dur": 3.966,
+"seed": 15268262,
+"ok": true,
+"say": "Subtle, firm ripples weaving through the deeper branches of my chest."
+},
+"fa50bd96": {
+"voice": "maris",
+"sig": "e5af13ceb031",
+"dur": 6.171,
+"seed": 15052563,
+"ok": true,
+"say": "Golden brush-bordered coil reclaiming glucose, amino acids, and bulk water right away."
+},
+"fa8d73b5": {
+"voice": "maris",
+"sig": "a435bbc32750",
+"dur": 2.779,
+"seed": 10761659,
+"ok": true,
+"say": "Bright, energized warmth filling the back of my heart."
+},
+"fb39401a": {
+"voice": "maris",
+"sig": "fb4948313d10",
+"dur": 4.998,
+"seed": 16468296,
+"ok": true,
+"say": "Smart muscular throttle tuning filtration pressure right before blood meets the glomerulus!"
+},
+"fb4230ff": {
+"voice": "maris",
+"sig": "3e01682ebecb",
+"dur": 5.93,
+"seed": 4063592,
+"ok": true,
+"say": "Ooh, a crisp feather-light tremble right at my acoustic lips, makes my jaw hum."
+},
+"fbbef9e2": {
+"voice": "maris",
+"sig": "6d708211dbee",
+"dur": 5.243,
+"seed": 7172226,
+"ok": true,
+"say": "Deep accordion pleats letting my stomach expand dramatically after a lucky abyssal hunt."
+},
+"fc22bd13": {
+"voice": "maris",
+"sig": "4eb92e8b060d",
+"dur": 5.29,
+"seed": 5159214,
+"ok": true,
+"say": "Rare find, solid marine-scented resin formed naturally around indigestible fragments."
+},
+"fc50c005": {
+"voice": "maris",
+"sig": "4583ca244dcf",
+"dur": 5.353,
+"seed": 4555722,
+"ok": true,
+"say": "Watch that oil shimmer, sound clicks race through it toward the frontal mirror and bounce back clean."
+},
+"fd11a4f5": {
+"voice": "maris",
+"sig": "d80f64dbbf0a",
+"dur": 6.175,
+"seed": 14159716,
+"ok": true,
+"say": "Firm fibromuscular ring keeping the lower vaginal canal isolated cleanly from the upper uterine tract."
+},
+"fd288352": {
+"voice": "maris",
+"sig": "ba28615585d0",
+"dur": 5.862,
+"seed": 12200033,
+"ok": true,
+"say": "Crystal-clear sound fat channeling deep-water clicks straight up my lower jaw into the ear bone."
+},
+"fdc5a837": {
+"voice": "maris",
+"sig": "eec4c9bb925a",
+"dur": 3.304,
+"seed": 15647945,
+"ok": true,
+"say": "Quiet, balanced relief hum deep along my lower back."
+},
+"fdfe755e": {
+"voice": "maris",
+"sig": "a8ac388ec9c5",
+"dur": 3.797,
+"seed": 11054136,
+"ok": true,
+"say": "Zero digestive glands here, just pure heavyweight muscular crushing."
+},
+"fe16313e": {
+"voice": "maris",
+"sig": "5517c3166d5f",
+"dur": 4.76,
+"seed": 5576643,
+"ok": true,
+"say": "Right conical eardrum, elastic enough for air chatter and solid for sea changes."
+},
+"fe755cb2": {
+"voice": "maris",
+"sig": "fd561940e290",
+"dur": 3.357,
+"seed": 16602649,
+"ok": true,
+"say": "[whispering] Gentle tightening sensation deep in my right ear passage."
+},
+"fe97669e": {
+"voice": "maris",
+"sig": "0f2bc629035f",
+"dur": 3.535,
+"seed": 994246,
+"ok": true,
+"say": "Strong, confident heartbeat thrumming along my mid-spine."
+},
+"ff59bbcb": {
+"voice": "maris",
+"sig": "9bdedb05bb40",
+"dur": 6.63,
+"seed": 10215131,
+"ok": true,
+"say": "Crisp, supple flex fluttering softly right along the wide edge of my fluke."
+},
+"ff8c94ec": {
+"voice": "maris",
+"sig": "fae62f373315",
+"dur": 5.593,
+"seed": 16442927,
+"ok": true,
+"say": "Strong hybrid limb trunk feeding bone marrow and long leg muscles smoothly ashore and afloat."
+},
+"ffa822a4": {
+"voice": "maris",
+"sig": "dc0be63e9fad",
+"dur": 7.196,
+"seed": 14420966,
+"ok": true,
+"say": "Layered earwax bands! Fun fact, cetacean ear plugs preserve growth rings like an old ocean oak."
+},
+"ffc6696e": {
+"voice": "maris",
+"sig": "1073fd85f70b",
+"dur": 5.047,
+"seed": 1078269,
+"ok": true,
+"say": "Fine straight branches feeding crisp arterial pressure into rows of afferent arterioles."
 }
 }

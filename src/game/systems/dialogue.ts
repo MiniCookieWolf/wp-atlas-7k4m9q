@@ -22,9 +22,12 @@ export function isAwareScenario(scenarioId: ScenarioId | null): boolean {
 }
 
 const isStageDirection = (l: string) => /^\*.*\*$/.test(l.trim());
+const isSleepingMode = (scenarioId: ScenarioId | null, sleeping?: boolean) =>
+  Boolean(sleeping) || (scenarioId !== null && SILENT_SCENARIOS.has(scenarioId));
+
 /** Classmate lines allowed in this scenario (stage directions only when sleeping). */
-function classmatePool(lines: readonly string[] | undefined, scenarioId: ScenarioId | null) {
-  return scenarioId !== null && SILENT_SCENARIOS.has(scenarioId) ? lines?.filter(isStageDirection) : lines;
+function classmatePool(lines: readonly string[] | undefined, scenarioId: ScenarioId | null, sleeping?: boolean) {
+  return isSleepingMode(scenarioId, sleeping) ? lines?.filter(isStageDirection) : lines;
 }
 
 function pickUnaware(
@@ -32,15 +35,20 @@ function pickUnaware(
   map: Record<string, string[]> | undefined,
   keys: readonly string[],
   scenarioId: ScenarioId | null,
+  sleeping?: boolean,
 ): string | undefined {
   if (!map) return undefined;
   for (const k of keys) {
+    if (sleeping) {
+      const sleepPicked = picker.pick(`unaware:${k}@sleep`, map[`${k}@sleep`]);
+      if (sleepPicked) return sleepPicked;
+    }
     if (scenarioId) {
       const scKey = `${k}@${scenarioId}`;
-      const picked = picker.pick(`unaware:${scKey}`, classmatePool(map[scKey], scenarioId));
+      const picked = picker.pick(`unaware:${scKey}`, classmatePool(map[scKey], scenarioId, sleeping));
       if (picked) return picked;
     }
-    const picked = picker.pick(`unaware:${k}`, classmatePool(map[k], scenarioId));
+    const picked = picker.pick(`unaware:${k}`, classmatePool(map[k], scenarioId, sleeping));
     if (picked) return picked;
   }
   return undefined;
@@ -80,9 +88,9 @@ export function scanLines(
   picker: LinePicker,
   anatomyId: string,
   entry: AnatomyEntry,
-  opts: { scenarioId: ScenarioId | null; firstScan: boolean; dialogue?: DialogueFile },
+  opts: { scenarioId: ScenarioId | null; firstScan: boolean; dialogue?: DialogueFile; sleeping?: boolean },
 ): ScanLines {
-  const { scenarioId, firstScan, dialogue } = opts;
+  const { scenarioId, firstScan, dialogue, sleeping } = opts;
   const scenarioPool = scenarioId ? entry.scenarioLines?.[scenarioId] : undefined;
   const omniLine =
     (scenarioPool?.length ? picker.pick(`part:${anatomyId}:${scenarioId}`, scenarioPool) : undefined) ??
@@ -96,14 +104,16 @@ export function scanLines(
       lindaLine =
         picker.pick(`linda:${anatomyId}`, entry.lindaLines) ??
         (firstScan ? picker.pick('classmate:scan:first', dialogue?.classmate?.['scan:first']) : undefined);
-    } else if (scenarioId !== null && SILENT_SCENARIOS.has(scenarioId)) {
-      lindaLine = picker.pick(`sensation:${anatomyId}`, classmatePool(entry.sensationLines, scenarioId));
+    } else if (isSleepingMode(scenarioId, sleeping)) {
+      lindaLine =
+        picker.pick(`sensation:${anatomyId}`, classmatePool(entry.sensationLines, scenarioId, sleeping)) ??
+        picker.pick('scan:sleep', dialogue?.classmateUnaware?.['scan:sleep']);
     } else {
       const fallbackKeys = [`scanZone:${entry.zone}`, `scanSystem:${entry.system}`];
       if (firstScan) fallbackKeys.push('scan:first');
       lindaLine =
         picker.pick(`sensation:${anatomyId}`, entry.sensationLines) ??
-        pickUnaware(picker, dialogue?.classmateUnaware, fallbackKeys, scenarioId);
+        pickUnaware(picker, dialogue?.classmateUnaware, fallbackKeys, scenarioId, false);
     }
   }
   return lindaLine ? { omniLine, lindaLine } : { omniLine };
@@ -114,19 +124,19 @@ export function eventLines(
   picker: LinePicker,
   dialogue: DialogueFile | undefined,
   key: string,
-  opts: { scenarioId: ScenarioId | null; withClassmate?: boolean } = { scenarioId: null },
+  opts: { scenarioId: ScenarioId | null; withClassmate?: boolean; sleeping?: boolean } = { scenarioId: null },
 ): { omniLine?: string; classmateLine?: string } {
   const omniLine = picker.pick(`omni:${key}`, dialogue?.omni?.[key]);
   let classmateLine: string | undefined;
   if (opts.withClassmate !== false) {
     if (isAwareScenario(opts.scenarioId)) {
       classmateLine = picker.pick(`classmate:${key}`, dialogue?.classmate?.[key]);
-    } else if (opts.scenarioId !== null && SILENT_SCENARIOS.has(opts.scenarioId)) {
+    } else if (isSleepingMode(opts.scenarioId, opts.sleeping)) {
       classmateLine =
-        pickUnaware(picker, dialogue?.classmateUnaware, [key], opts.scenarioId) ??
-        picker.pick(`classmate:${key}`, classmatePool(dialogue?.classmate?.[key], opts.scenarioId));
+        pickUnaware(picker, dialogue?.classmateUnaware, [key], opts.scenarioId, true) ??
+        picker.pick(`classmate:${key}`, classmatePool(dialogue?.classmate?.[key], opts.scenarioId, true));
     } else {
-      classmateLine = pickUnaware(picker, dialogue?.classmateUnaware, [key], opts.scenarioId);
+      classmateLine = pickUnaware(picker, dialogue?.classmateUnaware, [key], opts.scenarioId, false);
     }
   }
   return { omniLine, classmateLine };

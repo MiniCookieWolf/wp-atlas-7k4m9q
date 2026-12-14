@@ -16,7 +16,15 @@ const ALERT_RE = /\b(acid|pH|caution|warning|narrow|shrink|too large|bump|diseng
 function expressionFor(speaker, eventKey, scenarioId, text) {
   const t = text.trim();
   if (speaker === 'classmate') {
-    if (scenarioId === 'sleeping' || scenarioId === 'nap_bench' || eventKey === 'phase:beach_sleep' || /^\*.*\*$/.test(t)) return 'sleepy';
+    if (
+      scenarioId === 'sleeping' ||
+      scenarioId === 'nap_bench' ||
+      eventKey === 'phase:beach_sleep' ||
+      eventKey === 'scan:sleep' ||
+      eventKey.endsWith('@sleep') ||
+      /^\*.*\*$/.test(t)
+    )
+      return 'sleepy';
     if (TEASING_EVENTS.has(eventKey) || TEASING_RE.test(t)) return 'teasing';
     if (eventKey.startsWith('scan:') || CURIOUS_EVENTS.has(eventKey) || t.includes('?') || CURIOUS_RE.test(t)) return 'curious';
     return 'warm';
@@ -98,7 +106,7 @@ for (const id of classmates) {
     for (const [k, ls] of Object.entries(d.classmateUnaware ?? {})) {
       const [ev, sc] = k.split('@');
       for (const l of ls)
-        add(voice, 'classmate', l, { eventKey: ev, scenarioId: sc ?? (ev.startsWith('scenario:') ? ev.slice(9) : null), mode: 'unaware', label: `${id}:unaware:${k}` });
+        add(voice, 'classmate', l, { eventKey: sc === 'sleep' ? k : ev, scenarioId: sc && sc !== 'sleep' ? sc : (ev.startsWith('scenario:') ? ev.slice(9) : null), mode: 'unaware', label: `${id}:unaware:${k}` });
     }
   }
 }

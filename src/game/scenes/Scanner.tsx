@@ -8,6 +8,7 @@ import type { AnatomyDatabase, ClassmateConfig, DialogueFile } from '../../data/
 import { useProgress, useSession } from '../../state';
 import { busLength } from '../systems/busScale';
 import { LinePicker, scanLines } from '../systems/dialogue';
+import { isMarisSleeping } from '../systems/marisRoutine';
 import type { FlightEnv } from '../systems/flight';
 import {
   castEntranceScan,
@@ -124,7 +125,15 @@ export function Scanner({
           text: `Milestone: ${nextPct}% anatomy discovered! Next Classmate slot unlocked on the Roster!`,
         });
       }
-      session.reportScan({ anatomyId, ...scanLines(picker, anatomyId, entry, { scenarioId, firstScan, dialogue }) });
+      session.reportScan({
+        anatomyId,
+        ...scanLines(picker, anatomyId, entry, {
+          scenarioId,
+          firstScan,
+          dialogue,
+          sleeping: isMarisSleeping(classmateId, scenarioId),
+        }),
+      });
     };
 
     // Scan button / F tap -> crosshair.

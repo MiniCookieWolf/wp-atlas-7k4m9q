@@ -1,5 +1,10 @@
 import { useState } from 'react';
 import { APP_VERSION, CHANGELOG } from '../../data/changelog';
+import {
+  clearAutopilotFailures,
+  formatAutopilotFailuresMarkdown,
+  getAutopilotFailures,
+} from '../../game/systems/autopilotTelemetry';
 import { useSettings, type CameraMode, type Quality } from '../../state';
 import { checkForUpdate, type UpdateResult } from '../../pwa/update';
 import { useAiHostConfig } from '../hud/askOmni';
@@ -30,6 +35,8 @@ export function SettingsControls({ compact = false }: { compact?: boolean }) {
   const [confirmReset, setConfirmReset] = useState(false);
   const [confirmDebug, setConfirmDebug] = useState(false);
   const [showChangelog, setShowChangelog] = useState(false);
+  const [failureCount, setFailureCount] = useState(() => getAutopilotFailures().length);
+  const [copiedFailures, setCopiedFailures] = useState(false);
   const [update, setUpdate] = useState<UpdateResult | 'checking' | null>(null);
   const [cbSafe, setCbSafe] = useColorBlindSafe();
   const [aiHost, setAiHost] = useAiHostConfig();
@@ -211,13 +218,52 @@ export function SettingsControls({ compact = false }: { compact?: boolean }) {
       <Panel>
         <Toggle
           label="Unlock All Teleports & Unlocks (Debug)"
-          hint="Allow Instant Teleport to undiscovered areas and bypass 10%/50% discovery locks"
+          hint="Allow Instant Teleport to undiscovered areas and bypass 10%/25% discovery locks"
           checked={debugUnlockAll}
           onChange={(next) => {
             if (next) setConfirmDebug(true);
             else settings.set({ debugUnlockAll: false });
           }}
         />
+        {(debugUnlockAll || failureCount > 0) && (
+          <div className="wp-row">
+            <div className="wp-row__label">
+              <span className="wp-row__title">Autopilot Failure Log ({failureCount})</span>
+              <span className="wp-row__hint">
+                Records unreachable targets &amp; exact Omnibus coordinates for docs/AUTOPILOT_ISSUES.md
+              </span>
+            </div>
+            <div style={{ display: 'flex', gap: 6, flexShrink: 0 }}>
+              <Button
+                variant="secondary"
+                disabled={failureCount === 0}
+                onClick={() => {
+                  const md = formatAutopilotFailuresMarkdown();
+                  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+                    void navigator.clipboard.writeText(md).then(() => {
+                      setCopiedFailures(true);
+                      setTimeout(() => setCopiedFailures(false), 2000);
+                    });
+                  }
+                }}
+              >
+                {copiedFailures ? 'Copied!' : 'Copy Agent Report'}
+              </Button>
+              {failureCount > 0 && (
+                <Button
+                  variant="danger"
+                  onClick={() => {
+                    clearAutopilotFailures();
+                    setFailureCount(0);
+                    setCopiedFailures(false);
+                  }}
+                >
+                  Clear
+                </Button>
+              )}
+            </div>
+          </div>
+        )}
       </Panel>
 
       <Panel>
@@ -304,7 +350,7 @@ export function SettingsControls({ compact = false }: { compact?: boolean }) {
       <Modal open={confirmDebug} title="Are you sure?" onClose={() => setConfirmDebug(false)}>
         <p style={{ margin: '0 0 16px', color: 'var(--wp-card-muted)', lineHeight: 1.45 }}>
           Enabling Debug Unlock lets you Instant Teleport to undiscovered body areas and bypasses the 10%
-          Clinical Exam Table and 50% classmate unlock requirements. You can turn this back off anytime in
+          Clinical Exam Table and 25% classmate unlock requirements. You can turn this back off anytime in
           Settings.
         </p>
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>

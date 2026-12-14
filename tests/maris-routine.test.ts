@@ -5,13 +5,17 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import {
   WALK_TO_SEA_HOUR,
   formatRoutineClock,
+  isMarisSleeping,
   marisRoutineStore,
   marisTerrainY,
   routinePhaseAt,
   sampleMarisRoutine,
 } from '../src/game/systems/marisRoutine';
+import { LinePicker, eventLines, scanLines } from '../src/game/systems/dialogue';
+import { resolveExpression } from '../src/ui/hud/dialogueFeed';
 import { BUS_LENGTH, busLength, flightSpeed } from '../src/game/systems/busScale';
 import { zoneUnit } from '../src/game/systems/zones';
+import type { AnatomyDatabase, DialogueFile } from '../src/data/types';
 import { UNAWARE_FORBIDDEN_RE, validateAnatomy, validateClassmateConfig, validateDialogue } from '../src/data/validate';
 import { MAX_FLIGHT_SPEED, useSession } from '../src/state';
 
@@ -103,7 +107,7 @@ describe('Maris playable content & 50 m scale + 200% Omnibus speed', () => {
     const marisSlot = list.classmates.find((c: { id: string }) => c.id === 'maris');
     expect(marisSlot).toBeTruthy();
     expect(marisSlot.locked).toBe(false);
-    expect(marisSlot.unlockAfter).toEqual({ classmateId: 'vixen', percent: 50 });
+    expect(marisSlot.unlockAfter).toEqual({ classmateId: 'vixen', percent: 25 });
 
     const cfg = JSON.parse(readFileSync('public/content/maris/classmate.json', 'utf8'));
     const ana = JSON.parse(readFileSync('public/content/maris/anatomy.json', 'utf8'));
@@ -133,5 +137,83 @@ describe('Maris playable content & 50 m scale + 200% Omnibus speed', () => {
     expect(flightSpeed(2, busLength(1), false)).toBeCloseTo(20 * BUS_LENGTH);
     expect(flightSpeed(2, busLength(1), true)).toBeCloseTo(50 * BUS_LENGTH);
     useSession.getState().setSpeed(0.5);
+  });
+
+  it('uses soft hums/whispers and sleepy expression when Maris is sleeping', () => {
+    marisRoutineStore.getState().setPhase('beach_sleep');
+    expect(isMarisSleeping('maris', 'whole_day')).toBe(true);
+    expect(isMarisSleeping('maris', 'clinic')).toBe(false);
+    expect(isMarisSleeping('linda', 'whole_day')).toBe(false);
+
+    marisRoutineStore.getState().setPhase('beach_relax');
+    expect(isMarisSleeping('maris', 'whole_day')).toBe(false);
+    marisRoutineStore.getState().setPhase('ocean_hunt');
+    expect(isMarisSleeping('maris', 'whole_day')).toBe(false);
+
+    marisRoutineStore.getState().setPhase('beach_sleep');
+    const ana = JSON.parse(readFileSync('public/content/maris/anatomy.json', 'utf8')) as AnatomyDatabase;
+    const dlg = JSON.parse(readFileSync('public/content/maris/dialogue.json', 'utf8')) as DialogueFile;
+    const picker = new LinePicker(() => 0.1);
+
+    const blowholeScan = scanLines(picker, 'blowhole_valve', ana.blowhole_valve!, {
+      scenarioId: 'whole_day',
+      firstScan: true,
+      dialogue: dlg,
+      sleeping: true,
+    });
+    expect(blowholeScan.lindaLine).toBeTruthy();
+    expect(dlg.classmateUnaware?.['scan:sleep']).toContain(blowholeScan.lindaLine);
+    expect(resolveExpression({
+      speaker: 'classmate',
+      eventKey: 'scan:sleep',
+      scenarioId: 'whole_day',
+      text: blowholeScan.lindaLine,
+      sleeping: true,
+    })).toBe('sleepy');
+
+    const enterExt = eventLines(picker, dlg, 'enterZone:exterior', { scenarioId: 'whole_day', sleeping: true });
+    expect(enterExt.classmateLine).toBeTruthy();
+    expect(dlg.classmateUnaware?.['enterZone:exterior@sleep']).toContain(enterExt.classmateLine);
+    expect(resolveExpression({
+      speaker: 'classmate',
+      eventKey: 'enterZone:exterior',
+      scenarioId: 'whole_day',
+      text: enterExt.classmateLine,
+      sleeping: true,
+    })).toBe('sleepy');
+  });
+
+  it('provides unique scan dialogue for all 200 Maris parts (multi-line Respiratory) and all 247 Vixen parts cleanly', () => {
+    const marisAna = JSON.parse(readFileSync('public/content/maris/anatomy.json', 'utf8')) as AnatomyDatabase;
+    const marisEntries = Object.entries(marisAna);
+    expect(marisEntries).toHaveLength(200);
+    for (const [id, entry] of marisEntries) {
+      expect(entry.lindaLines?.length ?? 0, `maris lindaLines ${id}`).toBeGreaterThanOrEqual(1);
+      if (entry.system === 'respiratory') {
+        expect(entry.lindaLines?.length ?? 0, `maris resp linda ${id}`).toBeGreaterThanOrEqual(2);
+        expect(entry.sensationLines?.length ?? 0, `maris resp sens ${id}`).toBeGreaterThanOrEqual(2);
+      } else if (!['reproductive_tract', 'mammary'].includes(entry.zone)) {
+        expect(entry.sensationLines?.length ?? 0, `maris sens ${id}`).toBeGreaterThanOrEqual(1);
+      }
+      for (const l of entry.lindaLines ?? []) expect(/\bsniff/i.test(l), id).toBe(false);
+      for (const l of entry.sensationLines ?? []) {
+        expect(UNAWARE_FORBIDDEN_RE.test(l), `maris forbidden ${id}: ${l}`).toBe(false);
+        expect(/\bsniff/i.test(l), `maris sniff ${id}: ${l}`).toBe(false);
+      }
+    }
+
+    const vixenAna = JSON.parse(readFileSync('public/content/vixen/anatomy.json', 'utf8')) as AnatomyDatabase;
+    const vixenDlg = JSON.parse(readFileSync('public/content/vixen/dialogue.json', 'utf8')) as DialogueFile;
+    for (const [id, entry] of Object.entries(vixenAna)) {
+      expect(entry.lindaLines?.length ?? 0, `vixen lindaLines ${id}`).toBeGreaterThanOrEqual(1);
+      for (const l of entry.sensationLines ?? []) {
+        expect(UNAWARE_FORBIDDEN_RE.test(l), `vixen forbidden ${id}: ${l}`).toBe(false);
+      }
+    }
+    expect(vixenDlg.classmate?.ramble?.length ?? 0).toBeGreaterThanOrEqual(10);
+    expect(vixenDlg.classmateUnaware?.['ramble@alley']?.length ?? 0).toBeGreaterThanOrEqual(12);
+    const marisDlg = JSON.parse(readFileSync('public/content/maris/dialogue.json', 'utf8')) as DialogueFile;
+    expect(marisDlg.classmate?.ramble?.length ?? 0).toBeGreaterThanOrEqual(10);
+    expect(marisDlg.classmateUnaware?.['ramble@whole_day']?.length ?? 0).toBeGreaterThanOrEqual(18);
   });
 });

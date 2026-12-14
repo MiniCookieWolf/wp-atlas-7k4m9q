@@ -6,7 +6,7 @@ import { buildAutoTourStops, createAutoTourState } from '../../game/systems/auto
 import { useProgress, useSession, useSettings } from '../../state';
 import { Button, Card, getSystemColor, SYSTEM_META, useColorBlindSafe } from '../kit';
 import { askOmni, useAiHostConfig, type AskOmniReply } from './askOmni';
-import { buildQuizQuestions, computeBadges, GUIDED_TOURS } from './studyData';
+import { buildQuizQuestions, computeBadges, getGuidedTours } from './studyData';
 
 type AtlasTab = 'map' | 'tours' | 'quiz' | 'badges' | 'ask';
 
@@ -162,12 +162,22 @@ export function AtlasModal({ open, onClose }: { open: boolean; onClose: () => vo
     onClose();
   };
 
+  const displayName = config?.displayName ?? classmateId.charAt(0).toUpperCase() + classmateId.slice(1);
+
   const quizQuestions = useMemo(
     () => (anatomy ? buildQuizQuestions(anatomy, filterSystem, 5, quizSeed) : []),
     [anatomy, filterSystem, quizSeed],
   );
 
-  const badges = useMemo(() => (anatomy ? computeBadges(scannedList, anatomy) : []), [scannedList, anatomy]);
+  const badges = useMemo(
+    () => (anatomy ? computeBadges(scannedList, anatomy, classmateId, displayName) : []),
+    [scannedList, anatomy, classmateId, displayName],
+  );
+
+  const guidedTours = useMemo(
+    () => (anatomy ? getGuidedTours(classmateId, displayName, anatomy, { inClinic }) : []),
+    [classmateId, displayName, anatomy, inClinic],
+  );
 
   if (!open) return null;
 
@@ -180,7 +190,6 @@ export function AtlasModal({ open, onClose }: { open: boolean; onClose: () => vo
   const totalCount = partIndex ? Object.keys(partIndex).length : (anatomy ? Object.keys(anatomy).length : 0);
   const totalPct = Math.round(completion(classmateId) * 100);
   const scannedInView = partsList.filter(([id]) => scannedSet.has(id)).length;
-  const displayName = config?.displayName ?? classmateId.charAt(0).toUpperCase() + classmateId.slice(1);
   const activePart: AnatomyEntry | null = selectedPartId && anatomy?.[selectedPartId] ? anatomy[selectedPartId]! : null;
   const activeQ = quizQuestions[quizIdx];
   const quizDone = quizQuestions.length > 0 && quizIdx >= quizQuestions.length;
@@ -710,7 +719,7 @@ export function AtlasModal({ open, onClose }: { open: boolean; onClose: () => vo
                 </div>
               </Card>
 
-              {GUIDED_TOURS.filter(
+              {guidedTours.filter(
                 (t) => t.id !== 'renal_route' || (config?.zones.some((z) => z.id === 'nephron') ?? classmateId === 'linda'),
               ).map((tour) => {
                 const availableStops = tour.stops.filter((id) => Boolean(anatomy[id]));
@@ -743,7 +752,7 @@ export function AtlasModal({ open, onClose }: { open: boolean; onClose: () => vo
                             borderColor: 'rgba(24,33,48,0.2)',
                           }}
                         >
-                          {sysMeta.symbol} {done}/{tour.stops.length}
+                          {sysMeta.symbol} {done}/{availableStops.length}
                         </span>
                       </div>
                     </div>

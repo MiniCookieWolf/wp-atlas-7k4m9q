@@ -21,12 +21,14 @@ import {
   type AutopilotPlan,
 } from '../systems/autopilot';
 import { autopilotSpeedMultiplier, busLength, busRadius } from '../systems/busScale';
+import { recordAutopilotFailure } from '../systems/autopilotTelemetry';
 import type { CollisionWorld } from '../systems/collision';
 import type { FlightEnv } from '../systems/flight';
 import { computeZoneLandmarkGoal, findScanPatch } from '../systems/landmarkGoal';
 import {
   buildExteriorNodeTrack,
   findZoneGraphPath,
+  getZoneNavGraph,
   samplePurePursuit,
   smoothVerifiedPath,
   type NavWaypoint,
@@ -93,6 +95,19 @@ export function useAutopilot(opts: {
         drive.current.direction = null;
         drive.current.aimDirection = null;
         drive.current.targetNextZone = null;
+        const pos = busRoot.current?.position;
+        recordAutopilotFailure({
+          classmateId: config.id,
+          scenarioId,
+          zoneId: session.zoneId,
+          busPosition: pos ? [pos.x, pos.y, pos.z] : [0, 0, 0],
+          busScale: session.busScale,
+          target,
+          label: target,
+          destinationZone: session.zoneId,
+          reason: plan.reason,
+          zonePath: [session.zoneId],
+        });
         session.reportAutopilot({
           target,
           label: target,
@@ -140,7 +155,7 @@ export function useAutopilot(opts: {
         startFromQueue();
       }
     });
-  }, [config, anatomy, scenarioId, spawn, place, drive]);
+  }, [config, anatomy, scenarioId, spawn, place, drive, busRoot]);
 
   useFrame(({ camera,scene }, rawDt) => {
     const plan = activePlan.current;
@@ -194,6 +209,19 @@ export function useAutopilot(opts: {
       drive.current.direction = null;
       drive.current.aimDirection = null;
       drive.current.targetNextZone = null;
+      recordAutopilotFailure({
+        classmateId: config.id,
+        scenarioId,
+        zoneId: session.zoneId,
+        busPosition: [b.position.x, b.position.y, b.position.z],
+        busScale: session.busScale,
+        target: plan.target,
+        label: plan.label,
+        destinationZone: plan.destZone,
+        anatomyId: plan.anatomyId,
+        reason: 'no-path',
+        zonePath: [session.zoneId],
+      });
       session.reportAutopilot({
         target: plan.target,
         label: plan.label,
@@ -375,6 +403,21 @@ export function useAutopilot(opts: {
       if (result.failed) {
         drive.current.active = false;
         activePlan.current = null;
+        const activeWp = cg.waypoints[cg.idx];
+        recordAutopilotFailure({
+          classmateId: config.id,
+          scenarioId,
+          zoneId: session.zoneId,
+          busPosition: [b.position.x, b.position.y, b.position.z],
+          busScale: session.busScale,
+          target: plan.target,
+          label: plan.label,
+          destinationZone: plan.destZone,
+          anatomyId: plan.anatomyId,
+          reason: 'passage-blocked',
+          zonePath: session.autopilot?.zonePath ?? [session.zoneId],
+          activeWaypoint: activeWp ? [activeWp.x, activeWp.y, activeWp.z] : undefined,
+        });
         session.reportAutopilot({ ...session.autopilot!, phase: 'unreachable', guidance: undefined, reason: 'no-path' });
         return true;
       }
@@ -527,6 +570,8 @@ export function useAutopilot(opts: {
               collision,
               anatomyId: plan.anatomyId,
               scan: { anatomy, length: len },
+              navGraph: getZoneNavGraph(zone.id, config.id),
+              zoneId: zone.id,
               zoneSpawnPos: zone.spawn.position,
               zoneSpawnLookAt: zone.spawn.lookAt,
               busPos: b.position,

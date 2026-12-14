@@ -6,6 +6,7 @@ import { useProgress, useSession, useSettings } from '../../state';
 import { busLength, busRadius } from '../systems/busScale';
 import type { CollisionWorld } from '../systems/collision';
 import { computeZoneLandmarkGoal } from '../systems/landmarkGoal';
+import { getZoneNavGraph } from '../systems/navGraph';
 import { bodyAxisAt, mapPosition, regionCentre, viewpointNear, type RegionAnchor } from '../systems/regions';
 import { planTeleport } from '../systems/teleport';
 import { zoneUnit } from '../systems/zones';
@@ -86,6 +87,9 @@ export function useTeleport(opts: {
                 colliders: colliders.current,
                 collision,
                 anatomyId: plan.anatomyId,
+                scan: { anatomy, length: len },
+                navGraph: getZoneNavGraph(z.id, classmateId),
+                zoneId: z.id,
                 zoneSpawnPos: z.spawn.position,
                 zoneSpawnLookAt: z.spawn.lookAt,
                 busPos: new THREE.Vector3(...z.spawn.position),
