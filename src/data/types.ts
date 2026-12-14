@@ -135,6 +135,7 @@ export interface ClassmateConfig {
   displayName: string;
   species: string;
   personality: string;
+  sizeScale?: number;
   cardImage?: string;
   tissueTone?: TissueTone;
   scenarios: ScenarioConfig[];

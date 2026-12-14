@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import type { Vec3 } from '../../data/types';
 import { useSession, useSettings } from '../../state';
 import type { AutopilotDrive } from './autopilot';
-import { busLength, busRadius, flightSpeed } from './busScale';
+import { autopilotSpeed, busLength, busRadius, flightSpeed } from './busScale';
 import type { CollisionWorld } from './collision';
 import {
   applyLocalLook,
@@ -211,7 +211,9 @@ export function useFlight(
     const radius = busRadius(session.busScale,session.zoneId) / unit;
     s.len = len;
     const manualSpeed = flightSpeed(session.speed, len, boost);
-    const speed = autoActive ? Math.min(drive?.speedLimit ?? Infinity, Math.max(manualSpeed, unit===1 ? .34 : 1.15)) : manualSpeed;
+    const speed = autoActive
+      ? autopilotSpeed(session.speed, len, unit, session.zoneId, boost, drive?.speedLimit)
+      : manualSpeed;
 
     if (session.photoMode) {
       basisFromQuat(s.quat, fwd, right, shipUp);
@@ -234,7 +236,14 @@ export function useFlight(
       want.multiplyScalar(speed);
     }
 
-    if(!autoActive && !session.photoMode && session.classmateId==='linda' && !session.gravityOn)renalCurrent(session.zoneId,b.position,want,manualSpeed);
+    if (
+      !autoActive &&
+      !session.photoMode &&
+      (config?.zones.some((z) => z.id === 'nephron') ?? session.classmateId === 'linda') &&
+      !session.gravityOn
+    ) {
+      renalCurrent(session.zoneId, b.position, want, manualSpeed);
+    }
     const falling=session.gravityOn&&!autoActive;
     const next=falling&&session.naturalTransit?downstream(session.zoneId):undefined;
     if(falling && session.zoneId==='mouth' && collision.ready && !e?.hold && !session.photoMode){

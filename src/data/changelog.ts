@@ -7,6 +7,67 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ReadonlyArray<ChangelogEntry> = [
   {
+    version: '0.9.17',
+    date: '2026-12-14',
+    title: 'Maris Walking & Swimming Routine, Atlas Auto-Tour & Complete Voice Pass',
+    items: [
+      'Upgraded Whole Day with Maris with articulated beach walking/wading (`pose_walk`), streamlined head-first deep-ocean swimming (`pose_ocean_hunt`), a quick Walk shortcut on the Routine HUD, and live routine transition Comms.',
+      'Added Automatic Tour Mode in the Field Atlas: select and queue organ systems in any order (or launch any Guided Tour hands-free) so Autopilot flies to each landmark, scans automatically, waits for OMNI and classmate voice acting/dialogue to finish, and advances.',
+      'Synced Autopilot flight speed across 3D corridors and 2D Bloodstream X-Ray transits with the HUD Flight Speed slider and Boost control.',
+      'Completed full Chatterbox Turbo voice acting coverage across all 3,644 OMNI, Linda, Vixen, and Maris lines—including Maris’s 200 cetacean scan notes, all 25 zones, and routine phases.',
+    ],
+  },
+  {
+    version: '0.9.16',
+    date: '2026-12-14',
+    title: 'Maris · clinic mouth repair',
+    items: [
+      'Maris’s inner cheeks and tongue now follow her jaw during the clinical exam.',
+      'Refitted the teeth and gums and cleared the view from the mouth entrance to the uvula.',
+    ],
+  },
+  {
+    version: '0.9.15',
+    date: '2026-12-14',
+    title: 'Maris · clinical exam model',
+    items: [
+      'Maris has her own clinical exam model, built in 4K from her base-body reference, for the clinical exam level.',
+      'Her rig now bends smoothly: skin weights computed in Blender keep her arms, legs, tail and flukes from stretching when she moves.',
+      'Her eyes close cleanly on the clinical model when she blinks or sleeps.',
+      'See her in Gallery → Maris · Clinical exam, with all her poses and the Open, Blinking and Closed eye controls.',
+    ],
+  },
+  {
+    version: '0.9.14',
+    date: '2026-12-14',
+    title: 'Maris · from blowhole to flukes',
+    items: [
+      'Maris breathes, opens her jaw and swims with an articulated tail. Look for her single blowhole and the two rows of teeth unique to her hybrid design.',
+      'Follow the left airway to the larynx or explore the acoustic path through the phonic lips, spermaceti organ and jaw fats.',
+      'Explore three gastric chambers, clustered kidney lobules, dive physiology and the boneless flukes. Clinical sections are available only during the empty-beach exam.',
+    ],
+  },
+  {
+    version: '0.9.13',
+    date: '2026-12-14',
+    title: 'Vixen Upgraded Internal Models & Renal Route',
+    items: [
+      'Upgraded Vixen’s shared internal zones (trachea, lungs, brain, musculoskeletal, reproductive tract, and bilateral urinary route) to Codex’s refined anatomy models, automatically tinted to Vixen’s rose-violet mucosa tone while preserving her custom wolf oral cavity and uvula.',
+      'Unlocked the full multi-stage renal filtration tour (`renal_vessels` → `nephron` → `urinary_route`), Vascular X-Ray renal route, and kidney filtrate flow for Vixen with 32 new renal/urinary entries and Vixen-voiced lines.',
+    ],
+  },
+  {
+    version: '0.9.12',
+    date: '2026-12-14',
+    title: 'Playable Maris, Whole Day Routine & 200% Omnibus Speed',
+    items: [
+      'Unlocked Maris (50 m sperm whale hybrid) on the Roster with proportionally scaled 7.6 m-to-1.5 cm exterior Omnibus sizing and ocean-warm lighting.',
+      'Added Whole Day with Maris featuring a live 24-hour day/night coastal cycle: morning sun lounging on the sandy beach, afternoon deep-ocean dive hunting schooling fish and giant squids with echolocation pulses, and moonlit sleep ashore.',
+      'Added Clinical Exam · Empty Beach with Maris resting supine on a vast, empty sunlit beach for 360° anatomical exploration.',
+      'Extended the Flight Speed HUD slider up to 200% and added Maris’s remaining roster card, teasing/sleepy Comms portraits, and scenario art.',
+    ],
+  },
+  {
     version: '0.9.11',
     date: '2026-12-13',
     title: 'Cleaner eyes for Linda and Vixen, Maris blinks',

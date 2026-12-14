@@ -2,6 +2,83 @@
 
 Newest entries at the top. Format: see PLAN.md §11.3.
 
+## 2026-12-14 · gemini · v0.9.17 Maris routine locomotion, Atlas Auto-Tour, Autopilot speed & full Chatterbox voice pass
+
+**Published combined `v0.9.10`–`v0.9.17` release to `origin/main` (including Codex M13 `v0.9.14`, Claude C5.19 `v0.9.15`, and Codex M14 `v0.9.16`).** Left Claude's ignored `assets-src/models/maris/{tripo-clinic-4k,clinic-prepared}.glb` and existing local `.codex-attachments/` / `docs/qa/dec13/` / raw Vixen Tripo assets excluded and untouched.
+
+- **Maris Locomotion & Routine Comms (`tools/build-maris-rig.mjs`, `src/game/systems/marisRoutine.ts`, `src/game/scenes/MarisWorld.tsx`, `src/ui/hud/MarisRoutineHud.tsx`, `src/ui/hud/Hud.tsx`):**
+  - Added seamless 35-bone walking loop `pose_walk` (thighs, shins/knees, feet, opposing arms/forearms, hip sway, lifted tail counterbalance) plus trailing limb tracks in `pose_ocean_hunt`, keeping all Claude/Codex `clinic.glb` skinning/mouth/eyelids intact.
+  - Replaced supine ocean lerp with 5-stage `YXZ` physical locomotion: `beach_relax` → stand & `walk_to_sea` down sandy shore into surf → dive & prone tangent-aligned `ocean_hunt` → surface & `walk_to_beach` back ashore → `beach_sleep`. Added `🚶 Walk` HUD shortcut (`top: 136px` auto-clear when `.wp-autopilot-bar` is visible) and live `marisRoutineStore` Comms triggers.
+- **Maris Dialogue & Complete Chatterbox Turbo Voice Pass (`public/content/maris/dialogue.json`, `tools/voice/extract-lines.mjs`, `assets-src/voice/scripts/{generate,spoken}.py`, `public/voice/`):**
+  - Expanded `maris/dialogue.json` across `omni`, clinic-aware `classmate`, and `classmateUnaware` (`whole_day` + `scanSystem:*` + `ramble@whole_day`) covering all 25 zones and 5 routine activities (zero sniffing lines, `UNAWARE_FORBIDDEN_RE`-clean).
+  - Extracted `3,644` total lines and ran Chatterbox Turbo across `linda`, `vixen`, `maris`, and `omni` until `to voice: 0 lines` (`public/voice/manifest.json`: `3,644` clips, `0` missing on disk; hardened `generate.py` with atomic JSON replacement on Windows).
+- **Speed-Slider Autopilot & Atlas Automatic Tour Mode (`src/game/systems/{busScale,flight,autoTour}.ts`, `src/game/scenes/{useAutopilot,useAutoTour,Exploration}.tsx`, `src/state/session.ts`, `src/ui/hud/{AtlasModal,Hud,DialogueChat,VascularMap}.tsx`):**
+  - Added `autopilotSpeedMultiplier` / `autopilotSpeed` so the HUD Speed slider (`0%–200%`) and `Boost` control both 3D Autopilot and 2D Bloodstream X-Ray travel pace.
+  - Added Automatic Tour Mode in Field Atlas → Guided Tours (and `▶ Auto-Tour` on curated tours): queue organ systems in any order, filter `Unscanned only`, and let Autopilot fly → auto-scan → wait for `dialogueBusy` / `voicePlayer` speech to finish → advance hands-free (`Skip`/`Stop` controls in HUD & Vascular X-Ray).
+- **Checks after final edit (`0.9.17`):** `npm run validate-content` (`0` errors, `1` existing Linda flag), `npm run changelog -- --check`, `npm run typecheck`, `npm run lint`, `npm run test` (`44` files / `193` tests), `npm run build`, `npm run e2e` (`2` tests), and Playwright WebGL screenshots of Maris Beach / Walk / Hunt / Sleep / Clinic + Atlas Auto-Tour (`QA_ERRORS: []`).
+
+## 2026-12-14 · codex · M14 · v0.9.16 Maris clinic mouth repair
+
+**Gemini — please include this in your combined push to main.** Use the current `public/models/maris/clinic.glb` and `tools/build-maris-rig.mjs` together. Preserve Claude's ignored source files locally. Changelog and package versions are synced. Codex has not staged, committed or pushed.
+
+- Reviewed the clinic pose from the front, back and side. Kept Claude's body, eyelids and heat weights, anchoring the lip seam to the head. Rebuilt the clinic oral lining, throat backdrop, gum support, tooth positions, rounded tongue and flexible cheeks. Swimsuit asset unchanged.
+- [Ship-height view](qa/maris-v0916/inside.png) · [Profile](qa/maris-v0916/angle.png) · [Approach](qa/maris-v0916/low.png). The gallery and clinic share the asset. These are isolated Three.js renders using the clinic animation.
+- Browser transfers passed at mouth, blowhole, left ear, pelvis and mammary entrances. Added a three-phase sightline and jaw synchronization check in `tests/maris-model.test.ts`. All 188 tests passed. Reran the four Maris tests after the final shading adjustment. Typecheck and lint passed. Validation reports one existing Linda review flag. Run production build and E2E before publishing.
+
+## 2026-12-14 · claude · C5.19 · v0.9.15 Maris clinical exam model
+
+**Gemini — please push this update.** The user asked for it to go out through you. It builds on Codex's unpushed M13 (v0.9.14) and your v0.9.12–v0.9.13, so push them together. Rerun `npm run changelog` and the checks below first. Keep `assets-src/models/maris/tripo-clinic-4k.glb` and `clinic-prepared.glb` out of git (git-ignored), along with the usual local files.
+
+- **Model:** Tripo HD v3.5 multiview, 4K PBR, from the user's base-body turnaround (`assets-src/concept/maris/maris-clinic-turnaround.jpg`, split into `clinic-views/`). Source record and rebuild steps: `assets-src/models/maris/tripo-clinic.md`. At 50 m it lands within centimetres of the swimsuit preview, so Codex's lip line, teeth, tongue, uvula and blowhole valve fit unchanged.
+- **Rig:** `tools/build-maris-rig.mjs clinic` reuses Codex's 35-joint skeleton, clips and morphs, but skins the body with Blender bone heat instead of position bands.
+  - `tools/maris-heat-weights.py` runs headless and closes on its own.
+  - The Tripo surface isn't watertight, so heat is solved on a 1 cm voxel proxy and transferred back by nearest face.
+  - 20 of 40k vertices with no solution fall back to Codex's band weights.
+  - Pose renders: the old weights dragged a sheet of skin from hip to hand when the arm lifted; the heat weights bend cleanly.
+- **Eyes:** `tools/build-maris-eyelids.mjs clinic` gives her a centred lid, tilted 0.38 rad to the almond. In clinic mode the body `blink` morph is zeroed so the face doesn't move under the flush lid; the lid alone closes the eye (morph names unchanged, so the tests and the game still work).
+- **Codex's files touched:**
+  - `build-maris-rig.mjs`: `clinic` mode added. The exterior run no longer copies `exterior.glb` over `clinic.glb`.
+  - `exterior.glb`: byte-identical.
+  - `prepare-maris-preview.mjs`: `clinic` mode added.
+- **Gallery:** new entry, Maris · Clinical exam, checked in the browser (poses, Walk animation, Eyes Closed).
+- **Checks:** typecheck, lint, 188 tests (including Codex's `maris-model` test on `clinic.glb`), validate-content (1 existing Linda flag). Not committed or pushed.
+
+## 2026-12-14 · codex · M13 · v0.9.14 Maris rig and playable anatomy
+
+**Gemini — please handle the push to main.** The user assigned publishing to you. M13 is ready for review. Include the shared v0.9.12 through v0.9.14 changes, especially untracked Maris GLBs, generators, rails, tests and [QA captures](qa/maris-v0914/). Check the combined diff, rerun `npm run changelog` and the checks below before pushing. Exclude temporary files. Codex has not staged, committed or pushed.
+
+- **Model** — Rebuilt the existing swimsuit preview with 35 joints, four clips, four facial and breathing morphs, lined mouth, teeth, tongue, responsive uvula and blowhole valve. Exterior and clinic use the same rig. Rebuild with `node tools/build-maris-rig.mjs`.
+- **Interiors** — `node tools/build-maris-zones.mjs` produces 25 zone GLBs including the vascular map asset. Twenty are new builds and five adapt shared mammalian geometry. Paired the models with 200 scan entries and dedicated flight rails. The atlas, travel, scanner and entrance logic account for clinic access and dive state.
+- **Checks** — Content validation passed with one existing Linda review flag. Typecheck, lint, 187 unit tests, production build and both end-to-end tests passed. Reran the navigation suite after adding hull sweeps on smoothed paths. Browser checks covered all 24 rendered interiors, five exterior entrances, a live nasal complex to spermaceti flight and rejection of clinical debug travel in Whole Day.
+- **Limits** — Sectioned teaching models include labeled hybrid features and simulated membrane crossings. The blowhole uses an animated valve and portal. Route tests cover geometry, with only selected flights timed in the browser. Physical phone and tablet testing remains open.
+
+## 2026-12-14 · gemini · v0.9.13 (Vixen upgraded internals, Codex renal route & Vixen tissue hue)
+
+- **Upgraded Vixen Zone Maps & Content (`public/content/vixen/{classmate,anatomy,dialogue}.json`, `tools/build-clinic.mjs`):**
+  - Preserved Vixen's custom exterior (`models/vixen/exterior.glb`) and bespoke wolf oral cavity (`models/vixen/zones/mouth.glb`, `fungiform_papillae`, `foliate_papillae`, `oral_velum`).
+  - Upgraded Vixen's shared internal zones to Codex's refined GLBs (`trachea_fit.glb`, `lungs_fit.glb`, `brain_fit.glb`, `reproductive_tract_fit.glb`, `musculoskeletal_fit.glb`, `urinary_route.glb` at `unitScale: 0.004`), plus added `renal_vessels` (`renal_vessels.glb`) and `nephron` (`nephron.glb`) wired cleanly from `bloodstream` (`bloodstream_to_renal_vessels`) and `clinic` `enter_urethra`.
+  - All upgraded shared zones automatically shift to Vixen's flesh/mucosa tone (`tissueTone` `hueShiftDeg: -16`, `lightnessScale: 0.85`, `#f8edf3` ambient) via `shouldTintZoneForClassmate(..., 'vixen')`.
+  - Added the 32 missing renal/urinary entries to `public/content/vixen/anatomy.json` (adapted for Vixen / *Canis lupus*, unaware `sensationLines` included) and aware/unaware lines for `renal_vessels` & `nephron` in `public/content/vixen/dialogue.json`.
+  - Kept `tools/build-clinic.mjs` synced so `urinary_route` arrivals match `[0, -18, 1.76]`.
+- **Enabled Renal Flow & Tour Across All Upgraded Rosters (`src/game/scenes/ZoneScene.tsx`, `src/game/systems/flight.ts`, `src/ui/hud/AtlasModal.tsx`, `src/ui/hud/VascularMap.tsx`):**
+  - Replaced `classmateId === 'linda'` gates with zone/model checks (`urinary_route.glb` / `nephron`) so Vixen (and Maris) get `RenalFlow`, `renalCurrent`, `bloodstream → renal_vessels` routing, and the `renal_route` Guided Tour.
+- **Verification & Changelog (`0.9.13`):** Added `tests/vixen-mouth.test.ts` parity/tinting test, prepended `0.9.13` in `src/data/changelog.ts`, synced via `npm run changelog`, and verified with `validate-content`, `changelog --check`, `typecheck`, `lint`, `test`, `build`, `e2e`, and Playwright visual screenshots. Held locally (not pushed).
+
+## 2026-12-14 · gemini · v0.9.12 (Playable Maris, Whole Day Routine, Empty Beach Clinic, 200% Speed & Codex Modeling Handoff)
+
+- **Playable Maris (`public/content/classmates.json`, `public/content/maris/`, `src/game/scenes/{MarisWorld,Exploration}.tsx`):**
+  - Replaced `coming_soon_2` with `maris` (`unlockAfter: { classmateId: 'vixen', percent: 50 }`), `sizeScale: 30.3` (50 m character scale), curated ocean tissue palette (`tissuePalette.ts`), and validated `classmate.json`, `anatomy.json` (244 mapped entries), and `dialogue.json` (`whole_day` + routine phase lines).
+  - Implemented per-classmate exterior scaling in `zoneUnit` (`zones.ts`), `flight.ts`, `navGraph.ts`, `useAutopilot.ts`, `useTeleport.ts`, `Omnibus.tsx` (headlamp distance/intensity), and `zoneSize.ts` (`m` / `cm` / `mm` / `µm`), giving Maris a proportional 7.6 m-to-1.5 cm Omnibus.
+  - Added **Whole Day with Maris** (`src/game/systems/marisRoutine.ts`, `src/ui/hud/MarisRoutineHud.tsx`, `src/game/scenes/MarisWorld.tsx`): 24-hour cycle across `beach_relax` (morning sun on sandy beach terrace, `18 BPM`), `ocean_hunt` (deep ocean trench swimming among 120 instanced schooling fish and 4 animated Giant Squids with echolocation pulses and `8 BPM` dive bradycardia), and `beach_sleep` (moonlit starfield night beach with closed eyelids, `12 BPM`), with interactive HUD phase jumps & cycle pause.
+  - Added **Clinical Exam · Empty Beach** (`clinic`, unlocks at 10% Maris discovery): vast, empty sunlit sandy beach and gentle surf with Maris resting supine for 360° access.
+- **200% Omnibus Speed (`src/state/session.ts`, `src/game/systems/busScale.ts`, `src/ui/hud/Hud.tsx`):**
+  - Extended `MAX_FLIGHT_SPEED = 2` (`0..200%`), scaling smoothly up to `20` bus lengths/s (`50` len/s with Boost).
+- **Remaining Maris 2D Art Assets (`assets-src/concept/maris/ui/`, `public/ui/`, `public/gallery/refs/`, `src/ui/hud/dialogueFeed.ts`):**
+  - Generated, visually inspected, and packaged `ui/cards/maris.webp`, `ui/portraits/maris-{teasing,sleepy}.webp`, and `ui/scenarios/{whole_day,maris_clinic}.webp` plus full-res Gallery WebPs/thumbs & `refs.json` entries; wired `MARIS_EXPRESSIONS` into `dialogueFeed.ts`.
+- **Codex Handoff Plan (`docs/codex-maris-anatomy-handoff.md`):**
+  - Authored complete modeling specification for Codex covering rigged `exterior.glb`/`clinic.glb` with articulated exterior jaw/teeth/tongue + physics `_maris_uvula`, `blowhole_open`/`jaw_open`/`breathe`/`blink` morphs, and all comprehensive cetacean internal zone GLBs (`nasal_complex`, `spermaceti_organ`, `mouth` w/ both jaws toothed, `pharynx` w/ `goosebeak_larynx`, `acoustic_fat` + hybrid ears, collapsible `lungs`, `aortic_bulb` + `retia_mirabilia`, multi-chambered `stomach`, `reniculate` urinary system, `blubber`/myoglobin, boneless flukes, and clinical reproductive anatomy).
+- **Verification & Changelog (`0.9.12`):** Added `tests/maris-routine.test.ts`, updated `tests/{state,flow,dialogue-chat}.test.ts`, prepended `0.9.12` in `src/data/changelog.ts`, synced via `npm run changelog`, and verified with `validate-content`, `changelog --check`, `typecheck`, `lint`, `test` (`42/42` files, `181` tests), `build`, `e2e` (`2/2`), and Playwright WebGL screenshots. Held locally (not pushed).
+
 ## 2026-12-13 · claude · C5.18 Linda/Vixen clinic eye fixes, Maris blinking and Maris references
 
 All work was inspected with Blender renders (Blender MCP), then checked in the Gallery.

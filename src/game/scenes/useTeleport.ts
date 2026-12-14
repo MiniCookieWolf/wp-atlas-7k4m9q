@@ -23,7 +23,7 @@ export const BUILT_ZONES: ReadonlySet<string> = new Set([
   'small_intestine',
   'large_intestine',
   'hepatobiliary',
-  'nasal_cavity',
+  'nasal_cavity','nasal_complex','spermaceti_organ',
   'trachea',
   'lungs',
   'heart',
@@ -51,6 +51,7 @@ export function useTeleport(opts: {
 
   useEffect(() => {
     if (!config) return;
+    const extUnit = zoneUnit(config, 'exterior');
     const run = () => {
       const session = useSession.getState();
       const target = session.consumeTeleport();
@@ -64,6 +65,7 @@ export function useTeleport(opts: {
       const progress = useProgress.getState();
 
       if (plan.kind === 'zone') {
+        if(classmateId==='maris' && session.scenarioId!=='clinic' && ['mammary','reproductive_tract'].includes(plan.zoneId))return fail('undiscovered');
         if (!debugUnlockAll && (config.zones.find(z=>z.id===plan.zoneId)?.teleport==='debug'||!progress.isZoneDiscovered(classmateId, plan.zoneId))) {
           return fail('undiscovered');
         }
@@ -105,8 +107,8 @@ export function useTeleport(opts: {
 
       // Region or exterior anatomy landmark: park just off the body surface looking at it.
       if (plan.anatomyId && session.zoneId === 'exterior') {
-        const len = busLength(session.busScale);
-        const rad = busRadius(session.busScale);
+        const len = busLength(session.busScale) / extUnit;
+        const rad = busRadius(session.busScale) / extUnit;
         const goal = computeZoneLandmarkGoal({
           colliders: colliders.current,
           collision,
@@ -114,7 +116,7 @@ export function useTeleport(opts: {
           zoneSpawnPos: spawn.position,
           zoneSpawnLookAt: spawn.lookAt,
           busPos: new THREE.Vector3(...spawn.position),
-          standoff: Math.max(2.5 * len, 0.08),
+          standoff: Math.max(2.5 * len, 0.08 / extUnit),
           busRadius: rad,
         });
         if (goal.aimAt) {
@@ -133,13 +135,13 @@ export function useTeleport(opts: {
       const centre = regionCentre(list, plan.region);
       if (!centre) return fail('no-region');
       const body = list.reduce((acc, a) => acc.add(a.position), new THREE.Vector3()).divideScalar(Math.max(1, list.length));
-      const len = busLength(session.busScale);
+      const len = busLength(session.busScale) / extUnit;
       const view = viewpointNear(centre, {
         viewpoint: new THREE.Vector3(...spawn.position),
         bodyCentre: body,
         axis: bodyAxisAt(list, plan.region),
-        gap: THREE.MathUtils.clamp(4 * len, 0.02, 0.15),
-        radius: busRadius(session.busScale),
+        gap: THREE.MathUtils.clamp(4 * len, 0.02 / extUnit, 0.15 / extUnit),
+        radius: busRadius(session.busScale) / extUnit,
         collision,
         prefer: (p) => mapPosition(p, list, config.minimap.regions).region === plan.region,
       });

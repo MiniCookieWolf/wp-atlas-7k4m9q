@@ -141,7 +141,7 @@ export function useZoneTransitions(opts: {
     const isInterior = session.zoneId !== 'exterior';
     const currentZoneCfg = isInterior ? config.zones.find((z) => z.id === session.zoneId) : undefined;
     const zoneSpawn = currentZoneCfg?.spawn.position ?? null;
-    const closed=currentMeal(scene).protect>.02;
+    const closed=classmateId!=='maris' && currentMeal(scene).protect>.02;
     const list = resolveZoneEntrances(config, scenarioId, session.zoneId, characterBones?.current).filter(
       (en) => !(closed && ((session.zoneId==='pharynx' && en.to==='trachea') || (session.zoneId==='trachea' && en.to==='pharynx'))) && (en.to === 'exterior' || config.zones.some((z) => z.id === en.to)),
     );

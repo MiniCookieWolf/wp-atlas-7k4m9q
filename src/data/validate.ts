@@ -37,6 +37,8 @@ export function validateClassmateConfig(data: unknown, where = 'classmate.json')
   const err = (message: string) => issues.push({ level: 'error', where, message });
   if (!isObj(data)) return [{ level: 'error', where, message: 'must be an object' }];
   for (const k of ['id', 'displayName', 'species', 'personality'] as const) if (!isStr(data[k])) err(`${k} is required`);
+  if (data.sizeScale !== undefined && !(typeof data.sizeScale === 'number' && data.sizeScale > 0))
+    err('sizeScale must be a positive number');
   if (!Array.isArray(data.scenarios) || data.scenarios.length === 0) err('scenarios must be a non-empty array');
   else
     data.scenarios.forEach((s, i) => {

@@ -30,6 +30,14 @@ export const CLASSMATE_TISSUE_TONES: Readonly<Record<string, ResolvedTissueTone>
     ambientColor: '#f8edf3',
     fogHueShiftDeg: -14,
   },
+  maris: {
+    hueShiftDeg: -10,
+    saturationScale: 0.92,
+    lightnessScale: 0.78,
+    uvulaColor: '#b8586e',
+    ambientColor: '#f0ecf5',
+    fogHueShiftDeg: -10,
+  },
 };
 
 function hashClassmateId(id: string): number {

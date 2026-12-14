@@ -6,6 +6,7 @@ import {
   EXPRESSION_LABELS,
   getPortraitPath,
   LINDA_EXPRESSIONS,
+  MARIS_EXPRESSIONS,
   OMNI_EXPRESSIONS,
   VIXEN_EXPRESSIONS,
   resolveExpression,
@@ -144,12 +145,16 @@ describe('Side-chat dialogue expression & portrait resolver', () => {
       expect(EXPRESSION_LABELS[exp]).toBeTruthy();
       expect(getPortraitPath('classmate', exp, 'vixen')).toBe(`ui/portraits/vixen-${exp}.webp`);
     }
+    for (const exp of MARIS_EXPRESSIONS) {
+      expect(EXPRESSION_LABELS[exp]).toBeTruthy();
+      expect(getPortraitPath('classmate', exp, 'maris')).toBe(`ui/portraits/maris-${exp}.webp`);
+    }
     for (const exp of OMNI_EXPRESSIONS) {
       expect(EXPRESSION_LABELS[exp]).toBeTruthy();
       expect(getPortraitPath('omni', exp)).toBe(`ui/portraits/omni-${exp}.webp`);
     }
-    expect(ALL_PORTRAIT_FILES).toHaveLength(11);
-    expect(new Set(ALL_PORTRAIT_FILES).size).toBe(11);
+    expect(ALL_PORTRAIT_FILES).toHaveLength(15);
+    expect(new Set(ALL_PORTRAIT_FILES).size).toBe(15);
 
     const vixenMsg = buildDialogueMessage({
       speaker: 'classmate',

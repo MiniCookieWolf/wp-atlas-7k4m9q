@@ -1,3 +1,4 @@
+import {marisRoutineStore,sampleMarisRoutine} from '../systems/marisRoutine';
 import {RenalFlow} from './RenalFlow';
 import {attachCardiac} from '../systems/cardiacMotion';
 import {animateMealSurfaces} from '../systems/lindaMealSurfaces';
@@ -180,16 +181,19 @@ export function ZoneScene({
   const placeholder = useMemo(() => (status === 'missing' ? buildPlaceholderZone(zone) : null), [status, zone]);
   const scene = loaded ?? placeholder;
   const classmateId = useSession((s) => s.classmateId) ?? 'linda';
+  const whale=classmateId==='maris';
+  const diveRate=marisRoutineStore(s=>whale&&scenarioId==='whole_day'?sampleMarisRoutine(s.hour).heartRateBpm:heartRateBpm);
+  const urinary=zone.id==='urinary'&&(whale||zone.model?.endsWith('/urinary_route.glb'));
   const wolf = classmateId === 'vixen';
   const resolvedTone = useMemo(() => resolveTissueTone(classmateId, tissueTone), [classmateId, tissueTone]);
   const eating=scenarioId==='cafeteria'||scenarioId==='bar';
   const mealRef=useRef<ReturnType<typeof animateMealSurfaces>|null>(null);
   useLayoutEffect(()=>{
-   if(!scene||!['mouth','pharynx','trachea','esophagus'].includes(zone.id))return;
+   if(whale||!scene||!['mouth','pharynx','trachea','esophagus'].includes(zone.id))return;
    const handle=animateMealSurfaces(scene,zone.id,()=>collision.refit());
    mealRef.current=handle;
    return ()=>{handle.dispose();mealRef.current=null};
-  },[scene,zone.id,collision]);
+  },[scene,zone.id,collision,whale]);
   const periRef = useRef<PeristalsisHandle | null>(null);
 
   useEffect(() => {
@@ -198,13 +202,13 @@ export function ZoneScene({
   useLayoutEffect(() => {
     if (!scene) return;
     if(mealRef.current)return;
-    const handle = zone.id==="heart"?attachCardiac(scene,heartRateBpm,()=>collision.refit()):attachPeristalsis(scene, getPeristalsisParams(zone.id, scenarioId), () => collision.refit());
+    const handle = zone.id==="heart"?attachCardiac(scene,diveRate,()=>collision.refit()):attachPeristalsis(scene, getPeristalsisParams(zone.id, scenarioId), () => collision.refit());
     periRef.current = handle;
     return () => {
       handle.dispose();
       periRef.current = null;
     };
-  }, [scene, zone.id, scenarioId, collision,heartRateBpm]);
+  }, [scene, zone.id, scenarioId, collision,diveRate]);
   useLayoutEffect(() => {
     if (!scene || !shouldTintZoneForClassmate(zone.model, classmateId)) return;
     applyClassmateTissueTone(scene, resolvedTone);
@@ -230,6 +234,15 @@ export function ZoneScene({
   const elapsed = useRef(0);
   useFrame(({scene:world}, dt) => {
     if (useSession.getState().paused || useSession.getState().photoMode) return;
+    if(whale && scene){
+      const diving=scenarioId==='whole_day'&&sampleMarisRoutine(marisRoutineStore.getState().hour).submerged;
+      for(const o of scene.children){
+        if(o.name.startsWith('muscular_dive_seal'))o.scale.x=diving?.15:1;
+        if(o.name==='alveolar_sphincters'||o.name==='unlobed_lung_parenchyma')o.scale.y=diving?.65:1;
+        if(o.name==='echolocation_focus_zone')o.position.z=.38*Math.sin(elapsed.current*5);
+        if(o.name==='aortic_bulb')o.position.z=.048*Math.sin(elapsed.current*diveRate*Math.PI/30);
+      }
+    }
     elapsed.current += Math.min(dt, .05);
     periRef.current?.update(zone.id==='heart'?elapsed.current:currentMeal(world).seconds);
     mealRef.current?.update(currentMeal(world));
@@ -256,16 +269,21 @@ export function ZoneScene({
       <ambientLight color={resolvedTone.ambientColor} intensity={1.24} />
       <primitive object={beamTarget} />
       <spotLight ref={headlight} target={beamTarget} color="#fff4e5"
-        intensity={headlampOn ? (zone.model?.endsWith('/urinary_route.glb') ? 1.85 : 3.2) : 0} angle={Math.PI / 3} penumbra={0.72} distance={zone.model?.endsWith('/urinary_route.glb')?19:6} decay={0} />
+        intensity={headlampOn ? (urinary?1.85:3.2) : 0} angle={Math.PI / 3} penumbra={0.72} distance={urinary?19:6} decay={0} />
       {scene && <primitive object={scene} />}
       {zone.id === 'mammary' && <pointLight position={[0, 1, -3.4]} intensity={3} color="#ffdebc" distance={7} />}
-      {scene && classmateId==='linda' && (zone.id==='urinary'||zone.id==='renal_vessels'||zone.id==='nephron') && <RenalFlow id={zone.id} scene={scene} collision={collision} bus={busRoot}/>}
+      {scene &&
+        (zone.id === 'renal_vessels' ||
+          zone.id === 'nephron' ||
+          (zone.id === 'urinary' && (whale||zone.model?.endsWith('/urinary_route.glb')))) && (
+          <RenalFlow id={zone.id} scene={scene} collision={collision} bus={busRoot} />
+        )}
       {eating && ['mouth','pharynx','esophagus','stomach','small_intestine'].includes(zone.id)&&<FoodPassage zone={zone.id} liquid={scenarioId==='bar'}/>}
       {zone.id === 'mouth' && (
         <UvulaProp
-          position={wolf ? [0, .715, -1.68] : [0, 0.56, -1.62]}
+          position={whale?[0,.97,-2.77]:wolf ? [0, .715, -1.68] : [0, 0.56, -1.62]}
           followVelum={wolf}
-          length={wolf ? .53 : .44}
+          length={whale?.66:wolf ? .53 : .44}
           tipRadius={wolf ? .098 : .11}
           breathsPerMinute={breathsPerMinute}
           busRoot={busRoot}

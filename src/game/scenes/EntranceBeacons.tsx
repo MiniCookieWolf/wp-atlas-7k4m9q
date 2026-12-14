@@ -1,3 +1,4 @@
+import {marisRoutineStore,sampleMarisRoutine} from '../systems/marisRoutine';
 // Renders entrance beacons ONLY when the user holds SCAN / F, flashing brightly then smoothly fading to invisible.
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
@@ -206,12 +207,14 @@ export function EntranceBeacons({
     }
   });
 
+  const dive=marisRoutineStore(s=>config?.id==='maris' && scenarioId==='whole_day' && sampleMarisRoutine(s.hour).submerged);
   const entrances = useMemo(() => {
+    void dive;
     if (!config) return [];
     return entrancesOf(config, scenarioId, zoneId).filter(
       (en) => en.to === 'exterior' || config.zones.some((z) => z.id === en.to),
     );
-  }, [config, scenarioId, zoneId]);
+  }, [config, scenarioId, zoneId,dive]);
 
   if (uiHidden || photoMode || entrances.length === 0) return null;
 

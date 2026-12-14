@@ -12,7 +12,9 @@ import sharp from 'sharp';
 import * as T from 'three';
 import { buildEyelids } from './linda-eyelids.mjs';
 
-const FILE = 'public/models/maris/preview.glb';
+// `clinic` builds the lids on the staged base-body mesh instead (then run tools/build-maris-rig.mjs clinic)
+const CLINIC = process.argv[2] === 'clinic';
+const FILE = CLINIC ? 'assets-src/models/maris/clinic-prepared.glb' : 'public/models/maris/preview.glb';
 const SCALE = 50 / 1.65; // Maris 50 m ÷ Linda 1.65 m
 await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready]);
 const io = new NodeIO()
@@ -48,17 +50,19 @@ const tex = await sharp(Buffer.from(prim.getMaterial().getBaseColorTexture().get
   .raw()
   .toBuffer({ resolveWithObject: true });
 
-const EYE = [3.52 / SCALE, 43.56 / SCALE, 5.3 / SCALE], // iris hit, nudged down/forward to the middle of the almond
+// preview: iris hit, nudged down/forward to the middle of the almond; clinic: centred on the almond in Blender renders
+const EYE = (CLINIC ? [3.52, 43.62, 5.16] : [3.52, 43.56, 5.3]).map((x) => x / SCALE),
+  TILT = CLINIC ? Number(process.env.TILT ?? 0.38) : 0, // clinic almond rises toward the back of the head
   DIR = [0.82, 0.17, 0.55];
 const L = buildEyelids(
   { P, N, UV, I: prim.getIndices().getArray(), tex: { data: tex.data, width: tex.info.width, height: tex.info.height } },
   {
     eyes: [
-      { centre: [-EYE[0], EYE[1], EYE[2]], dir: [-DIR[0], DIR[1], DIR[2]] },
-      { centre: EYE, dir: DIR },
+      { centre: [-EYE[0], EYE[1], EYE[2]], dir: [-DIR[0], DIR[1], DIR[2]], tilt: -TILT },
+      { centre: EYE, dir: DIR, tilt: TILT },
     ],
-    a: 0.037, // eye measured 1.86 × 1.58 m in Blender, plus a margin for the outline
-    b: 0.03,
+    a: CLINIC ? 0.036 : 0.037, // eye measured 1.86 × 1.58 m in Blender, plus a margin for the outline
+    b: CLINIC ? 0.028 : 0.03,
     rimLift: 0.0003,
     rings: 20,
     segments: 96,

@@ -26,8 +26,32 @@ export function busScaleForRadius(worldRadius: number, unit = 1, zone?: string):
   return Math.min(1, Math.max(0, 1 - Math.log(factor) / Math.log(minimum(zone))));
 }
 
-/** Cruise speed in metres/second: 1–10 bus lengths per second, ×2.5 with boost. */
+/** Cruise speed in metres/second: 1–10 bus lengths/s up to 100%, up to 20 bus lengths/s at 200%, ×2.5 with boost. */
 export function flightSpeed(speedSlider: number, length: number, boost: boolean): number {
-  const lengthsPerSecond = 1 + 9 * Math.min(1, Math.max(0, speedSlider));
+  const s = Math.min(2, Math.max(0, speedSlider));
+  const lengthsPerSecond = s <= 1 ? 1 + 9 * s : 10 * s;
   return lengthsPerSecond * length * (boost ? 2.5 : 1);
+}
+
+/** Smooth speed multiplier for Autopilot flight (0.35× at 0%, 1.0× at 50%, 1.67× at 100%, 3.0× at 200%, ×2.5 boost). */
+export function autopilotSpeedMultiplier(speedSlider: number, boost = false): number {
+  const s = Math.min(2, Math.max(0, speedSlider));
+  const base = s <= 0.5 ? 0.35 + (s / 0.5) * 0.65 : 1 + ((s - 0.5) * 2) / 1.5;
+  return base * (boost ? 2.5 : 1);
+}
+
+/** Autopilot cruise speed in world units/sec, scaling smoothly with the Speed slider (0..2) and boost. */
+export function autopilotSpeed(
+  speedSlider: number,
+  length: number,
+  unit: number,
+  zoneId: string,
+  boost: boolean,
+  speedLimit?: number,
+): number {
+  const manual = flightSpeed(speedSlider, length, boost);
+  const mult = autopilotSpeedMultiplier(speedSlider, boost);
+  const zoneBase = (zoneId === 'exterior' ? 0.34 / unit : 1.15) * mult;
+  const desired = Math.max(manual, zoneBase);
+  return speedLimit !== undefined ? Math.min(speedLimit, desired) : desired;
 }

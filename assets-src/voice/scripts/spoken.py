@@ -190,7 +190,7 @@ def expressive(say, voice, expression, mode='aware', notice=False, contexts=()):
         # unaware muttering to herself: half flat, the rest dry or worn out
         return [t, t, _prefix(t, '[sarcastic]'), _prefix(t, '[sigh]')][_pick(t, 4)]
     if voice == 'maris':
-        if contexts and any('dive' in c for c in contexts) and mode != 'aware':
+        if contexts and any('dive' in c or 'ocean_hunt' in c for c in contexts) and mode != 'aware':
             return _prefix(t, '[whispering]')
         sound = next((s for s in VIXEN_SOUND if s in t), None)
         if expression == 'teasing' or re.search(r'bite-sized|gobble|tiny pilot|tickl|haha|hehe', t, re.I):

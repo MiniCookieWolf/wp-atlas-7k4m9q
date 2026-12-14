@@ -62,6 +62,15 @@ export const GALLERY_MODELS: GalleryModel[] = [
       'Clinical reference model with a full fur coat. Select the exam pose to inspect the supine posture.',
   },
   {
+    id: 'maris-clinic',
+    title: 'Maris · Clinical exam',
+    group: 'Characters',
+    path: 'models/maris/clinic.glb',
+    wetSkin: true,
+    blurb:
+      'Clinical reference model of Maris, built in 4K from her base-body turnaround. It shares her full rig (jaw, blowhole, tail and flukes) with skin weights computed in Blender. Select the exam pose to inspect the clinical posture.',
+  },
+  {
     id: 'maris-preview',
     title: 'Maris · Preview',
     group: 'Characters',

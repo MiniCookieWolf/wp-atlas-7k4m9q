@@ -108,7 +108,10 @@ export function DialogueChat({ hidden = false }: DialogueChatProps) {
 
   useEffect(() => {
     activeMsgRef.current = activeMsg;
-  }, [activeMsg]);
+    useSession.getState().setDialogueBusy(Boolean(activeMsg) || queueRef.current.length > 0 || voicePlayer.speaking);
+  }, [activeMsg, voice]);
+
+  useEffect(() => () => useSession.getState().setDialogueBusy(false), []);
 
   useEffect(() => {
     logsOpenRef.current = logsOpen;

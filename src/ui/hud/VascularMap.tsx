@@ -13,6 +13,7 @@ import {
   type Vessel,
   type Leg,
 } from './vascularRoutes';
+import { autopilotSpeedMultiplier } from '../../game/systems/busScale';
 import { getVascularSilhouette } from './vascularSilhouettes';
 import './vascular.css';
 
@@ -46,10 +47,11 @@ function VascularTrip({ anatomy }: { anatomy: AnatomyDatabase }) {
   const origin = useSession((s) => s.vascularOrigin);
   const paused = useSession((s) => s.paused);
   const ap = useSession((s) => s.autopilot);
+  const autoTour = useSession((s) => s.autoTour);
   const classmate = useSession((s) => s.classmateId) ?? 'linda';
+  const portEntries=Object.entries(ports).filter(([key])=>classmate!=='maris'||key!=='reproductive_tract');
   const start = origin === 'urinary' ? 'renal_vessels' : nodes[origin] ? origin : 'heart';
-  const destination = useCallback((port: string) =>
-    port === 'renal_vessels' && classmate !== 'linda' ? 'urinary' : port,[classmate]);
+  const destination = useCallback((port: string) => port, []);
   const hop = ap?.phase === 'flying' ? ap.zonePath[ap.zonePath.indexOf('bloodstream') + 1] : undefined;
   const next = hop === 'urinary' ? 'renal_vessels' : hop;
   const autoId =
@@ -87,7 +89,7 @@ function VascularTrip({ anatomy }: { anatomy: AnatomyDatabase }) {
   const cy = Math.min(482 - 241 / zoom, Math.max(241 / zoom, focus[1]!));
   const changeZoom = (v: number) => setZoom(Math.max(1, Math.min(6, v)));
   const label = (key: string) => anatomy[key]?.name ?? key.replaceAll('_', ' ');
-  const port = ports[id];
+  const port = classmate==='maris' && id==='reproductive_tract'?undefined:ports[id];
   const select = (target: string, exact?: Vessel) => {
     if (!ready || paused) return;
     useSession.getState().cancelAutopilot();
@@ -102,7 +104,9 @@ function VascularTrip({ anatomy }: { anatomy: AnatomyDatabase }) {
     let frame = 0,
       previous = performance.now();
     const tick = (now: number) => {
-      elapsed.current += Math.max(0, Math.min(now - previous, 100));
+      const s = useSession.getState();
+      const mult = s.autopilot?.phase === 'flying' ? autopilotSpeedMultiplier(s.speed, s.input.boost) : 1;
+      elapsed.current += Math.max(0, Math.min(now - previous, 100)) * mult;
       previous = now;
       const p = Math.min(1, elapsed.current / moveTime(legs.length));
       setProgress(p);
@@ -125,6 +129,19 @@ function VascularTrip({ anatomy }: { anatomy: AnatomyDatabase }) {
           <small>OMNI / CIRCULATION</small>
           <h2>Vascular X-ray</h2>
         </div>
+        {autoTour?.active && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+            <span style={{ fontSize: '0.82em', opacity: 0.9 }}>
+              Auto-Tour {autoTour.currentIndex + 1}/{autoTour.stops.length} · {autoTour.currentLabel}
+            </span>
+            <button type="button" onClick={() => useSession.getState().skipAutoTourStop()}>
+              Skip
+            </button>
+            <button type="button" onClick={() => useSession.getState().stopAutoTour()}>
+              Stop Tour
+            </button>
+          </div>
+        )}
         <button onClick={() => useSession.getState().setPaused(!paused)}>
           {paused ? 'Resume' : 'Pause'}
         </button>
@@ -246,7 +263,7 @@ function VascularTrip({ anatomy }: { anatomy: AnatomyDatabase }) {
             </g>
           );
         })}
-        {Object.entries(ports).map(([key, [x, y, title]]) => {
+        {portEntries.map(([key, [x, y, title]]) => {
           const tx = x > 190 ? 330 : 50;
           const ty = [42, 116, 112, 162, 206, 252, 218, 300, 333][Object.keys(ports).indexOf(key)]!;
           return (
@@ -335,7 +352,7 @@ function VascularTrip({ anatomy }: { anatomy: AnatomyDatabase }) {
           onChange={(e) => select(e.target.value)}
         >
           <optgroup label="Organs">
-            {Object.entries(ports).map(([key, p]) => (
+            {portEntries.map(([key, p]) => (
               <option key={key} value={key}>
                 {p[2]}
               </option>

@@ -133,6 +133,8 @@ export function formatEntranceDestination(entrance: ZoneEntrance, config: Classm
   else if ((id.includes('nasal') && id.includes('brain')) || id.includes('cribriform')) qualifier = 'Cribriform Plate';
   else if (id.includes('eardrum_')) qualifier = 'Simulated phase crossing · size slider ≤1%';
   else if (id.includes('auditory_tube')) qualifier = id.endsWith('_left') ? 'Left auditory tube' : 'Right auditory tube';
+  else if (id.includes('acoustic_fat')||id.startsWith('jaw_fat_')) qualifier='Mandibular acoustic fat';
+  else if (id==='enter_blowhole') qualifier='Single blowhole';
   else if (id.startsWith('enter_ear_')) qualifier = 'External acoustic meatus';
   else if (id.includes('nostril_left')) qualifier = 'Left Nostril';
   else if (id.includes('nostril_right')) qualifier = 'Right Nostril';

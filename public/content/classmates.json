@@ -19,10 +19,15 @@
       }
     },
     {
-      "id": "coming_soon_2",
-      "displayName": "Coming Soon",
-      "species": "Future Classmate",
-      "locked": true
+      "id": "maris",
+      "displayName": "Maris",
+      "species": "Sperm Whale (Physeter macrocephalus hybrid)",
+      "locked": false,
+      "cardImage": "ui/cards/maris.webp",
+      "unlockAfter": {
+        "classmateId": "vixen",
+        "percent": 50
+      }
     },
     {
       "id": "coming_soon_3",

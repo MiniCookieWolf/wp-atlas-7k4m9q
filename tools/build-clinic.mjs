@@ -125,7 +125,9 @@ for (const who of ['linda', 'vixen']) {
         radius: 0.017,
         maxBusScale: 0.27,
         to: 'urinary',
-        arrival: u.spawn,
+        arrival: u.model?.endsWith('/urinary_route.glb')
+          ? { position: [0, -18, 1.76], lookAt: [0, -15, 0.67] }
+          : u.spawn,
       },
       {
         id: 'enter_vagina',

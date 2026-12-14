@@ -1,3 +1,4 @@
+import marisRails from './marisRails.json';
 import renal from './renalRails.json';
 // Clearance-verified invisible navigation node graphs for all interior zones and dynamic exterior flight.
 import * as THREE from 'three';
@@ -704,7 +705,9 @@ function pickNearestNode(
   return bestClear ?? bestAny;
 }
 
+export const MARIS_NAV_GRAPHS = marisRails as unknown as Record<string, ZoneNavGraph>;
 export interface ZoneGraphPathOptions {
+  classmateId?: string;
   collision?: CollisionWorld;
   radius?: number;
   portalId?: string;
@@ -724,7 +727,7 @@ export function findZoneGraphPath(
   const collision = opts?.collision;
   const checkR = Math.max(opts?.radius ?? 0.03, 0.025);
 
-  const graph = ZONE_NAV_GRAPHS[zoneId];
+  const graph = (opts?.classmateId === 'maris' && MARIS_NAV_GRAPHS[zoneId]) || ZONE_NAV_GRAPHS[zoneId];
   if (!graph || graph.nodes.length === 0) {
     return [{ pos: goalPos.clone() }];
   }
@@ -945,6 +948,7 @@ export interface ExteriorTrackOptions {
   radius?: number;
   bounds?: FlightBounds;
   orbitRadius?: number;
+  worldScale?: number;
 }
 
 /**
@@ -957,7 +961,8 @@ export function buildExteriorNodeTrack(
   opts: ExteriorTrackOptions,
 ): NavWaypoint[] {
   const { anchors, collision, bounds } = opts;
-  const checkR = Math.max(opts.radius ?? 0.04, 0.03);
+  const extScale = Math.max(1, opts.worldScale ?? 1);
+  const checkR = Math.max(opts.radius ?? 0.04 * extScale, 0.03 * extScale);
 
   if (collision?.ready && collision.passageClear(fromPos, goalPos, checkR * 1.2)) {
     return [{ pos: goalPos.clone() }];
@@ -978,9 +983,10 @@ export function buildExteriorNodeTrack(
   bodyCentre.divideScalar(anchors.length);
 
   const clampBound = (v: THREE.Vector3) => {
-    v.y = Math.max(0.28, v.y);
+    const floorY = bounds ? Math.max(bounds.min[1] + 0.28 * extScale, minY - 0.1 * extScale) : 0.28 * extScale;
+    v.y = Math.max(floorY, v.y);
     if (bounds) {
-      const pad = Math.max(checkR * 1.5, 0.12);
+      const pad = Math.max(checkR * 1.5, 0.12 * extScale);
       v.x = THREE.MathUtils.clamp(v.x, bounds.min[0] + pad, bounds.max[0] - pad);
       v.y = THREE.MathUtils.clamp(v.y, bounds.min[1] + pad, bounds.max[1] - pad);
       v.z = THREE.MathUtils.clamp(v.z, bounds.min[2] + pad, bounds.max[2] - pad);
@@ -996,16 +1002,16 @@ export function buildExteriorNodeTrack(
     else radial.normalize();
     for (let step = 0; step < 3; step++) {
       if (collision.clearance(p, checkR * 1.5) >= checkR * 1.3) break;
-      p.addScaledVector(radial, 0.14);
-      p.y += 0.08;
+      p.addScaledVector(radial, 0.14 * extScale);
+      p.y += 0.08 * extScale;
       clampBound(p);
     }
     return p;
   };
 
-  const spanY = Math.max(0.4, maxY - minY);
-  const ringYs = [minY + spanY * 0.42, maxY + 0.06];
-  const baseOrbitR = Math.max(opts.orbitRadius ?? 0.68, checkR * 4);
+  const spanY = Math.max(0.4 * extScale, maxY - minY);
+  const ringYs = [minY + spanY * 0.42, maxY + 0.06 * extScale];
+  const baseOrbitR = Math.max(opts.orbitRadius ?? 0.68 * extScale, checkR * 4);
   const ringCount = 8;
 
   const nodes: NavNode[] = [{ id: 'start', pos: [fromPos.x, fromPos.y, fromPos.z] }];
@@ -1015,7 +1021,7 @@ export function buildExteriorNodeTrack(
   if (outDir.lengthSq() < 1e-6) outDir.subVectors(fromPos, goalPos);
   if (outDir.lengthSq() < 1e-6) outDir.set(0, 0, 1);
   outDir.normalize();
-  const standoffPos = nudgeClear(goalPos.clone().addScaledVector(outDir, 0.2), bodyCentre);
+  const standoffPos = nudgeClear(goalPos.clone().addScaledVector(outDir, 0.2 * extScale), bodyCentre);
   nodes.push({ id: 'standoff', pos: [standoffPos.x, standoffPos.y, standoffPos.z] });
   nodes.push({ id: 'goal', pos: [goalPos.x, goalPos.y, goalPos.z] });
 
@@ -1033,7 +1039,7 @@ export function buildExteriorNodeTrack(
       nodes.push({ id: `r${ringIdx}_${k}`, pos: [candidate.x, candidate.y, candidate.z] });
     }
   });
-  const crown = nudgeClear(new THREE.Vector3(bodyCentre.x, maxY + 0.42, bodyCentre.z), bodyCentre);
+  const crown = nudgeClear(new THREE.Vector3(bodyCentre.x, maxY + 0.42 * extScale, bodyCentre.z), bodyCentre);
   nodes.push({ id: 'crown', pos: [crown.x, crown.y, crown.z] });
 
   const chordClearsBody = (va: THREE.Vector3, vb: THREE.Vector3, minClearance: number): boolean => {

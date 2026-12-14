@@ -629,14 +629,14 @@
           "to": "urinary",
           "arrival": {
             "position": [
-              0,
-              2.2,
-              3.8
+              16.3,
+              61.13,
+              -10
             ],
             "lookAt": [
-              0,
-              0.4,
-              0
+              13,
+              60,
+              -10
             ]
           }
         },
@@ -1320,7 +1320,7 @@
     {
       "id": "trachea",
       "title": "Trachea & Bronchi",
-      "model": "models/linda/zones/trachea.glb",
+      "model": "models/linda/zones/trachea_fit.glb",
       "system": "respiratory",
       "unitScale": 0.016,
       "spawn": {
@@ -1386,7 +1386,7 @@
     {
       "id": "lungs",
       "title": "Lungs & Alveoli",
-      "model": "models/linda/zones/lungs.glb",
+      "model": "models/linda/zones/lungs_fit.glb",
       "system": "respiratory",
       "unitScale": 0.02,
       "spawn": {
@@ -1496,7 +1496,7 @@
     {
       "id": "brain",
       "title": "Brain & Cranial Cavity",
-      "model": "models/linda/zones/brain.glb",
+      "model": "models/linda/zones/brain_fit.glb",
       "system": "nervous",
       "unitScale": 0.015,
       "spawn": {
@@ -1537,52 +1537,192 @@
       "minimapRegion": "head"
     },
     {
-      "id": "urinary",
-      "title": "Kidneys, Bladder & Spleen",
-      "model": "models/linda/zones/urinary.glb",
+      "id": "renal_vessels",
+      "title": "Renal vessels & glomerulus",
+      "model": "models/linda/zones/renal_vessels.glb",
       "system": "urinary",
-      "unitScale": 0.018,
+      "unitScale": 0.0001,
       "spawn": {
         "position": [
           0,
-          2.2,
-          3.8
+          0,
+          4
         ],
         "lookAt": [
           0,
-          0.4,
-          0
+          0,
+          1
         ]
       },
       "entrances": [
         {
-          "id": "urinary_to_bloodstream",
+          "id": "renal_vessels_to_bloodstream",
           "to": "bloodstream",
           "position": [
             0,
-            1.2,
-            3.2
+            0,
+            5.85
           ],
-          "radius": 0.45,
-          "maxBusScale": 0.22
+          "radius": 0.66,
+          "maxBusScale": 0.18
+        },
+        {
+          "id": "phase_filtration",
+          "to": "nephron",
+          "position": [
+            2,
+            15,
+            -13.62
+          ],
+          "radius": 0.32,
+          "maxBusScale": 0.01,
+          "arrival": {
+            "position": [
+              -8,
+              7,
+              2
+            ],
+            "lookAt": [
+              -8,
+              7,
+              -2
+            ]
+          }
+        }
+      ],
+      "minimapRegion": "abdomen",
+      "teleport": "debug"
+    },
+    {
+      "id": "nephron",
+      "title": "Nephron & collecting duct",
+      "model": "models/linda/zones/nephron.glb",
+      "system": "urinary",
+      "unitScale": 0.00001,
+      "spawn": {
+        "position": [
+          -8,
+          7,
+          2
+        ],
+        "lookAt": [
+          -8,
+          7,
+          -2
+        ]
+      },
+      "entrances": [
+        {
+          "id": "nephron_to_urinary",
+          "to": "urinary",
+          "position": [
+            6,
+            -17.62,
+            1
+          ],
+          "radius": 0.69,
+          "maxBusScale": 0.09,
+          "arrival": {
+            "position": [
+              16.3,
+              61.13,
+              -10
+            ],
+            "lookAt": [
+              13,
+              60,
+              -10
+            ]
+          }
+        }
+      ],
+      "minimapRegion": "abdomen",
+      "teleport": "debug"
+    },
+    {
+      "id": "urinary",
+      "title": "Kidneys, Ureters & Bladder",
+      "model": "models/linda/zones/urinary_route.glb",
+      "system": "urinary",
+      "unitScale": 0.004,
+      "spawn": {
+        "position": [
+          16.3,
+          61.13,
+          -10
+        ],
+        "lookAt": [
+          13,
+          60,
+          -10
+        ]
+      },
+      "entrances": [
+        {
+          "id": "urinary_to_nephron",
+          "to": "nephron",
+          "position": [
+            17.81,
+            61.91,
+            -10
+          ],
+          "radius": 0.56,
+          "maxBusScale": 0.24,
+          "arrival": {
+            "position": [
+              6,
+              -16,
+              1
+            ],
+            "lookAt": [
+              6,
+              -13,
+              1
+            ]
+          }
+        },
+        {
+          "id": "right_to_nephron",
+          "to": "nephron",
+          "position": [
+            -17.81,
+            57.91,
+            -10
+          ],
+          "radius": 0.56,
+          "maxBusScale": 0.24,
+          "arrival": {
+            "position": [
+              6,
+              -16,
+              1
+            ],
+            "lookAt": [
+              6,
+              -13,
+              1
+            ]
+          }
         },
         {
           "id": "urinary_to_exterior",
           "to": "exterior",
           "position": [
             0,
-            2.2,
-            5.2
+            -20.08,
+            2.73
           ],
-          "radius": 0.48
+          "radius": 0.59,
+          "maxBusScale": 0.27
         }
       ],
-      "minimapRegion": "abdomen"
+      "minimapRegion": "abdomen",
+      "teleport": "debug"
     },
     {
       "id": "reproductive_tract",
       "title": "Reproductive Tract",
-      "model": "models/linda/zones/reproductive_tract.glb",
+      "model": "models/linda/zones/reproductive_tract_fit.glb",
       "system": "reproductive",
       "unitScale": 0.01,
       "spawn": {
@@ -1625,7 +1765,7 @@
     {
       "id": "musculoskeletal",
       "title": "Skeleton & Musculature",
-      "model": "models/linda/zones/musculoskeletal.glb",
+      "model": "models/linda/zones/musculoskeletal_fit.glb",
       "system": "skeletal",
       "unitScale": 0.045,
       "spawn": {
@@ -1795,15 +1935,27 @@
           "maxBusScale": 0.18
         },
         {
-          "id": "bloodstream_to_urinary",
-          "to": "urinary",
+          "id": "bloodstream_to_renal_vessels",
+          "to": "renal_vessels",
           "position": [
             2.3,
             -1.9,
             0.1
           ],
           "radius": 0.45,
-          "maxBusScale": 0.22
+          "maxBusScale": 0.22,
+          "arrival": {
+            "position": [
+              0,
+              0,
+              4
+            ],
+            "lookAt": [
+              0,
+              0,
+              1
+            ]
+          }
         },
         {
           "id": "bloodstream_to_reproductive_tract",

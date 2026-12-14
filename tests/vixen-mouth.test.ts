@@ -9,6 +9,7 @@ import { animateMealSurfaces } from '../src/game/systems/lindaMealSurfaces';
 import { sampleMeal } from '../src/game/systems/lindaMeal';
 import { CollisionWorld } from '../src/game/systems/collision';
 import { createUvulaState, stepUvulaPhysics } from '../src/game/systems/uvulaPhysics';
+import { shouldTintZoneForClassmate } from '../src/game/systems/tissuePalette';
 import linda from '../public/content/linda/anatomy.json';
 import vixen from '../public/content/vixen/anatomy.json';
 import config from '../public/content/vixen/classmate.json';
@@ -80,4 +81,27 @@ it('responds to a fast crossing between frames and recovers toward breathing mot
     stepUvulaPhysics(rest, opts);
   }
   expect(Math.abs(state.roll - rest.roll)).toBeLessThan(0.01);
+});
+
+it('upgrades Vixen internals to Codex fit/renal models with Vixen tissue tinting while keeping her custom mouth', () => {
+  const byId = new Map(config.zones.map((z) => [z.id, z]));
+  expect(byId.get('mouth')?.model).toBe('models/vixen/zones/mouth.glb');
+  expect(shouldTintZoneForClassmate(byId.get('mouth')?.model, 'vixen')).toBe(false);
+
+  for (const [id, model] of [
+    ['trachea', 'models/linda/zones/trachea_fit.glb'],
+    ['lungs', 'models/linda/zones/lungs_fit.glb'],
+    ['brain', 'models/linda/zones/brain_fit.glb'],
+    ['reproductive_tract', 'models/linda/zones/reproductive_tract_fit.glb'],
+    ['musculoskeletal', 'models/linda/zones/musculoskeletal_fit.glb'],
+    ['urinary', 'models/linda/zones/urinary_route.glb'],
+    ['renal_vessels', 'models/linda/zones/renal_vessels.glb'],
+    ['nephron', 'models/linda/zones/nephron.glb'],
+  ] as const) {
+    const zone = byId.get(id);
+    expect(zone?.model, id).toBe(model);
+    expect(shouldTintZoneForClassmate(zone?.model, 'vixen'), id).toBe(true);
+  }
+  expect(byId.get('urinary')?.unitScale).toBe(0.004);
+  expect(byId.get('bloodstream')?.entrances.some((e) => e.to === 'renal_vessels')).toBe(true);
 });

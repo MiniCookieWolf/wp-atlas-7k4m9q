@@ -20,7 +20,7 @@ import {
   type AutopilotDrive,
   type AutopilotPlan,
 } from '../systems/autopilot';
-import { busLength, busRadius } from '../systems/busScale';
+import { autopilotSpeedMultiplier, busLength, busRadius } from '../systems/busScale';
 import type { CollisionWorld } from '../systems/collision';
 import type { FlightEnv } from '../systems/flight';
 import { computeZoneLandmarkGoal, findScanPatch } from '../systems/landmarkGoal';
@@ -220,6 +220,7 @@ export function useAutopilot(opts: {
     }
     const wallRubbing = drive.current.wallHitAge < 0.35;
     const unit = env.current?.unit ?? 1;
+    const extScale = session.zoneId === 'exterior' ? 1 / unit : 1;
     const len = busLength(session.busScale,session.zoneId) / unit;
     const radius = busRadius(session.busScale,session.zoneId) / unit;
     const curFwd = b.getWorldDirection(fwdTmp).negate().normalize();
@@ -231,9 +232,11 @@ export function useAutopilot(opts: {
           collision,
           radius,
           bounds: env.current?.bounds,
+          worldScale: extScale,
         });
       }
       const raw = findZoneGraphPath(session.zoneId, b.position, goalPos, {
+        classmateId:config.id,
         collision,
         radius,
         portalId,
@@ -250,7 +253,7 @@ export function useAutopilot(opts: {
       const distToSub = b.position.distanceTo(subGoal);
       const baseLookahead =
         session.zoneId === 'exterior'
-          ? THREE.MathUtils.clamp(3.2 * len, 0.25, 0.85)
+          ? THREE.MathUtils.clamp(3.2 * len, 0.25 * extScale, 0.85 * extScale)
           : THREE.MathUtils.clamp(2.8 * len, 0.22, 0.78);
       const lookahead = isFinal ? Math.min(baseLookahead, Math.max(distToSub, 0.08)) : baseLookahead;
 
@@ -391,7 +394,8 @@ export function useAutopilot(opts: {
       if (result.shrink && session.busScale > 0) {
         session.setBusScale(Math.max(0, session.busScale - dt * 0.13));
       }
-      drive.current.speedLimit = Math.max(3 * len, 7 * b.position.distanceTo(cg.waypoints[cg.idx]!));
+      const speedMult = autopilotSpeedMultiplier(session.speed, session.input.boost);
+      drive.current.speedLimit = Math.max(3 * len * speedMult, 7 * speedMult * b.position.distanceTo(cg.waypoints[cg.idx]!));
       return false;
     };
 
@@ -416,7 +420,7 @@ export function useAutopilot(opts: {
           smoothedDir: null,
           idx: 0,
         };
-      } else if (session.zoneId === 'exterior' && cachedGoal.current.finalPos.distanceTo(portalPos) > 0.015) {
+      } else if (session.zoneId === 'exterior' && cachedGoal.current.finalPos.distanceTo(portalPos) > 0.015 * extScale) {
         cachedGoal.current.finalPos.copy(portalPos);
         const wps = cachedGoal.current.waypoints;
         if (wps.length > 0) wps[wps.length - 1]!.copy(portalPos);
@@ -482,7 +486,7 @@ export function useAutopilot(opts: {
               zoneSpawnPos: spawn.position,
               zoneSpawnLookAt: spawn.lookAt,
               busPos: b.position,
-              standoff: Math.max(2.5 * len, 0.08),
+              standoff: Math.max(2.5 * len, 0.08 * extScale),
               busRadius: radius,
             })
           : null;
@@ -501,7 +505,7 @@ export function useAutopilot(opts: {
               viewpoint: new THREE.Vector3(...spawn.position),
               bodyCentre: body,
               axis: bodyAxisAt(list, plan.region),
-              gap: THREE.MathUtils.clamp(4 * len, 0.02, 0.15),
+              gap: THREE.MathUtils.clamp(4 * len, 0.02 * extScale, 0.15 * extScale),
               radius,
               collision,
               prefer: (p) => mapPosition(p, list, config.minimap.regions).region === plan.region,
@@ -575,7 +579,7 @@ export function useAutopilot(opts: {
     const isFinalSubGoal = cg.idx === cg.waypoints.length - 1;
     let arrivalRadius = isFinalSubGoal
       ? plan.destZone === 'exterior'
-        ? Math.max(1.4 * len, 0.06)
+        ? Math.max(1.4 * len, 0.06 * extScale)
         : Math.max(1.8 * len, 0.14)
       : radius;
     if (isFinalSubGoal && cg.verified && cg.aimAt && !cg.retried) {

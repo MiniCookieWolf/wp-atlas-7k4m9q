@@ -23,7 +23,7 @@ describe('session store', () => {
     const s = useSession.getState();
     s.setSpeed(3);
     s.setBusScale(-1);
-    expect(useSession.getState().speed).toBe(1);
+    expect(useSession.getState().speed).toBe(2);
     expect(useSession.getState().busScale).toBe(0);
     const before = useSession.getState().scanRequest;
     s.requestScan();

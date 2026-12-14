@@ -3534,5 +3534,549 @@
     ],
     "minimapRegion": "thorax",
     "teleport": false
+  },
+  "renal_segmental_artery": {
+    "name": "Segmental artery",
+    "latin": "Arteria segmentalis",
+    "system": "circulatory",
+    "zone": "renal_vessels",
+    "function": "Supplies one vascular segment of the kidney.",
+    "funFact": "Neighbouring segments have limited collateral supply.",
+    "omniLines": [
+      "Follow this branch from the renal artery into the kidney.",
+      "Neighbouring segments have limited collateral supply."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "interlobar_artery": {
+    "name": "Interlobar artery",
+    "latin": "Arteria interlobaris",
+    "system": "circulatory",
+    "zone": "renal_vessels",
+    "function": "Carries blood between adjacent medullary pyramids.",
+    "funFact": "These arteries run through the renal columns.",
+    "omniLines": [
+      "Look for the turn at the base of the pyramid.",
+      "These arteries run through the renal columns."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "arcuate_artery": {
+    "name": "Arcuate artery",
+    "latin": "Arteria arcuata",
+    "system": "circulatory",
+    "zone": "renal_vessels",
+    "function": "Arches along the corticomedullary boundary.",
+    "funFact": "Small cortical radiate arteries arise along the arch.",
+    "omniLines": [
+      "The curve marks the border between medulla and cortex.",
+      "Small cortical radiate arteries arise along the arch."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "cortical_radiate_artery": {
+    "name": "Cortical radiate artery",
+    "latin": "Arteria interlobularis",
+    "system": "circulatory",
+    "zone": "renal_vessels",
+    "function": "Distributes arterial blood into the cortex and gives off afferent arterioles.",
+    "funFact": "Interlobular artery is another name for this branch.",
+    "omniLines": [
+      "We are heading into the cortex.",
+      "Interlobular artery is another name for this branch."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "afferent_arteriole": {
+    "name": "Afferent arteriole",
+    "latin": "Arteriola glomerularis afferens",
+    "system": "circulatory",
+    "zone": "renal_vessels",
+    "function": "Delivers blood to a glomerular capillary tuft.",
+    "funFact": "Changes in arteriolar tone help stabilize glomerular filtration.",
+    "omniLines": [
+      "This is the inlet to a glomerulus.",
+      "Changes in arteriolar tone help stabilize glomerular filtration."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "efferent_arteriole": {
+    "name": "Efferent arteriole",
+    "latin": "Arteriola glomerularis efferens",
+    "system": "circulatory",
+    "zone": "renal_vessels",
+    "function": "Drains the glomerulus toward a second capillary bed.",
+    "funFact": "Juxtamedullary efferent arterioles give rise to the vasa recta.",
+    "omniLines": [
+      "Blood leaves here after some plasma water has been filtered.",
+      "Juxtamedullary efferent arterioles give rise to the vasa recta."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "glomerulus": {
+    "name": "Glomerular capillary tuft",
+    "latin": "Glomerulus",
+    "system": "circulatory",
+    "zone": "renal_vessels",
+    "function": "Filters plasma water and small solutes under pressure into the capsular space.",
+    "funFact": "Glomerular capillaries lie between two arterioles.",
+    "omniLines": [
+      "Blood cells stay in the tuft. The filtrate enters Bowman’s space.",
+      "Glomerular capillaries lie between two arterioles."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*pauses mid-shift with a faint flutter deep under her ribs* Huh. Weird pressure pulse in my lower back—too much black coffee."
+    ]
+  },
+  "glomerular_filtration_barrier": {
+    "name": "Glomerular filtration barrier",
+    "latin": "Barriera filtrationis glomerularis",
+    "system": "urinary",
+    "zone": "renal_vessels",
+    "function": "Fenestrated endothelium, glomerular basement membrane and podocyte slit diaphragms restrict passage of cells and large proteins.",
+    "funFact": "The real slits are much narrower than the ship. The one-way crossing is a simulation.",
+    "omniLines": [
+      "Shrink fully to phase across. Red cells and most albumin stay in the blood.",
+      "The real slits are much narrower than the ship. The one-way crossing is a simulation."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "podocytes": {
+    "name": "Podocytes",
+    "latin": "Podocyti",
+    "system": "urinary",
+    "zone": "renal_vessels",
+    "function": "Wrap the capillaries with interlocking foot processes separated by filtration slits.",
+    "funFact": "Slit diaphragms span the gaps between neighbouring foot processes.",
+    "omniLines": [
+      "These cells form the visceral layer of Bowman’s capsule.",
+      "Slit diaphragms span the gaps between neighbouring foot processes."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "bowman_capsule": {
+    "name": "Bowman’s capsule",
+    "latin": "Capsula glomeruli",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Collects glomerular filtrate in the space between visceral and parietal layers.",
+    "funFact": "A renal corpuscle consists of a glomerulus and its capsule.",
+    "omniLines": [
+      "This is the first space on the filtrate side.",
+      "A renal corpuscle consists of a glomerulus and its capsule."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts weight on her stool* Funny tight feeling deep by my flank. Must have stood up too fast."
+    ]
+  },
+  "urinary_pole": {
+    "name": "Urinary pole",
+    "latin": "Polus urinarius",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Conducts filtrate from the capsule into the proximal tubule.",
+    "funFact": "The vascular pole is where the arterioles enter and leave.",
+    "omniLines": [
+      "The tubule begins here.",
+      "The vascular pole is where the arterioles enter and leave."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "proximal_convoluted_tubule": {
+    "name": "Proximal convoluted tubule",
+    "latin": "Pars convoluta tubuli proximalis",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Reabsorbs most filtered sodium and water and normally almost all filtered glucose.",
+    "funFact": "The brush border increases the area available for transport.",
+    "omniLines": [
+      "Look for the dense brush border.",
+      "The brush border increases the area available for transport."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "proximal_straight_tubule": {
+    "name": "Proximal straight tubule",
+    "latin": "Pars recta tubuli proximalis",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Continues reabsorption and secretion on the way to the thin limb.",
+    "funFact": "This segment is also called the thick descending limb.",
+    "omniLines": [
+      "The proximal tubule straightens toward the medulla.",
+      "This segment is also called the thick descending limb."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "loop_of_henle_descending_thin": {
+    "name": "Thin descending limb",
+    "latin": "Pars descendens tenuis ansae nephroni",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Water leaves permeable portions of this limb into the concentrated medullary interstitium.",
+    "funFact": "Long loops extend deep into the medulla.",
+    "omniLines": [
+      "Follow the thin wall down toward the hairpin.",
+      "Long loops extend deep into the medulla."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*stretches her back* Dry mouth already? I barely started this shift."
+    ]
+  },
+  "loop_of_henle_ascending_thin": {
+    "name": "Thin ascending limb",
+    "latin": "Pars ascendens tenuis ansae nephroni",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Permits passive sodium chloride movement with little water permeability.",
+    "funFact": "A thin ascending segment is characteristic of long loops.",
+    "omniLines": [
+      "The fluid is now moving back toward the cortex.",
+      "A thin ascending segment is characteristic of long loops."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "thick_ascending_limb": {
+    "name": "Thick ascending limb",
+    "latin": "Pars recta tubuli distalis",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Reabsorbs salt through the NKCC2 cotransporter while remaining poorly permeable to water.",
+    "funFact": "Salt transport here helps generate the medullary osmotic gradient.",
+    "omniLines": [
+      "This segment dilutes tubular fluid.",
+      "Salt transport here helps generate the medullary osmotic gradient."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "macula_densa": {
+    "name": "Macula densa",
+    "latin": "Macula densa",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Senses tubular sodium chloride delivery near the vascular pole.",
+    "funFact": "Its signals influence afferent arteriolar tone and renin release.",
+    "omniLines": [
+      "These closely spaced cells are a feedback sensor.",
+      "Its signals influence afferent arteriolar tone and renin release."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "juxtaglomerular_apparatus": {
+    "name": "Juxtaglomerular apparatus",
+    "latin": "Apparatus juxtaglomerularis",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Coordinates tubular feedback and renin secretion.",
+    "funFact": "It includes macula densa, granular cells and extraglomerular mesangial cells.",
+    "omniLines": [
+      "The tubule returns near its own glomerulus here.",
+      "It includes macula densa, granular cells and extraglomerular mesangial cells."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "distal_convoluted_tubule": {
+    "name": "Distal convoluted tubule",
+    "latin": "Tubulus contortus distalis",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Fine-tunes sodium chloride and calcium reabsorption.",
+    "funFact": "Its brush border is much less prominent than in the proximal tubule.",
+    "omniLines": [
+      "Look for a smoother lumen after the ascending limb.",
+      "Its brush border is much less prominent than in the proximal tubule."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "connecting_tubule": {
+    "name": "Connecting tubule",
+    "latin": "Tubulus reuniens",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Connects the distal tubule to the collecting system and regulates electrolytes.",
+    "funFact": "Multiple nephrons ultimately share collecting ducts.",
+    "omniLines": [
+      "This is the link to the collecting duct.",
+      "Multiple nephrons ultimately share collecting ducts."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "collecting_duct": {
+    "name": "Collecting duct",
+    "latin": "Ductus colligens",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Controls final water recovery and helps regulate acid–base balance.",
+    "funFact": "Vasopressin recruits aquaporin-2 channels to principal cell membranes.",
+    "omniLines": [
+      "Intercalated cells help regulate acid–base balance.",
+      "Vasopressin recruits aquaporin-2 channels to principal cell membranes."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*glances down at her amber pint glass* Note to self: chase that beer with actual water later."
+    ]
+  },
+  "papillary_duct": {
+    "name": "Papillary duct",
+    "latin": "Ductus papillaris",
+    "system": "urinary",
+    "zone": "nephron",
+    "function": "Drains converging collecting ducts into a minor calyx.",
+    "funFact": "These ducts open at the perforated area on the renal papilla.",
+    "omniLines": [
+      "Urine is about to leave the collecting ducts.",
+      "These ducts open at the perforated area on the renal papilla."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "vasa_recta": {
+    "name": "Straight vessels",
+    "latin": "Vasa recta",
+    "system": "circulatory",
+    "zone": "nephron",
+    "function": "Perfuse the medulla while limiting loss of its osmotic gradient.",
+    "funFact": "Hairpin vessels act as countercurrent exchangers.",
+    "omniLines": [
+      "These vessels run beside the loop of Henle.",
+      "Hairpin vessels act as countercurrent exchangers."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "peritubular_capillaries": {
+    "name": "Peritubular capillaries",
+    "latin": "Capillaria peritubularia",
+    "system": "circulatory",
+    "zone": "nephron",
+    "function": "Receive water and solutes reabsorbed from renal tubules.",
+    "funFact": "They arise downstream of the glomerulus.",
+    "omniLines": [
+      "These small vessels return recovered substances to circulation.",
+      "They arise downstream of the glomerulus."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "renal_papilla": {
+    "name": "Renal papilla",
+    "latin": "Papilla renalis",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Delivers urine from papillary ducts into a minor calyx.",
+    "funFact": "The openings form the area cribrosa.",
+    "omniLines": [
+      "This is the tip of a medullary pyramid.",
+      "The openings form the area cribrosa."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*winces mildly* Odd deep pinch near my left flank."
+    ]
+  },
+  "minor_calyx": {
+    "name": "Minor calyx",
+    "latin": "Calyx renalis minor",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Collects urine around a renal papilla.",
+    "funFact": "This model uses human calyces. Canids instead have a renal crest.",
+    "omniLines": [
+      "Follow the cup toward a major calyx.",
+      "This model uses human calyces. Canids instead have a renal crest."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "major_calyx": {
+    "name": "Major calyx",
+    "latin": "Calyx renalis major",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Channels urine from minor calyces into the renal pelvis.",
+    "funFact": "Several small cups converge into a larger channel.",
+    "omniLines": [
+      "The next chamber is the renal pelvis.",
+      "Several small cups converge into a larger channel."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "ureteropelvic_junction": {
+    "name": "Ureteropelvic junction",
+    "latin": "Junctio ureteropelvica",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Funnels urine from the renal pelvis into the ureter.",
+    "funFact": "This transition is a common site of obstruction.",
+    "omniLines": [
+      "The funnel narrows here.",
+      "This transition is a common site of obstruction."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "ureteric_orifice": {
+    "name": "Ureteric orifice",
+    "latin": "Ostium ureteris",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Admits intermittent jets of urine into the bladder.",
+    "funFact": "The oblique intramural course helps limit reflux during filling.",
+    "omniLines": [
+      "Two openings mark the upper corners of the trigone.",
+      "The oblique intramural course helps limit reflux during filling."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "detrusor_muscle": {
+    "name": "Detrusor muscle",
+    "latin": "Musculus detrusor vesicae",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Smooth muscle of the bladder wall contracts during voiding.",
+    "funFact": "Parasympathetic pelvic nerves stimulate its contraction.",
+    "omniLines": [
+      "The dome shows the muscle layer beneath the lining.",
+      "Parasympathetic pelvic nerves stimulate its contraction."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*glances toward the hallway* Okay, that pint just caught up with me."
+    ]
+  },
+  "internal_urethral_orifice": {
+    "name": "Internal urethral orifice",
+    "latin": "Ostium urethrae internum",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Connects the bladder neck to the urethra.",
+    "funFact": "It is the inferior vertex of the trigone.",
+    "omniLines": [
+      "This opening leads out of the bladder.",
+      "It is the inferior vertex of the trigone."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts comfortably* Quiet deep filtration work going on under my ribs."
+    ]
+  },
+  "external_urethral_orifice": {
+    "name": "External urethral orifice",
+    "latin": "Ostium urethrae externum",
+    "system": "urinary",
+    "zone": "urinary",
+    "function": "Opens from the urethra into the vestibule.",
+    "funFact": "In human female anatomy it lies anterior to the vaginal opening.",
+    "omniLines": [
+      "This is the end of the urinary route.",
+      "In human female anatomy it lies anterior to the vaginal opening."
+    ],
+    "minimapRegion": "abdomen",
+    "teleport": false,
+    "sensationLines": [
+      "*shifts slightly* Definitely time to stretch my legs."
+    ]
   }
 }

@@ -126,10 +126,24 @@ def encode(wav, sr, path):
                     '-b:a', '40k', path], check=True)
 
 
+def _write_json(path, obj, **kwargs):
+    tmp = path + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump(obj, f, **kwargs)
+    for attempt in range(5):
+        try:
+            os.replace(tmp, path)
+            return
+        except OSError:
+            if attempt == 4:
+                raise
+            time.sleep(0.15)
+
+
 def write_manifest(state):
     clips = {k: [v['voice'], v['dur']] for k, v in sorted(state.items()) if v.get('dur')}
     os.makedirs(OUT, exist_ok=True)
-    json.dump({'clips': clips}, open(OUT + 'manifest.json', 'w'), separators=(',', ':'))
+    _write_json(OUT + 'manifest.json', {'clips': clips}, separators=(',', ':'))
     return len(clips)
 
 
@@ -179,7 +193,7 @@ def main():
     print(f'to voice: {len(todo)} lines', flush=True)
     if not todo:
         print('manifest clips:', write_manifest(state))
-        json.dump(state, open(STATE, 'w'), indent=0)
+        _write_json(STATE, state, indent=0)
         return
 
     import torch
@@ -226,12 +240,12 @@ def main():
         state[l['key']] = {'voice': l['voice'], 'sig': sig, 'dur': round(dur, 3), 'seed': seed,
                            'ok': sane(dur, say), 'say': say}
         if i % 10 == 0 or i == len(todo) - 1:
-            json.dump(state, open(STATE, 'w'), indent=0)
+            _write_json(STATE, state, indent=0)
             write_manifest(state)
             el = time.time() - t0
             print(f'[{i + 1}/{len(todo)}] {l["voice"]} {l["expression"]} {dur:.1f}s  '
                   f'eta {el / (i + 1) * (len(todo) - i - 1) / 60:.0f} min  | {say[:60]}', flush=True)
-    json.dump(state, open(STATE, 'w'), indent=0)
+    _write_json(STATE, state, indent=0)
     print('done; manifest clips:', write_manifest(state), 'flagged:', sum(1 for v in state.values() if v.get('ok') is False))
 
 

@@ -3,6 +3,11 @@ import { useEffect, useRef, useState } from 'react';
 import { loadClassmate } from '../../data/loader';
 import type { DialogueFile, ScenarioId } from '../../data/types';
 import { eventLines, LinePicker } from '../../game/systems/dialogue';
+import {
+  marisRoutineStore,
+  sampleMarisRoutine,
+  type MarisRoutineActivity,
+} from '../../game/systems/marisRoutine';
 import { useSession, useSettings, useProgress, type TeleportResult } from '../../state';
 import { Button, Modal, Toggle } from '../kit';
 import { SettingsControls } from '../menus/SettingsControls';
@@ -64,7 +69,10 @@ export function Hud() {
   const triggerEntrancePulse = useSession((s) => s.triggerEntrancePulse);
   const setEntranceHint = useSession((s) => s.setEntranceHint);
   const setPaused = useSession((s) => s.setPaused);
+  const autoTour = useSession((s) => s.autoTour);
   const cancelAutopilot = useSession((s) => s.cancelAutopilot);
+  const stopAutoTour = useSession((s) => s.stopAutoTour);
+  const skipAutoTourStop = useSession((s) => s.skipAutoTourStop);
   const resetFreeLook = useSession((s) => s.resetFreeLook);
   const toggleAutoLevel = useSession((s) => s.toggleAutoLevel);
   const setHoldingLevel = useSession((s) => s.setHoldingLevel);
@@ -90,6 +98,7 @@ export function Hud() {
   const [teleportNotice, setTeleportNotice] = useState<string | null>(null);
   const [dialogue, setDialogue] = useState<DialogueFile | null>(null);
   const [classmateName, setClassmateName] = useState('Linda');
+  const [sizeScale, setSizeScale] = useState(1);
   const prevZoneRef = useRef(zoneId);
   const prevContextRef = useRef<{ zoneId: string; scenarioId: string } | null>(null);
   const pickerRef = useRef(new LinePicker());
@@ -183,6 +192,7 @@ export function Hud() {
         if (!active) return;
         setDialogue(loaded.dialogue);
         setClassmateName(loaded.config.displayName || 'Linda');
+        setSizeScale(loaded.config.sizeScale ?? 1);
       })
       .catch(() => {
         if (active) setDialogue(null);
@@ -236,6 +246,63 @@ export function Hud() {
       );
     }, 1050);
     return () => clearTimeout(replyTimer);
+  }, [dialogue, zoneId, scenarioId, classmateId, classmateName, pushDialogue]);
+
+  const lastMarisActivityRef = useRef<MarisRoutineActivity | null>(null);
+  useEffect(() => {
+    if (classmateId !== 'maris' || scenarioId !== 'whole_day' || zoneId !== 'exterior' || !dialogue) {
+      lastMarisActivityRef.current = null;
+      return;
+    }
+    lastMarisActivityRef.current = sampleMarisRoutine(marisRoutineStore.getState().hour).activity;
+    let replyTimer: ReturnType<typeof setTimeout> | undefined;
+    const unsub = marisRoutineStore.subscribe((state) => {
+      const sample = sampleMarisRoutine(state.hour);
+      if (sample.activity === lastMarisActivityRef.current) return;
+      lastMarisActivityRef.current = sample.activity;
+      const activityKey = `phase:${sample.activity}`;
+      const phaseKey = `phase:${sample.phase}`;
+      const hasActivity = Boolean(
+        dialogue.omni?.[activityKey] ||
+          dialogue.classmateUnaware?.[activityKey] ||
+          dialogue.classmateUnaware?.[`${activityKey}@whole_day`],
+      );
+      const key = hasActivity ? activityKey : phaseKey;
+      const { omniLine, classmateLine } = eventLines(pickerRef.current, dialogue, key, {
+        scenarioId: 'whole_day',
+      });
+      if (omniLine) {
+        pushDialogue(
+          buildDialogueMessage({
+            speaker: 'omni',
+            classmateId,
+            classmateName,
+            eventKey: key,
+            scenarioId: 'whole_day',
+            text: omniLine,
+          }),
+        );
+      }
+      if (classmateLine) {
+        if (replyTimer) clearTimeout(replyTimer);
+        replyTimer = setTimeout(() => {
+          pushDialogue(
+            buildDialogueMessage({
+              speaker: 'classmate',
+              classmateId,
+              classmateName,
+              eventKey: key,
+              scenarioId: 'whole_day',
+              text: classmateLine,
+            }),
+          );
+        }, 950);
+      }
+    });
+    return () => {
+      unsub();
+      if (replyTimer) clearTimeout(replyTimer);
+    };
   }, [dialogue, zoneId, scenarioId, classmateId, classmateName, pushDialogue]);
 
   useEffect(() => {
@@ -515,14 +582,14 @@ export function Hud() {
           <span className="wp-hud-slider-head">
             <span>Size</span>
             <span className="wp-tabular" style={{ color: 'var(--wp-accent-scanner)' }}>
-              {formatBusLength(clampedBusScale,zoneId)}
+              {formatBusLength(clampedBusScale, zoneId, sizeScale)}
             </span>
           </span>
           <input
             type="range"
             className="wp-slider"
             aria-label="Omnibus size"
-            aria-valuetext={formatBusLength(clampedBusScale,zoneId)}
+            aria-valuetext={formatBusLength(clampedBusScale, zoneId, sizeScale)}
             min={sizeRange.min}
             max={sizeRange.max}
             step={0.005}
@@ -543,7 +610,7 @@ export function Hud() {
             className="wp-slider"
             aria-label="Flight speed"
             min={0}
-            max={1}
+            max={2}
             step={0.02}
             value={speed}
             onChange={(e) => setSpeed(Number(e.target.value))}
@@ -660,30 +727,61 @@ export function Hud() {
         </div>
       </div>
 
-      {/* Active Autopilot Bar + Unlocked Free-Look Controls */}
-      {!uiHidden && autopilot?.phase === 'flying' && !showAtlas && (
+      {/* Active Autopilot / Automatic Tour Bar + Unlocked Free-Look Controls */}
+      {!uiHidden && (autopilot?.phase === 'flying' || autoTour?.active) && !showAtlas && (
         <div className="wp-autopilot-bar wp-hud-interactive" role="status" aria-live="polite">
-          <span className="wp-pill">Autopilot</span>
+          <span className="wp-pill">
+            {autoTour?.active
+              ? `Auto-Tour ${autoTour.currentIndex + 1}/${autoTour.stops.length}`
+              : 'Autopilot'}
+          </span>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-              To {autopilot.label}
+              {autoTour?.active && autoTour.stage === 'scanning'
+                ? `Scanning ${autoTour.currentLabel}`
+                : autoTour?.active && autoTour.stage === 'waiting_dialogue'
+                  ? `Listening · ${autoTour.currentLabel}`
+                  : `To ${autoTour?.active ? autoTour.currentLabel : autopilot?.label}`}
             </div>
             <div className="wp-flight-progress">
-              {autopilot.guidance === 'aiming' ? 'Aligning scanner'
-                : autopilot.guidance === 'phasing' ? 'OMNI · Phase assistance active'
-                : autopilot.guidance === 'rerouting' ? 'Finding a clear passage'
-                : autopilot.guidance === 'waiting' ? 'Waiting for valve'
-                : autopilot.guidance === 'avoiding' ? 'Avoiding obstacle'
-                : nextZone ? `Next · ${nextZone.replace(/_/g, ' ')}`
-                : autopilot.distanceLengths !== undefined
-                  ? autopilot.distanceLengths <= 1 ? 'Final approach' : `~${autopilot.distanceLengths} bus lengths`
-                  : 'Plotting approach'}
+              {autoTour?.active && autoTour.stage === 'scanning'
+                ? 'Activating scanner...'
+                : autoTour?.active && autoTour.stage === 'waiting_dialogue'
+                  ? 'Waiting for dialogue to finish...'
+                  : autopilot?.guidance === 'aiming'
+                    ? 'Aligning scanner'
+                    : autopilot?.guidance === 'phasing'
+                      ? 'OMNI · Phase assistance active'
+                      : autopilot?.guidance === 'rerouting'
+                        ? 'Finding a clear passage'
+                        : autopilot?.guidance === 'waiting'
+                          ? 'Waiting for valve'
+                          : autopilot?.guidance === 'avoiding'
+                            ? 'Avoiding obstacle'
+                            : nextZone
+                              ? `Next · ${nextZone.replace(/_/g, ' ')}`
+                              : autopilot?.distanceLengths !== undefined
+                                ? autopilot.distanceLengths <= 1
+                                  ? 'Final approach'
+                                  : `~${autopilot.distanceLengths} bus lengths`
+                                : 'Plotting approach'}
             </div>
           </div>
-          <Button variant="secondary" ariaLabel="Re-center camera" onClick={() => resetFreeLook()}>
-            Center
-          </Button>
-          <Button variant="primary" ariaLabel="Cancel autopilot" onClick={() => cancelAutopilot()}>
+          {autoTour?.active && (
+            <Button variant="secondary" ariaLabel="Skip to next tour stop" onClick={() => skipAutoTourStop()}>
+              Skip
+            </Button>
+          )}
+          {autopilot?.phase === 'flying' && (
+            <Button variant="secondary" ariaLabel="Re-center camera" onClick={() => resetFreeLook()}>
+              Center
+            </Button>
+          )}
+          <Button
+            variant="primary"
+            ariaLabel={autoTour?.active ? 'Stop auto-tour' : 'Cancel autopilot'}
+            onClick={() => (autoTour?.active ? stopAutoTour() : cancelAutopilot())}
+          >
             Stop
           </Button>
         </div>

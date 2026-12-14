@@ -16,7 +16,7 @@ const ALERT_RE = /\b(acid|pH|caution|warning|narrow|shrink|too large|bump|diseng
 function expressionFor(speaker, eventKey, scenarioId, text) {
   const t = text.trim();
   if (speaker === 'classmate') {
-    if (scenarioId === 'sleeping' || scenarioId === 'nap_bench' || /^\*.*\*$/.test(t)) return 'sleepy';
+    if (scenarioId === 'sleeping' || scenarioId === 'nap_bench' || eventKey === 'phase:beach_sleep' || /^\*.*\*$/.test(t)) return 'sleepy';
     if (TEASING_EVENTS.has(eventKey) || TEASING_RE.test(t)) return 'teasing';
     if (eventKey.startsWith('scan:') || CURIOUS_EVENTS.has(eventKey) || t.includes('?') || CURIOUS_RE.test(t)) return 'curious';
     return 'warm';
@@ -151,6 +151,7 @@ function describe(label) {
     const [kind, arg] = [ev.split(':')[0], ev.split(':').slice(1).join(':')];
     const where = sc ? ` · ${scen(sc)}` : '';
     if (kind === 'scenario') return { cat: 'Scenarios', title: `${scen(arg)}` };
+    if (kind === 'phase') return { cat: 'Routine', title: `${spaced(arg)}${where}` };
     if (kind === 'enterZone') return { cat: a === 'unaware' ? 'Sensations' : 'Arrivals', title: `${zoneName(arg)}${where}` };
     if (kind === 'scanZone') return { cat: 'Sensations', title: `Scanned: ${zoneName(arg)}${where}` };
     if (kind === 'scanSystem') return { cat: 'Sensations', title: `Scanned: ${spaced(arg)} system${where}` };

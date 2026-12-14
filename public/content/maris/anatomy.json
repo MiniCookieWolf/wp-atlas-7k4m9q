@@ -1,0 +1,2476 @@
+{
+  "upper_conical_teeth": {
+    "name": "Upper conical teeth",
+    "zone": "mouth",
+    "system": "digestive",
+    "minimapRegion": "head",
+    "function": "These erupted upper teeth are a Maris hybrid feature.",
+    "funFact": "Real sperm whales generally lack visible upper teeth.",
+    "omniLines": [
+      "Upper conical teeth. These erupted upper teeth are a Maris hybrid feature.",
+      "Real sperm whales generally lack visible upper teeth."
+    ]
+  },
+  "lower_mandibular_teeth": {
+    "name": "Lower mandibular teeth",
+    "zone": "mouth",
+    "system": "digestive",
+    "minimapRegion": "head",
+    "function": "Conical lower teeth line the narrow mandible.",
+    "funFact": "Real sperm whales can capture squid by suction.",
+    "omniLines": [
+      "Lower mandibular teeth. Conical lower teeth line the narrow mandible.",
+      "Real sperm whales can capture squid by suction."
+    ]
+  },
+  "palatal_tooth_sockets": {
+    "name": "Palatal tooth sockets",
+    "zone": "mouth",
+    "system": "digestive",
+    "minimapRegion": "head",
+    "function": "These recesses mark the opposing arcade.",
+    "funFact": "In sperm whales, lower teeth fit into upper sockets.",
+    "omniLines": [
+      "Palatal tooth sockets. These recesses mark the opposing arcade.",
+      "In sperm whales, lower teeth fit into upper sockets."
+    ]
+  },
+  "narrow_mandible": {
+    "name": "Narrow mandible",
+    "zone": "mouth",
+    "system": "digestive",
+    "minimapRegion": "head",
+    "function": "The lower jaw supports the tooth rows.",
+    "funFact": "Its posterior fat bodies also conduct underwater sound.",
+    "omniLines": [
+      "Narrow mandible. The lower jaw supports the tooth rows.",
+      "Its posterior fat bodies also conduct underwater sound."
+    ]
+  },
+  "suction_tongue": {
+    "name": "Suction tongue",
+    "zone": "mouth",
+    "system": "digestive",
+    "minimapRegion": "head",
+    "function": "Tongue retraction increases oral volume and draws prey inward.",
+    "funFact": "Nearby on this map — Hard palate. The bony palate braces the oral roof.",
+    "omniLines": [
+      "Suction tongue. Tongue retraction increases oral volume and draws prey inward.",
+      "Nearby on this map — Hard palate. The bony palate braces the oral roof."
+    ]
+  },
+  "hard_palate": {
+    "name": "Hard palate",
+    "zone": "mouth",
+    "system": "digestive",
+    "minimapRegion": "head",
+    "function": "The bony palate braces the oral roof.",
+    "funFact": "Nearby on this map — Soft palate. The muscular rear palate borders the pharynx.",
+    "omniLines": [
+      "Hard palate. The bony palate braces the oral roof.",
+      "Nearby on this map — Soft palate. The muscular rear palate borders the pharynx."
+    ]
+  },
+  "soft_palate": {
+    "name": "Soft palate",
+    "zone": "mouth",
+    "system": "digestive",
+    "minimapRegion": "head",
+    "function": "The muscular rear palate borders the pharynx.",
+    "funFact": "Nearby on this map — Faucial pillars. Paired folds frame the passage into the pharynx.",
+    "omniLines": [
+      "Soft palate. The muscular rear palate borders the pharynx.",
+      "Nearby on this map — Faucial pillars. Paired folds frame the passage into the pharynx."
+    ]
+  },
+  "faucial_pillars": {
+    "name": "Faucial pillars",
+    "zone": "mouth",
+    "system": "digestive",
+    "minimapRegion": "head",
+    "function": "Paired folds frame the passage into the pharynx.",
+    "funFact": "Nearby on this map — Uvula. This mobile palatal landmark is part of the hybrid teaching model.",
+    "omniLines": [
+      "Faucial pillars. Paired folds frame the passage into the pharynx.",
+      "Nearby on this map — Uvula. This mobile palatal landmark is part of the hybrid teaching model."
+    ]
+  },
+  "uvula": {
+    "name": "Uvula",
+    "zone": "mouth",
+    "system": "digestive",
+    "minimapRegion": "head",
+    "function": "This mobile palatal landmark is part of the hybrid teaching model.",
+    "funFact": "It swings when touched by the Omnibus.",
+    "omniLines": [
+      "Uvula. This mobile palatal landmark is part of the hybrid teaching model.",
+      "It swings when touched by the Omnibus."
+    ]
+  },
+  "blowhole_valve": {
+    "name": "Blowhole valve",
+    "zone": "nasal_complex",
+    "system": "respiratory",
+    "minimapRegion": "head",
+    "function": "The single blowhole lies left of the midline.",
+    "funFact": "It seals during a dive.",
+    "omniLines": [
+      "Blowhole valve. The single blowhole lies left of the midline.",
+      "It seals during a dive."
+    ]
+  },
+  "vestibular_sac": {
+    "name": "Vestibular sac",
+    "zone": "nasal_complex",
+    "system": "respiratory",
+    "minimapRegion": "head",
+    "function": "The vestibule leads into asymmetrical passageways.",
+    "funFact": "Nearby on this map — Left nasal passage. This is the principal route for respiratory air.",
+    "omniLines": [
+      "Vestibular sac. The vestibule leads into asymmetrical passageways.",
+      "Nearby on this map — Left nasal passage. This is the principal route for respiratory air."
+    ]
+  },
+  "left_nasal_passage": {
+    "name": "Left nasal passage",
+    "zone": "nasal_complex",
+    "system": "respiratory",
+    "minimapRegion": "head",
+    "function": "This is the principal route for respiratory air.",
+    "funFact": "Nearby on this map — Right nasal passage. This branch supplies the sound production apparatus.",
+    "omniLines": [
+      "Left nasal passage. This is the principal route for respiratory air.",
+      "Nearby on this map — Right nasal passage. This branch supplies the sound production apparatus."
+    ]
+  },
+  "right_nasal_passage": {
+    "name": "Right nasal passage",
+    "zone": "nasal_complex",
+    "system": "respiratory",
+    "minimapRegion": "head",
+    "function": "This branch supplies the sound production apparatus.",
+    "funFact": "Nearby on this map — Nasal plug. Muscle controls airflow through the nasal complex.",
+    "omniLines": [
+      "Right nasal passage. This branch supplies the sound production apparatus.",
+      "Nearby on this map — Nasal plug. Muscle controls airflow through the nasal complex."
+    ]
+  },
+  "nasal_plug": {
+    "name": "Nasal plug",
+    "zone": "nasal_complex",
+    "system": "respiratory",
+    "minimapRegion": "head",
+    "function": "Muscle controls airflow through the nasal complex.",
+    "funFact": "Nearby on this map — Phonic lips. Pulses of air drive tissue vibration to generate clicks.",
+    "omniLines": [
+      "Nasal plug. Muscle controls airflow through the nasal complex.",
+      "Nearby on this map — Phonic lips. Pulses of air drive tissue vibration to generate clicks."
+    ]
+  },
+  "phonic_lips": {
+    "name": "Phonic lips",
+    "zone": "nasal_complex",
+    "system": "respiratory",
+    "minimapRegion": "head",
+    "function": "Pulses of air drive tissue vibration to generate clicks.",
+    "funFact": "Nearby on this map — Distal air sac. An air interface near the sound source helps redirect acoustic energy.",
+    "omniLines": [
+      "Phonic lips. Pulses of air drive tissue vibration to generate clicks.",
+      "Nearby on this map — Distal air sac. An air interface near the sound source helps redirect acoustic energy."
+    ]
+  },
+  "distal_air_sac": {
+    "name": "Distal air sac",
+    "zone": "nasal_complex",
+    "system": "respiratory",
+    "minimapRegion": "head",
+    "function": "An air interface near the sound source helps redirect acoustic energy.",
+    "funFact": "Nearby on this map — Frontal air sac. This posterior interface reflects sound toward the front of the head.",
+    "omniLines": [
+      "Distal air sac. An air interface near the sound source helps redirect acoustic energy.",
+      "Nearby on this map — Frontal air sac. This posterior interface reflects sound toward the front of the head."
+    ]
+  },
+  "frontal_air_sac": {
+    "name": "Frontal air sac",
+    "zone": "nasal_complex",
+    "system": "respiratory",
+    "minimapRegion": "head",
+    "function": "This posterior interface reflects sound toward the front of the head.",
+    "funFact": "Nearby on this map — Supracranial basin. The skull supports the specialized nasal tissues.",
+    "omniLines": [
+      "Frontal air sac. This posterior interface reflects sound toward the front of the head.",
+      "Nearby on this map — Supracranial basin. The skull supports the specialized nasal tissues."
+    ]
+  },
+  "supracranial_basin": {
+    "name": "Supracranial basin",
+    "zone": "nasal_complex",
+    "system": "respiratory",
+    "minimapRegion": "head",
+    "function": "The skull supports the specialized nasal tissues.",
+    "funFact": "Nearby on this map — Blowhole valve. The single blowhole lies left of the midline.",
+    "omniLines": [
+      "Supracranial basin. The skull supports the specialized nasal tissues.",
+      "Nearby on this map — Blowhole valve. The single blowhole lies left of the midline."
+    ]
+  },
+  "spermaceti_case": {
+    "name": "Spermaceti case",
+    "zone": "spermaceti_organ",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "A connective tissue case surrounds the spermaceti organ.",
+    "funFact": "Nearby on this map — Spermaceti oil chamber. Sound propagates through the wax-rich organ toward the frontal sac.",
+    "omniLines": [
+      "Spermaceti case. A connective tissue case surrounds the spermaceti organ.",
+      "Nearby on this map — Spermaceti oil chamber. Sound propagates through the wax-rich organ toward the frontal sac."
+    ]
+  },
+  "spermaceti_oil_chamber": {
+    "name": "Spermaceti oil chamber",
+    "zone": "spermaceti_organ",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "Sound propagates through the wax-rich organ toward the frontal sac.",
+    "funFact": "Nearby on this map — Junk lenses. Stacked fat bodies below the case help shape outgoing clicks.",
+    "omniLines": [
+      "Spermaceti oil chamber. Sound propagates through the wax-rich organ toward the frontal sac.",
+      "Nearby on this map — Junk lenses. Stacked fat bodies below the case help shape outgoing clicks."
+    ]
+  },
+  "junk_lenses": {
+    "name": "Junk lenses",
+    "zone": "spermaceti_organ",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "Stacked fat bodies below the case help shape outgoing clicks.",
+    "funFact": "Nearby on this map — Melonic connective septa. Fibrous partitions separate acoustic fat bodies.",
+    "omniLines": [
+      "Junk lenses. Stacked fat bodies below the case help shape outgoing clicks.",
+      "Nearby on this map — Melonic connective septa. Fibrous partitions separate acoustic fat bodies."
+    ]
+  },
+  "melonic_connective_septa": {
+    "name": "Melonic connective septa",
+    "zone": "spermaceti_organ",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "Fibrous partitions separate acoustic fat bodies.",
+    "funFact": "Nearby on this map — Anterior acoustic lens. The anterior fat complex helps direct acoustic energy.",
+    "omniLines": [
+      "Melonic connective septa. Fibrous partitions separate acoustic fat bodies.",
+      "Nearby on this map — Anterior acoustic lens. The anterior fat complex helps direct acoustic energy."
+    ]
+  },
+  "anterior_acoustic_lens": {
+    "name": "Anterior acoustic lens",
+    "zone": "spermaceti_organ",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "The anterior fat complex helps direct acoustic energy.",
+    "funFact": "Nearby on this map — Echolocation focus zone. These rings illustrate a directional sound beam.",
+    "omniLines": [
+      "Anterior acoustic lens. The anterior fat complex helps direct acoustic energy.",
+      "Nearby on this map — Echolocation focus zone. These rings illustrate a directional sound beam."
+    ]
+  },
+  "echolocation_focus_zone": {
+    "name": "Echolocation focus zone",
+    "zone": "spermaceti_organ",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "These rings illustrate a directional sound beam.",
+    "funFact": "They are a teaching aid, not a tissue.",
+    "omniLines": [
+      "Echolocation focus zone. These rings illustrate a directional sound beam.",
+      "They are a teaching aid, not a tissue."
+    ]
+  },
+  "epiglottic_spool": {
+    "name": "Epiglottic spool",
+    "zone": "pharynx",
+    "system": "respiratory",
+    "minimapRegion": "neck",
+    "function": "The elongated epiglottis contributes to the projecting larynx.",
+    "funFact": "Nearby on this map — Goosebeak larynx. The laryngeal projection fits into the nasal route.",
+    "omniLines": [
+      "Epiglottic spool. The elongated epiglottis contributes to the projecting larynx.",
+      "Nearby on this map — Goosebeak larynx. The laryngeal projection fits into the nasal route."
+    ]
+  },
+  "goosebeak_larynx": {
+    "name": "Goosebeak larynx",
+    "zone": "pharynx",
+    "system": "respiratory",
+    "minimapRegion": "neck",
+    "function": "The laryngeal projection fits into the nasal route.",
+    "funFact": "The model separates the air and food passages.",
+    "omniLines": [
+      "Goosebeak larynx. The laryngeal projection fits into the nasal route.",
+      "The model separates the air and food passages."
+    ]
+  },
+  "arytenoid_cartilage_tube": {
+    "name": "Arytenoid cartilage tube",
+    "zone": "pharynx",
+    "system": "respiratory",
+    "minimapRegion": "neck",
+    "function": "The arytenoid cartilages support the airway.",
+    "funFact": "Nearby on this map — Piriform food channels. Prey can travel on either side of the larynx.",
+    "omniLines": [
+      "Arytenoid cartilage tube. The arytenoid cartilages support the airway.",
+      "Nearby on this map — Piriform food channels. Prey can travel on either side of the larynx."
+    ]
+  },
+  "piriform_food_channels": {
+    "name": "Piriform food channels",
+    "zone": "pharynx",
+    "system": "respiratory",
+    "minimapRegion": "neck",
+    "function": "Prey can travel on either side of the larynx.",
+    "funFact": "Nearby on this map — Cricopharyngeus. Muscle regulates entry into the esophagus.",
+    "omniLines": [
+      "Piriform food channels. Prey can travel on either side of the larynx.",
+      "Nearby on this map — Cricopharyngeus. Muscle regulates entry into the esophagus."
+    ]
+  },
+  "cricopharyngeus": {
+    "name": "Cricopharyngeus",
+    "zone": "pharynx",
+    "system": "respiratory",
+    "minimapRegion": "neck",
+    "function": "Muscle regulates entry into the esophagus.",
+    "funFact": "Nearby on this map — Palatopharyngeal sphincter. This muscular ring embraces the laryngeal projection.",
+    "omniLines": [
+      "Cricopharyngeus. Muscle regulates entry into the esophagus.",
+      "Nearby on this map — Palatopharyngeal sphincter. This muscular ring embraces the laryngeal projection."
+    ]
+  },
+  "palatopharyngeal_sphincter": {
+    "name": "Palatopharyngeal sphincter",
+    "zone": "pharynx",
+    "system": "respiratory",
+    "minimapRegion": "neck",
+    "function": "This muscular ring embraces the laryngeal projection.",
+    "funFact": "Nearby on this map — Epiglottic spool. The elongated epiglottis contributes to the projecting larynx.",
+    "omniLines": [
+      "Palatopharyngeal sphincter. This muscular ring embraces the laryngeal projection.",
+      "Nearby on this map — Epiglottic spool. The elongated epiglottis contributes to the projecting larynx."
+    ]
+  },
+  "pinna_canal_inlet": {
+    "name": "Pinna canal inlet",
+    "zone": "ear_canal_left",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "Maris has external pinnae for hearing on land.",
+    "funFact": "Real whales lack external ear flaps.",
+    "omniLines": [
+      "Pinna canal inlet. Maris has external pinnae for hearing on land.",
+      "Real whales lack external ear flaps."
+    ]
+  },
+  "muscular_dive_seal": {
+    "name": "Muscular dive seal",
+    "zone": "ear_canal_left",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "This hybrid canal narrows underwater. Use the jaw pathway instead.",
+    "funFact": "Nearby on this map — Ceruminous plug fold. Wax accumulates in cetacean ear canals.",
+    "omniLines": [
+      "Muscular dive seal. This hybrid canal narrows underwater. Use the jaw pathway instead.",
+      "Nearby on this map — Ceruminous plug fold. Wax accumulates in cetacean ear canals."
+    ]
+  },
+  "ceruminous_plug_fold": {
+    "name": "Ceruminous plug fold",
+    "zone": "ear_canal_left",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "Wax accumulates in cetacean ear canals.",
+    "funFact": "Nearby on this map — External auditory meatus. This hybrid passage conducts sound in air.",
+    "omniLines": [
+      "Ceruminous plug fold. Wax accumulates in cetacean ear canals.",
+      "Nearby on this map — External auditory meatus. This hybrid passage conducts sound in air."
+    ]
+  },
+  "external_auditory_meatus": {
+    "name": "External auditory meatus",
+    "zone": "ear_canal_left",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "This hybrid passage conducts sound in air.",
+    "funFact": "Nearby on this map — Tympanic conus. The membrane marks the boundary of the middle ear.",
+    "omniLines": [
+      "External auditory meatus. This hybrid passage conducts sound in air.",
+      "Nearby on this map — Tympanic conus. The membrane marks the boundary of the middle ear."
+    ]
+  },
+  "tympanic_conus": {
+    "name": "Tympanic conus",
+    "zone": "ear_canal_left",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "The membrane marks the boundary of the middle ear.",
+    "funFact": "Crossing it is simulated.",
+    "omniLines": [
+      "Tympanic conus. The membrane marks the boundary of the middle ear.",
+      "Crossing it is simulated."
+    ]
+  },
+  "acoustic_fat_body": {
+    "name": "Acoustic fat body",
+    "zone": "middle_ear_left",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "Specialized fats transmit underwater vibrations toward the ear.",
+    "funFact": "Nearby on this map — Mandibular pan bone. The thin jaw wall borders the acoustic fat body.",
+    "omniLines": [
+      "Acoustic fat body. Specialized fats transmit underwater vibrations toward the ear.",
+      "Nearby on this map — Mandibular pan bone. The thin jaw wall borders the acoustic fat body."
+    ]
+  },
+  "mandibular_pan_bone": {
+    "name": "Mandibular pan bone",
+    "zone": "middle_ear_left",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "The thin jaw wall borders the acoustic fat body.",
+    "funFact": "Nearby on this map — Tympanoperiotic bulla. Dense bones enclose the hearing apparatus.",
+    "omniLines": [
+      "Mandibular pan bone. The thin jaw wall borders the acoustic fat body.",
+      "Nearby on this map — Tympanoperiotic bulla. Dense bones enclose the hearing apparatus."
+    ]
+  },
+  "tympanoperiotic_bulla": {
+    "name": "Tympanoperiotic bulla",
+    "zone": "middle_ear_left",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "Dense bones enclose the hearing apparatus.",
+    "funFact": "Nearby on this map — Malleus. The hammer transfers vibration to the incus.",
+    "omniLines": [
+      "Tympanoperiotic bulla. Dense bones enclose the hearing apparatus.",
+      "Nearby on this map — Malleus. The hammer transfers vibration to the incus."
+    ]
+  },
+  "malleus": {
+    "name": "Malleus",
+    "zone": "middle_ear_left",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "The hammer transfers vibration to the incus.",
+    "funFact": "Nearby on this map — Incus. The anvil links malleus and stapes.",
+    "omniLines": [
+      "Malleus. The hammer transfers vibration to the incus.",
+      "Nearby on this map — Incus. The anvil links malleus and stapes."
+    ]
+  },
+  "incus": {
+    "name": "Incus",
+    "zone": "middle_ear_left",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "The anvil links malleus and stapes.",
+    "funFact": "Nearby on this map — Stapes. The stirrup acts at the oval window.",
+    "omniLines": [
+      "Incus. The anvil links malleus and stapes.",
+      "Nearby on this map — Stapes. The stirrup acts at the oval window."
+    ]
+  },
+  "stapes": {
+    "name": "Stapes",
+    "zone": "middle_ear_left",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "The stirrup acts at the oval window.",
+    "funFact": "Nearby on this map — Tympanic sinus foam. The surrounding sinus system helps isolate the ear acoustically.",
+    "omniLines": [
+      "Stapes. The stirrup acts at the oval window.",
+      "Nearby on this map — Tympanic sinus foam. The surrounding sinus system helps isolate the ear acoustically."
+    ]
+  },
+  "tympanic_sinus_foam": {
+    "name": "Tympanic sinus foam",
+    "zone": "middle_ear_left",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "The surrounding sinus system helps isolate the ear acoustically.",
+    "funFact": "Nearby on this map — Cochlea spiral. Sensory cells convert mechanical vibration into nerve signals.",
+    "omniLines": [
+      "Tympanic sinus foam. The surrounding sinus system helps isolate the ear acoustically.",
+      "Nearby on this map — Cochlea spiral. Sensory cells convert mechanical vibration into nerve signals."
+    ]
+  },
+  "cochlea_spiral": {
+    "name": "Cochlea spiral",
+    "zone": "middle_ear_left",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "Sensory cells convert mechanical vibration into nerve signals.",
+    "funFact": "Nearby on this map — Eustachian orifice. The auditory tube connects with the pharynx.",
+    "omniLines": [
+      "Cochlea spiral. Sensory cells convert mechanical vibration into nerve signals.",
+      "Nearby on this map — Eustachian orifice. The auditory tube connects with the pharynx."
+    ]
+  },
+  "eustachian_orifice": {
+    "name": "Eustachian orifice",
+    "zone": "middle_ear_left",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "The auditory tube connects with the pharynx.",
+    "funFact": "Nearby on this map — Acoustic fat body. Specialized fats transmit underwater vibrations toward the ear.",
+    "omniLines": [
+      "Eustachian orifice. The auditory tube connects with the pharynx.",
+      "Nearby on this map — Acoustic fat body. Specialized fats transmit underwater vibrations toward the ear."
+    ]
+  },
+  "pinna_canal_inlet_right": {
+    "name": "Pinna canal inlet right",
+    "zone": "ear_canal_right",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "Maris has external pinnae for hearing on land.",
+    "funFact": "Real whales lack external ear flaps.",
+    "omniLines": [
+      "Pinna canal inlet right. Maris has external pinnae for hearing on land.",
+      "Real whales lack external ear flaps."
+    ]
+  },
+  "muscular_dive_seal_right": {
+    "name": "Muscular dive seal right",
+    "zone": "ear_canal_right",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "This hybrid canal narrows underwater. Use the jaw pathway instead.",
+    "funFact": "Nearby on this map — Ceruminous plug fold right. Wax accumulates in cetacean ear canals.",
+    "omniLines": [
+      "Muscular dive seal right. This hybrid canal narrows underwater. Use the jaw pathway instead.",
+      "Nearby on this map — Ceruminous plug fold right. Wax accumulates in cetacean ear canals."
+    ]
+  },
+  "ceruminous_plug_fold_right": {
+    "name": "Ceruminous plug fold right",
+    "zone": "ear_canal_right",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "Wax accumulates in cetacean ear canals.",
+    "funFact": "Nearby on this map — External auditory meatus right. This hybrid passage conducts sound in air.",
+    "omniLines": [
+      "Ceruminous plug fold right. Wax accumulates in cetacean ear canals.",
+      "Nearby on this map — External auditory meatus right. This hybrid passage conducts sound in air."
+    ]
+  },
+  "external_auditory_meatus_right": {
+    "name": "External auditory meatus right",
+    "zone": "ear_canal_right",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "This hybrid passage conducts sound in air.",
+    "funFact": "Nearby on this map — Tympanic conus right. The membrane marks the boundary of the middle ear.",
+    "omniLines": [
+      "External auditory meatus right. This hybrid passage conducts sound in air.",
+      "Nearby on this map — Tympanic conus right. The membrane marks the boundary of the middle ear."
+    ]
+  },
+  "tympanic_conus_right": {
+    "name": "Tympanic conus right",
+    "zone": "ear_canal_right",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "The membrane marks the boundary of the middle ear.",
+    "funFact": "Crossing it is simulated.",
+    "omniLines": [
+      "Tympanic conus right. The membrane marks the boundary of the middle ear.",
+      "Crossing it is simulated."
+    ]
+  },
+  "acoustic_fat_body_right": {
+    "name": "Acoustic fat body right",
+    "zone": "middle_ear_right",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "Specialized fats transmit underwater vibrations toward the ear.",
+    "funFact": "Nearby on this map — Mandibular pan bone right. The thin jaw wall borders the acoustic fat body.",
+    "omniLines": [
+      "Acoustic fat body right. Specialized fats transmit underwater vibrations toward the ear.",
+      "Nearby on this map — Mandibular pan bone right. The thin jaw wall borders the acoustic fat body."
+    ]
+  },
+  "mandibular_pan_bone_right": {
+    "name": "Mandibular pan bone right",
+    "zone": "middle_ear_right",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "The thin jaw wall borders the acoustic fat body.",
+    "funFact": "Nearby on this map — Tympanoperiotic bulla right. Dense bones enclose the hearing apparatus.",
+    "omniLines": [
+      "Mandibular pan bone right. The thin jaw wall borders the acoustic fat body.",
+      "Nearby on this map — Tympanoperiotic bulla right. Dense bones enclose the hearing apparatus."
+    ]
+  },
+  "tympanoperiotic_bulla_right": {
+    "name": "Tympanoperiotic bulla right",
+    "zone": "middle_ear_right",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "Dense bones enclose the hearing apparatus.",
+    "funFact": "Nearby on this map — Malleus right. The hammer transfers vibration to the incus.",
+    "omniLines": [
+      "Tympanoperiotic bulla right. Dense bones enclose the hearing apparatus.",
+      "Nearby on this map — Malleus right. The hammer transfers vibration to the incus."
+    ]
+  },
+  "malleus_right": {
+    "name": "Malleus right",
+    "zone": "middle_ear_right",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "The hammer transfers vibration to the incus.",
+    "funFact": "The handle is a landmark visible through the tympanic membrane.",
+    "omniLines": [
+      "Malleus right. The hammer transfers vibration to the incus.",
+      "The handle is a landmark visible through the tympanic membrane."
+    ]
+  },
+  "incus_right": {
+    "name": "Incus right",
+    "zone": "middle_ear_right",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "The anvil links malleus and stapes.",
+    "funFact": "Its long process ends in a small lenticular process at the incudostapedial joint.",
+    "omniLines": [
+      "Incus right. The anvil links malleus and stapes.",
+      "Its long process ends in a small lenticular process at the incudostapedial joint."
+    ]
+  },
+  "stapes_right": {
+    "name": "Stapes right",
+    "zone": "middle_ear_right",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "The stirrup acts at the oval window.",
+    "funFact": "Two slender crura connect the head to the footplate.",
+    "omniLines": [
+      "Stapes right. The stirrup acts at the oval window.",
+      "Two slender crura connect the head to the footplate."
+    ]
+  },
+  "tympanic_sinus_foam_right": {
+    "name": "Tympanic sinus foam right",
+    "zone": "middle_ear_right",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "The surrounding sinus system helps isolate the ear acoustically.",
+    "funFact": "Nearby on this map — Cochlea spiral right. Sensory cells convert mechanical vibration into nerve signals.",
+    "omniLines": [
+      "Tympanic sinus foam right. The surrounding sinus system helps isolate the ear acoustically.",
+      "Nearby on this map — Cochlea spiral right. Sensory cells convert mechanical vibration into nerve signals."
+    ]
+  },
+  "cochlea_spiral_right": {
+    "name": "Cochlea spiral right",
+    "zone": "middle_ear_right",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "Sensory cells convert mechanical vibration into nerve signals.",
+    "funFact": "Nearby on this map — Eustachian orifice right. The auditory tube connects with the pharynx.",
+    "omniLines": [
+      "Cochlea spiral right. Sensory cells convert mechanical vibration into nerve signals.",
+      "Nearby on this map — Eustachian orifice right. The auditory tube connects with the pharynx."
+    ]
+  },
+  "eustachian_orifice_right": {
+    "name": "Eustachian orifice right",
+    "zone": "middle_ear_right",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "The auditory tube connects with the pharynx.",
+    "funFact": "Nearby on this map — Acoustic fat body right. Specialized fats transmit underwater vibrations toward the ear.",
+    "omniLines": [
+      "Eustachian orifice right. The auditory tube connects with the pharynx.",
+      "Nearby on this map — Acoustic fat body right. Specialized fats transmit underwater vibrations toward the ear."
+    ]
+  },
+  "cartilage_rings": {
+    "name": "Cartilage rings",
+    "zone": "trachea",
+    "system": "respiratory",
+    "minimapRegion": "neck",
+    "function": "Cartilage resists airway collapse.",
+    "funFact": "Nearby on this map — Tracheal bronchus. A separate branch leaves above the main fork for the right lung.",
+    "omniLines": [
+      "Cartilage rings. Cartilage resists airway collapse.",
+      "Nearby on this map — Tracheal bronchus. A separate branch leaves above the main fork for the right lung."
+    ]
+  },
+  "tracheal_bronchus": {
+    "name": "Tracheal bronchus",
+    "zone": "trachea",
+    "system": "respiratory",
+    "minimapRegion": "neck",
+    "function": "A separate branch leaves above the main fork for the right lung.",
+    "funFact": "Nearby on this map — Right main bronchus. This branch supplies the right lung.",
+    "omniLines": [
+      "Tracheal bronchus. A separate branch leaves above the main fork for the right lung.",
+      "Nearby on this map — Right main bronchus. This branch supplies the right lung."
+    ]
+  },
+  "right_main_bronchus": {
+    "name": "Right main bronchus",
+    "zone": "trachea",
+    "system": "respiratory",
+    "minimapRegion": "neck",
+    "function": "This branch supplies the right lung.",
+    "funFact": "Nearby on this map — Left main bronchus. This branch supplies the left lung.",
+    "omniLines": [
+      "Right main bronchus. This branch supplies the right lung.",
+      "Nearby on this map — Left main bronchus. This branch supplies the left lung."
+    ]
+  },
+  "left_main_bronchus": {
+    "name": "Left main bronchus",
+    "zone": "trachea",
+    "system": "respiratory",
+    "minimapRegion": "neck",
+    "function": "This branch supplies the left lung.",
+    "funFact": "Nearby on this map — Carina. A ridge divides the main bronchial entrances.",
+    "omniLines": [
+      "Left main bronchus. This branch supplies the left lung.",
+      "Nearby on this map — Carina. A ridge divides the main bronchial entrances."
+    ]
+  },
+  "carina": {
+    "name": "Carina",
+    "zone": "trachea",
+    "system": "respiratory",
+    "minimapRegion": "neck",
+    "function": "A ridge divides the main bronchial entrances.",
+    "funFact": "Nearby on this map — Cartilage rings. Cartilage resists airway collapse.",
+    "omniLines": [
+      "Carina. A ridge divides the main bronchial entrances.",
+      "Nearby on this map — Cartilage rings. Cartilage resists airway collapse."
+    ]
+  },
+  "unlobed_lung_parenchyma": {
+    "name": "Unlobed lung parenchyma",
+    "zone": "lungs",
+    "system": "respiratory",
+    "minimapRegion": "thorax",
+    "function": "The lung tissue contains compressible air spaces.",
+    "funFact": "Compression at depth can limit nitrogen uptake but does not eliminate diving risks.",
+    "omniLines": [
+      "Unlobed lung parenchyma. The lung tissue contains compressible air spaces.",
+      "Compression at depth can limit nitrogen uptake but does not eliminate diving risks."
+    ]
+  },
+  "pleural_dome": {
+    "name": "Pleural dome",
+    "zone": "lungs",
+    "system": "respiratory",
+    "minimapRegion": "thorax",
+    "function": "A serous covering permits sliding during ventilation.",
+    "funFact": "Nearby on this map — Reinforced bronchioles. Support extends into small cetacean airways.",
+    "omniLines": [
+      "Pleural dome. A serous covering permits sliding during ventilation.",
+      "Nearby on this map — Reinforced bronchioles. Support extends into small cetacean airways."
+    ]
+  },
+  "reinforced_bronchioles": {
+    "name": "Reinforced bronchioles",
+    "zone": "lungs",
+    "system": "respiratory",
+    "minimapRegion": "thorax",
+    "function": "Support extends into small cetacean airways.",
+    "funFact": "Nearby on this map — Alveolar sphincters. These rings illustrate muscular control of distal airways.",
+    "omniLines": [
+      "Reinforced bronchioles. Support extends into small cetacean airways.",
+      "Nearby on this map — Alveolar sphincters. These rings illustrate muscular control of distal airways."
+    ]
+  },
+  "alveolar_sphincters": {
+    "name": "Alveolar sphincters",
+    "zone": "lungs",
+    "system": "respiratory",
+    "minimapRegion": "thorax",
+    "function": "These rings illustrate muscular control of distal airways.",
+    "funFact": "The narrowing during a dive is schematic.",
+    "omniLines": [
+      "Alveolar sphincters. These rings illustrate muscular control of distal airways.",
+      "The narrowing during a dive is schematic."
+    ]
+  },
+  "pulmonary_capillary_bed": {
+    "name": "Pulmonary capillary bed",
+    "zone": "lungs",
+    "system": "respiratory",
+    "minimapRegion": "thorax",
+    "function": "Blood exchanges gases across thin tissue barriers.",
+    "funFact": "Nearby on this map — Unlobed lung parenchyma. The lung tissue contains compressible air spaces.",
+    "omniLines": [
+      "Pulmonary capillary bed. Blood exchanges gases across thin tissue barriers.",
+      "Nearby on this map — Unlobed lung parenchyma. The lung tissue contains compressible air spaces."
+    ]
+  },
+  "cerebral_hemispheres": {
+    "name": "Cerebral hemispheres",
+    "zone": "brain",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "Deep folds increase cortical surface area.",
+    "funFact": "Nearby on this map — Acoustic auditory cortex. Auditory circuits process returning echoes.",
+    "omniLines": [
+      "Cerebral hemispheres. Deep folds increase cortical surface area.",
+      "Nearby on this map — Acoustic auditory cortex. Auditory circuits process returning echoes."
+    ]
+  },
+  "acoustic_auditory_cortex": {
+    "name": "Acoustic auditory cortex",
+    "zone": "brain",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "Auditory circuits process returning echoes.",
+    "funFact": "Nearby on this map — Cerebellum. The cerebellum coordinates movement.",
+    "omniLines": [
+      "Acoustic auditory cortex. Auditory circuits process returning echoes.",
+      "Nearby on this map — Cerebellum. The cerebellum coordinates movement."
+    ]
+  },
+  "cerebellum": {
+    "name": "Cerebellum",
+    "zone": "brain",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "The cerebellum coordinates movement.",
+    "funFact": "Unlike cerebral hemispheres (which control the contralateral body), cerebellar hemispheres coordinate the ipsilateral side via double-crossed superior cerebellar peduncle and corticospinal pathways.",
+    "omniLines": [
+      "Cerebellum. The cerebellum coordinates movement.",
+      "Unlike cerebral hemispheres (which control the contralateral body), cerebellar hemispheres coordinate the ipsilateral side via double-crossed superior cerebellar peduncle and corticospinal pathways."
+    ]
+  },
+  "brainstem": {
+    "name": "Brainstem",
+    "zone": "brain",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "Brainstem circuits regulate vital functions.",
+    "funFact": "Nearby on this map — Pituitary gland. This endocrine gland releases hormones under hypothalamic control.",
+    "omniLines": [
+      "Brainstem. Brainstem circuits regulate vital functions.",
+      "Nearby on this map — Pituitary gland. This endocrine gland releases hormones under hypothalamic control."
+    ]
+  },
+  "pituitary_gland": {
+    "name": "Pituitary gland",
+    "zone": "brain",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "This endocrine gland releases hormones under hypothalamic control.",
+    "funFact": "Because the optic chiasm sits immediately superior to the sella turcica, upward pituitary enlargement classically compresses crossing nasal retinal fibers, producing bitemporal hemianopia.",
+    "omniLines": [
+      "Pituitary gland. This endocrine gland releases hormones under hypothalamic control.",
+      "Because the optic chiasm sits immediately superior to the sella turcica, upward pituitary enlargement classically compresses crossing nasal retinal fibers, producing bitemporal hemianopia."
+    ]
+  },
+  "rete_caroticum_plexus": {
+    "name": "Rete caroticum plexus",
+    "zone": "brain",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "Arterial networks may buffer pressure changes associated with swimming.",
+    "funFact": "Nearby on this map — Blood brain barrier. Specialized capillaries regulate exchange with nervous tissue.",
+    "omniLines": [
+      "Rete caroticum plexus. Arterial networks may buffer pressure changes associated with swimming.",
+      "Nearby on this map — Blood brain barrier. Specialized capillaries regulate exchange with nervous tissue."
+    ]
+  },
+  "blood_brain_barrier": {
+    "name": "Blood brain barrier",
+    "zone": "brain",
+    "system": "nervous",
+    "minimapRegion": "head",
+    "function": "Specialized capillaries regulate exchange with nervous tissue.",
+    "funFact": "The portal simulates crossing this barrier.",
+    "omniLines": [
+      "Blood brain barrier. Specialized capillaries regulate exchange with nervous tissue.",
+      "The portal simulates crossing this barrier."
+    ]
+  },
+  "esophageal_mucosa": {
+    "name": "Esophageal mucosa",
+    "zone": "esophagus",
+    "system": "digestive",
+    "minimapRegion": "neck",
+    "function": "Longitudinal folds allow expansion around prey.",
+    "funFact": "Nearby on this map — Muscularis wall. Coordinated contractions propel prey toward the stomach.",
+    "omniLines": [
+      "Esophageal mucosa. Longitudinal folds allow expansion around prey.",
+      "Nearby on this map — Muscularis wall. Coordinated contractions propel prey toward the stomach."
+    ]
+  },
+  "muscularis_wall": {
+    "name": "Muscularis wall",
+    "zone": "esophagus",
+    "system": "digestive",
+    "minimapRegion": "neck",
+    "function": "Coordinated contractions propel prey toward the stomach.",
+    "funFact": "Nearby on this map — Lower esophageal sphincter. The distal muscular boundary helps limit reflux.",
+    "omniLines": [
+      "Muscularis wall. Coordinated contractions propel prey toward the stomach.",
+      "Nearby on this map — Lower esophageal sphincter. The distal muscular boundary helps limit reflux."
+    ]
+  },
+  "lower_esophageal_sphincter": {
+    "name": "Lower esophageal sphincter",
+    "zone": "esophagus",
+    "system": "digestive",
+    "minimapRegion": "neck",
+    "function": "The distal muscular boundary helps limit reflux.",
+    "funFact": "The abrupt transition from pale stratified squamous esophageal mucosa to pink simple columnar gastric epithelium creates the clinically important Z-line (ora serrata) viewed on upper endoscopy.",
+    "omniLines": [
+      "Lower esophageal sphincter. The distal muscular boundary helps limit reflux.",
+      "The abrupt transition from pale stratified squamous esophageal mucosa to pink simple columnar gastric epithelium creates the clinically important Z-line (ora serrata) viewed on upper endoscopy."
+    ]
+  },
+  "forestomach_chamber": {
+    "name": "Forestomach chamber",
+    "zone": "stomach",
+    "system": "digestive",
+    "minimapRegion": "abdomen",
+    "function": "This muscular first chamber handles mechanical breakdown.",
+    "funFact": "Nearby on this map — Main fundic stomach. Glandular tissue supplies digestive secretions.",
+    "omniLines": [
+      "Forestomach chamber. This muscular first chamber handles mechanical breakdown.",
+      "Nearby on this map — Main fundic stomach. Glandular tissue supplies digestive secretions."
+    ]
+  },
+  "main_fundic_stomach": {
+    "name": "Main fundic stomach",
+    "zone": "stomach",
+    "system": "digestive",
+    "minimapRegion": "abdomen",
+    "function": "Glandular tissue supplies digestive secretions.",
+    "funFact": "Nearby on this map — Connecting channel. A narrow passage joins glandular chambers.",
+    "omniLines": [
+      "Main fundic stomach. Glandular tissue supplies digestive secretions.",
+      "Nearby on this map — Connecting channel. A narrow passage joins glandular chambers."
+    ]
+  },
+  "connecting_channel": {
+    "name": "Connecting channel",
+    "zone": "stomach",
+    "system": "digestive",
+    "minimapRegion": "abdomen",
+    "function": "A narrow passage joins glandular chambers.",
+    "funFact": "Nearby on this map — Pyloric stomach. This chamber regulates delivery to the duodenum.",
+    "omniLines": [
+      "Connecting channel. A narrow passage joins glandular chambers.",
+      "Nearby on this map — Pyloric stomach. This chamber regulates delivery to the duodenum."
+    ]
+  },
+  "pyloric_stomach": {
+    "name": "Pyloric stomach",
+    "zone": "stomach",
+    "system": "digestive",
+    "minimapRegion": "abdomen",
+    "function": "This chamber regulates delivery to the duodenum.",
+    "funFact": "Nearby on this map — Gastric rugae. Folds allow the stomach to distend.",
+    "omniLines": [
+      "Pyloric stomach. This chamber regulates delivery to the duodenum.",
+      "Nearby on this map — Gastric rugae. Folds allow the stomach to distend."
+    ]
+  },
+  "gastric_rugae": {
+    "name": "Gastric rugae",
+    "zone": "stomach",
+    "system": "digestive",
+    "minimapRegion": "abdomen",
+    "function": "Folds allow the stomach to distend.",
+    "funFact": "Because gastric rugae flatten as the stomach fills, they are reserve pleats for distension rather than permanent absorptive structures like small-intestinal plicae circulares.",
+    "omniLines": [
+      "Gastric rugae. Folds allow the stomach to distend.",
+      "Because gastric rugae flatten as the stomach fills, they are reserve pleats for distension rather than permanent absorptive structures like small-intestinal plicae circulares."
+    ]
+  },
+  "squid_beaks_cluster": {
+    "name": "Squid beaks cluster",
+    "zone": "stomach",
+    "system": "digestive",
+    "minimapRegion": "abdomen",
+    "function": "Hard squid beaks resist digestion.",
+    "funFact": "Nearby on this map — Forestomach chamber. This muscular first chamber handles mechanical breakdown.",
+    "omniLines": [
+      "Squid beaks cluster. Hard squid beaks resist digestion.",
+      "Nearby on this map — Forestomach chamber. This muscular first chamber handles mechanical breakdown."
+    ]
+  },
+  "duodenal_ampulla": {
+    "name": "Duodenal ampulla",
+    "zone": "small_intestine",
+    "system": "digestive",
+    "minimapRegion": "abdomen",
+    "function": "The model marks the entry of digestive secretions.",
+    "funFact": "Nearby on this map — Jejunal folds. Mucosal folds increase absorptive surface area.",
+    "omniLines": [
+      "Duodenal ampulla. The model marks the entry of digestive secretions.",
+      "Nearby on this map — Jejunal folds. Mucosal folds increase absorptive surface area."
+    ]
+  },
+  "jejunal_folds": {
+    "name": "Jejunal folds",
+    "zone": "small_intestine",
+    "system": "digestive",
+    "minimapRegion": "abdomen",
+    "function": "Mucosal folds increase absorptive surface area.",
+    "funFact": "Nearby on this map — Intestinal villi. Nutrients cross the epithelium to enter blood or lymph.",
+    "omniLines": [
+      "Jejunal folds. Mucosal folds increase absorptive surface area.",
+      "Nearby on this map — Intestinal villi. Nutrients cross the epithelium to enter blood or lymph."
+    ]
+  },
+  "intestinal_villi": {
+    "name": "Intestinal villi",
+    "zone": "small_intestine",
+    "system": "digestive",
+    "minimapRegion": "abdomen",
+    "function": "Nutrients cross the epithelium to enter blood or lymph.",
+    "funFact": "While portal venous capillaries carry absorbed sugars and peptides straight to the liver, dietary long-chain lipids packaged as chylomicrons bypass the portal vein via lacteals into the thoracic duct.",
+    "omniLines": [
+      "Intestinal villi. Nutrients cross the epithelium to enter blood or lymph.",
+      "While portal venous capillaries carry absorbed sugars and peptides straight to the liver, dietary long-chain lipids packaged as chylomicrons bypass the portal vein via lacteals into the thoracic duct."
+    ]
+  },
+  "ileocolic_junction": {
+    "name": "Ileocolic junction",
+    "zone": "small_intestine",
+    "system": "digestive",
+    "minimapRegion": "abdomen",
+    "function": "This transition leads into the large intestine without a prominent cecal pouch.",
+    "funFact": "Nearby on this map — Duodenal ampulla. The model marks the entry of digestive secretions.",
+    "omniLines": [
+      "Ileocolic junction. This transition leads into the large intestine without a prominent cecal pouch.",
+      "Nearby on this map — Duodenal ampulla. The model marks the entry of digestive secretions."
+    ]
+  },
+  "colon_lumen": {
+    "name": "Colon lumen",
+    "zone": "large_intestine",
+    "system": "digestive",
+    "minimapRegion": "abdomen",
+    "function": "The large intestine reclaims water and electrolytes.",
+    "funFact": "Nearby on this map — Ambergris concretion. This teaching specimen illustrates a rare intestinal concretion.",
+    "omniLines": [
+      "Colon lumen. The large intestine reclaims water and electrolytes.",
+      "Nearby on this map — Ambergris concretion. This teaching specimen illustrates a rare intestinal concretion."
+    ]
+  },
+  "ambergris_concretion": {
+    "name": "Ambergris concretion",
+    "zone": "large_intestine",
+    "system": "digestive",
+    "minimapRegion": "abdomen",
+    "function": "This teaching specimen illustrates a rare intestinal concretion.",
+    "funFact": "One hypothesis links ambergris to indigestible prey fragments.",
+    "omniLines": [
+      "Ambergris concretion. This teaching specimen illustrates a rare intestinal concretion.",
+      "One hypothesis links ambergris to indigestible prey fragments."
+    ]
+  },
+  "bilobed_liver": {
+    "name": "Bilobed liver",
+    "zone": "hepatobiliary",
+    "system": "digestive",
+    "minimapRegion": "abdomen",
+    "function": "The liver processes absorbed nutrients and produces bile.",
+    "funFact": "Nearby on this map — Hepatic portal sinus. Portal blood delivers nutrients from the gut.",
+    "omniLines": [
+      "Bilobed liver. The liver processes absorbed nutrients and produces bile.",
+      "Nearby on this map — Hepatic portal sinus. Portal blood delivers nutrients from the gut."
+    ]
+  },
+  "hepatic_portal_sinus": {
+    "name": "Hepatic portal sinus",
+    "zone": "hepatobiliary",
+    "system": "digestive",
+    "minimapRegion": "abdomen",
+    "function": "Portal blood delivers nutrients from the gut.",
+    "funFact": "Nearby on this map — Common bile duct. Bile drains toward the intestine.",
+    "omniLines": [
+      "Hepatic portal sinus. Portal blood delivers nutrients from the gut.",
+      "Nearby on this map — Common bile duct. Bile drains toward the intestine."
+    ]
+  },
+  "common_bile_duct": {
+    "name": "Common bile duct",
+    "zone": "hepatobiliary",
+    "system": "digestive",
+    "minimapRegion": "abdomen",
+    "function": "Bile drains toward the intestine.",
+    "funFact": "This cetacean model has no gallbladder.",
+    "omniLines": [
+      "Common bile duct. Bile drains toward the intestine.",
+      "This cetacean model has no gallbladder."
+    ]
+  },
+  "pancreas": {
+    "name": "Pancreas",
+    "zone": "hepatobiliary",
+    "system": "digestive",
+    "minimapRegion": "abdomen",
+    "function": "The pancreas provides digestive enzymes and endocrine hormones.",
+    "funFact": "Nearby on this map — Dive spleen. Splenic tissue filters blood and participates in immune responses.",
+    "omniLines": [
+      "Pancreas. The pancreas provides digestive enzymes and endocrine hormones.",
+      "Nearby on this map — Dive spleen. Splenic tissue filters blood and participates in immune responses."
+    ]
+  },
+  "dive_spleen": {
+    "name": "Dive spleen",
+    "zone": "hepatobiliary",
+    "system": "digestive",
+    "minimapRegion": "abdomen",
+    "function": "Splenic tissue filters blood and participates in immune responses.",
+    "funFact": "Blood storage capacity differs among diving mammals.",
+    "omniLines": [
+      "Dive spleen. Splenic tissue filters blood and participates in immune responses.",
+      "Blood storage capacity differs among diving mammals."
+    ]
+  },
+  "epidermis_wrinkled_layer": {
+    "name": "Epidermis wrinkled layer",
+    "zone": "integumentary",
+    "system": "integumentary",
+    "minimapRegion": "limbs",
+    "function": "The outer skin forms a protective barrier.",
+    "funFact": "Nearby on this map — Blubber hypodermis. Blubber provides insulation and energy storage.",
+    "omniLines": [
+      "Epidermis wrinkled layer. The outer skin forms a protective barrier.",
+      "Nearby on this map — Blubber hypodermis. Blubber provides insulation and energy storage."
+    ]
+  },
+  "blubber_hypodermis": {
+    "name": "Blubber hypodermis",
+    "zone": "integumentary",
+    "system": "integumentary",
+    "minimapRegion": "limbs",
+    "function": "Blubber provides insulation and energy storage.",
+    "funFact": "Nearby on this map — Collagen fiber lattice. Collagen resists tension in the skin.",
+    "omniLines": [
+      "Blubber hypodermis. Blubber provides insulation and energy storage.",
+      "Nearby on this map — Collagen fiber lattice. Collagen resists tension in the skin."
+    ]
+  },
+  "collagen_fiber_lattice": {
+    "name": "Collagen fiber lattice",
+    "zone": "integumentary",
+    "system": "integumentary",
+    "minimapRegion": "limbs",
+    "function": "Collagen resists tension in the skin.",
+    "funFact": "Nearby on this map — Subdermal vasoconstrictor plexus. Blood flow near the skin changes heat loss.",
+    "omniLines": [
+      "Collagen fiber lattice. Collagen resists tension in the skin.",
+      "Nearby on this map — Subdermal vasoconstrictor plexus. Blood flow near the skin changes heat loss."
+    ]
+  },
+  "subdermal_vasoconstrictor_plexus": {
+    "name": "Subdermal vasoconstrictor plexus",
+    "zone": "integumentary",
+    "system": "integumentary",
+    "minimapRegion": "limbs",
+    "function": "Blood flow near the skin changes heat loss.",
+    "funFact": "Nearby on this map — Fluke countercurrent vessels. Adjacent arteries and veins transfer heat between opposing flows.",
+    "omniLines": [
+      "Subdermal vasoconstrictor plexus. Blood flow near the skin changes heat loss.",
+      "Nearby on this map — Fluke countercurrent vessels. Adjacent arteries and veins transfer heat between opposing flows."
+    ]
+  },
+  "fluke_countercurrent_vessels": {
+    "name": "Fluke countercurrent vessels",
+    "zone": "integumentary",
+    "system": "integumentary",
+    "minimapRegion": "limbs",
+    "function": "Adjacent arteries and veins transfer heat between opposing flows.",
+    "funFact": "Nearby on this map — Epidermis wrinkled layer. The outer skin forms a protective barrier.",
+    "omniLines": [
+      "Fluke countercurrent vessels. Adjacent arteries and veins transfer heat between opposing flows.",
+      "Nearby on this map — Epidermis wrinkled layer. The outer skin forms a protective barrier."
+    ]
+  },
+  "spermaceti_supracranial_skull": {
+    "name": "Spermaceti supracranial skull",
+    "zone": "musculoskeletal",
+    "system": "skeletal",
+    "minimapRegion": "limbs",
+    "function": "The cranial basin supports acoustic tissues.",
+    "funFact": "Nearby on this map — Floating ribs. Flexible rib attachments accommodate changes in chest volume.",
+    "omniLines": [
+      "Spermaceti supracranial skull. The cranial basin supports acoustic tissues.",
+      "Nearby on this map — Floating ribs. Flexible rib attachments accommodate changes in chest volume."
+    ]
+  },
+  "floating_ribs": {
+    "name": "Floating ribs",
+    "zone": "musculoskeletal",
+    "system": "skeletal",
+    "minimapRegion": "limbs",
+    "function": "Flexible rib attachments accommodate changes in chest volume.",
+    "funFact": "Nearby on this map — Thoracic vertebrae. These vertebrae articulate with ribs.",
+    "omniLines": [
+      "Floating ribs. Flexible rib attachments accommodate changes in chest volume.",
+      "Nearby on this map — Thoracic vertebrae. These vertebrae articulate with ribs."
+    ]
+  },
+  "thoracic_vertebrae": {
+    "name": "Thoracic vertebrae",
+    "zone": "musculoskeletal",
+    "system": "skeletal",
+    "minimapRegion": "limbs",
+    "function": "These vertebrae articulate with ribs.",
+    "funFact": "Nearby on this map — Humanoid limb bones. Maris has hybrid limbs.",
+    "omniLines": [
+      "Thoracic vertebrae. These vertebrae articulate with ribs.",
+      "Nearby on this map — Humanoid limb bones. Maris has hybrid limbs."
+    ]
+  },
+  "humanoid_limb_bones": {
+    "name": "Humanoid limb bones",
+    "zone": "musculoskeletal",
+    "system": "skeletal",
+    "minimapRegion": "limbs",
+    "function": "Maris has hybrid limbs.",
+    "funFact": "Real whales lack weight-bearing hind limbs.",
+    "omniLines": [
+      "Humanoid limb bones. Maris has hybrid limbs.",
+      "Real whales lack weight-bearing hind limbs."
+    ]
+  },
+  "caudal_vertebrae": {
+    "name": "Caudal vertebrae",
+    "zone": "musculoskeletal",
+    "system": "skeletal",
+    "minimapRegion": "limbs",
+    "function": "The tail vertebrae transmit swimming forces.",
+    "funFact": "Nearby on this map — Fibrous fluke core. Dense connective tissue supports the flukes without bones.",
+    "omniLines": [
+      "Caudal vertebrae. The tail vertebrae transmit swimming forces.",
+      "Nearby on this map — Fibrous fluke core. Dense connective tissue supports the flukes without bones."
+    ]
+  },
+  "fibrous_fluke_core": {
+    "name": "Fibrous fluke core",
+    "zone": "musculoskeletal",
+    "system": "skeletal",
+    "minimapRegion": "limbs",
+    "function": "Dense connective tissue supports the flukes without bones.",
+    "funFact": "Nearby on this map — Myoglobin epaxial muscle. Myoglobin binds oxygen in swimming muscle.",
+    "omniLines": [
+      "Fibrous fluke core. Dense connective tissue supports the flukes without bones.",
+      "Nearby on this map — Myoglobin epaxial muscle. Myoglobin binds oxygen in swimming muscle."
+    ]
+  },
+  "myoglobin_epaxial_muscle": {
+    "name": "Myoglobin epaxial muscle",
+    "zone": "musculoskeletal",
+    "system": "skeletal",
+    "minimapRegion": "limbs",
+    "function": "Myoglobin binds oxygen in swimming muscle.",
+    "funFact": "Nearby on this map — Spermaceti supracranial skull. The cranial basin supports acoustic tissues.",
+    "omniLines": [
+      "Myoglobin epaxial muscle. Myoglobin binds oxygen in swimming muscle.",
+      "Nearby on this map — Spermaceti supracranial skull. The cranial basin supports acoustic tissues."
+    ]
+  },
+  "urogenital_slit": {
+    "name": "Urogenital slit",
+    "zone": "reproductive_tract",
+    "system": "reproductive",
+    "minimapRegion": "pelvis",
+    "function": "The external fold protects the urogenital openings.",
+    "funFact": "Nearby on this map — Vaginal mucosa folds. Mucosal folds line this muscular passage.",
+    "omniLines": [
+      "Urogenital slit. The external fold protects the urogenital openings.",
+      "Nearby on this map — Vaginal mucosa folds. Mucosal folds line this muscular passage."
+    ]
+  },
+  "vaginal_mucosa_folds": {
+    "name": "Vaginal mucosa folds",
+    "zone": "reproductive_tract",
+    "system": "reproductive",
+    "minimapRegion": "pelvis",
+    "function": "Mucosal folds line this muscular passage.",
+    "funFact": "Nearby on this map — Cervix. The cervical canal connects the vagina and uterine body.",
+    "omniLines": [
+      "Vaginal mucosa folds. Mucosal folds line this muscular passage.",
+      "Nearby on this map — Cervix. The cervical canal connects the vagina and uterine body."
+    ]
+  },
+  "cervix": {
+    "name": "Cervix",
+    "zone": "reproductive_tract",
+    "system": "reproductive",
+    "minimapRegion": "pelvis",
+    "function": "The cervical canal connects the vagina and uterine body.",
+    "funFact": "Nearby on this map — Bicornuate uterus. The short uterine body branches into paired horns.",
+    "omniLines": [
+      "Cervix. The cervical canal connects the vagina and uterine body.",
+      "Nearby on this map — Bicornuate uterus. The short uterine body branches into paired horns."
+    ]
+  },
+  "bicornuate_uterus": {
+    "name": "Bicornuate uterus",
+    "zone": "reproductive_tract",
+    "system": "reproductive",
+    "minimapRegion": "pelvis",
+    "function": "The short uterine body branches into paired horns.",
+    "funFact": "Nearby on this map — Uterine horns. Each horn extends toward an oviduct.",
+    "omniLines": [
+      "Bicornuate uterus. The short uterine body branches into paired horns.",
+      "Nearby on this map — Uterine horns. Each horn extends toward an oviduct."
+    ]
+  },
+  "uterine_horns": {
+    "name": "Uterine horns",
+    "zone": "reproductive_tract",
+    "system": "reproductive",
+    "minimapRegion": "pelvis",
+    "function": "Each horn extends toward an oviduct.",
+    "funFact": "Nearby on this map — Ovaries. Ovaries produce oocytes and secrete hormones.",
+    "omniLines": [
+      "Uterine horns. Each horn extends toward an oviduct.",
+      "Nearby on this map — Ovaries. Ovaries produce oocytes and secrete hormones."
+    ]
+  },
+  "ovaries": {
+    "name": "Ovaries",
+    "zone": "reproductive_tract",
+    "system": "reproductive",
+    "minimapRegion": "pelvis",
+    "function": "Ovaries produce oocytes and secrete hormones.",
+    "funFact": "Nearby on this map — Urogenital slit. The external fold protects the urogenital openings.",
+    "omniLines": [
+      "Ovaries. Ovaries produce oocytes and secrete hormones.",
+      "Nearby on this map — Urogenital slit. The external fold protects the urogenital openings."
+    ]
+  },
+  "mammary_slit": {
+    "name": "Mammary slit",
+    "zone": "mammary",
+    "system": "reproductive",
+    "minimapRegion": "pelvis",
+    "function": "Paired recesses flank the urogenital region in female cetaceans.",
+    "funFact": "Nearby on this map — Mammary cistern. This enlarged teaching section illustrates a collecting space for milk.",
+    "omniLines": [
+      "Mammary slit. Paired recesses flank the urogenital region in female cetaceans.",
+      "Nearby on this map — Mammary cistern. This enlarged teaching section illustrates a collecting space for milk."
+    ]
+  },
+  "mammary_cistern": {
+    "name": "Mammary cistern",
+    "zone": "mammary",
+    "system": "reproductive",
+    "minimapRegion": "pelvis",
+    "function": "This enlarged teaching section illustrates a collecting space for milk.",
+    "funFact": "Nearby on this map — Alveolar lobules. Secretory units drain into branching mammary ducts.",
+    "omniLines": [
+      "Mammary cistern. This enlarged teaching section illustrates a collecting space for milk.",
+      "Nearby on this map — Alveolar lobules. Secretory units drain into branching mammary ducts."
+    ]
+  },
+  "alveolar_lobules": {
+    "name": "Alveolar lobules",
+    "zone": "mammary",
+    "system": "reproductive",
+    "minimapRegion": "pelvis",
+    "function": "Secretory units drain into branching mammary ducts.",
+    "funFact": "Nearby on this map — Mammary slit. Paired recesses flank the urogenital region in female cetaceans.",
+    "omniLines": [
+      "Alveolar lobules. Secretory units drain into branching mammary ducts.",
+      "Nearby on this map — Mammary slit. Paired recesses flank the urogenital region in female cetaceans."
+    ]
+  },
+  "reniculate_lobules": {
+    "name": "Reniculate lobules",
+    "zone": "urinary",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Many small reniculi form each kidney.",
+    "funFact": "Each has its own cortex and medullary tissue. Counts here are illustrative.",
+    "omniLines": [
+      "Reniculate lobules. Many small reniculi form each kidney.",
+      "Each has its own cortex and medullary tissue. Counts here are illustrative."
+    ]
+  },
+  "renicular_calyces": {
+    "name": "Renicular calyces",
+    "zone": "urinary",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Small collecting spaces drain the individual reniculi.",
+    "funFact": "Nearby on this map — Internal urethral orifice. Connects the bladder neck to the urethra.",
+    "omniLines": [
+      "Renicular calyces. Small collecting spaces drain the individual reniculi.",
+      "Nearby on this map — Internal urethral orifice. Connects the bladder neck to the urethra."
+    ]
+  },
+  "internal_urethral_orifice": {
+    "name": "Internal urethral orifice",
+    "latin": "Ostium urethrae internum",
+    "zone": "urinary",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Connects the bladder neck to the urethra.",
+    "omniLines": [
+      "Internal urethral orifice. Connects the bladder neck to the urethra.",
+      "It is the inferior vertex of the trigone."
+    ],
+    "funFact": "It is the inferior vertex of the trigone."
+  },
+  "urinary_bladder": {
+    "name": "Urinary bladder",
+    "latin": "Vesica urinaria",
+    "zone": "urinary",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Hollow distensible pelvic reservoir formed by woven smooth-muscle detrusor bundles and folded transitional urothelium (rugae + umbrella cells) capable of accommodating large volume changes at low internal pressure.",
+    "omniLines": [
+      "Urinary bladder. Hollow distensible pelvic reservoir formed by woven smooth-muscle detrusor bundles and folded transitional urothelium (rugae + umbrella cells) capable of accommodating large volume changes at low internal pressure.",
+      "Surface umbrella cells deploy fusiform vesicles into the apical membrane as the bladder expands, maintaining a watertight osmotic barrier across the urothelium."
+    ],
+    "funFact": "Surface umbrella cells deploy fusiform vesicles into the apical membrane as the bladder expands, maintaining a watertight osmotic barrier across the urothelium."
+  },
+  "bladder_trigone": {
+    "name": "Bladder trigone",
+    "latin": "Trigonum vesicae",
+    "zone": "urinary",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Smooth-walled triangular mucosal region on the posterior bladder base bounded by the paired ureteral orifices superiorly and the internal urethral orifice inferiorly.",
+    "omniLines": [
+      "Bladder trigone. Smooth-walled triangular mucosal region on the posterior bladder base bounded by the paired ureteral orifices superiorly and the internal urethral orifice inferiorly.",
+      "Unlike the folded detrusor dome whose rugae flatten during filling, the trigone remains smooth regardless of bladder distension, funneling urine toward the urethra."
+    ],
+    "funFact": "Unlike the folded detrusor dome whose rugae flatten during filling, the trigone remains smooth regardless of bladder distension, funneling urine toward the urethra."
+  },
+  "detrusor_muscle": {
+    "name": "Detrusor muscle",
+    "latin": "Musculus detrusor vesicae",
+    "zone": "urinary",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Smooth muscle of the bladder wall contracts during voiding.",
+    "omniLines": [
+      "Detrusor muscle. Smooth muscle of the bladder wall contracts during voiding.",
+      "Parasympathetic pelvic nerves stimulate its contraction."
+    ],
+    "funFact": "Parasympathetic pelvic nerves stimulate its contraction."
+  },
+  "adrenal_glands": {
+    "name": "Adrenal (suprarenal) glands",
+    "latin": "Glandulae suprarenales",
+    "zone": "urinary",
+    "system": "endocrine",
+    "minimapRegion": "abdomen",
+    "function": "Paired retroperitoneal caps resting atop each kidney, combining an outer steroidogenic cortex (mineralocorticoids, glucocorticoids, androgens) with a sympathetic chromaffin medulla releasing epinephrine and norepinephrine.",
+    "omniLines": [
+      "Adrenal (suprarenal) glands. Paired retroperitoneal caps resting atop each kidney, combining an outer steroidogenic cortex (mineralocorticoids, glucocorticoids, androgens) with a sympathetic chromaffin medulla releasing epinephrine and norepinephrine.",
+      "Though perched on the superior renal pole, the adrenal gland sits in a separate compartment of renal fascia and receives its own triple arterial supply."
+    ],
+    "funFact": "Though perched on the superior renal pole, the adrenal gland sits in a separate compartment of renal fascia and receives its own triple arterial supply."
+  },
+  "renal_papilla": {
+    "name": "Renal papilla",
+    "latin": "Papilla renalis",
+    "zone": "urinary",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Delivers urine from papillary ducts into a minor calyx.",
+    "omniLines": [
+      "Renal papilla. Delivers urine from papillary ducts into a minor calyx.",
+      "The openings form the area cribrosa."
+    ],
+    "funFact": "The openings form the area cribrosa."
+  },
+  "minor_calyx": {
+    "name": "Minor calyx",
+    "latin": "Calyx renalis minor",
+    "zone": "urinary",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Collects urine around a renal papilla.",
+    "omniLines": [
+      "Minor calyx. Collects urine around a renal papilla.",
+      "Nearby on this map — Major calyx. Channels urine from minor calyces into the renal pelvis."
+    ],
+    "funFact": "Nearby on this map — Major calyx. Channels urine from minor calyces into the renal pelvis."
+  },
+  "major_calyx": {
+    "name": "Major calyx",
+    "latin": "Calyx renalis major",
+    "zone": "urinary",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Channels urine from minor calyces into the renal pelvis.",
+    "omniLines": [
+      "Major calyx. Channels urine from minor calyces into the renal pelvis.",
+      "Several small cups converge into a larger channel."
+    ],
+    "funFact": "Several small cups converge into a larger channel."
+  },
+  "renal_pelvis": {
+    "name": "Renal pelvis & calyces",
+    "latin": "Pelvis renalis",
+    "zone": "urinary",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Receives urine from major calyces and funnels it into the ureter.",
+    "omniLines": [
+      "Renal pelvis & calyces. Receives urine from major calyces and funnels it into the ureter.",
+      "Smooth muscle waves move urine onward even against gravity."
+    ],
+    "funFact": "Smooth muscle waves move urine onward even against gravity."
+  },
+  "ureteropelvic_junction": {
+    "name": "Ureteropelvic junction",
+    "latin": "Junctio ureteropelvica",
+    "zone": "urinary",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Funnels urine from the renal pelvis into the ureter.",
+    "omniLines": [
+      "Ureteropelvic junction. Funnels urine from the renal pelvis into the ureter.",
+      "This transition is a common site of obstruction."
+    ],
+    "funFact": "This transition is a common site of obstruction."
+  },
+  "ureters": {
+    "name": "Ureters",
+    "latin": "Ureteres",
+    "zone": "urinary",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Paired muscular retroperitoneal conduits lined by distensible transitional epithelium that transport urine via smooth-muscle peristalsis from each renal pelvis obliquely into the bladder trigone.",
+    "omniLines": [
+      "Ureters. Paired muscular retroperitoneal conduits lined by distensible transitional epithelium that transport urine via smooth-muscle peristalsis from each renal pelvis obliquely into the bladder trigone.",
+      "Because the ureters tunnel obliquely through the detrusor muscle wall, rising intravesical bladder pressure flattens the intramural segments into functional one-way check valves."
+    ],
+    "funFact": "Because the ureters tunnel obliquely through the detrusor muscle wall, rising intravesical bladder pressure flattens the intramural segments into functional one-way check valves."
+  },
+  "ureteric_orifice": {
+    "name": "Ureteric orifice",
+    "latin": "Ostium ureteris",
+    "zone": "urinary",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Admits intermittent jets of urine into the bladder.",
+    "omniLines": [
+      "Ureteric orifice. Admits intermittent jets of urine into the bladder.",
+      "The oblique intramural course helps limit reflux during filling."
+    ],
+    "funFact": "The oblique intramural course helps limit reflux during filling."
+  },
+  "urethra": {
+    "name": "Urethra",
+    "latin": "Urethra feminina",
+    "zone": "urinary",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Conducts urine from bladder to vestibule. Female continence involves bladder-neck smooth muscle, the striated urethral sphincter and pelvic support.",
+    "omniLines": [
+      "Urethra. Conducts urine from bladder to vestibule. Female continence involves bladder-neck smooth muscle, the striated urethral sphincter and pelvic support.",
+      "There is no separate ring equivalent to the male internal urethral sphincter."
+    ],
+    "funFact": "There is no separate ring equivalent to the male internal urethral sphincter."
+  },
+  "external_urethral_orifice": {
+    "name": "External urethral orifice",
+    "latin": "Ostium urethrae externum",
+    "zone": "urinary",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Opens from the urethra into the vestibule.",
+    "omniLines": [
+      "External urethral orifice. Opens from the urethra into the vestibule.",
+      "Nearby on this map — Reniculate lobules. Many small reniculi form each kidney."
+    ],
+    "funFact": "Nearby on this map — Reniculate lobules. Many small reniculi form each kidney."
+  },
+  "renicular_arteries": {
+    "name": "Renicular arteries",
+    "zone": "renal_vessels",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Arterial branches supply individual kidney lobules.",
+    "funFact": "Nearby on this map — Renal artery. Carries blood through segmental, interlobar, arcuate and cortical radiate arteries to the afferent arterioles.",
+    "omniLines": [
+      "Renicular arteries. Arterial branches supply individual kidney lobules.",
+      "Nearby on this map — Renal artery. Carries blood through segmental, interlobar, arcuate and cortical radiate arteries to the afferent arterioles."
+    ]
+  },
+  "renal_artery": {
+    "name": "Renal artery",
+    "latin": "Arteria renalis",
+    "zone": "renal_vessels",
+    "system": "circulatory",
+    "minimapRegion": "abdomen",
+    "function": "Carries blood through segmental, interlobar, arcuate and cortical radiate arteries to the afferent arterioles.",
+    "omniLines": [
+      "Renal artery. Carries blood through segmental, interlobar, arcuate and cortical radiate arteries to the afferent arterioles.",
+      "Afferent and efferent resistance both influence glomerular capillary pressure."
+    ],
+    "funFact": "Afferent and efferent resistance both influence glomerular capillary pressure."
+  },
+  "renal_segmental_artery": {
+    "name": "Segmental artery",
+    "latin": "Arteria segmentalis",
+    "zone": "renal_vessels",
+    "system": "circulatory",
+    "minimapRegion": "abdomen",
+    "function": "Supplies one vascular segment of the kidney.",
+    "omniLines": [
+      "Segmental artery. Supplies one vascular segment of the kidney.",
+      "Neighbouring segments have limited collateral supply."
+    ],
+    "funFact": "Neighbouring segments have limited collateral supply."
+  },
+  "interlobar_artery": {
+    "name": "Interlobar artery",
+    "latin": "Arteria interlobaris",
+    "zone": "renal_vessels",
+    "system": "circulatory",
+    "minimapRegion": "abdomen",
+    "function": "Carries blood between adjacent medullary pyramids.",
+    "omniLines": [
+      "Interlobar artery. Carries blood between adjacent medullary pyramids.",
+      "These arteries run through the renal columns."
+    ],
+    "funFact": "These arteries run through the renal columns."
+  },
+  "arcuate_artery": {
+    "name": "Arcuate artery",
+    "latin": "Arteria arcuata",
+    "zone": "renal_vessels",
+    "system": "circulatory",
+    "minimapRegion": "abdomen",
+    "function": "Arches along the corticomedullary boundary.",
+    "omniLines": [
+      "Arcuate artery. Arches along the corticomedullary boundary.",
+      "Small cortical radiate arteries arise along the arch."
+    ],
+    "funFact": "Small cortical radiate arteries arise along the arch."
+  },
+  "cortical_radiate_artery": {
+    "name": "Cortical radiate artery",
+    "latin": "Arteria interlobularis",
+    "zone": "renal_vessels",
+    "system": "circulatory",
+    "minimapRegion": "abdomen",
+    "function": "Distributes arterial blood into the cortex and gives off afferent arterioles.",
+    "omniLines": [
+      "Cortical radiate artery. Distributes arterial blood into the cortex and gives off afferent arterioles.",
+      "Interlobular artery is another name for this branch."
+    ],
+    "funFact": "Interlobular artery is another name for this branch."
+  },
+  "afferent_arteriole": {
+    "name": "Afferent arteriole",
+    "latin": "Arteriola glomerularis afferens",
+    "zone": "renal_vessels",
+    "system": "circulatory",
+    "minimapRegion": "abdomen",
+    "function": "Delivers blood to a glomerular capillary tuft.",
+    "omniLines": [
+      "Afferent arteriole. Delivers blood to a glomerular capillary tuft.",
+      "Changes in arteriolar tone help stabilize glomerular filtration."
+    ],
+    "funFact": "Changes in arteriolar tone help stabilize glomerular filtration."
+  },
+  "glomerulus": {
+    "name": "Glomerular capillary tuft",
+    "latin": "Glomerulus",
+    "zone": "renal_vessels",
+    "system": "circulatory",
+    "minimapRegion": "abdomen",
+    "function": "Filters plasma water and small solutes under pressure into the capsular space.",
+    "omniLines": [
+      "Glomerular capillary tuft. Filters plasma water and small solutes under pressure into the capsular space.",
+      "Glomerular capillaries lie between two arterioles."
+    ],
+    "funFact": "Glomerular capillaries lie between two arterioles."
+  },
+  "efferent_arteriole": {
+    "name": "Efferent arteriole",
+    "latin": "Arteriola glomerularis efferens",
+    "zone": "renal_vessels",
+    "system": "circulatory",
+    "minimapRegion": "abdomen",
+    "function": "Drains the glomerulus toward a second capillary bed.",
+    "omniLines": [
+      "Efferent arteriole. Drains the glomerulus toward a second capillary bed.",
+      "Juxtamedullary efferent arterioles give rise to the vasa recta."
+    ],
+    "funFact": "Juxtamedullary efferent arterioles give rise to the vasa recta."
+  },
+  "glomerular_filtration_barrier": {
+    "name": "Glomerular filtration barrier",
+    "latin": "Barriera filtrationis glomerularis",
+    "zone": "renal_vessels",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Fenestrated endothelium, glomerular basement membrane and podocyte slit diaphragms restrict passage of cells and large proteins.",
+    "omniLines": [
+      "Glomerular filtration barrier. Fenestrated endothelium, glomerular basement membrane and podocyte slit diaphragms restrict passage of cells and large proteins.",
+      "The real slits are much narrower than the ship. The one-way crossing is a simulation."
+    ],
+    "funFact": "The real slits are much narrower than the ship. The one-way crossing is a simulation."
+  },
+  "podocytes": {
+    "name": "Podocytes",
+    "latin": "Podocyti",
+    "zone": "renal_vessels",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Wrap the capillaries with interlocking foot processes separated by filtration slits.",
+    "omniLines": [
+      "Podocytes. Wrap the capillaries with interlocking foot processes separated by filtration slits.",
+      "Slit diaphragms span the gaps between neighbouring foot processes."
+    ],
+    "funFact": "Slit diaphragms span the gaps between neighbouring foot processes."
+  },
+  "renicular_vasa_recta": {
+    "name": "Renicular vasa recta",
+    "zone": "nephron",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "These vessels help maintain medullary concentration gradients.",
+    "funFact": "Nearby on this map — Bowman’s capsule. Collects glomerular filtrate in the space between visceral and parietal layers.",
+    "omniLines": [
+      "Renicular vasa recta. These vessels help maintain medullary concentration gradients.",
+      "Nearby on this map — Bowman’s capsule. Collects glomerular filtrate in the space between visceral and parietal layers."
+    ]
+  },
+  "bowman_capsule": {
+    "name": "Bowman’s capsule",
+    "latin": "Capsula glomeruli",
+    "zone": "nephron",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Collects glomerular filtrate in the space between visceral and parietal layers.",
+    "omniLines": [
+      "Bowman’s capsule. Collects glomerular filtrate in the space between visceral and parietal layers.",
+      "A renal corpuscle consists of a glomerulus and its capsule."
+    ],
+    "funFact": "A renal corpuscle consists of a glomerulus and its capsule."
+  },
+  "urinary_pole": {
+    "name": "Urinary pole",
+    "latin": "Polus urinarius",
+    "zone": "nephron",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Conducts filtrate from the capsule into the proximal tubule.",
+    "omniLines": [
+      "Urinary pole. Conducts filtrate from the capsule into the proximal tubule.",
+      "The vascular pole is where the arterioles enter and leave."
+    ],
+    "funFact": "The vascular pole is where the arterioles enter and leave."
+  },
+  "proximal_convoluted_tubule": {
+    "name": "Proximal convoluted tubule",
+    "latin": "Pars convoluta tubuli proximalis",
+    "zone": "nephron",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Reabsorbs most filtered sodium and water and normally almost all filtered glucose.",
+    "omniLines": [
+      "Proximal convoluted tubule. Reabsorbs most filtered sodium and water and normally almost all filtered glucose.",
+      "The brush border increases the area available for transport."
+    ],
+    "funFact": "The brush border increases the area available for transport."
+  },
+  "proximal_straight_tubule": {
+    "name": "Proximal straight tubule",
+    "latin": "Pars recta tubuli proximalis",
+    "zone": "nephron",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Continues reabsorption and secretion on the way to the thin limb.",
+    "omniLines": [
+      "Proximal straight tubule. Continues reabsorption and secretion on the way to the thin limb.",
+      "This segment is also called the thick descending limb."
+    ],
+    "funFact": "This segment is also called the thick descending limb."
+  },
+  "loop_of_henle_descending_thin": {
+    "name": "Thin descending limb",
+    "latin": "Pars descendens tenuis ansae nephroni",
+    "zone": "nephron",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Water leaves permeable portions of this limb into the concentrated medullary interstitium.",
+    "omniLines": [
+      "Thin descending limb. Water leaves permeable portions of this limb into the concentrated medullary interstitium.",
+      "Long loops extend deep into the medulla."
+    ],
+    "funFact": "Long loops extend deep into the medulla."
+  },
+  "loop_of_henle_ascending_thin": {
+    "name": "Thin ascending limb",
+    "latin": "Pars ascendens tenuis ansae nephroni",
+    "zone": "nephron",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Permits passive sodium chloride movement with little water permeability.",
+    "omniLines": [
+      "Thin ascending limb. Permits passive sodium chloride movement with little water permeability.",
+      "A thin ascending segment is characteristic of long loops."
+    ],
+    "funFact": "A thin ascending segment is characteristic of long loops."
+  },
+  "thick_ascending_limb": {
+    "name": "Thick ascending limb",
+    "latin": "Pars recta tubuli distalis",
+    "zone": "nephron",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Reabsorbs salt through the NKCC2 cotransporter while remaining poorly permeable to water.",
+    "omniLines": [
+      "Thick ascending limb. Reabsorbs salt through the NKCC2 cotransporter while remaining poorly permeable to water.",
+      "Salt transport here helps generate the medullary osmotic gradient."
+    ],
+    "funFact": "Salt transport here helps generate the medullary osmotic gradient."
+  },
+  "macula_densa": {
+    "name": "Macula densa",
+    "latin": "Macula densa",
+    "zone": "nephron",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Senses tubular sodium chloride delivery near the vascular pole.",
+    "omniLines": [
+      "Macula densa. Senses tubular sodium chloride delivery near the vascular pole.",
+      "Its signals influence afferent arteriolar tone and renin release."
+    ],
+    "funFact": "Its signals influence afferent arteriolar tone and renin release."
+  },
+  "distal_convoluted_tubule": {
+    "name": "Distal convoluted tubule",
+    "latin": "Tubulus contortus distalis",
+    "zone": "nephron",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Fine-tunes sodium chloride and calcium reabsorption.",
+    "omniLines": [
+      "Distal convoluted tubule. Fine-tunes sodium chloride and calcium reabsorption.",
+      "Its brush border is much less prominent than in the proximal tubule."
+    ],
+    "funFact": "Its brush border is much less prominent than in the proximal tubule."
+  },
+  "connecting_tubule": {
+    "name": "Connecting tubule",
+    "latin": "Tubulus reuniens",
+    "zone": "nephron",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Connects the distal tubule to the collecting system and regulates electrolytes.",
+    "omniLines": [
+      "Connecting tubule. Connects the distal tubule to the collecting system and regulates electrolytes.",
+      "Multiple nephrons ultimately share collecting ducts."
+    ],
+    "funFact": "Multiple nephrons ultimately share collecting ducts."
+  },
+  "collecting_duct": {
+    "name": "Collecting duct",
+    "latin": "Ductus colligens",
+    "zone": "nephron",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Controls final water recovery and helps regulate acid–base balance.",
+    "omniLines": [
+      "Collecting duct. Controls final water recovery and helps regulate acid–base balance.",
+      "Vasopressin recruits aquaporin-2 channels to principal cell membranes."
+    ],
+    "funFact": "Vasopressin recruits aquaporin-2 channels to principal cell membranes."
+  },
+  "papillary_duct": {
+    "name": "Papillary duct",
+    "latin": "Ductus papillaris",
+    "zone": "nephron",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Drains converging collecting ducts into a minor calyx.",
+    "omniLines": [
+      "Papillary duct. Drains converging collecting ducts into a minor calyx.",
+      "These ducts open at the perforated area on the renal papilla."
+    ],
+    "funFact": "These ducts open at the perforated area on the renal papilla."
+  },
+  "vasa_recta": {
+    "name": "Straight vessels",
+    "latin": "Vasa recta",
+    "zone": "nephron",
+    "system": "circulatory",
+    "minimapRegion": "abdomen",
+    "function": "Perfuse the medulla while limiting loss of its osmotic gradient.",
+    "omniLines": [
+      "Straight vessels. Perfuse the medulla while limiting loss of its osmotic gradient.",
+      "Hairpin vessels act as countercurrent exchangers."
+    ],
+    "funFact": "Hairpin vessels act as countercurrent exchangers."
+  },
+  "peritubular_capillaries": {
+    "name": "Peritubular capillaries",
+    "latin": "Capillaria peritubularia",
+    "zone": "nephron",
+    "system": "circulatory",
+    "minimapRegion": "abdomen",
+    "function": "Receive water and solutes reabsorbed from renal tubules.",
+    "omniLines": [
+      "Peritubular capillaries. Receive water and solutes reabsorbed from renal tubules.",
+      "They arise downstream of the glomerulus."
+    ],
+    "funFact": "They arise downstream of the glomerulus."
+  },
+  "juxtaglomerular_apparatus": {
+    "name": "Juxtaglomerular apparatus",
+    "latin": "Apparatus juxtaglomerularis",
+    "zone": "nephron",
+    "system": "urinary",
+    "minimapRegion": "abdomen",
+    "function": "Coordinates tubular feedback and renin secretion.",
+    "omniLines": [
+      "Juxtaglomerular apparatus. Coordinates tubular feedback and renin secretion.",
+      "It includes macula densa, granular cells and extraglomerular mesangial cells."
+    ],
+    "funFact": "It includes macula densa, granular cells and extraglomerular mesangial cells."
+  },
+  "aortic_bulb": {
+    "name": "Aortic bulb",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "The elastic arterial wall stores energy during ejection and recoils between beats.",
+    "funFact": "Nearby on this map — Thoracic retia mirabilia. These arterial networks may damp pressure pulses during swimming.",
+    "omniLines": [
+      "Aortic bulb. The elastic arterial wall stores energy during ejection and recoils between beats.",
+      "Nearby on this map — Thoracic retia mirabilia. These arterial networks may damp pressure pulses during swimming."
+    ]
+  },
+  "thoracic_retia_mirabilia": {
+    "name": "Thoracic retia mirabilia",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "These arterial networks may damp pressure pulses during swimming.",
+    "funFact": "Nearby on this map — Coronary sulcus. This groove marks the boundary between atria and ventricles.",
+    "omniLines": [
+      "Thoracic retia mirabilia. These arterial networks may damp pressure pulses during swimming.",
+      "Nearby on this map — Coronary sulcus. This groove marks the boundary between atria and ventricles."
+    ]
+  },
+  "coronary_sulcus": {
+    "name": "Coronary sulcus",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "This groove marks the boundary between atria and ventricles.",
+    "funFact": "Nearby on this map — Right atrium. Low-pressure receiving chamber collecting systemic venous blood from the superior vena cava, inferior vena cava, and coronary sinus. Its smooth sinus venarum contrasts with the ridged pectinate muscles of the right auricle across the crista terminalis.",
+    "omniLines": [
+      "Coronary sulcus. This groove marks the boundary between atria and ventricles.",
+      "Nearby on this map — Right atrium. Low-pressure receiving chamber collecting systemic venous blood from the superior vena cava, inferior vena cava, and coronary sinus. Its smooth sinus venarum contrasts with the ridged pectinate muscles of the right auricle across the crista terminalis."
+    ]
+  },
+  "right_atrium": {
+    "name": "Right atrium",
+    "latin": "Atrium dextrum",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Low-pressure receiving chamber collecting systemic venous blood from the superior vena cava, inferior vena cava, and coronary sinus. Its smooth sinus venarum contrasts with the ridged pectinate muscles of the right auricle across the crista terminalis.",
+    "omniLines": [
+      "Right atrium. Low-pressure receiving chamber collecting systemic venous blood from the superior vena cava, inferior vena cava, and coronary sinus. Its smooth sinus venarum contrasts with the ridged pectinate muscles of the right auricle across the crista terminalis.",
+      "A shallow depression on the interatrial septum—the fossa ovalis—marks the closed embryonic foramen ovale that shunted oxygenated placental blood straight to the left atrium before birth."
+    ],
+    "funFact": "A shallow depression on the interatrial septum—the fossa ovalis—marks the closed embryonic foramen ovale that shunted oxygenated placental blood straight to the left atrium before birth."
+  },
+  "sinoatrial_node": {
+    "name": "Sinoatrial (SA) node",
+    "latin": "Nodus sinuatrialis",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Primary cardiac pacemaker located subepicardially at the junction of the superior vena cava and right atrium (upper crista terminalis). Specialized nodal myocytes generate spontaneous phase-4 pacemaker depolarization (HCN 'funny' Na+ and T-type Ca2+ currents), modulated by vagal acetylcholine (slowing) and sympathetic norepinephrine (accelerating).",
+    "omniLines": [
+      "Sinoatrial (SA) node. Primary cardiac pacemaker located subepicardially at the junction of the superior vena cava and right atrium (upper crista terminalis). Specialized nodal myocytes generate spontaneous phase-4 pacemaker depolarization (HCN 'funny' Na+ and T-type Ca2+ currents), modulated by vagal acetylcholine (slowing) and sympathetic norepinephrine (accelerating).",
+      "Because the SA node has the steepest spontaneous diastolic depolarization slope, it normally suppresses slower subsidiary pacemakers in the AV node and Purkinje network (overdrive suppression)."
+    ],
+    "funFact": "Because the SA node has the steepest spontaneous diastolic depolarization slope, it normally suppresses slower subsidiary pacemakers in the AV node and Purkinje network (overdrive suppression)."
+  },
+  "atrioventricular_node": {
+    "name": "Atrioventricular (AV) node",
+    "latin": "Nodus atrioventricularis",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Subendocardial conduction relay in the posteroinferior interatrial septum (triangle of Koch, near the coronary sinus ostium). Slow Ca2+-dependent conduction introduces an essential ~0.1 s nodal delay (accounting for most of the normal 120–200 ms PR interval) so atrial contraction completes ventricular filling before ventricular systole begins.",
+    "omniLines": [
+      "Atrioventricular (AV) node. Subendocardial conduction relay in the posteroinferior interatrial septum (triangle of Koch, near the coronary sinus ostium). Slow Ca2+-dependent conduction introduces an essential ~0.1 s nodal delay (accounting for most of the normal 120–200 ms PR interval) so atrial contraction completes ventricular filling before ventricular systole begins.",
+      "In the healthy heart, the AV node and bundle of His provide the sole normal electrical bridge across the insulating fibrous cardiac skeleton between atria and ventricles."
+    ],
+    "funFact": "In the healthy heart, the AV node and bundle of His provide the sole normal electrical bridge across the insulating fibrous cardiac skeleton between atria and ventricles."
+  },
+  "pectinate_muscles": {
+    "name": "Pectinate muscles",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Parallel ridges of atrial muscle are prominent in the right atrium and the auricles.",
+    "omniLines": [
+      "Pectinate muscles. Parallel ridges of atrial muscle are prominent in the right atrium and the auricles.",
+      "Pectinate refers to their comb-like arrangement."
+    ],
+    "funFact": "Pectinate refers to their comb-like arrangement."
+  },
+  "tricuspid_valve": {
+    "name": "Tricuspid valve (right atrioventricular valve)",
+    "latin": "Valva atrioventricularis dextra (Valva tricuspidalis)",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Three-cusped (anterior, posterior, septal) atrioventricular valve guarding the right AV orifice. It opens passively during ventricular diastole and snaps shut against ventricular systolic pressure, producing the first heart sound (S1) alongside mitral closure.",
+    "omniLines": [
+      "Tricuspid valve (right atrioventricular valve). Three-cusped (anterior, posterior, septal) atrioventricular valve guarding the right AV orifice. It opens passively during ventricular diastole and snaps shut against ventricular systolic pressure, producing the first heart sound (S1) alongside mitral closure.",
+      "Nearby on this map — Right ventricle. Crescent-shaped muscular pumping chamber (~3–5 mm wall thickness) that propels deoxygenated blood into the low-resistance pulmonary circulation (~25/4 mmHg). Its interior displays coarse muscular trabeculae carneae and the moderator band (septomarginal trabecula) carrying right bundle-branch Purkinje fibers."
+    ],
+    "funFact": "Nearby on this map — Right ventricle. Crescent-shaped muscular pumping chamber (~3–5 mm wall thickness) that propels deoxygenated blood into the low-resistance pulmonary circulation (~25/4 mmHg). Its interior displays coarse muscular trabeculae carneae and the moderator band (septomarginal trabecula) carrying right bundle-branch Purkinje fibers."
+  },
+  "right_ventricle": {
+    "name": "Right ventricle",
+    "latin": "Ventriculus dexter",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Crescent-shaped muscular pumping chamber (~3–5 mm wall thickness) that propels deoxygenated blood into the low-resistance pulmonary circulation (~25/4 mmHg). Its interior displays coarse muscular trabeculae carneae and the moderator band (septomarginal trabecula) carrying right bundle-branch Purkinje fibers.",
+    "omniLines": [
+      "Right ventricle. Crescent-shaped muscular pumping chamber (~3–5 mm wall thickness) that propels deoxygenated blood into the low-resistance pulmonary circulation (~25/4 mmHg). Its interior displays coarse muscular trabeculae carneae and the moderator band (septomarginal trabecula) carrying right bundle-branch Purkinje fibers.",
+      "The moderator band bridges the interventricular septum directly to the anterior papillary muscle so the papillary muscle depolarizes synchronously just before ventricular systole."
+    ],
+    "funFact": "The moderator band bridges the interventricular septum directly to the anterior papillary muscle so the papillary muscle depolarizes synchronously just before ventricular systole."
+  },
+  "trabeculae_carneae": {
+    "name": "Trabeculae carneae",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Muscular ridges line the ventricular walls and move with them during each beat.",
+    "omniLines": [
+      "Trabeculae carneae. Muscular ridges line the ventricular walls and move with them during each beat.",
+      "Their name means muscular beams."
+    ],
+    "funFact": "Their name means muscular beams."
+  },
+  "purkinje_fibers": {
+    "name": "Purkinje fibers (subendocardial conducting network)",
+    "latin": "Rami subendocardiales",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Large-diameter, glycogen-rich specialized cardiac myocytes lined with abundant connexin-40 gap junctions radiating from the bundle branches through the ventricular subendocardium. They conduct impulses at ~2–4 m/s so ventricular depolarization spreads rapidly from apex to base.",
+    "omniLines": [
+      "Purkinje fibers (subendocardial conducting network). Large-diameter, glycogen-rich specialized cardiac myocytes lined with abundant connexin-40 gap junctions radiating from the bundle branches through the ventricular subendocardium. They conduct impulses at ~2–4 m/s so ventricular depolarization spreads rapidly from apex to base.",
+      "Apex-to-base depolarization via the Purkinje network ensures ventricular contraction squeezes blood upward toward the semilunar outflow valves like squeezing a tube from the bottom."
+    ],
+    "funFact": "Apex-to-base depolarization via the Purkinje network ensures ventricular contraction squeezes blood upward toward the semilunar outflow valves like squeezing a tube from the bottom."
+  },
+  "papillary_muscles": {
+    "name": "Papillary muscles",
+    "latin": "Musculi papillares",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Conical projections of ventricular myocardium (two large in the left ventricle, three in the right) that anchor the chordae tendineae. They contract early in ventricular systole to pre-tension the valve apparatus rather than pulling the cusps open.",
+    "omniLines": [
+      "Papillary muscles. Conical projections of ventricular myocardium (two large in the left ventricle, three in the right) that anchor the chordae tendineae. They contract early in ventricular systole to pre-tension the valve apparatus rather than pulling the cusps open.",
+      "In the left ventricle, the anterolateral papillary muscle receives dual blood supply (LAD and LCx), whereas the posteromedial papillary muscle typically relies on a single artery (PDA), making it more vulnerable to ischemia."
+    ],
+    "funFact": "In the left ventricle, the anterolateral papillary muscle receives dual blood supply (LAD and LCx), whereas the posteromedial papillary muscle typically relies on a single artery (PDA), making it more vulnerable to ischemia."
+  },
+  "chordae_tendineae": {
+    "name": "Chordae tendineae",
+    "latin": "Chordae tendineae",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "High-tensile collagenous cords linking the ventricular papillary muscles to the free margins and ventricular surfaces of the tricuspid and mitral valve leaflets. They prevent leaflet prolapse into the atria during peak ventricular systole.",
+    "omniLines": [
+      "Chordae tendineae. High-tensile collagenous cords linking the ventricular papillary muscles to the free margins and ventricular surfaces of the tricuspid and mitral valve leaflets. They prevent leaflet prolapse into the atria during peak ventricular systole.",
+      "Each chorda is composed of densely packed, crimped type I collagen bundles wrapped in elastin and endocardium—strong enough to withstand millions of high-pressure cycles over a lifetime."
+    ],
+    "funFact": "Each chorda is composed of densely packed, crimped type I collagen bundles wrapped in elastin and endocardium—strong enough to withstand millions of high-pressure cycles over a lifetime."
+  },
+  "pulmonary_valve": {
+    "name": "Pulmonary valve",
+    "latin": "Valva trunci pulmonalis",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Three-cusped semilunar valve (right, left, anterior cusps) at the apex of the right ventricular infundibulum (conus arteriosus). It opens passively during systole and closes during diastole via blood-filled cusp pockets to prevent pulmonary regurgitation, contributing to the second heart sound (S2).",
+    "omniLines": [
+      "Pulmonary valve. Three-cusped semilunar valve (right, left, anterior cusps) at the apex of the right ventricular infundibulum (conus arteriosus). It opens passively during systole and closes during diastole via blood-filled cusp pockets to prevent pulmonary regurgitation, contributing to the second heart sound (S2).",
+      "Unlike AV valves, semilunar valves require no chordae tendineae or papillary muscles; their cup-shaped cusps balloon shut cleanly as arterial pressure rebounds."
+    ],
+    "funFact": "Unlike AV valves, semilunar valves require no chordae tendineae or papillary muscles; their cup-shaped cusps balloon shut cleanly as arterial pressure rebounds."
+  },
+  "pulmonary_trunk": {
+    "name": "Pulmonary trunk and arteries",
+    "latin": "Truncus pulmonalis",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Short, wide elastic arterial trunk arising from the right ventricle and bifurcating beneath the aortic arch into left and right pulmonary arteries to deliver deoxygenated blood to alveolar capillaries.",
+    "omniLines": [
+      "Pulmonary trunk and arteries. Short, wide elastic arterial trunk arising from the right ventricle and bifurcating beneath the aortic arch into left and right pulmonary arteries to deliver deoxygenated blood to alveolar capillaries.",
+      "The pulmonary arteries are the main postnatal exception (arteries carrying deoxygenated blood), paired with the pulmonary veins carrying oxygenated blood to the left atrium."
+    ],
+    "funFact": "The pulmonary arteries are the main postnatal exception (arteries carrying deoxygenated blood), paired with the pulmonary veins carrying oxygenated blood to the left atrium."
+  },
+  "left_atrium": {
+    "name": "Left atrium",
+    "latin": "Atrium sinistrum",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Smooth-walled posterior cardiac chamber receiving freshly oxygenated blood from four pulmonary veins and delivering it across the mitral orifice into the left ventricle. Its atrial kick provides roughly 20% of resting ventricular end-diastolic filling.",
+    "omniLines": [
+      "Left atrium. Smooth-walled posterior cardiac chamber receiving freshly oxygenated blood from four pulmonary veins and delivering it across the mitral orifice into the left ventricle. Its atrial kick provides roughly 20% of resting ventricular end-diastolic filling.",
+      "Because the left atrium forms most of the posterior base of the heart directly anterior to the esophagus, transesophageal echocardiography (TEE) achieves crystal-clear cardiac views right across the esophageal wall."
+    ],
+    "funFact": "Because the left atrium forms most of the posterior base of the heart directly anterior to the esophagus, transesophageal echocardiography (TEE) achieves crystal-clear cardiac views right across the esophageal wall."
+  },
+  "mitral_valve": {
+    "name": "Mitral valve (left atrioventricular valve)",
+    "latin": "Valva atrioventricularis sinistra (Valva mitralis)",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Bicuspid atrioventricular valve composed of a larger anterior (aortic) leaflet and posterior (mural) leaflet guarding the left AV junction. Anchored by stout chordae tendineae, it seals against ~120 mmHg systolic left-ventricular pressure without eversion.",
+    "omniLines": [
+      "Mitral valve (left atrioventricular valve). Bicuspid atrioventricular valve composed of a larger anterior (aortic) leaflet and posterior (mural) leaflet guarding the left AV junction. Anchored by stout chordae tendineae, it seals against ~120 mmHg systolic left-ventricular pressure without eversion.",
+      "Named 'mitral' by Andreas Vesalius for its resemblance to a two-pointed bishop's miter—and its anterior leaflet sits in direct fibrous continuity with the aortic root."
+    ],
+    "funFact": "Named 'mitral' by Andreas Vesalius for its resemblance to a two-pointed bishop's miter—and its anterior leaflet sits in direct fibrous continuity with the aortic root."
+  },
+  "left_ventricle": {
+    "name": "Left ventricle",
+    "latin": "Ventriculus sinister",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Thick-walled (~8–11 mm), conical high-pressure pumping chamber generating systemic arterial pressure (~120/80 mmHg) to perfuse the entire body. Helically arranged myocardial fibers twist during systole to eject blood briskly through the aortic outflow tract.",
+    "omniLines": [
+      "Left ventricle. Thick-walled (~8–11 mm), conical high-pressure pumping chamber generating systemic arterial pressure (~120/80 mmHg) to perfuse the entire body. Helically arranged myocardial fibers twist during systole to eject blood briskly through the aortic outflow tract.",
+      "Because Laplace's wall-stress law scales inversely with wall thickness, the left ventricle is roughly three times thicker than the right ventricle to handle systemic vascular resistance."
+    ],
+    "funFact": "Because Laplace's wall-stress law scales inversely with wall thickness, the left ventricle is roughly three times thicker than the right ventricle to handle systemic vascular resistance."
+  },
+  "aortic_valve": {
+    "name": "Aortic valve",
+    "latin": "Valva aortae",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Three-cusped semilunar valve (right, left, and posterior non-coronary cusps) at the left ventricular outflow tract. Immediately above the right and left cusps lie the dilated aortic sinuses (of Valsalva), whose diastolic backpressure closes the valve cleanly (A2) and perfuses the coronary ostia.",
+    "omniLines": [
+      "Aortic valve. Three-cusped semilunar valve (right, left, and posterior non-coronary cusps) at the left ventricular outflow tract. Immediately above the right and left cusps lie the dilated aortic sinuses (of Valsalva), whose diastolic backpressure closes the valve cleanly (A2) and perfuses the coronary ostia.",
+      "Vortices swirling inside the sinuses of Valsalva during systole keep the aortic cusps from slapping flat against the aortic wall and ensure rapid, synchronized closure as systole ends."
+    ],
+    "funFact": "Vortices swirling inside the sinuses of Valsalva during systole keep the aortic cusps from slapping flat against the aortic wall and ensure rapid, synchronized closure as systole ends."
+  },
+  "ascending_aorta": {
+    "name": "Ascending aorta",
+    "latin": "Pars ascendens aortae",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Initial ~5 cm elastic arterial conduit emerging from the aortic root within the fibrous pericardium, giving off only the left and right coronary arteries from the aortic sinuses. Its elastin-rich tunica media expands during systole and recoils during diastole (Windkessel effect) to maintain diastolic pressure.",
+    "omniLines": [
+      "Ascending aorta. Initial ~5 cm elastic arterial conduit emerging from the aortic root within the fibrous pericardium, giving off only the left and right coronary arteries from the aortic sinuses. Its elastin-rich tunica media expands during systole and recoils during diastole (Windkessel effect) to maintain diastolic pressure.",
+      "Without the Windkessel elastic recoil of the ascending aorta and aortic arch, arterial blood flow would drop nearly to zero between every heartbeat."
+    ],
+    "funFact": "Without the Windkessel elastic recoil of the ascending aorta and aortic arch, arterial blood flow would drop nearly to zero between every heartbeat."
+  },
+  "aortic_arch": {
+    "name": "Aortic arch",
+    "latin": "Arcus aortae",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Curved superior continuation of the ascending aorta arching posteriorly and leftward over the left pulmonary artery and bronchus before descending as the thoracic aorta. Baroreceptors in its adventitia sense stretch and signal via the vagus nerve (CN X) to buffer blood pressure.",
+    "omniLines": [
+      "Aortic arch. Curved superior continuation of the ascending aorta arching posteriorly and leftward over the left pulmonary artery and bronchus before descending as the thoracic aorta. Baroreceptors in its adventitia sense stretch and signal via the vagus nerve (CN X) to buffer blood pressure.",
+      "Nearby on this map — Coronary arteries. Left and right epicardial arteries arising from the aortic sinuses to supply the myocardium. Unlike most systemic beds, left-ventricular coronary perfusion occurs predominantly during ventricular diastole when intramural compression relaxes."
+    ],
+    "funFact": "Nearby on this map — Coronary arteries. Left and right epicardial arteries arising from the aortic sinuses to supply the myocardium. Unlike most systemic beds, left-ventricular coronary perfusion occurs predominantly during ventricular diastole when intramural compression relaxes."
+  },
+  "coronary_arteries": {
+    "name": "Coronary arteries",
+    "latin": "Arteriae coronariae",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Left and right epicardial arteries arising from the aortic sinuses to supply the myocardium. Unlike most systemic beds, left-ventricular coronary perfusion occurs predominantly during ventricular diastole when intramural compression relaxes.",
+    "omniLines": [
+      "Coronary arteries. Left and right epicardial arteries arising from the aortic sinuses to supply the myocardium. Unlike most systemic beds, left-ventricular coronary perfusion occurs predominantly during ventricular diastole when intramural compression relaxes.",
+      "Nearby on this map — Systemic resistance arteriole. Small muscular resistance vessel (~10–100 μm diameter) wrapped in 1–2 layers of sympathetically innervated vascular smooth muscle. Because Poiseuille's resistance scales inversely with radius to the fourth power, arteriolar tone governs total peripheral resistance and regional blood flow distribution."
+    ],
+    "funFact": "Nearby on this map — Systemic resistance arteriole. Small muscular resistance vessel (~10–100 μm diameter) wrapped in 1–2 layers of sympathetically innervated vascular smooth muscle. Because Poiseuille's resistance scales inversely with radius to the fourth power, arteriolar tone governs total peripheral resistance and regional blood flow distribution."
+  },
+  "systemic_arteriole": {
+    "name": "Systemic resistance arteriole",
+    "latin": "Arteriola",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Small muscular resistance vessel (~10–100 μm diameter) wrapped in 1–2 layers of sympathetically innervated vascular smooth muscle. Because Poiseuille's resistance scales inversely with radius to the fourth power, arteriolar tone governs total peripheral resistance and regional blood flow distribution.",
+    "omniLines": [
+      "Systemic resistance arteriole. Small muscular resistance vessel (~10–100 μm diameter) wrapped in 1–2 layers of sympathetically innervated vascular smooth muscle. Because Poiseuille's resistance scales inversely with radius to the fourth power, arteriolar tone governs total peripheral resistance and regional blood flow distribution.",
+      "Halving an arteriole's radius increases hydraulic resistance 16-fold—allowing local metabolites (adenosine, CO2, H+, K+) and sympathetic alpha-1 tone to redirect blood flow rapidly."
+    ],
+    "funFact": "Halving an arteriole's radius increases hydraulic resistance 16-fold—allowing local metabolites (adenosine, CO2, H+, K+) and sympathetic alpha-1 tone to redirect blood flow rapidly."
+  },
+  "capillary_bed": {
+    "name": "Capillary bed",
+    "latin": "Rete capillare",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Microscopic exchange network (~5–8 μm lumen) composed of a single endothelial cell layer resting on a basement membrane, optimized for short-distance Fick diffusion of O2, CO2, glucose, and metabolites governed by Starling hydrostatic and oncotic pressures.",
+    "omniLines": [
+      "Capillary bed. Microscopic exchange network (~5–8 μm lumen) composed of a single endothelial cell layer resting on a basement membrane, optimized for short-distance Fick diffusion of O2, CO2, glucose, and metabolites governed by Starling hydrostatic and oncotic pressures.",
+      "Although each capillary is minuscule, the vast cross-sectional area of parallel capillary beds slows blood velocity to under 1 mm/s—providing ample dwell time for gas and nutrient exchange."
+    ],
+    "funFact": "Although each capillary is minuscule, the vast cross-sectional area of parallel capillary beds slows blood velocity to under 1 mm/s—providing ample dwell time for gas and nutrient exchange."
+  },
+  "erythrocytes": {
+    "name": "Erythrocytes (red blood cells)",
+    "latin": "Erythrocyti",
+    "zone": "heart",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Anucleate, biconcave discoid blood cells (~7–8 μm diameter) packed with hemoglobin tetramers to transport O2 (cooperative sigmoidal binding) and buffer CO2 via carbonic anhydrase and the chloride shift. Their flexible spectrin cytoskeleton lets them fold through narrow capillaries.",
+    "omniLines": [
+      "Erythrocytes (red blood cells). Anucleate, biconcave discoid blood cells (~7–8 μm diameter) packed with hemoglobin tetramers to transport O2 (cooperative sigmoidal binding) and buffer CO2 via carbonic anhydrase and the chloride shift. Their flexible spectrin cytoskeleton lets them fold through narrow capillaries.",
+      "Mature mammalian erythrocytes eject both their nucleus and mitochondria during maturation, leaving maximal interior volume for hemoglobin and relying solely on anaerobic glycolysis so they do not consume the oxygen they carry."
+    ],
+    "funFact": "Mature mammalian erythrocytes eject both their nucleus and mitochondria during maturation, leaving maximal interior volume for hemoglobin and relying solely on anaerobic glycolysis so they do not consume the oxygen they carry."
+  },
+  "fluke_vascular_plexus": {
+    "name": "Fluke vascular plexus",
+    "zone": "bloodstream",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Arteries and veins exchange heat in the flukes.",
+    "funFact": "Nearby on this map — Abdominal aorta. Continuation of the descending aorta caudal to the diaphragm, distributing oxygenated blood to the celiac trunk, superior mesenteric, renal, gonadal/uterine, and iliac/femoral branches.",
+    "omniLines": [
+      "Fluke vascular plexus. Arteries and veins exchange heat in the flukes.",
+      "Nearby on this map — Abdominal aorta. Continuation of the descending aorta caudal to the diaphragm, distributing oxygenated blood to the celiac trunk, superior mesenteric, renal, gonadal/uterine, and iliac/femoral branches."
+    ]
+  },
+  "abdominal_aorta": {
+    "name": "Abdominal aorta",
+    "latin": "Aorta abdominalis",
+    "zone": "bloodstream",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Continuation of the descending aorta caudal to the diaphragm, distributing oxygenated blood to the celiac trunk, superior mesenteric, renal, gonadal/uterine, and iliac/femoral branches.",
+    "omniLines": [
+      "Abdominal aorta. Continuation of the descending aorta caudal to the diaphragm, distributing oxygenated blood to the celiac trunk, superior mesenteric, renal, gonadal/uterine, and iliac/femoral branches.",
+      "Divides sequentially to serve unpaired midline digestive viscera (celiac, SMA, IMA) and paired retroperitoneal organs (kidneys, adrenals)."
+    ],
+    "funFact": "Divides sequentially to serve unpaired midline digestive viscera (celiac, SMA, IMA) and paired retroperitoneal organs (kidneys, adrenals)."
+  },
+  "celiac_hepatic_artery": {
+    "name": "Hepatic artery (celiac branch)",
+    "latin": "Arteria hepatica propria",
+    "zone": "bloodstream",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Supplies well-oxygenated systemic arterial blood from the abdominal aorta (via celiac trunk) directly into liver sinusoids alongside portal venous blood.",
+    "omniLines": [
+      "Hepatic artery (celiac branch). Supplies well-oxygenated systemic arterial blood from the abdominal aorta (via celiac trunk) directly into liver sinusoids alongside portal venous blood.",
+      "Provides roughly 25% of hepatic blood volume while supplying about half of the liver’s oxygen demand."
+    ],
+    "funFact": "Provides roughly 25% of hepatic blood volume while supplying about half of the liver’s oxygen demand."
+  },
+  "cutaneous_vascular_plexus": {
+    "name": "Dermal & cutaneous vascular plexus",
+    "latin": "Rete arteriosum dermale (Plexus cutaneus)",
+    "zone": "bloodstream",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Arteriovenous capillary arcade bridging deeper systemic trunks with the dermal papillae, regulating heat dissipation and nourishing hair follicles.",
+    "omniLines": [
+      "Dermal & cutaneous vascular plexus. Arteriovenous capillary arcade bridging deeper systemic trunks with the dermal papillae, regulating heat dissipation and nourishing hair follicles.",
+      "Nearby on this map — Femoral & bone-marrow nutrient artery. Distributes oxygenated arterial blood into active skeletal musculature and penetrates cortical bone foramina to nourish hematopoietic red bone marrow."
+    ],
+    "funFact": "Nearby on this map — Femoral & bone-marrow nutrient artery. Distributes oxygenated arterial blood into active skeletal musculature and penetrates cortical bone foramina to nourish hematopoietic red bone marrow."
+  },
+  "femoral_nutrient_artery": {
+    "name": "Femoral & bone-marrow nutrient artery",
+    "latin": "Arteria femoralis / Arteria nutricia ossis",
+    "zone": "bloodstream",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Distributes oxygenated arterial blood into active skeletal musculature and penetrates cortical bone foramina to nourish hematopoietic red bone marrow.",
+    "omniLines": [
+      "Femoral & bone-marrow nutrient artery. Distributes oxygenated arterial blood into active skeletal musculature and penetrates cortical bone foramina to nourish hematopoietic red bone marrow.",
+      "Newly matured erythrocytes and leukocytes cross fenestrated marrow sinusoids right into systemic venous outflow."
+    ],
+    "funFact": "Newly matured erythrocytes and leukocytes cross fenestrated marrow sinusoids right into systemic venous outflow."
+  },
+  "hepatic_portal_vein": {
+    "name": "Hepatic portal vein",
+    "latin": "Vena portae hepatis",
+    "zone": "bloodstream",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Specialized portal venous trunk transporting absorbed nutrients, drugs, and splenic venous return directly from intestinal villus capillaries into hepatic sinusoids for first-pass processing.",
+    "omniLines": [
+      "Hepatic portal vein. Specialized portal venous trunk transporting absorbed nutrients, drugs, and splenic venous return directly from intestinal villus capillaries into hepatic sinusoids for first-pass processing.",
+      "Unlike systemic veins, a portal vein runs from one capillary bed (intestinal mucosa) directly into a second capillary bed (liver sinusoids) without visiting the heart first."
+    ],
+    "funFact": "Unlike systemic veins, a portal vein runs from one capillary bed (intestinal mucosa) directly into a second capillary bed (liver sinusoids) without visiting the heart first."
+  },
+  "hepatic_vein": {
+    "name": "Hepatic veins",
+    "latin": "Venae hepaticae",
+    "zone": "bloodstream",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Short wide venous trunks draining filtered blood from hepatic lobular central veins directly into the subdiaphragmatic inferior vena cava.",
+    "omniLines": [
+      "Hepatic veins. Short wide venous trunks draining filtered blood from hepatic lobular central veins directly into the subdiaphragmatic inferior vena cava.",
+      "Post-hepatic drainage has already cleared absorbed monosaccharides, amino acids, and xenobiotics through hepatocytes and Kupffer cells."
+    ],
+    "funFact": "Post-hepatic drainage has already cleared absorbed monosaccharides, amino acids, and xenobiotics through hepatocytes and Kupffer cells."
+  },
+  "inferior_vena_cava": {
+    "name": "Inferior (caudal) vena cava (trunk)",
+    "latin": "Vena cava inferior (Vena cava caudalis)",
+    "zone": "bloodstream",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Largest venous return vessel in the torso, ascending alongside the abdominal aorta to deliver venous drainage from pelvic limbs, kidneys, and hepatic veins into the right atrium.",
+    "omniLines": [
+      "Inferior (caudal) vena cava (trunk). Largest venous return vessel in the torso, ascending alongside the abdominal aorta to deliver venous drainage from pelvic limbs, kidneys, and hepatic veins into the right atrium.",
+      "Receives the hepatic veins just caudal to the diaphragm after gut blood has been screened through liver sinusoids."
+    ],
+    "funFact": "Receives the hepatic veins just caudal to the diaphragm after gut blood has been screened through liver sinusoids."
+  },
+  "internal_carotid_artery": {
+    "name": "Internal carotid artery & blood–brain barrier route",
+    "latin": "Arteria carotis interna",
+    "zone": "bloodstream",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Primary cerebral arterial conduit ascending from the thorax/neck into the cranial vault, feeding the cerebral arterial circle and tightly sealed astrocytic endothelial blood–brain barrier.",
+    "omniLines": [
+      "Internal carotid artery & blood–brain barrier route. Primary cerebral arterial conduit ascending from the thorax/neck into the cranial vault, feeding the cerebral arterial circle and tightly sealed astrocytic endothelial blood–brain barrier.",
+      "Carotid sinus baroreceptors continuously sample arterial stretch to prevent fainting during rapid posture shifts."
+    ],
+    "funFact": "Carotid sinus baroreceptors continuously sample arterial stretch to prevent fainting during rapid posture shifts."
+  },
+  "internal_jugular_vein": {
+    "name": "Internal jugular vein",
+    "latin": "Vena jugularis interna",
+    "zone": "bloodstream",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Paired deep cervical vein draining dural venous sinuses and cerebral venous blood back down to the brachiocephalic junction and superior vena cava.",
+    "omniLines": [
+      "Internal jugular vein. Paired deep cervical vein draining dural venous sinuses and cerebral venous blood back down to the brachiocephalic junction and superior vena cava.",
+      "Nearby on this map — Pulmonary artery (deoxygenated outflow). Carries venous, low-oxygen, CO₂-rich blood from the right ventricle across to the alveolar capillary beds of the lungs for gas exchange."
+    ],
+    "funFact": "Nearby on this map — Pulmonary artery (deoxygenated outflow). Carries venous, low-oxygen, CO₂-rich blood from the right ventricle across to the alveolar capillary beds of the lungs for gas exchange."
+  },
+  "pulmonary_artery_branch": {
+    "name": "Pulmonary artery (deoxygenated outflow)",
+    "latin": "Arteria pulmonalis",
+    "zone": "bloodstream",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Carries venous, low-oxygen, CO₂-rich blood from the right ventricle across to the alveolar capillary beds of the lungs for gas exchange.",
+    "omniLines": [
+      "Pulmonary artery (deoxygenated outflow). Carries venous, low-oxygen, CO₂-rich blood from the right ventricle across to the alveolar capillary beds of the lungs for gas exchange.",
+      "One of the rare arteries in post-natal physiology carrying deoxygenated blood rather than oxygenated blood."
+    ],
+    "funFact": "One of the rare arteries in post-natal physiology carrying deoxygenated blood rather than oxygenated blood."
+  },
+  "pulmonary_vein_branch": {
+    "name": "Pulmonary vein (oxygenated return)",
+    "latin": "Vena pulmonalis",
+    "zone": "bloodstream",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Returns freshly oxygenated blood from the pulmonary alveolar capillaries back into the left atrium for systemic distribution.",
+    "omniLines": [
+      "Pulmonary vein (oxygenated return). Returns freshly oxygenated blood from the pulmonary alveolar capillaries back into the left atrium for systemic distribution.",
+      "Pulmonary veins lack classical venous valves and instead rely on rhythmic atrial pressure gradients and gentle smooth muscle cuffs."
+    ],
+    "funFact": "Pulmonary veins lack classical venous valves and instead rely on rhythmic atrial pressure gradients and gentle smooth muscle cuffs."
+  },
+  "renal_vein": {
+    "name": "Renal vein",
+    "latin": "Vena renalis",
+    "zone": "bloodstream",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Returns filtered, osmotically balanced blood from peritubular capillaries and vasa recta of the kidney directly to the inferior vena cava.",
+    "omniLines": [
+      "Renal vein. Returns filtered, osmotically balanced blood from peritubular capillaries and vasa recta of the kidney directly to the inferior vena cava.",
+      "Blood inside the renal vein is ironically among the lowest-urea, cleanest venous streams in the body."
+    ],
+    "funFact": "Blood inside the renal vein is ironically among the lowest-urea, cleanest venous streams in the body."
+  },
+  "superior_mesenteric_artery": {
+    "name": "Superior mesenteric artery (villus supply)",
+    "latin": "Arteria mesenterica superior",
+    "zone": "bloodstream",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Arises from the abdominal aorta to perfuse the duodenum, jejunum, ileum, and proximal colon, terminating in absorptive intestinal villus capillary networks.",
+    "omniLines": [
+      "Superior mesenteric artery (villus supply). Arises from the abdominal aorta to perfuse the duodenum, jejunum, ileum, and proximal colon, terminating in absorptive intestinal villus capillary networks.",
+      "Postprandial hyperemia boosts superior mesenteric arterial flow markedly during cafeteria lunch digestion."
+    ],
+    "funFact": "Postprandial hyperemia boosts superior mesenteric arterial flow markedly during cafeteria lunch digestion."
+  },
+  "superior_vena_cava": {
+    "name": "Superior (cranial) vena cava (trunk)",
+    "latin": "Vena cava superior (Vena cava cranialis)",
+    "zone": "bloodstream",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Large valveless venous trunk draining deoxygenated blood from the head, neck, forelimbs, and thoracic wall directly back into the right atrium of the heart.",
+    "omniLines": [
+      "Superior (cranial) vena cava (trunk). Large valveless venous trunk draining deoxygenated blood from the head, neck, forelimbs, and thoracic wall directly back into the right atrium of the heart.",
+      "Nearby on this map — Thoracic aorta. Major oxygenated systemic arterial trunk descending through the posterior mediastinum from the aortic arch to the aortic hiatus of the diaphragm, giving off bronchial, esophageal, and posterior intercostal branches."
+    ],
+    "funFact": "Nearby on this map — Thoracic aorta. Major oxygenated systemic arterial trunk descending through the posterior mediastinum from the aortic arch to the aortic hiatus of the diaphragm, giving off bronchial, esophageal, and posterior intercostal branches."
+  },
+  "thoracic_aorta": {
+    "name": "Thoracic aorta",
+    "latin": "Aorta thoracica (Pars descendens aortae)",
+    "zone": "bloodstream",
+    "system": "circulatory",
+    "minimapRegion": "thorax",
+    "function": "Major oxygenated systemic arterial trunk descending through the posterior mediastinum from the aortic arch to the aortic hiatus of the diaphragm, giving off bronchial, esophageal, and posterior intercostal branches.",
+    "omniLines": [
+      "Thoracic aorta. Major oxygenated systemic arterial trunk descending through the posterior mediastinum from the aortic arch to the aortic hiatus of the diaphragm, giving off bronchial, esophageal, and posterior intercostal branches.",
+      "High-pressure elastic tunica media recoil dampens systolic pressure spikes and maintains steady diastolic perfusion down the body."
+    ],
+    "funFact": "High-pressure elastic tunica media recoil dampens systolic pressure spikes and maintains steady diastolic perfusion down the body."
+  }
+}

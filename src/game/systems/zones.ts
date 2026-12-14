@@ -1,3 +1,4 @@
+import {marisRoutineStore,sampleMarisRoutine} from './marisRoutine';
 // C3.1 Zone graph + seamless transitions (PLAN.md §4.2). Pure logic; the scene side is useZoneTransitions/ZoneScene.
 //
 // Each interior zone is its own level in its own coordinates, authored magnified (`unitScale` real metres per zone
@@ -58,7 +59,7 @@ export interface FindEntranceResult {
 }
 
 export function zoneUnit(config: ClassmateConfig | null, zoneId: string): number {
-  if (zoneId === 'exterior') return 1;
+  if (zoneId === 'exterior') return 1 / (config?.sizeScale ?? 1);
   return config?.zones.find((z) => z.id === zoneId)?.unitScale ?? DEFAULT_ZONE_UNIT;
 }
 
@@ -101,7 +102,19 @@ export function resolveEntrancePosition(
 /** Entrances of a zone; the exterior's depend on the scenario pose. */
 export function entrancesOf(config: ClassmateConfig | null, scenarioId: ScenarioId, zoneId: string): ZoneEntrance[] {
   if (!config) return [];
-  if (zoneId === 'exterior') return exteriorEntrances(config, scenarioId);
+  if (zoneId === 'exterior') {
+    const doors=exteriorEntrances(config,scenarioId);
+    if(config.id!=='maris'||scenarioId!=='whole_day'||!sampleMarisRoutine(marisRoutineStore.getState().hour).submerged)return doors;
+    // The hybrid pinnae seal on a dive. Use the mandibular fat channels
+    // on the corresponding sides instead, including for scanner and autopilot.
+    return doors.map((e):ZoneEntrance=>{
+      if(!e.id.startsWith('enter_ear_'))return e;
+      const left=e.id.endsWith('left'),side=left?'left':'right',sign=left?1:-1;
+      return {...e,id:'enter_acoustic_fat_'+side,to:'middle_ear_'+side,bone:'jaw',
+        boneOffset:[sign*2.26,-.84,1.5],radius:.63,
+        arrival:{position:[sign*3.54,0,0],lookAt:[0,0,0]}};
+    });
+  }
   return config.zones.find((z) => z.id === zoneId)?.entrances ?? [];
 }
 

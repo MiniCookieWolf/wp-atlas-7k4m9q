@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { assetUrl, loadClassmate } from '../../data/loader';
-import type { AnatomyDatabase, AnatomyEntry, BodySystem, ClassmateConfig } from '../../data/types';
+import type { AnatomyDatabase, AnatomyEntry, BodySystem, ClassmateConfig, ScenarioId } from '../../data/types';
+import { BUILT_ZONES } from '../../game/scenes/useTeleport';
+import { buildAutoTourStops, createAutoTourState } from '../../game/systems/autoTour';
 import { useProgress, useSession, useSettings } from '../../state';
 import { Button, Card, getSystemColor, SYSTEM_META, useColorBlindSafe } from '../kit';
 import { askOmni, useAiHostConfig, type AskOmniReply } from './askOmni';
@@ -12,10 +14,14 @@ const EMPTY_IDS: readonly string[] = [];
 
 export function AtlasModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const classmateId = useSession((s) => s.classmateId) ?? 'linda';
+  const scenarioId = (useSession((s) => s.scenarioId) ?? 'couch') as ScenarioId;
   const zoneId = useSession((s) => s.zoneId);
   const busPosition = useSession((s) => s.busPosition);
+  const autoTour = useSession((s) => s.autoTour);
   const teleport = useSession((s) => s.teleport);
   const startAutopilot = useSession((s) => s.startAutopilot);
+  const startAutoTour = useSession((s) => s.startAutoTour);
+  const stopAutoTour = useSession((s) => s.stopAutoTour);
 
   const scannedList = useProgress((p) => p.scanned[classmateId] ?? EMPTY_IDS);
   const discoveredList = useProgress((p) => p.discoveredZones[classmateId] ?? EMPTY_IDS);
@@ -41,6 +47,8 @@ export function AtlasModal({ open, onClose }: { open: boolean; onClose: () => vo
   const [askInput, setAskInput] = useState('');
   const [askReply, setAskReply] = useState<AskOmniReply | null>(null);
   const [askBusy, setAskBusy] = useState(false);
+  const [tourQueue, setTourQueue] = useState<BodySystem[]>([]);
+  const [tourUnscannedOnly, setTourUnscannedOnly] = useState(true);
   const [cbSafe] = useColorBlindSafe();
 
   const scannedSet = useMemo(() => new Set(scannedList), [scannedList]);
@@ -67,11 +75,12 @@ export function AtlasModal({ open, onClose }: { open: boolean; onClose: () => vo
     };
   }, [open, classmateId]);
 
+  const inClinic = useSession(s=>s.scenarioId==='clinic');
   const zones = useMemo(() => {
-    const list = config?.zones ?? [];
+    const list = (config?.zones ?? []).filter(z=>classmateId!=='maris'||inClinic||!['mammary','reproductive_tract'].includes(z.id));
     if (selectedRegion === 'all') return list;
     return list.filter((z) => z.minimapRegion === selectedRegion);
-  }, [config, selectedRegion]);
+  }, [config, selectedRegion, classmateId, inClinic]);
 
   const activeZoneFilter =
     selectedZoneFilter !== 'all' && zones.some((z) => z.id === selectedZoneFilter) ? selectedZoneFilter : 'all';
@@ -107,6 +116,51 @@ export function AtlasModal({ open, onClose }: { open: boolean; onClose: () => vo
     for (const entry of Object.values(anatomy)) seen.add(entry.system);
     return Array.from(seen);
   }, [anatomy]);
+
+  const activeTourQueue = useMemo(
+    () => tourQueue.filter((sys) => systems.includes(sys)),
+    [tourQueue, systems],
+  );
+
+  const tourPlan = useMemo(() => {
+    if (!config || !anatomy) return null;
+    return buildAutoTourStops({
+      systemQueue: activeTourQueue,
+      config,
+      anatomy,
+      scenarioId,
+      builtZones: BUILT_ZONES,
+      scannedIds: scannedSet,
+      unscannedOnly: tourUnscannedOnly,
+    });
+  }, [config, anatomy, activeTourQueue, scenarioId, scannedSet, tourUnscannedOnly]);
+
+  const toggleTourSystem = (sys: BodySystem) => {
+    setTourQueue((cur) => (cur.includes(sys) ? cur.filter((s) => s !== sys) : [...cur, sys]));
+  };
+
+  const moveTourSystem = (idx: number, dir: -1 | 1) => {
+    setTourQueue((cur) => {
+      const next = [...cur];
+      const swap = idx + dir;
+      if (swap < 0 || swap >= next.length) return cur;
+      [next[idx], next[swap]] = [next[swap]!, next[idx]!];
+      return next;
+    });
+  };
+
+  const launchAutoTour = (stops: string[], queue: BodySystem[], unscannedOnly: boolean) => {
+    if (!anatomy || stops.length === 0) return;
+    const tour = createAutoTourState({
+      systemQueue: queue,
+      stops,
+      anatomy,
+      unscannedOnly,
+    });
+    if (!tour) return;
+    startAutoTour(tour);
+    onClose();
+  };
 
   const quizQuestions = useMemo(
     () => (anatomy ? buildQuizQuestions(anatomy, filterSystem, 5, quizSeed) : []),
@@ -499,12 +553,172 @@ export function AtlasModal({ open, onClose }: { open: boolean; onClose: () => vo
 
           {tab === 'tours' && anatomy && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              {GUIDED_TOURS.filter(t=>t.id!=='renal_route'||classmateId==='linda').map((tour) => {
-                const done = tour.stops.filter((id) => scannedSet.has(id)).length;
+              <Card muted>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                  <div>
+                    <strong style={{ fontFamily: 'var(--wp-font-display)', fontSize: '1.06em' }}>
+                      Automatic Tour Mode
+                    </strong>
+                    <p style={{ margin: '2px 0 0', fontSize: '0.84em', color: 'var(--wp-card-muted)' }}>
+                      Pick and queue organ systems. Autopilot flies to each part, scans automatically, waits for dialogue to finish, then continues.
+                    </p>
+                  </div>
+                  {autoTour?.active && (
+                    <Button variant="danger" onClick={() => stopAutoTour()}>
+                      Stop Active ({autoTour.currentIndex + 1}/{autoTour.stops.length})
+                    </Button>
+                  )}
+                </div>
+
+                <div className="wp-chip-row" style={{ marginTop: 10 }}>
+                  {systems.map((sys) => {
+                    const meta = SYSTEM_META[sys];
+                    const counts = tourPlan?.countsBySystem[sys] ?? { total: 0, unscanned: 0 };
+                    if (counts.total === 0) return null;
+                    const qPos = activeTourQueue.indexOf(sys);
+                    const queued = qPos >= 0;
+                    return (
+                      <button
+                        key={sys}
+                        type="button"
+                        aria-pressed={queued}
+                        className={`wp-chip${queued ? ' wp-chip--active' : ''}`}
+                        onClick={() => toggleTourSystem(sys)}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
+                      >
+                        <span
+                          style={{
+                            width: 11,
+                            height: 11,
+                            borderRadius: '50%',
+                            background: getSystemColor(sys, cbSafe),
+                            display: 'inline-block',
+                          }}
+                        />
+                        <span>{meta.symbol} {meta.label}</span>
+                        <span className="wp-tabular" style={{ opacity: 0.8, fontSize: '0.84em' }}>
+                          ({tourUnscannedOnly ? `${counts.unscanned}/${counts.total}` : counts.total})
+                        </span>
+                        {queued && (
+                          <span className="wp-pill wp-pill--linda wp-tabular" style={{ padding: '0 6px', fontSize: '0.78em' }}>
+                            #{qPos + 1}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {activeTourQueue.length > 0 && (
+                  <div
+                    style={{
+                      marginTop: 10,
+                      padding: 8,
+                      borderRadius: 10,
+                      background: 'rgba(255,255,255,0.55)',
+                      border: '1px solid rgba(24,33,48,0.12)',
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      gap: 6,
+                      alignItems: 'center',
+                    }}
+                  >
+                    <span style={{ fontSize: '0.8em', fontWeight: 700, color: 'var(--wp-card-muted)' }}>Queue:</span>
+                    {activeTourQueue.map((sys, idx) => (
+                      <span
+                        key={sys}
+                        className="wp-pill wp-pill--card"
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '2px 7px' }}
+                      >
+                        <strong className="wp-tabular">{idx + 1}.</strong>
+                        <span>{SYSTEM_META[sys].label}</span>
+                        {idx > 0 && (
+                          <button
+                            type="button"
+                            aria-label={`Move ${SYSTEM_META[sys].label} earlier`}
+                            onClick={() => moveTourSystem(idx, -1)}
+                            style={{ border: 0, background: 'transparent', cursor: 'pointer', padding: '0 2px', color: 'inherit' }}
+                          >
+                            ↑
+                          </button>
+                        )}
+                        {idx < activeTourQueue.length - 1 && (
+                          <button
+                            type="button"
+                            aria-label={`Move ${SYSTEM_META[sys].label} later`}
+                            onClick={() => moveTourSystem(idx, 1)}
+                            style={{ border: 0, background: 'transparent', cursor: 'pointer', padding: '0 2px', color: 'inherit' }}
+                          >
+                            ↓
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          aria-label={`Remove ${SYSTEM_META[sys].label} from queue`}
+                          onClick={() => toggleTourSystem(sys)}
+                          style={{ border: 0, background: 'transparent', cursor: 'pointer', padding: '0 2px', color: 'inherit' }}
+                        >
+                          ✕
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: 8,
+                    marginTop: 10,
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                  }}
+                >
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+                    <Button
+                      variant="onCard"
+                      onClick={() =>
+                        setTourQueue(systems.filter((sys) => (tourPlan?.countsBySystem[sys]?.total ?? 0) > 0))
+                      }
+                    >
+                      Queue All
+                    </Button>
+                    {activeTourQueue.length > 0 && (
+                      <Button variant="onCard" onClick={() => setTourQueue([])}>
+                        Clear
+                      </Button>
+                    )}
+                    <label className="wp-atlas-undiscovered" style={{ margin: 0 }}>
+                      <input
+                        type="checkbox"
+                        checked={tourUnscannedOnly}
+                        onChange={(e) => setTourUnscannedOnly(e.target.checked)}
+                      />
+                      Unscanned only
+                    </label>
+                  </div>
+                  <Button
+                    variant="primary"
+                    disabled={!tourPlan || tourPlan.stops.length === 0}
+                    onClick={() => tourPlan && launchAutoTour(tourPlan.stops, activeTourQueue, tourUnscannedOnly)}
+                  >
+                    {tourPlan && tourPlan.stops.length > 0
+                      ? `▶ Start Auto-Tour (${tourPlan.stops.length} stops)`
+                      : 'Select systems to queue'}
+                  </Button>
+                </div>
+              </Card>
+
+              {GUIDED_TOURS.filter(
+                (t) => t.id !== 'renal_route' || (config?.zones.some((z) => z.id === 'nephron') ?? classmateId === 'linda'),
+              ).map((tour) => {
+                const availableStops = tour.stops.filter((id) => Boolean(anatomy[id]));
+                const done = availableStops.filter((id) => scannedSet.has(id)).length;
                 const sysMeta = SYSTEM_META[tour.system];
                 return (
                   <Card key={tour.id} muted>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                       <div>
                         <strong style={{ fontFamily: 'var(--wp-font-display)', fontSize: '1.05em' }}>
                           {tour.title}
@@ -513,16 +727,25 @@ export function AtlasModal({ open, onClose }: { open: boolean; onClose: () => vo
                           {tour.subtitle}
                         </p>
                       </div>
-                      <span
-                        className="wp-pill wp-tabular"
-                        style={{
-                          background: getSystemColor(tour.system, cbSafe),
-                          color: '#182130',
-                          borderColor: 'rgba(24,33,48,0.2)',
-                        }}
-                      >
-                        {sysMeta.symbol} {done}/{tour.stops.length}
-                      </span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                        <Button
+                          variant="onCard"
+                          disabled={availableStops.length === 0}
+                          onClick={() => launchAutoTour(availableStops, [tour.system], false)}
+                        >
+                          ▶ Auto-Tour
+                        </Button>
+                        <span
+                          className="wp-pill wp-tabular"
+                          style={{
+                            background: getSystemColor(tour.system, cbSafe),
+                            color: '#182130',
+                            borderColor: 'rgba(24,33,48,0.2)',
+                          }}
+                        >
+                          {sysMeta.symbol} {done}/{tour.stops.length}
+                        </span>
+                      </div>
                     </div>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 10 }}>

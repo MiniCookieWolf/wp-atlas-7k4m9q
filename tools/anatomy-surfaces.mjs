@@ -91,7 +91,7 @@ function tube(key, pts, sections, steps = 160, sides = 24) {
     r0 = r;
   }
 }
-async function save(id) {
+async function save(id, folder = path, translucent = []) {
   const d = new Document(),
     buf = d.createBuffer(),
     scene = d.createScene(),
@@ -109,7 +109,8 @@ async function save(id) {
         'loop_of_henle_descending_thin',
         'loop_of_henle_ascending_thin',
         'glomerular_filtration_barrier',
-      ].includes(name)
+      ].includes(name) ||
+      translucent.includes(name)
     )
       mat.setAlphaMode('BLEND').setBaseColorFactor([1, 1, 1, 0.56]);
     const prim = d
@@ -122,7 +123,7 @@ async function save(id) {
     scene.addChild(d.createNode(name).setMesh(d.createMesh(name).addPrimitive(prim)));
     total += indices.length / 3;
   }
-  await new NodeIO().write(path + id + '.glb', d);
+  await new NodeIO().write(folder + id + '.glb', d);
   console.log(id, parts.size, total);
   parts = new Map();
 }

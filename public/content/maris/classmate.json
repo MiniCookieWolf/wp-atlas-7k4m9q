@@ -1,0 +1,1800 @@
+{
+  "id": "maris",
+  "displayName": "Maris",
+  "species": "Sperm Whale (Physeter macrocephalus hybrid)",
+  "personality": "Warm, deep-voiced, curious, and serenely unhurried — the calm poise of the open ocean.",
+  "sizeScale": 30.3,
+  "cardImage": "ui/cards/maris.webp",
+  "tissueTone": {
+    "hueShiftDeg": -10,
+    "saturationScale": 0.92,
+    "lightnessScale": 0.78,
+    "uvulaColor": "#b8586e",
+    "ambientColor": "#f0ecf5",
+    "fogHueShiftDeg": -10
+  },
+  "scenarios": [
+    {
+      "id": "whole_day",
+      "title": "Whole Day with Maris",
+      "description": "Follow Maris across a full 24-hour coastal cycle: morning sun on the sandy beach, an afternoon deep-ocean dive hunting fish schools and giant squids, and quiet stargazing sleep ashore.",
+      "cardImage": "ui/scenarios/whole_day.webp",
+      "poseModel": "models/maris/exterior.glb",
+      "heartRateBpm": 18,
+      "breathsPerMinute": 3,
+      "busSpawn": {
+        "position": [
+          30,
+          18.2,
+          60
+        ],
+        "lookAt": [
+          0,
+          8.2,
+          46
+        ]
+      },
+      "entrances": [
+        {
+          "id": "enter_mouth",
+          "to": "mouth",
+          "position": [
+            0,
+            8.2,
+            45.2
+          ],
+          "bone": "head",
+          "boneOffset": [
+            0,
+            -4.45,
+            4.85
+          ],
+          "radius": 0.82,
+          "maxBusScale": 0.46
+        },
+        {
+          "id": "enter_blowhole",
+          "to": "nasal_complex",
+          "position": [
+            -1.4,
+            9.5,
+            39
+          ],
+          "bone": "head",
+          "boneOffset": [
+            -1.04,
+            3.82,
+            3.88
+          ],
+          "radius": 0.84,
+          "maxBusScale": 0.55
+        },
+        {
+          "id": "enter_ear_left",
+          "to": "ear_canal_left",
+          "position": [
+            7.1,
+            4.2,
+            42.5
+          ],
+          "bone": "head",
+          "boneOffset": [
+            5.68,
+            -2.16,
+            -4.07
+          ],
+          "radius": 1.4,
+          "maxBusScale": 0.42
+        },
+        {
+          "id": "enter_ear_right",
+          "to": "ear_canal_right",
+          "position": [
+            -7.1,
+            4.2,
+            42.5
+          ],
+          "bone": "head",
+          "boneOffset": [
+            -5.68,
+            -2.16,
+            -4.07
+          ],
+          "radius": 1.4,
+          "maxBusScale": 0.42
+        },
+        {
+          "id": "enter_integumentary",
+          "to": "integumentary",
+          "position": [
+            0,
+            10.4,
+            54
+          ],
+          "bone": "chest",
+          "boneOffset": [
+            0,
+            0,
+            4.2
+          ],
+          "radius": 2.2,
+          "maxBusScale": 0.72
+        }
+      ]
+    },
+    {
+      "id": "clinic",
+      "title": "Clinical Exam · Empty Beach",
+      "description": "Maris resting calmly on a vast, empty sunlit ocean beach. Full 360° anatomical access across all 11 systems including sperm whale dive physiology, spermaceti sonar complex, and academic reproductive anatomy.",
+      "cardImage": "ui/scenarios/maris_clinic.webp",
+      "poseModel": "models/maris/clinic.glb",
+      "heartRateBpm": 16,
+      "breathsPerMinute": 3,
+      "unlockAtPercent": 10,
+      "busSpawn": {
+        "position": [
+          30,
+          18.2,
+          60
+        ],
+        "lookAt": [
+          0,
+          8.2,
+          46
+        ]
+      },
+      "entrances": [
+        {
+          "id": "enter_mouth",
+          "to": "mouth",
+          "position": [
+            0,
+            8.2,
+            45.2
+          ],
+          "bone": "head",
+          "boneOffset": [
+            0,
+            -4.45,
+            4.85
+          ],
+          "radius": 0.82,
+          "maxBusScale": 0.46
+        },
+        {
+          "id": "enter_blowhole",
+          "to": "nasal_complex",
+          "position": [
+            -1.4,
+            9.5,
+            39
+          ],
+          "bone": "head",
+          "boneOffset": [
+            -1.04,
+            3.82,
+            3.88
+          ],
+          "radius": 0.84,
+          "maxBusScale": 0.55
+        },
+        {
+          "id": "enter_ear_left",
+          "to": "ear_canal_left",
+          "position": [
+            7.1,
+            4.2,
+            42.5
+          ],
+          "bone": "head",
+          "boneOffset": [
+            5.68,
+            -2.16,
+            -4.07
+          ],
+          "radius": 1.4,
+          "maxBusScale": 0.42
+        },
+        {
+          "id": "enter_ear_right",
+          "to": "ear_canal_right",
+          "position": [
+            -7.1,
+            4.2,
+            42.5
+          ],
+          "bone": "head",
+          "boneOffset": [
+            -5.68,
+            -2.16,
+            -4.07
+          ],
+          "radius": 1.4,
+          "maxBusScale": 0.42
+        },
+        {
+          "id": "enter_integumentary",
+          "to": "integumentary",
+          "position": [
+            0,
+            10.4,
+            54
+          ],
+          "bone": "chest",
+          "boneOffset": [
+            0,
+            0,
+            4.2
+          ],
+          "radius": 2.2,
+          "maxBusScale": 0.72
+        },
+        {
+          "id": "enter_pelvis",
+          "to": "reproductive_tract",
+          "position": [
+            0,
+            8.7,
+            63
+          ],
+          "bone": "hips",
+          "boneOffset": [
+            0,
+            -3.2,
+            3.6
+          ],
+          "radius": 1.04,
+          "maxBusScale": 0.65
+        },
+        {
+          "id": "enter_mammary",
+          "to": "mammary",
+          "position": [
+            -2,
+            8.7,
+            63
+          ],
+          "bone": "hips",
+          "boneOffset": [
+            -2.1,
+            -2.75,
+            3.35
+          ],
+          "radius": 0.8,
+          "maxBusScale": 0.6
+        }
+      ]
+    }
+  ],
+  "minimap": {
+    "image": "content/maris/minimap.svg",
+    "regions": [
+      {
+        "id": "head",
+        "label": "Head & Oral Cavity",
+        "center": [
+          0.5,
+          0.14
+        ]
+      },
+      {
+        "id": "neck",
+        "label": "Neck & Pharynx",
+        "center": [
+          0.5,
+          0.25
+        ]
+      },
+      {
+        "id": "thorax",
+        "label": "Thorax",
+        "center": [
+          0.5,
+          0.38
+        ]
+      },
+      {
+        "id": "abdomen",
+        "label": "Abdomen",
+        "center": [
+          0.5,
+          0.52
+        ]
+      },
+      {
+        "id": "pelvis",
+        "label": "Pelvis",
+        "center": [
+          0.5,
+          0.64
+        ]
+      },
+      {
+        "id": "limbs",
+        "label": "Limbs",
+        "center": [
+          0.35,
+          0.8
+        ]
+      },
+      {
+        "id": "tail",
+        "label": "Tail",
+        "center": [
+          0.78,
+          0.68
+        ]
+      }
+    ]
+  },
+  "zones": [
+    {
+      "id": "exterior",
+      "title": "Maris · exterior",
+      "system": "integumentary",
+      "spawn": {
+        "position": [
+          30,
+          18.2,
+          60
+        ],
+        "lookAt": [
+          0,
+          8.2,
+          46
+        ]
+      },
+      "entrances": [
+        {
+          "id": "enter_mouth",
+          "to": "mouth",
+          "position": [
+            0,
+            8.2,
+            45.2
+          ],
+          "bone": "head",
+          "boneOffset": [
+            0,
+            -4.45,
+            4.85
+          ],
+          "radius": 0.82,
+          "maxBusScale": 0.46
+        },
+        {
+          "id": "enter_blowhole",
+          "to": "nasal_complex",
+          "position": [
+            -1.4,
+            9.5,
+            39
+          ],
+          "bone": "head",
+          "boneOffset": [
+            -1.04,
+            3.82,
+            3.88
+          ],
+          "radius": 0.84,
+          "maxBusScale": 0.55
+        },
+        {
+          "id": "enter_ear_left",
+          "to": "ear_canal_left",
+          "position": [
+            7.1,
+            4.2,
+            42.5
+          ],
+          "bone": "head",
+          "boneOffset": [
+            5.68,
+            -2.16,
+            -4.07
+          ],
+          "radius": 1.4,
+          "maxBusScale": 0.42
+        },
+        {
+          "id": "enter_ear_right",
+          "to": "ear_canal_right",
+          "position": [
+            -7.1,
+            4.2,
+            42.5
+          ],
+          "bone": "head",
+          "boneOffset": [
+            -5.68,
+            -2.16,
+            -4.07
+          ],
+          "radius": 1.4,
+          "maxBusScale": 0.42
+        },
+        {
+          "id": "enter_integumentary",
+          "to": "integumentary",
+          "position": [
+            0,
+            10.4,
+            54
+          ],
+          "bone": "chest",
+          "boneOffset": [
+            0,
+            0,
+            4.2
+          ],
+          "radius": 2.2,
+          "maxBusScale": 0.72
+        }
+      ],
+      "minimapRegion": "head"
+    },
+    {
+      "id": "mouth",
+      "title": "Mandibular arcade",
+      "model": "models/maris/zones/mouth.glb",
+      "system": "digestive",
+      "spawn": {
+        "position": [
+          0,
+          0,
+          3
+        ],
+        "lookAt": [
+          0,
+          0,
+          2
+        ]
+      },
+      "entrances": [
+        {
+          "id": "mouth_to_exterior",
+          "to": "exterior",
+          "position": [
+            0,
+            0,
+            4
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "mouth_to_pharynx",
+          "to": "pharynx",
+          "position": [
+            0,
+            0,
+            -4
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "jaw_fat_right",
+          "to": "middle_ear_right",
+          "position": [
+            -0.93,
+            0,
+            -1.3
+          ],
+          "radius": 0.24,
+          "maxBusScale": 0.15
+        },
+        {
+          "id": "jaw_fat_left",
+          "to": "middle_ear_left",
+          "position": [
+            0.93,
+            0,
+            -1.3
+          ],
+          "radius": 0.24,
+          "maxBusScale": 0.15
+        }
+      ],
+      "minimapRegion": "head",
+      "unitScale": 0.018
+    },
+    {
+      "id": "pharynx",
+      "title": "Goosebeak and paired food channels",
+      "model": "models/maris/zones/pharynx.glb",
+      "system": "respiratory",
+      "spawn": {
+        "position": [
+          0,
+          0,
+          2.6
+        ],
+        "lookAt": [
+          1.43,
+          0,
+          1.44
+        ]
+      },
+      "entrances": [
+        {
+          "id": "pharynx_to_auditory_tube_right",
+          "to": "middle_ear_right",
+          "position": [
+            -0.34,
+            2.19,
+            0
+          ],
+          "radius": 0.26,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "pharynx_to_auditory_tube_left",
+          "to": "middle_ear_left",
+          "position": [
+            0.34,
+            2.19,
+            0
+          ],
+          "radius": 0.26,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "pharynx_to_mouth",
+          "to": "mouth",
+          "position": [
+            0,
+            0,
+            3.8
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "pharynx_to_esophagus",
+          "to": "esophagus",
+          "position": [
+            0,
+            0,
+            -3.86
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "pharynx_to_nasal_complex",
+          "to": "nasal_complex",
+          "position": [
+            0,
+            2.9,
+            0
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "pharynx_to_trachea",
+          "to": "trachea",
+          "position": [
+            0,
+            -2.9,
+            0
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        }
+      ],
+      "minimapRegion": "neck",
+      "unitScale": 0.018
+    },
+    {
+      "id": "esophagus",
+      "title": "Expandable esophagus",
+      "model": "models/maris/zones/esophagus.glb",
+      "system": "digestive",
+      "spawn": {
+        "position": [
+          0.2,
+          0,
+          2
+        ],
+        "lookAt": [
+          0.36,
+          -0.06,
+          0
+        ]
+      },
+      "entrances": [
+        {
+          "id": "esophagus_to_pharynx",
+          "to": "pharynx",
+          "position": [
+            0,
+            0,
+            4
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "esophagus_to_stomach",
+          "to": "stomach",
+          "position": [
+            -0.3,
+            0,
+            -4
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        }
+      ],
+      "minimapRegion": "neck",
+      "unitScale": 0.018
+    },
+    {
+      "id": "stomach",
+      "title": "Three gastric chambers",
+      "model": "models/maris/zones/stomach.glb",
+      "system": "digestive",
+      "spawn": {
+        "position": [
+          0,
+          0,
+          6
+        ],
+        "lookAt": [
+          0,
+          0,
+          5
+        ]
+      },
+      "entrances": [
+        {
+          "id": "stomach_to_esophagus",
+          "to": "esophagus",
+          "position": [
+            0,
+            0,
+            7
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "stomach_to_small_intestine",
+          "to": "small_intestine",
+          "position": [
+            0,
+            0,
+            -7
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        }
+      ],
+      "minimapRegion": "abdomen",
+      "unitScale": 0.018
+    },
+    {
+      "id": "small_intestine",
+      "title": "Small intestine and villi",
+      "model": "models/maris/zones/small_intestine.glb",
+      "system": "digestive",
+      "spawn": {
+        "position": [
+          0.6729843548042794,
+          0.5047367920394281,
+          8.28
+        ],
+        "lookAt": [
+          1.2177674286603715,
+          0.431355582031143,
+          7.5600000000000005
+        ]
+      },
+      "entrances": [
+        {
+          "id": "small_intestine_to_stomach",
+          "to": "stomach",
+          "position": [
+            0,
+            0.53,
+            9
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "small_intestine_to_large_intestine",
+          "to": "large_intestine",
+          "position": [
+            -1.5799845263501116,
+            0.05501100932620408,
+            -9
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "small_intestine_to_hepatobiliary",
+          "to": "hepatobiliary",
+          "position": [
+            1.5518038210774372,
+            0.1721420307525514,
+            6.12
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "small_intestine_villi_to_bloodstream",
+          "to": "bloodstream",
+          "position": [
+            0.492235354351137,
+            -0.03304471274170558,
+            -1.799999999999999
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        }
+      ],
+      "minimapRegion": "abdomen",
+      "unitScale": 0.018
+    },
+    {
+      "id": "large_intestine",
+      "title": "Colon and ambergris specimen",
+      "model": "models/maris/zones/large_intestine.glb",
+      "system": "digestive",
+      "spawn": {
+        "position": [
+          0.6729843548042794,
+          0.5047367920394281,
+          8.28
+        ],
+        "lookAt": [
+          1.2177674286603715,
+          0.431355582031143,
+          7.5600000000000005
+        ]
+      },
+      "entrances": [
+        {
+          "id": "large_intestine_to_small_intestine",
+          "to": "small_intestine",
+          "position": [
+            0,
+            0.53,
+            9
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "large_intestine_to_exterior",
+          "to": "exterior",
+          "position": [
+            -1.5799845263501116,
+            0.05501100932620408,
+            -9
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        }
+      ],
+      "minimapRegion": "abdomen",
+      "unitScale": 0.018
+    },
+    {
+      "id": "hepatobiliary",
+      "title": "Liver and associated organs",
+      "model": "models/maris/zones/hepatobiliary.glb",
+      "system": "digestive",
+      "spawn": {
+        "position": [
+          0,
+          0,
+          3
+        ],
+        "lookAt": [
+          0,
+          0,
+          2
+        ]
+      },
+      "entrances": [
+        {
+          "id": "hepatobiliary_to_small_intestine",
+          "to": "small_intestine",
+          "position": [
+            0,
+            0,
+            4
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "hepatobiliary_to_bloodstream",
+          "to": "bloodstream",
+          "position": [
+            0,
+            0,
+            -4
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        }
+      ],
+      "minimapRegion": "abdomen",
+      "unitScale": 0.018
+    },
+    {
+      "id": "trachea",
+      "title": "Reinforced airway and tracheal bronchus",
+      "model": "models/maris/zones/trachea.glb",
+      "system": "respiratory",
+      "unitScale": 0.018,
+      "spawn": {
+        "position": [
+          0,
+          0,
+          3
+        ],
+        "lookAt": [
+          0,
+          0,
+          2
+        ]
+      },
+      "entrances": [
+        {
+          "id": "trachea_to_pharynx",
+          "to": "pharynx",
+          "position": [
+            0,
+            0,
+            4
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "trachea_to_lungs",
+          "to": "lungs",
+          "position": [
+            -1.78,
+            0,
+            -3
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "trachea_to_left_lung",
+          "to": "lungs",
+          "position": [
+            1.78,
+            0,
+            -3
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "tracheal_bronchus_to_lungs",
+          "to": "lungs",
+          "position": [
+            -3.03,
+            0,
+            0.27
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        }
+      ],
+      "minimapRegion": "neck"
+    },
+    {
+      "id": "lungs",
+      "title": "Dive lung and terminal airways",
+      "model": "models/maris/zones/lungs.glb",
+      "system": "respiratory",
+      "unitScale": 0.018,
+      "spawn": {
+        "position": [
+          0,
+          0,
+          3
+        ],
+        "lookAt": [
+          0,
+          0,
+          2
+        ]
+      },
+      "entrances": [
+        {
+          "id": "lungs_to_trachea",
+          "to": "trachea",
+          "position": [
+            0,
+            0,
+            4
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "lungs_alveoli_to_bloodstream",
+          "to": "bloodstream",
+          "position": [
+            0,
+            0,
+            -4
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        }
+      ],
+      "minimapRegion": "thorax"
+    },
+    {
+      "id": "heart",
+      "title": "Heart",
+      "model": "models/maris/zones/heart.glb",
+      "system": "circulatory",
+      "unitScale": 0.015,
+      "spawn": {
+        "position": [
+          -1.32,
+          1.4,
+          0
+        ],
+        "lookAt": [
+          -1.32,
+          0,
+          0
+        ]
+      },
+      "entrances": [
+        {
+          "id": "heart_to_pulmonary",
+          "to": "bloodstream",
+          "position": [
+            -0.84,
+            2.65,
+            2.4
+          ],
+          "radius": 0.32,
+          "maxBusScale": 0.18
+        },
+        {
+          "id": "heart_to_aorta",
+          "to": "bloodstream",
+          "position": [
+            2.64,
+            1.4,
+            2.4
+          ],
+          "radius": 0.32,
+          "maxBusScale": 0.18
+        },
+        {
+          "id": "heart_to_vena_cava",
+          "to": "bloodstream",
+          "position": [
+            -1.32,
+            3.48,
+            0
+          ],
+          "radius": 0.32,
+          "maxBusScale": 0.18
+        }
+      ],
+      "minimapRegion": "thorax"
+    },
+    {
+      "id": "brain",
+      "title": "Auditory cortex and cranial circulation",
+      "model": "models/maris/zones/brain.glb",
+      "system": "nervous",
+      "unitScale": 0.018,
+      "spawn": {
+        "position": [
+          0,
+          0,
+          3
+        ],
+        "lookAt": [
+          0,
+          0,
+          2
+        ]
+      },
+      "entrances": [
+        {
+          "id": "brain_bbb_to_bloodstream",
+          "to": "bloodstream",
+          "position": [
+            0,
+            0,
+            4
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "brain_to_retia",
+          "to": "bloodstream",
+          "position": [
+            0,
+            0,
+            -4
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        }
+      ],
+      "minimapRegion": "head"
+    },
+    {
+      "id": "urinary",
+      "title": "Reniculate kidneys and urinary tract",
+      "model": "models/maris/zones/urinary.glb",
+      "system": "urinary",
+      "unitScale": 0.004,
+      "spawn": {
+        "position": [
+          16.3,
+          61.13,
+          -10
+        ],
+        "lookAt": [
+          13,
+          60,
+          -10
+        ]
+      },
+      "entrances": [
+        {
+          "id": "urinary_to_nephron",
+          "to": "nephron",
+          "position": [
+            17.81,
+            61.91,
+            -10
+          ],
+          "radius": 0.56,
+          "maxBusScale": 0.24,
+          "arrival": {
+            "position": [
+              6,
+              -16,
+              1
+            ],
+            "lookAt": [
+              6,
+              -13,
+              1
+            ]
+          }
+        },
+        {
+          "id": "right_to_nephron",
+          "to": "nephron",
+          "position": [
+            -17.81,
+            57.91,
+            -10
+          ],
+          "radius": 0.56,
+          "maxBusScale": 0.24,
+          "arrival": {
+            "position": [
+              6,
+              -16,
+              1
+            ],
+            "lookAt": [
+              6,
+              -13,
+              1
+            ]
+          }
+        },
+        {
+          "id": "urinary_to_exterior",
+          "to": "exterior",
+          "position": [
+            0,
+            -20.08,
+            2.73
+          ],
+          "radius": 0.59,
+          "maxBusScale": 0.27
+        }
+      ],
+      "minimapRegion": "abdomen",
+      "teleport": "debug"
+    },
+    {
+      "id": "reproductive_tract",
+      "title": "Clinical section · uterine horns",
+      "model": "models/maris/zones/reproductive_tract.glb",
+      "system": "reproductive",
+      "unitScale": 0.018,
+      "spawn": {
+        "position": [
+          0,
+          0,
+          3
+        ],
+        "lookAt": [
+          0,
+          0,
+          2
+        ]
+      },
+      "entrances": [
+        {
+          "id": "reproductive_to_exterior",
+          "to": "exterior",
+          "position": [
+            0,
+            0,
+            4
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        }
+      ],
+      "minimapRegion": "pelvis",
+      "teleport": "debug"
+    },
+    {
+      "id": "musculoskeletal",
+      "title": "Axial skeleton and flukes",
+      "model": "models/maris/zones/musculoskeletal.glb",
+      "system": "skeletal",
+      "unitScale": 0.036,
+      "spawn": {
+        "position": [
+          0,
+          0,
+          5
+        ],
+        "lookAt": [
+          0,
+          0,
+          4
+        ]
+      },
+      "entrances": [
+        {
+          "id": "musculoskeletal_to_bloodstream",
+          "to": "bloodstream",
+          "position": [
+            0,
+            0,
+            6
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "musculoskeletal_to_integumentary",
+          "to": "integumentary",
+          "position": [
+            0,
+            0,
+            -6
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        }
+      ],
+      "minimapRegion": "limbs"
+    },
+    {
+      "id": "integumentary",
+      "title": "Skin, blubber and heat exchange",
+      "model": "models/maris/zones/integumentary.glb",
+      "system": "integumentary",
+      "unitScale": 0.018,
+      "spawn": {
+        "position": [
+          0,
+          0,
+          3
+        ],
+        "lookAt": [
+          0,
+          0,
+          2
+        ]
+      },
+      "entrances": [
+        {
+          "id": "integumentary_to_exterior",
+          "to": "exterior",
+          "position": [
+            0,
+            0,
+            4
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "integumentary_to_musculoskeletal",
+          "to": "musculoskeletal",
+          "position": [
+            0,
+            0,
+            -4
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "integumentary_to_bloodstream",
+          "to": "bloodstream",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        }
+      ],
+      "minimapRegion": "limbs"
+    },
+    {
+      "id": "bloodstream",
+      "title": "Bloodstream (Vascular System)",
+      "model": "models/maris/zones/bloodstream.glb",
+      "system": "circulatory",
+      "unitScale": 0.025,
+      "spawn": {
+        "position": [
+          0,
+          1.2,
+          1.65
+        ],
+        "lookAt": [
+          0,
+          1.8,
+          0
+        ]
+      },
+      "entrances": [
+        {
+          "id": "bloodstream_to_heart",
+          "to": "heart",
+          "position": [
+            0,
+            3,
+            0.32
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.25
+        },
+        {
+          "id": "bloodstream_to_lungs",
+          "to": "lungs",
+          "position": [
+            2.4,
+            1.9,
+            0.2
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.22
+        },
+        {
+          "id": "bloodstream_to_brain",
+          "to": "brain",
+          "position": [
+            0,
+            5.8,
+            -0.1
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.2
+        },
+        {
+          "id": "bloodstream_to_hepatobiliary",
+          "to": "hepatobiliary",
+          "position": [
+            -2.3,
+            -0.6,
+            0.1
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.2
+        },
+        {
+          "id": "bloodstream_to_small_intestine",
+          "to": "small_intestine",
+          "position": [
+            -2.4,
+            -1.9,
+            0.2
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.18
+        },
+        {
+          "id": "bloodstream_to_renal_vessels",
+          "to": "renal_vessels",
+          "position": [
+            2.3,
+            -1.9,
+            0.1
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.22,
+          "arrival": {
+            "position": [
+              0,
+              0,
+              4
+            ],
+            "lookAt": [
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "id": "bloodstream_to_musculoskeletal",
+          "to": "musculoskeletal",
+          "position": [
+            1.9,
+            -4.2,
+            0.15
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.25
+        },
+        {
+          "id": "bloodstream_to_integumentary",
+          "to": "integumentary",
+          "position": [
+            -2.5,
+            0.8,
+            0.3
+          ],
+          "radius": 0.45,
+          "maxBusScale": 0.22
+        }
+      ],
+      "minimapRegion": "thorax"
+    },
+    {
+      "id": "ear_canal_left",
+      "title": "Left ear canal",
+      "model": "models/maris/zones/ear_canal_left.glb",
+      "system": "nervous",
+      "spawn": {
+        "position": [
+          0.76,
+          0.6,
+          2
+        ],
+        "lookAt": [
+          0.4,
+          0,
+          1
+        ]
+      },
+      "entrances": [
+        {
+          "id": "canal_to_exterior_left",
+          "to": "exterior",
+          "position": [
+            1,
+            1,
+            3
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "phase_eardrum_left",
+          "to": "middle_ear_left",
+          "position": [
+            0,
+            -0.25,
+            -2.5
+          ],
+          "radius": 0.31,
+          "maxBusScale": 0.025
+        }
+      ],
+      "minimapRegion": "head",
+      "unitScale": 0.007
+    },
+    {
+      "id": "middle_ear_left",
+      "title": "Left ear and jaw receiver",
+      "model": "models/maris/zones/middle_ear_left.glb",
+      "system": "nervous",
+      "spawn": {
+        "position": [
+          0,
+          0,
+          2
+        ],
+        "lookAt": [
+          0,
+          0,
+          1
+        ]
+      },
+      "entrances": [
+        {
+          "id": "return_eardrum_left",
+          "to": "ear_canal_left",
+          "position": [
+            0,
+            0,
+            3
+          ],
+          "radius": 0.37,
+          "maxBusScale": 0.025
+        },
+        {
+          "id": "auditory_tube_to_pharynx_left",
+          "to": "pharynx",
+          "position": [
+            0,
+            0,
+            -3
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "acoustic_fat_to_mouth_left",
+          "to": "mouth",
+          "position": [
+            4,
+            0,
+            0
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        }
+      ],
+      "minimapRegion": "head",
+      "unitScale": 0.007
+    },
+    {
+      "id": "ear_canal_right",
+      "title": "Right ear canal",
+      "model": "models/maris/zones/ear_canal_right.glb",
+      "system": "nervous",
+      "spawn": {
+        "position": [
+          -0.76,
+          0.6,
+          2
+        ],
+        "lookAt": [
+          -0.4,
+          0,
+          1
+        ]
+      },
+      "entrances": [
+        {
+          "id": "canal_to_exterior_right",
+          "to": "exterior",
+          "position": [
+            -1,
+            1,
+            3
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "phase_eardrum_right",
+          "to": "middle_ear_right",
+          "position": [
+            0,
+            -0.25,
+            -2.5
+          ],
+          "radius": 0.31,
+          "maxBusScale": 0.025
+        }
+      ],
+      "minimapRegion": "head",
+      "unitScale": 0.007
+    },
+    {
+      "id": "middle_ear_right",
+      "title": "Right ear and jaw receiver",
+      "model": "models/maris/zones/middle_ear_right.glb",
+      "system": "nervous",
+      "spawn": {
+        "position": [
+          0,
+          0,
+          2
+        ],
+        "lookAt": [
+          0,
+          0,
+          1
+        ]
+      },
+      "entrances": [
+        {
+          "id": "return_eardrum_right",
+          "to": "ear_canal_right",
+          "position": [
+            0,
+            0,
+            3
+          ],
+          "radius": 0.37,
+          "maxBusScale": 0.025
+        },
+        {
+          "id": "auditory_tube_to_pharynx_right",
+          "to": "pharynx",
+          "position": [
+            0,
+            0,
+            -3
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "acoustic_fat_to_mouth_right",
+          "to": "mouth",
+          "position": [
+            -4,
+            0,
+            0
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        }
+      ],
+      "minimapRegion": "head",
+      "unitScale": 0.007
+    },
+    {
+      "id": "renal_vessels",
+      "title": "Renal vessels & glomerulus",
+      "model": "models/maris/zones/renal_vessels.glb",
+      "system": "urinary",
+      "unitScale": 0.0001,
+      "spawn": {
+        "position": [
+          0,
+          0,
+          4
+        ],
+        "lookAt": [
+          0,
+          0,
+          1
+        ]
+      },
+      "entrances": [
+        {
+          "id": "renal_vessels_to_bloodstream",
+          "to": "bloodstream",
+          "position": [
+            0,
+            0,
+            5.85
+          ],
+          "radius": 0.66,
+          "maxBusScale": 0.18
+        },
+        {
+          "id": "phase_filtration",
+          "to": "nephron",
+          "position": [
+            2,
+            15,
+            -13.62
+          ],
+          "radius": 0.32,
+          "maxBusScale": 0.01,
+          "arrival": {
+            "position": [
+              -8,
+              7,
+              2
+            ],
+            "lookAt": [
+              -8,
+              7,
+              -2
+            ]
+          }
+        }
+      ],
+      "minimapRegion": "abdomen",
+      "teleport": "debug"
+    },
+    {
+      "id": "nephron",
+      "title": "Nephron & collecting duct",
+      "model": "models/maris/zones/nephron.glb",
+      "system": "urinary",
+      "unitScale": 0.00001,
+      "spawn": {
+        "position": [
+          -8,
+          7,
+          2
+        ],
+        "lookAt": [
+          -8,
+          7,
+          -2
+        ]
+      },
+      "entrances": [
+        {
+          "id": "nephron_to_urinary",
+          "to": "urinary",
+          "position": [
+            6,
+            -17.62,
+            1
+          ],
+          "radius": 0.69,
+          "maxBusScale": 0.09,
+          "arrival": {
+            "position": [
+              16.3,
+              61.13,
+              -10
+            ],
+            "lookAt": [
+              13,
+              60,
+              -10
+            ]
+          }
+        }
+      ],
+      "minimapRegion": "abdomen",
+      "teleport": "debug"
+    },
+    {
+      "id": "mammary",
+      "title": "Clinical section · mammary gland",
+      "model": "models/maris/zones/mammary.glb",
+      "system": "reproductive",
+      "unitScale": 0.006,
+      "spawn": {
+        "position": [
+          0,
+          0,
+          3
+        ],
+        "lookAt": [
+          0,
+          0,
+          2
+        ]
+      },
+      "entrances": [
+        {
+          "id": "mammary_to_exterior",
+          "to": "exterior",
+          "position": [
+            0,
+            0,
+            4
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        }
+      ],
+      "minimapRegion": "pelvis",
+      "teleport": "debug"
+    },
+    {
+      "id": "nasal_complex",
+      "title": "Blowhole and nasal complex",
+      "system": "respiratory",
+      "minimapRegion": "head",
+      "model": "models/maris/zones/nasal_complex.glb",
+      "unitScale": 0.018,
+      "entrances": [
+        {
+          "id": "nasal_complex_to_exterior",
+          "to": "exterior",
+          "position": [
+            0,
+            0,
+            4
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "nasal_complex_to_pharynx",
+          "to": "pharynx",
+          "position": [
+            1,
+            0,
+            -3
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        },
+        {
+          "id": "phonic_lips_to_case",
+          "to": "spermaceti_organ",
+          "position": [
+            -1.6,
+            0,
+            -2.3
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        }
+      ],
+      "spawn": {
+        "position": [
+          0,
+          0,
+          3
+        ],
+        "lookAt": [
+          0,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "id": "spermaceti_organ",
+      "title": "Spermaceti and acoustic lenses",
+      "system": "nervous",
+      "minimapRegion": "head",
+      "model": "models/maris/zones/spermaceti_organ.glb",
+      "unitScale": 0.018,
+      "entrances": [
+        {
+          "id": "case_to_phonic_lips",
+          "to": "nasal_complex",
+          "position": [
+            0,
+            0,
+            5
+          ],
+          "radius": 0.39,
+          "maxBusScale": 0.24
+        }
+      ],
+      "spawn": {
+        "position": [
+          0,
+          0,
+          4
+        ],
+        "lookAt": [
+          0,
+          0,
+          3
+        ]
+      }
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import type {
 
 export const LINDA_EXPRESSIONS: readonly LindaExpression[] = ['warm', 'teasing', 'curious', 'sleepy'];
 export const VIXEN_EXPRESSIONS: readonly LindaExpression[] = ['warm', 'teasing', 'curious', 'sleepy'];
+export const MARIS_EXPRESSIONS: readonly LindaExpression[] = ['warm', 'teasing', 'curious', 'sleepy'];
 export const OMNI_EXPRESSIONS: readonly OmniExpression[] = ['deadpan', 'alert', 'scanning'];
 
 export const EXPRESSION_LABELS: Record<DialogueExpression, string> = {
@@ -23,6 +24,7 @@ export const EXPRESSION_LABELS: Record<DialogueExpression, string> = {
 export const ALL_PORTRAIT_FILES: readonly string[] = [
   ...LINDA_EXPRESSIONS.map((e) => `ui/portraits/linda-${e}.webp`),
   ...VIXEN_EXPRESSIONS.map((e) => `ui/portraits/vixen-${e}.webp`),
+  ...MARIS_EXPRESSIONS.map((e) => `ui/portraits/maris-${e}.webp`),
   ...OMNI_EXPRESSIONS.map((e) => `ui/portraits/omni-${e}.webp`),
 ];
 
@@ -72,6 +74,10 @@ export function getPortraitPath(
     const safeExp = (VIXEN_EXPRESSIONS as readonly string[]).includes(expression) ? expression : 'warm';
     return `ui/portraits/vixen-${safeExp}.webp`;
   }
+  if (classmateId === 'maris') {
+    const safeExp = (MARIS_EXPRESSIONS as readonly string[]).includes(expression) ? expression : 'warm';
+    return `ui/portraits/maris-${safeExp}.webp`;
+  }
   const safeExp = (LINDA_EXPRESSIONS as readonly string[]).includes(expression) ? expression : 'warm';
   return `ui/portraits/linda-${safeExp}.webp`;
 }
@@ -87,7 +93,7 @@ export function resolveExpression(opts: {
   const trimmed = text.trim();
 
   if (speaker === 'classmate') {
-    if (scenarioId === 'sleeping' || scenarioId === 'nap_bench' || /^\*.*\*$/.test(trimmed)) {
+    if (scenarioId === 'sleeping' || scenarioId === 'nap_bench' || eventKey === 'phase:beach_sleep' || /^\*.*\*$/.test(trimmed)) {
       return 'sleepy';
     }
     if (TEASING_EVENTS.has(eventKey) || TEASING_RE.test(trimmed)) {

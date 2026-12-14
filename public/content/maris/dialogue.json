@@ -1,14 +1,149 @@
 {
+  "omni": {
+    "scenario:whole_day": [
+      "Twenty-four-hour coastal cycle loaded. Observe Maris basking ashore, walking into the surf, and diving toward giant squid in the deep trench.",
+      "Ambient physiology active: watch her heart rate drop from eighteen beats per minute on sand to eight during deep ocean hunts."
+    ],
+    "scenario:clinic": [
+      "Clinical beach examination. Maris is resting supine on the open sand with full access to all anatomical systems.",
+      "Fifty-metre cetacean hybrid exam initialized. Both airway and acoustic systems are clear for inspection."
+    ],
+    "phase:beach_relax": [
+      "Morning beach rest. Respiration averages three deep blowhole vents per minute while blubber regulates skin warmth."
+    ],
+    "phase:walk_to_sea": [
+      "Locomotion transition: Maris stands and walks down the foreshore, engaging axial tail balance as she enters the surf."
+    ],
+    "phase:ocean_hunt": [
+      "Deep-dive physiology active. Lungs compress cleanly under pressure while myoglobin-rich muscle stores oxygen for squid hunting."
+    ],
+    "phase:walk_to_beach": [
+      "Surfacing and wading ashore. Heart rate elevates briefly to clear carbon dioxide and re-oxygenate blood stores."
+    ],
+    "phase:beach_sleep": [
+      "Nocturnal shoreline rest. Watch slow coastal breathing cycles under twilight starlight."
+    ],
+    "enterZone:exterior": [
+      "Exterior coastal shell. Watch the single S-shaped left blowhole and dorsal skin vascularity."
+    ],
+    "enterZone:mouth": [
+      "Oral arcade. Lower mandibular teeth lock cleanly against palatal sockets beside a broad suction tongue."
+    ],
+    "enterZone:pharynx": [
+      "Cetacean pharynx. Notice the goosebeak larynx rising through the middle, separating the airway from paired lateral food channels."
+    ],
+    "enterZone:esophagus": [
+      "Thick-walled expandable esophagus. Muscular folds stretch wide enough to pass whole deep-water squid."
+    ],
+    "enterZone:stomach": [
+      "Three-chambered cetacean stomach: mechanical forestomach, acid main stomach, and pyloric chamber. Indigestible squid beaks accumulate here."
+    ],
+    "enterZone:small_intestine": [
+      "Elongated small intestine lined with absorptive folds and dense mesenteric blood vessels."
+    ],
+    "enterZone:large_intestine": [
+      "Terminal colon segment. Notice hardened lipid-rich ambergris concretions suspended beside mucosal folds."
+    ],
+    "enterZone:hepatobiliary": [
+      "Massive bilobed cetacean liver. No gallbladder is present; bile drains directly through the common bile duct."
+    ],
+    "enterZone:nasal_complex": [
+      "Asymmetric cetacean nasal tract. Follow the left airway down to the lungs or examine the right phonic lips and junk lenses."
+    ],
+    "enterZone:spermaceti_organ": [
+      "Spermaceti acoustic chamber. Temperature-regulated wax ester lenses focus high-energy echolocation clicks forward."
+    ],
+    "enterZone:trachea": [
+      "Short reinforced airway with complete cartilage rings and an extra cranial tracheal bronchus feeding the right lung apex."
+    ],
+    "enterZone:lungs": [
+      "Dive lung interior. Elastic pleura and abundant surfactant allow safe, complete alveolar collapse at crushing depth."
+    ],
+    "enterZone:heart": [
+      "Slow, high-stroke-volume cetacean heart. Monitor dive bradycardia slowing to eight beats per minute at depth."
+    ],
+    "enterZone:brain": [
+      "Large convoluted cetacean cerebrum and hypertrophied auditory cortex fed by thoracic and spinal retia mirabilia."
+    ],
+    "enterZone:urinary": [
+      "Reniculate multi-lobular kidneys. Hundreds of miniature kidney units concentrate urea efficiently without fresh water intake."
+    ],
+    "enterZone:renal_vessels": [
+      "Segmental renal arterial branches feeding individual reniculi and dense peritubular capillaries."
+    ],
+    "enterZone:nephron": [
+      "Cetacean nephron loop. Long loops of Henle recover water aggressively against oceanic osmotic gradients."
+    ],
+    "enterZone:reproductive_tract": [
+      "Clinical reproductive exam. Bicornuate uterus, folded vaginal mucosa, and ovarian corpora shown for comparative anatomy."
+    ],
+    "enterZone:mammary": [
+      "Clinical mammary slits and subdermal lactiferous cisterns. Built for lipid-rich milk delivery underwater."
+    ],
+    "enterZone:musculoskeletal": [
+      "Axial cetacean skeleton. Notice cervical fusion, dense ribs, and powerful epaxial tendons driving the boneless tail flukes."
+    ],
+    "enterZone:integumentary": [
+      "Cross-section from glabrous epidermis through vascularized hypodermal blubber and dermal papillae."
+    ],
+    "enterZone:bloodstream": [
+      "Cetacean vascular network. Thoracic and cranial retia mirabilia buffer extreme dive pressure swings."
+    ],
+    "enterZone:ear_canal_left": [
+      "Left external acoustic canal. Narrowed and waxy ashore, transmitting airborne sound to the tympanic membrane."
+    ],
+    "enterZone:ear_canal_right": [
+      "Right external acoustic canal. Narrowed in air; underwater acoustic conduction shifts into mandibular fat channels."
+    ],
+    "enterZone:middle_ear_left": [
+      "Left tympanoperiotic complex wrapped inside spongy air-filled sinuses that isolate the inner ear from skull vibration."
+    ],
+    "enterZone:middle_ear_right": [
+      "Right tympanoperiotic complex and acoustic mandibular fat pad guiding directional sonar echoes from the jaw."
+    ],
+    "scan:first": [
+      "Catalogued in Maris's Field Atlas."
+    ],
+    "scan:repeat": [
+      "Recalling prior cetacean scan notes."
+    ]
+  },
   "classmate": {
     "scenario:clinic": [
       "Hello down there. Take your time, I'm in no hurry. The tide isn't either.",
       "Oh, you're so tiny and shiny. Go ahead and look around, I'll hold still.",
       "Ask me anything. I've always wondered what I look like from the inside."
     ],
+    "scenario:whole_day": [
+      "Welcome to my cove. Morning sun on the sand, a deep afternoon dive, then stars over the water.",
+      "No rush today—just the tide rolling in and the deep water waiting past the shelf."
+    ],
+    "phase:beach_relax": [
+      "Warm sand, ocean breeze, and plenty of sunshine. I could stay right here all morning."
+    ],
+    "phase:walk_to_sea": [
+      "Time for a stretch and a swim. Mind the splash as I head down the wet sand into the waves."
+    ],
+    "phase:ocean_hunt": [
+      "*a resonant series of deep echolocation clicks* Following the squid trails down into the cool blue trench.",
+      "Nothing down here but cold current, silvery fish schools, and my clicks echoing off the deep."
+    ],
+    "phase:walk_to_beach": [
+      "Cool night breeze on wet skin feels good after a long dive. Heading back up to the dry terrace."
+    ],
+    "phase:beach_sleep": [
+      "*soft slow ocean sigh under the stars* Just listening to the surf roll up the shore..."
+    ],
     "enterZone:exterior": ["Mind the sand on my skin. It gets everywhere after a swim."],
     "enterZone:mouth": [
       "My lower jaw has the big teeth. The upper ones are small and mostly hidden. Look, no chewing needed.",
       "Careful on the tongue. I swallow squid whole, so it's built for gripping, not tasting."
+    ],
+    "enterZone:pharynx": [
+      "See that tall spout rising in the middle? That's my goosebeak larynx—lets me swallow whole squid without blocking my breath."
+    ],
+    "enterZone:esophagus": [
+      "Spacious corridor in here. No chewing means my esophagus does all the stretching on dinner nights."
     ],
     "enterZone:nasal_complex": [
       "That's my nose, all of it. One blowhole on top, slightly to the left. The other passage runs forward into my head.",
@@ -18,9 +153,24 @@
       "Inside my forehead? Go gently. That big oil chamber helps shape my clicks.",
       "This is where my voice gets its focus. My clicks bounce through here before they leave my head."
     ],
+    "enterZone:trachea": [
+      "Short, stout windpipe with full rings of cartilage so deep ocean pressure never pinches it shut."
+    ],
     "enterZone:ear_left": [
       "My ears hear through my jaw. Sound travels along the fat in my lower jaw to the ear bones.",
       "The little fluff on my ears? That's just for show. The real listening happens deeper."
+    ],
+    "enterZone:ear_canal_left": [
+      "Left ear canal. Good for shore breeze and waves; underwater I listen right through my jaw."
+    ],
+    "enterZone:ear_canal_right": [
+      "Right ear canal. Narrow and waxy on purpose—keeps salt water and sand out when I dive."
+    ],
+    "enterZone:middle_ear_left": [
+      "That dense bone shell floats in foamy sinus cushions so my own loud clicks never rattle my eardrum."
+    ],
+    "enterZone:middle_ear_right": [
+      "Follow the waxy jaw fat straight up—that's the acoustic pipeline into my right ear bones."
     ],
     "enterZone:lungs": [
       "On a deep dive my lungs fold down under the pressure. My blood and muscles hold most of the oxygen.",
@@ -30,10 +180,50 @@
       "Listen to it slow down when I relax. On a dive it goes even slower to save oxygen.",
       "Big heart, slow beat. It's a steady drum."
     ],
+    "enterZone:brain": [
+      "Take your time up there. Most of that big auditory cortex listens for echoes in pitch-black water."
+    ],
     "enterZone:stomach": ["I have more than one stomach chamber, a bit like my distant cousins the cows. Squid beaks pile up in here."],
+    "enterZone:small_intestine": [
+      "Miles of folded absorbing surface down here—turns deep-sea calamari into warmth for winter currents."
+    ],
+    "enterZone:large_intestine": [
+      "Notice the ambergris stone? Nature's strange way of wrapping sharp squid beaks so they pass smoothly."
+    ],
+    "enterZone:hepatobiliary": [
+      "All that rich liver without a gallbladder—steady bile flow suits an unhurried ocean appetite."
+    ],
+    "enterZone:urinary": [
+      "Looks like clusters of tiny grapes, doesn't it? Those reniculi save fresh water even in saltwater."
+    ],
+    "enterZone:renal_vessels": [
+      "Tiny arteries weaving through every single kidney lobule—quiet, steady filtration at depth."
+    ],
+    "enterZone:nephron": [
+      "Long loops down at the microscopic level, keeping salt balanced and precious water inside."
+    ],
+    "enterZone:reproductive_tract": [
+      "Two-horned clinical uterus section—standard comparative anatomy while I rest calmly on the beach."
+    ],
+    "enterZone:mammary": [
+      "Clinical mammary cistern cutaway. Whale milk is thick enough to hold together in ocean currents."
+    ],
+    "enterZone:musculoskeletal": [
+      "Heavy ribs, fused neck vertebrae, and pure tendon power from my back all the way down to the flukes."
+    ],
+    "enterZone:bloodstream": [
+      "Welcome to the tide inside me. Those tangled vessel nets smooth out pressure spikes when I dive deep."
+    ],
     "enterZone:integumentary": [
       "Under my skin is a thick layer of blubber. It keeps me warm in cold water and helps me float.",
       "My skin feels smooth when it's wet. Out here it dries a bit wrinkly."
+    ],
+    "scan:first": [
+      "Good find, tiny explorer. Anything surprising down there?",
+      "Mm, that's a lovely part of how the deep water shaped me."
+    ],
+    "scan:repeat": [
+      "Taking a second look? Be my guest."
     ],
     "idle": ["Mm. The surf sounds nice from here.", "Still with me, little explorer?"],
     "bump": ["Oh! That tickled. Easy, now.", "Gentle bump. No harm done."]
@@ -43,6 +233,30 @@
       "Easy there, little waves... Nothing beats sun, salt spray and a good deep breath.",
       "The water's warm today. I could float out here all afternoon."
     ],
+    "scenario:whole_day": [
+      "Sun on the beach all morning, then a long dive past the drop-off when the afternoon cools.",
+      "The tide's steady today—plenty of time to laze on the sand before heading out to hunt."
+    ],
+    "phase:beach_relax": [
+      "Warm sand, bright sky, and gentle surf. Hard to beat a quiet morning ashore.",
+      "Letting the midday sun warm my back before the afternoon tide turns."
+    ],
+    "phase:walk_to_sea": [
+      "Alright, time to stretch my legs and wade out past the breakers.",
+      "*happy sigh as cool surf laps at her shins* Oh, that water feels good."
+    ],
+    "phase:ocean_hunt": [
+      "*soft, steady clicks* Down in the deep trench now. Silver fish darting past, and giant squid further below.",
+      "*quiet hum* Slow heartbeats down in the dark water. Just me and the echoes."
+    ],
+    "phase:walk_to_beach": [
+      "Good swim. Time to wade back up onto the warm sand for the night.",
+      "*misty blowhole exhale* Stars are already out over the dunes."
+    ],
+    "phase:beach_sleep": [
+      "*sleepy sigh against the cool night sand* Waves sound so peaceful under the moon...",
+      "*soft slow breath under the stars* Just drifting off to the sound of the surf..."
+    ],
     "scenario:lounge": [
       "Warm sand, warm sun. I'm not moving for at least an hour.",
       "Mm, something tickled near my nose. Probably sand again."
@@ -51,13 +265,48 @@
       "*a long, slow hum* Down past the sunlight, it's just slow heartbeats... and my clicks echoing back.",
       "*a soft series of clicks* Quiet down here. I like it."
     ],
+    "enterZone:exterior": ["Mmm, nice ocean breeze across the dunes."],
     "enterZone:mouth": ["Huh. Something stuck between my teeth? I haven't eaten since this morning."],
     "enterZone:mouth@dive": ["*a muffled hum* Something odd in my mouth. Just the dive, I suppose."],
+    "enterZone:pharynx": ["*swallows slowly* Felt a funny tickle right at the back of my throat."],
+    "enterZone:esophagus": ["Hmm, chest feels warm after taking a big gulp of seawater."],
     "enterZone:nasal_complex": ["My blowhole feels funny. Salt spray must have got in.", "*a misty exhale* There. That's better."],
-    "enterZone:ear_left": ["My jaw's buzzing a little. Maybe a boat passed by.", "That's an odd echo. My clicks are coming back strange."],
+    "enterZone:spermaceti_organ": ["*clicks softly* Huh—felt a tiny flutter right behind my forehead. Echoes playing tricks."],
+    "enterZone:trachea": ["Need a good deep breath on the next surface interval."],
+    "enterZone:lungs": ["*deep slow inhale* Plenty of air left for one more slow glide."],
+    "enterZone:heart": ["*steady slow pulse* Nice calm beat—hardly working at all out here."],
     "enterZone:heart@dive": ["*slow, steady heartbeat* Mm. Everything slows down, way down here."],
+    "enterZone:brain": ["Funny little tingle behind my ears—must be water pressure settling."],
+    "enterZone:ear_left": ["My jaw's buzzing a little. Maybe a boat passed by.", "That's an odd echo. My clicks are coming back strange."],
+    "enterZone:ear_canal_left": ["Feels like a stray droplet got caught in my left ear."],
+    "enterZone:ear_canal_right": ["Right ear's crackling slightly from the surf."],
+    "enterZone:middle_ear_left": ["My lower jaw's humming along with the deep water current."],
+    "enterZone:middle_ear_right": ["Odd deep vibration through my jaw—distant whale song, maybe?"],
     "enterZone:stomach": ["My tummy's rumbling. That squid from breakfast, probably."],
+    "enterZone:small_intestine": ["Nice warm belly after a big catch."],
+    "enterZone:large_intestine": ["Belly feels a little tight—nothing a good swim won't settle."],
+    "enterZone:hepatobiliary": ["Mm, lazy digestion afternoon. Sun makes me drowsy."],
+    "enterZone:urinary": ["Should rinse off that salt crust when the tide comes back in."],
+    "enterZone:renal_vessels": ["Body's running nice and steady on seawater reserves."],
+    "enterZone:nephron": ["Quiet little internal fizz—totally fine."],
+    "enterZone:musculoskeletal": ["Shoulders feel loose and warm—ready for a strong tail kick."],
+    "enterZone:bloodstream": ["Warm current running smoothly right down to my flukes."],
     "enterZone:integumentary": ["Itchy spot on my back. Must be drying out in the sun."],
+    "scanSystem:digestive": ["Stomach gave a slow gurgle. Squid takes its time settling."],
+    "scanSystem:respiratory": ["Holding air steady—easy and effortless."],
+    "scanSystem:circulatory": ["Slow, calm pulse rolling right along with the swell."],
+    "scanSystem:nervous": ["Mind's drifting with the waves."],
+    "scanSystem:urinary": ["Nice and hydrated despite the salt spray."],
+    "scanSystem:musculoskeletal": ["Tail muscles feel limber today."],
+    "scanSystem:integumentary": ["Warm breeze feels good on my skin."],
+    "scanSystem:sensory": ["*soft click* Thought I heard a faint ping echo back."],
+    "scan:first": ["Hm... weird little tingle. Probably just the current."],
+    "ramble@whole_day": [
+      "The giant squid usually hang right around the cold trench shelf before sunset.",
+      "Nothing beats drying off on warm dunes with zero boats in sight.",
+      "I swear the sand gets warmer every single afternoon here.",
+      "*hums softly* One more lap along the cove before dusk turns the water silver."
+    ],
     "idle": ["Mm. Nice and quiet.", "*a slow, deep breath*"],
     "bump": ["Oh! A little wave caught me there.", "Hm? Must have been a fish."]
   }

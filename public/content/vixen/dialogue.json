@@ -44,6 +44,12 @@
     ],
     "enterZone:mammary": [
       "Mammary duct cutaway. Follow the terminal branches toward the lobules."
+    ],
+    "enterZone:renal_vessels": [
+      "Renal arterial tree leading to the glomerular filtration tufts."
+    ],
+    "enterZone:nephron": [
+      "Inside the nephron loop—trace filtrate from Bowman capsule to the collecting duct."
     ]
   },
   "classmate": {
@@ -108,6 +114,14 @@
     "enterZone:urinary": [
       "Kidneys. They filter my blood all day, every day, and never get a thank-you.",
       "The filtration plant. Very boring, very essential."
+    ],
+    "enterZone:renal_vessels": [
+      "Renal circulation. Follow the artery all the way down to the filter tufts, tin can.",
+      "Careful in the arterioles—lots of pressure keeping those filters running."
+    ],
+    "enterZone:nephron": [
+      "One tiny nephron out of hundreds of thousands. Watch the loop concentrate everything.",
+      "Bowman capsule down to the collecting duct. Quiet night shift in here, honestly."
     ],
     "enterZone:reproductive_tract": [
       "Reproductive tract. Textbook terms, textbook pace, OMNI.",
@@ -262,6 +276,12 @@
     ],
     "enterZone:urinary@bar": [
       "Beer goes in, restroom trips go up. Something about a hormone. I forget which."
+    ],
+    "enterZone:renal_vessels": [
+      "*shifts weight on her stool* Funny pulse deep under my ribs—probably too much espresso."
+    ],
+    "enterZone:nephron": [
+      "*glances at her pint* Definitely swapping that beer for cold water next round."
     ],
     "enterZone:musculoskeletal": [
       "*rolls her shoulder* Everything aches. Hauling kegs will do that."

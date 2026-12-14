@@ -1,6 +1,8 @@
 // Maris Gallery preview (static, unrigged): simplify the Tripo master for the web, WebP textures, face +Z, stand
 // on y = 0 and scale to her canon 50 m height. Source record: assets-src/models/maris/tripo-maris.md.
 // Usage: node --max-old-space-size=8192 tools/prepare-maris-preview.mjs
+// Clinic body (base-body sheet, assets-src/models/maris/tripo-clinic.md): add `clinic`. It writes the staged
+// assets-src/models/maris/clinic-prepared.glb, which tools/build-maris-rig.mjs clinic turns into clinic.glb.
 // Then add her closed eyelids: node --max-old-space-size=8192 tools/build-maris-eyelids.mjs
 import { mkdirSync } from 'node:fs';
 import { NodeIO } from '@gltf-transform/core';
@@ -18,7 +20,10 @@ await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready, MeshoptSimplifier
 const io = new NodeIO()
   .registerExtensions(ALL_EXTENSIONS)
   .registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
-const doc = await io.read('assets-src/models/maris/tripo-maris-4k.glb'),
+const CLINIC = process.argv[2] === 'clinic';
+const SOURCE = CLINIC ? 'assets-src/models/maris/tripo-clinic-4k.glb' : 'assets-src/models/maris/tripo-maris-4k.glb',
+  OUT = CLINIC ? 'assets-src/models/maris/clinic-prepared.glb' : 'public/models/maris/preview.glb';
+const doc = await io.read(SOURCE),
   root = doc.getRoot();
 const count = () =>
   root
@@ -80,8 +85,8 @@ await doc.transform(prune());
 
 doc.createExtension(EXTTextureWebP).setRequired(true);
 mkdirSync('public/models/maris', { recursive: true });
-await io.write('public/models/maris/preview.glb', doc);
-console.log('wrote public/models/maris/preview.glb', {
+await io.write(OUT, doc);
+console.log('wrote ' + OUT, {
   scale: s.toFixed(3),
   size: box.getSize(new Vector3()).multiplyScalar(s).toArray().map((x) => +x.toFixed(2)),
 });

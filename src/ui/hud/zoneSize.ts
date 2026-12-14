@@ -51,9 +51,10 @@ export function getZoneDefaultSpeed(zoneId: string): number | null {
   return ZONE_MIN_DEFAULT_SPEED[zoneId] ?? null;
 }
 
-/** Format a size slider value (`0..1`) as real-world Omnibus length in `cm`, `mm`, or `µm`. */
-export function formatBusLength(slider: number,zoneId?:string): string {
-  const meters = busLength(slider,zoneId);
+/** Format a size slider value (`0..1`) as real-world Omnibus length in `m`, `cm`, `mm`, or `µm`. */
+export function formatBusLength(slider: number, zoneId?: string, sizeScale = 1): string {
+  const meters = busLength(slider, zoneId) * sizeScale;
+  if (meters >= 1) return `${meters.toFixed(1)} m`;
   if (meters >= 0.01) return `${(meters * 100).toFixed(1)} cm`;
   if (meters >= 0.001) return `${(meters * 1000).toFixed(1)} mm`;
   return `${Math.round(meters * 1_000_000)} µm`;

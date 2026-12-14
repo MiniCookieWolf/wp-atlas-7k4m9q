@@ -47,11 +47,12 @@ export function TeleportModal({ open, onClose }: { open: boolean; onClose: () =>
     };
   }, [open, classmateId]);
 
+  const inClinic = useSession(s=>s.scenarioId==='clinic');
   const zones = useMemo(() => {
-    const list = config?.zones ?? [];
+    const list = (config?.zones ?? []).filter(z=>classmateId!=='maris'||inClinic||!['mammary','reproductive_tract'].includes(z.id));
     if (selectedRegion === 'all') return list;
     return list.filter((z) => z.minimapRegion === selectedRegion);
-  }, [config, selectedRegion]);
+  }, [config, selectedRegion, classmateId, inClinic]);
 
   const activeZoneFilter =
     selectedZoneFilter !== 'all' && zones.some((z) => z.id === selectedZoneFilter) ? selectedZoneFilter : 'all';

@@ -805,6 +805,71 @@
    "tool": "Gemini API (gemini-3.1-flash-image)",
    "generated": "2026-12-13",
    "prompt": null
+  },
+  {
+   "id": "maris/maris-card",
+   "group": "maris",
+   "groupTitle": "Maris",
+   "title": "Maris · card",
+   "src": "gallery/refs/maris/maris-card.webp",
+   "thumb": "gallery/refs/maris/thumbs/maris-card.webp",
+   "width": 1152,
+   "height": 864,
+   "tool": "Gemini API (gemini-3.1-flash-image)",
+   "generated": "2026-12-14",
+   "prompt": null
+  },
+  {
+   "id": "maris/maris-whole-day",
+   "group": "maris",
+   "groupTitle": "Maris",
+   "title": "Maris · Whole Day with Maris",
+   "src": "gallery/refs/maris/maris-whole-day.webp",
+   "thumb": "gallery/refs/maris/thumbs/maris-whole-day.webp",
+   "width": 1344,
+   "height": 756,
+   "tool": "Gemini API (gemini-3.1-flash-image)",
+   "generated": "2026-12-14",
+   "prompt": null
+  },
+  {
+   "id": "maris/maris-clinic",
+   "group": "maris",
+   "groupTitle": "Maris",
+   "title": "Maris · Clinical Exam (Empty Beach)",
+   "src": "gallery/refs/maris/maris-clinic.webp",
+   "thumb": "gallery/refs/maris/thumbs/maris-clinic.webp",
+   "width": 1344,
+   "height": 756,
+   "tool": "Gemini API (gemini-3.1-flash-image)",
+   "generated": "2026-12-14",
+   "prompt": null
+  },
+  {
+   "id": "portraits/maris-teasing",
+   "group": "portraits",
+   "groupTitle": "Comms portraits",
+   "title": "Maris · teasing",
+   "src": "gallery/refs/portraits/maris-teasing.webp",
+   "thumb": "gallery/refs/portraits/thumbs/maris-teasing.webp",
+   "width": 1024,
+   "height": 1024,
+   "tool": "Gemini API (gemini-3.1-flash-image)",
+   "generated": "2026-12-14",
+   "prompt": null
+  },
+  {
+   "id": "portraits/maris-sleepy",
+   "group": "portraits",
+   "groupTitle": "Comms portraits",
+   "title": "Maris · sleepy",
+   "src": "gallery/refs/portraits/maris-sleepy.webp",
+   "thumb": "gallery/refs/portraits/thumbs/maris-sleepy.webp",
+   "width": 1024,
+   "height": 1024,
+   "tool": "Gemini API (gemini-3.1-flash-image)",
+   "generated": "2026-12-14",
+   "prompt": null
   }
  ]
 }

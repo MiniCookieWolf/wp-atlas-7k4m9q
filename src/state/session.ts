@@ -1,4 +1,5 @@
 import {renalCap} from '../game/systems/busScale';
+import type { AutoTourState } from '../game/systems/autoTour';
 import { create } from 'zustand';
 import { useSettings, type CameraMode } from './settings';
 import { useProgress } from './progress';
@@ -75,13 +76,15 @@ export interface AutopilotState {
   reason?: string;
 }
 
+export const MAX_FLIGHT_SPEED = 2;
+
 export interface SessionState {
   screen: Screen;
   playerName: string;
   classmateId: string | null;
   scenarioId: string | null;
   cameraMode: CameraMode;
-  speed: number; // 0..1
+  speed: number; // 0..2 (0%..200%)
   busScale: number; // 0..1 (1 = full size)
   input: InputState;
   zoneId: string; // 'exterior' or interior zone id
@@ -103,6 +106,12 @@ export interface SessionState {
   paused: boolean;
   /** Temporary futuristic-blue emissive highlight pulse triggered when Autopilot arrives at a landmark. */
   highlightPart: { anatomyId: string; startedAt: number } | null;
+  /** Live Automatic Tour Mode state (queues organ systems and hands-free fly -> scan -> listen loop). */
+  autoTour: AutoTourState | null;
+  /** Incremented when user clicks Skip during an active Auto-Tour. */
+  autoTourSkipNonce: number;
+  /** True while DialogueChat subtitles or voice acting clips are active/queued. */
+  dialogueBusy: boolean;
   /** Increments only when the user holds SCAN / F to reveal nearby entrance beacons. */
   entrancePulseCount: number;
   /** Upper-HUD pill describing where an aimed-at entrance leads after a quick SCAN tap. */
@@ -127,6 +136,11 @@ export interface SessionState {
   teleport(anatomyIdOrZoneId: string): void;
   startAutopilot(anatomyIdOrZoneId: string): void;
   cancelAutopilot(): void;
+  startAutoTour(tour: AutoTourState): void;
+  updateAutoTour(partial: Partial<AutoTourState>): void;
+  stopAutoTour(): void;
+  skipAutoTourStop(): void;
+  setDialogueBusy(busy: boolean): void;
   resetFreeLook(): void;
   levelHorizon(): void;
   toggleAutoLevel(): void;
@@ -222,6 +236,9 @@ export const useSession = create<SessionState>()((set, get) => ({
   dialogueLog: [],
   paused: false,
   highlightPart: null,
+  autoTour: null,
+  autoTourSkipNonce: 0,
+  dialogueBusy: false,
   entrancePulseCount: 0,
   entranceHint: null,
   photoMode: false,
@@ -255,6 +272,8 @@ export const useSession = create<SessionState>()((set, get) => ({
           cameraMode: useSettings.getState().defaultCamera,
           autopilotTarget: null,
           autopilot: null,
+          autoTour: null,
+          dialogueBusy: false,
           portalHint: null,
           entranceHint: null,
           highlightPart: null,
@@ -269,6 +288,8 @@ export const useSession = create<SessionState>()((set, get) => ({
         input: neutralInput,
         autopilotTarget: null,
         autopilot: null,
+        autoTour: null,
+        dialogueBusy: false,
         portalHint: null,
         entranceHint: null,
         highlightPart: null,
@@ -287,10 +308,10 @@ export const useSession = create<SessionState>()((set, get) => ({
     }
     set({ playerName });
   },
-  selectClassmate: (classmateId) => set({ classmateId, scenarioId: null }),
-  selectScenario: (scenarioId) => set({ scenarioId }),
+  selectClassmate: (classmateId) => set({ classmateId, scenarioId: null, autoTour: null }),
+  selectScenario: (scenarioId) => set({ scenarioId, autoTour: null }),
   setCameraMode: (cameraMode) => set({ cameraMode }),
-  setSpeed: (v) => set({ speed: clamp01(v) }),
+  setSpeed: (v) => set({ speed: Math.min(MAX_FLIGHT_SPEED, Math.max(0, v)) }),
   setBusScale: (v) => set(s=>({ busScale: Math.min(clamp01(v),renalCap(s.zoneId)) })),
   setInput: (partial) => set((s) => ({ input: { ...s.input, ...partial } })),
   requestScan: () => set((s) => ({ scanRequest: s.scanRequest + 1 })),
@@ -317,13 +338,33 @@ export const useSession = create<SessionState>()((set, get) => ({
       return { dialogueLog: log };
     }),
   clearDialogue: () => set({ dialogueLog: [] }),
-  teleport: (target) => set({ teleportTarget: target, autopilotTarget: null, autopilot: null }),
+  teleport: (target) => set({ teleportTarget: target, autopilotTarget: null, autopilot: null, autoTour: null }),
   startAutopilot: (target) => set({ gravityOn:false,autopilotTarget: target, teleportTarget: null }),
   cancelAutopilot: () =>
     set((s) => ({
       autopilotTarget: null,
+      autoTour: null,
       autopilot: s.autopilot?.phase === 'flying' ? { ...s.autopilot, phase: 'cancelled' } : null,
     })),
+  startAutoTour: (tour) =>
+    set({
+      gravityOn: false,
+      autoTour: tour,
+      lastScan: null,
+      teleportTarget: null,
+      autopilotTarget: tour.stops[tour.currentIndex] ?? null,
+    }),
+  updateAutoTour: (partial) =>
+    set((s) => (s.autoTour ? { autoTour: { ...s.autoTour, ...partial } } : s)),
+  stopAutoTour: () =>
+    set((s) => ({
+      autoTour: null,
+      autopilotTarget: null,
+      autopilot: s.autopilot?.phase === 'flying' ? { ...s.autopilot, phase: 'cancelled' } : s.autopilot,
+    })),
+  skipAutoTourStop: () => set((s) => ({ autoTourSkipNonce: s.autoTourSkipNonce + 1 })),
+  setDialogueBusy: (busy) =>
+    set((s) => (s.dialogueBusy === busy ? s : { dialogueBusy: busy })),
   resetFreeLook: () => set((s) => ({ freeLookResetCount: s.freeLookResetCount + 1 })),
   levelHorizon: () => set((s) => ({ levelHorizonCount: s.levelHorizonCount + 1 })),
   toggleAutoLevel: () => set((s) => ({ autoLevel: !s.autoLevel })),

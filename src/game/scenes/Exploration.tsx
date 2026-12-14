@@ -1,7 +1,8 @@
 import { ClinicAnatomy } from './ClinicAnatomy';
-import {MealClock} from './EatingCycle';
-import {CardiacHud} from '../../ui/hud/CardiacHud';
-import {VixenWorld} from './VixenPreview';
+import { MealClock } from './EatingCycle';
+import { CardiacHud } from '../../ui/hud/CardiacHud';
+import { MarisRoutineHud } from '../../ui/hud/MarisRoutineHud';
+import { VixenWorld } from './VixenPreview';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { VascularMap } from '../../ui/hud/VascularMap';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -13,6 +14,7 @@ import { useSession, useSettings, type Quality } from '../../state';
 import { CollisionWorld } from '../systems/collision';
 import type { AutopilotDrive } from '../systems/autopilot';
 import { useFlight, type FlightBounds, type FlightEnv } from '../systems/flight';
+import { marisRoutineStore, sampleMarisRoutine, vantageForMarisSample } from '../systems/marisRoutine';
 import { evaluatePerfBudget, getQualityPreset } from '../systems/quality';
 import { anchorsFromSkeleton, mapPosition, type RegionAnchor } from '../systems/regions';
 import { useKeyboardAndMouseInput } from '../systems/keyboardInput';
@@ -23,17 +25,21 @@ import { buildBoneLookup, type BoneLookup } from '../systems/zones';
 import { EntranceBeacons } from './EntranceBeacons';
 import { FALLBACK_SCENARIOS } from './fallbackContent';
 import { Linda } from './Linda';
+import { MarisWorld } from './MarisWorld';
 import { Scanner } from './Scanner';
 import { useAutopilot } from './useAutopilot';
 import { useTeleport } from './useTeleport';
 import { Omnibus } from './Omnibus';
 import { RoomScene } from './RoomModel';
+import { DialogueChat } from '../../ui/hud/DialogueChat';
 import { ExplorationHud } from './screenRegistry';
+import { useAutoTour } from './useAutoTour';
 import { Whoosh } from './Whoosh';
 import { loadZoneGltf, zoneBounds, zoneFog, zoneMeshBox, ZoneScene } from './ZoneScene';
 import { useZoneTransitions } from './useZoneTransitions';
 
 const ROOM_BOUNDS: FlightBounds = { min: [-5, 0, -5], max: [5, 4, 5] };
+const MARIS_BOUNDS: FlightBounds = { min: [-260, -135, -270], max: [260, 140, 250] };
 const EMPTY_ANATOMY: AnatomyDatabase = {};
 /** Half-size (m) of the sun's shadow frustum: Linda and the furniture around her. Smaller = sharper shadows. */
 const SHADOW_HALF = 2;
@@ -133,7 +139,9 @@ function World({
   const zone = zoneId === 'exterior' ? null : (config?.zones.find((z) => z.id === zoneId) ?? null);
   const library = useMemo(() => new ZoneLibrary(loadZoneGltf), []);
   useEffect(() => () => library.retain(new Set()), [library]);
-  const env = useRef<FlightEnv>({ unit: 1, bounds: ROOM_BOUNDS, hold: false, fovKick: 0 });
+  const sizeScale = config?.sizeScale ?? 1;
+  const worldBounds = classmateId === 'maris' ? MARIS_BOUNDS : ROOM_BOUNDS;
+  const env = useRef<FlightEnv>({ unit: 1 / sizeScale, bounds: worldBounds, hold: false, fovKick: 0 });
   const autopilotDrive = useRef<AutopilotDrive>({
     active: false,
     direction: null,
@@ -178,7 +186,7 @@ function World({
   const place = useFlight(
     rig,
     spawn,
-    ROOM_BOUNDS,
+    worldBounds,
     collision,
     (p, yaw) => {
       const regions = config?.minimap.regions ?? [];
@@ -216,6 +224,17 @@ function World({
     heartRateBpm: scenario.heartRateBpm,
     breathsPerMinute: scenario.breathsPerMinute,
   });
+  useEffect(() => {
+    if (classmateId !== 'maris' || scenario.id !== 'whole_day') return;
+    return marisRoutineStore.subscribe((s, prev) => {
+      if (s.jumpNonce !== prev.jumpNonce && useSession.getState().zoneId === 'exterior') {
+        const sample = sampleMarisRoutine(s.hour);
+        const v = vantageForMarisSample(sample);
+        place(v.position, v.lookAt);
+      }
+    });
+  }, [classmateId, scenario.id, place]);
+
   useZoneTransitions({
     classmateId,
     config,
@@ -225,7 +244,7 @@ function World({
     busRoot: root,
     place,
     exteriorSpawn: spawn,
-    roomBounds: ROOM_BOUNDS,
+    roomBounds: worldBounds,
     whoosh,
     meshBox,
     autopilotDrive,
@@ -251,39 +270,50 @@ function World({
       <MealClock liquid={scenario.id==='bar'}/>
       <PerfTelemetry quality={quality} />
       <color attach="background" args={[activeFogColor]} />
-      {zone && <fog attach="fog" args={[activeFogColor, zone.model?.endsWith('/urinary_route.glb') ? 10 : preset.fogNear, zone.model?.endsWith('/urinary_route.glb') ? 32 : preset.fogFar]} />}
-      <hemisphereLight args={['#fff4e0', '#5a4a6a', zone ? 0.35 : 0.9]} />
-      <directionalLight
-        key={preset.shadowMapSize /* new shadow map size needs a fresh light */}
-        position={scenario.id === 'cafeteria' ? [-5, 3.8, 2.6] : [3, 6, 4]}
-        intensity={zone ? 0 : 1.6}
-        color="#ffe2b8"
-        castShadow={preset.shadows}
-        shadow-mapSize={[preset.shadowMapSize, preset.shadowMapSize]}
-        shadow-camera-left={-SHADOW_HALF}
-        shadow-camera-right={SHADOW_HALF}
-        shadow-camera-top={SHADOW_HALF}
-        shadow-camera-bottom={-SHADOW_HALF}
-        shadow-camera-near={3}
-        shadow-camera-far={13}
-        // Without bias her curved surfaces shadow themselves in stair-step stripes ("shadow acne").
-        shadow-bias={-0.0002}
-        shadow-normalBias={(1.5 * 2 * SHADOW_HALF) / preset.shadowMapSize}
-      />
-      <directionalLight position={[-4, 3, -3]} intensity={zone ? 0 : 0.6} color="#9fc4ff" />
+      {zone && <fog attach="fog" args={[activeFogColor, (zone.model?.endsWith('/urinary_route.glb')||(classmateId==='maris'&&zone.id==='urinary')) ? 10 : preset.fogNear, (zone.model?.endsWith('/urinary_route.glb')||(classmateId==='maris'&&zone.id==='urinary')) ? 32 : preset.fogFar]} />}
+      {(zone || classmateId !== 'maris') && (
+        <>
+          <hemisphereLight args={['#fff4e0', '#5a4a6a', zone ? 0.35 : 0.9]} />
+          <directionalLight
+            key={preset.shadowMapSize /* new shadow map size needs a fresh light */}
+            position={scenario.id === 'cafeteria' ? [-5, 3.8, 2.6] : [3, 6, 4]}
+            intensity={zone ? 0 : 1.6}
+            color="#ffe2b8"
+            castShadow={preset.shadows}
+            shadow-mapSize={[preset.shadowMapSize, preset.shadowMapSize]}
+            shadow-camera-left={-SHADOW_HALF}
+            shadow-camera-right={SHADOW_HALF}
+            shadow-camera-top={SHADOW_HALF}
+            shadow-camera-bottom={-SHADOW_HALF}
+            shadow-camera-near={3}
+            shadow-camera-far={13}
+            // Without bias her curved surfaces shadow themselves in stair-step stripes ("shadow acne").
+            shadow-bias={-0.0002}
+            shadow-normalBias={(1.5 * 2 * SHADOW_HALF) / preset.shadowMapSize}
+          />
+          <directionalLight position={[-4, 3, -3]} intensity={zone ? 0 : 0.6} color="#9fc4ff" />
+        </>
+      )}
       <group ref={colliders}>
         {/* The exterior stays mounted (instant return through the mouth), hidden while inside a zone. */}
         <group visible={!zone}>
-          {classmateId==='vixen' ? <Suspense fallback={null}><VixenWorld scenario={scenario} onPosed={onLindaPosed} onReady={onRoomReady}/></Suspense> : <>
-          <RoomScene scenario={scenario} onReady={onRoomReady} />
-          <Suspense fallback={null}>
-            <Linda
-              scenarioId={scenario.id}
-              breathsPerMinute={scenario.breathsPerMinute}
-              busRoot={root}
-              onPosed={onLindaPosed}
-            />
-          </Suspense></>}
+          {classmateId === 'vixen' ? (
+            <Suspense fallback={null}><VixenWorld scenario={scenario} onPosed={onLindaPosed} onReady={onRoomReady} /></Suspense>
+          ) : classmateId === 'maris' ? (
+            <Suspense fallback={null}><MarisWorld busRoot={root} scenario={scenario} onPosed={onLindaPosed} onReady={onRoomReady} /></Suspense>
+          ) : (
+            <>
+              <RoomScene scenario={scenario} onReady={onRoomReady} />
+              <Suspense fallback={null}>
+                <Linda
+                  scenarioId={scenario.id}
+                  breathsPerMinute={scenario.breathsPerMinute}
+                  busRoot={root}
+                  onPosed={onLindaPosed}
+                />
+              </Suspense>
+            </>
+          )}
         </group>
         {zone && (
           <ZoneScene
@@ -300,8 +330,10 @@ function World({
           />
         )}
       </group>
-      <Omnibus rootRef={root} exteriorRef={exterior} cockpitRef={cockpit} />
-      {zoneId === 'exterior' && scenario.id === 'clinic' && scenario.entrances && <ClinicAnatomy entrances={scenario.entrances} bones={characterBones} />}
+      <Omnibus rootRef={root} exteriorRef={exterior} cockpitRef={cockpit} sizeScale={sizeScale} />
+      {zoneId === 'exterior' && scenario.id === 'clinic' && classmateId !== 'maris' && scenario.entrances && (
+        <ClinicAnatomy entrances={scenario.entrances} bones={characterBones} />
+      )}
       <EntranceBeacons config={config} scenarioId={scenario.id} zoneId={zoneId} characterBones={characterBones} />
       <PartHighlightController root={colliders} anatomy={anatomy} />
       <Scanner
@@ -322,6 +354,7 @@ function World({
 
 export default function Exploration() {
   const vascular = useSession(s => s.zoneId === 'bloodstream');
+  const autoTourActive = useSession((s) => Boolean(s.autoTour?.active));
   const classmateId = useSession((s) => s.classmateId) ?? 'linda';
   const scenarioId = useSession((s) => s.scenarioId) ?? 'couch';
   const [loaded, setLoaded] = useState<LoadedClassmate | null>(null);
@@ -336,6 +369,13 @@ export default function Exploration() {
     loaded?.config.scenarios.find((s) => s.id === scenarioId) ??
     FALLBACK_SCENARIOS.find((s) => s.id === scenarioId) ??
     FALLBACK_SCENARIOS[1]!;
+  useAutoTour({
+    classmateId,
+    scenarioId,
+    config: loaded?.config ?? null,
+    anatomy: loaded?.anatomy ?? EMPTY_ANATOMY,
+    dialogue: loaded?.dialogue,
+  });
   const quality = useSettings((s) => s.quality);
   const preset = getQualityPreset(quality);
 
@@ -346,7 +386,7 @@ export default function Exploration() {
         ref={setCanvasEl}
         shadows={preset.shadows}
         dpr={preset.dpr}
-        camera={{ fov: 62, position: [0, 2, 6] }}
+        camera={{ fov: 62, position: classmateId === 'maris' ? [30, 18.2, 60] : [0, 2, 6] }}
         gl={{
           antialias: preset.antialias,
           powerPreference: 'high-performance',
@@ -364,7 +404,18 @@ export default function Exploration() {
           dialogue={loaded?.dialogue}
         />
       </Canvas>
-      {vascular && loaded ? <VascularMap anatomy={loaded.anatomy} /> : <><ExplorationHud /><CardiacHud /></>}
+      {vascular && loaded ? (
+        <>
+          <VascularMap anatomy={loaded.anatomy} />
+          {autoTourActive && <DialogueChat />}
+        </>
+      ) : (
+        <>
+          <ExplorationHud />
+          <CardiacHud />
+          <MarisRoutineHud />
+        </>
+      )}
     </div>
   );
 }

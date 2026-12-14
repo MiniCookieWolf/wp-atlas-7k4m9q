@@ -12,6 +12,7 @@ import { computeAdaptiveAutopilotScale, smoothSteerDirection } from '../src/game
 import { busLength, busRadius } from '../src/game/systems/busScale';
 import { CollisionWorld } from '../src/game/systems/collision';
 import {
+  MARIS_NAV_GRAPHS,
   ZONE_NAV_GRAPHS,
   findZoneGraphPath,
   samplePurePursuit,
@@ -289,3 +290,41 @@ describe('Real-GLB Invisible Navigation Node Networks', () => {
     }
   }, 60000);
 });
+
+it('flies every Maris rail and reaches each clinical and routine portal',async()=>{
+ const cfg=JSON.parse(readFileSync('public/content/maris/classmate.json','utf8')) as ClassmateConfig;
+ for(const z of cfg.zones){
+   if(z.id==='exterior'||z.id==='bloodstream')continue;
+   const graph=MARIS_NAV_GRAPHS[z.id]??ZONE_NAV_GRAPHS[z.id]!;
+   expect(graph,z.id).toBeDefined();
+   const {world}=await loadCollisionZone('public/'+z.model);
+   const at=(id:string)=>new THREE.Vector3(...graph.nodes.find(n=>n.id===id)!.pos);
+   const radius=busRadius(.06,z.id)/z.unitScale!;
+   for(const e of graph.edges){
+     if(e.membrane)continue;
+     expect.soft(world.passageClear(at(e.a),at(e.b),radius),z.id+' '+e.a+' '+e.b).toBe(true);
+   }
+   for(const gate of z.entrances??[]){
+     const pos=new THREE.Vector3(...gate.position);
+     const from=new THREE.Vector3(...(gate.id==='heart_to_aorta'? [1.32,1.4,0] as const:z.spawn.position));
+     const route=findZoneGraphPath(z.id,from,pos,{classmateId:'maris',radius,collision:world,portalId:gate.id,allowMembrane:true});
+     expect.soft(route.at(-1)?.pos.distanceTo(pos),gate.id).toBeLessThan(.15);
+     // Replay a miniaturised hull along the planner's smoothed route. Heart
+     // valves use the cardiac gate controller, not a rigid static collision wall.
+     const current=from.clone(),normal=new THREE.Vector3();
+     const r=busRadius(Math.min(.06,gate.maxBusScale??.06),z.id)/z.unitScale!;
+     const points=smoothVerifiedPath(route,from,world,r);
+     for(const step of points){
+       if(step.membrane){current.copy(step.pos);continue}
+       const d=step.pos.clone().sub(current);
+       if(d.lengthSq()<1e-10)continue;
+       const heading=d.clone().normalize(),count=Math.ceil(d.length()/.075);
+       d.divideScalar(count);
+       for(let k=0;k<count;k++)world.moveHull(current,d.clone(),heading,r,normal);
+     }
+     expect.soft(current.distanceTo(pos),gate.id+' simulated arrival').toBeLessThan(gate.radius*INTERIOR_CAPTURE_SCALE);
+
+   }
+   world.dispose();
+ }
+},45000);
